@@ -1,0 +1,119 @@
+/* Module: dynamic error budget (Ch. 8.1) */
+{
+  const { TAU } = TK;
+  const TYPES = {
+    white: { name: 'White, 1st-order LP', p1: 'ASD [m/√Hz]', p2: 'corner [Hz]' },
+    wT: { name: 'White × T (closed loop)', p1: 'ASD [m/√Hz]', p2: 'f_c [Hz]' },
+    pink: { name: '1/f noise', p1: 'ASD @1 Hz [m/√Hz]', p2: 'corner to white [Hz]' },
+    tone: { name: 'Tone (sinusoid)', p1: 'RMS [m]', p2: 'frequency [Hz]' },
+    band: { name: 'Band-limited flat', p1: 'RMS [m]', p2: 'f_low–f_high e.g. 10-200' },
+    pidT: { name: 'Sensor noise × |T| (PID)', p1: 'ASD [m/√Hz]', p2: 'not used' },
+    pidS: { name: 'Displacement dist. × |S| (PID)', p1: 'ASD [m/√Hz]', p2: 'corner [Hz], blank = white' },
+    pidGS: { name: 'Force noise × |G·S| (PID)', p1: 'ASD [N/√Hz]', p2: 'not used' },
+  };
+  const DEF = [
+    { on: true, name: 'Sensor noise (interferometer)', type: 'pidT', p1: 1e-11, p2: '' },
+    { on: true, name: 'Floor vibration residual', type: 'band', p1: 0.3e-9, p2: '5-60' },
+    { on: true, name: 'Amplifier/actuator force noise', type: 'pidGS', p1: 5e-6, p2: '' },
+    { on: true, name: 'Electronics 1/f drift', type: 'pink', p1: 3e-12, p2: '2' },
+    { on: true, name: 'Cooling-water pump tone', type: 'tone', p1: 0.15e-9, p2: '97' },
+  ];
+  let rows = (TK.store.get('deb-rows') || DEF).map((r) => ({ ...r }));
+  let last = null, elRef = null;
+  const psdOf = (r, f, loop) => {
+    const a = +r.p1;
+    if (r.type.startsWith('pid')) {
+      if (!loop) return 0;
+      const q = loop.at(f), C = TK.C, fc = parseFloat(r.p2);
+      const val = r.type === 'pidT' ? a * a * C.abs(q.T) ** 2 : r.type === 'pidGS' ? a * a * C.abs(q.GS) ** 2 : (a * a * C.abs(q.S) ** 2) / (fc > 0 ? 1 + (f / fc) ** 2 : 1);
+      return isFinite(val) ? val : 0; // outside a measured FRF's range
+    }
+    if (r.type === 'white') { const fc = +r.p2 || 1e9; return (a * a) / (1 + (f / fc) ** 2); }
+    if (r.type === 'wT') { const fc = +r.p2 || 100, x = f / fc; const T2 = 1 / ((1 - x * x) ** 2 + (2 * 0.45 * x) ** 2); return a * a * T2; }
+    if (r.type === 'pink') { const fw = +r.p2 || 1; return (a * a) / f + (a * a) / fw; }
+    if (r.type === 'band') { const [lo, hi] = String(r.p2).split('-').map(Number); return f >= lo && f <= hi ? (a * a) / (hi - lo) : 0; }
+    return 0;
+  };
+  const renderTable = () => {
+    const host = elRef.querySelector('#deb-table');
+    host.innerHTML = `<table class="t"><thead><tr><th>On</th><th>Source</th><th>Spectrum</th><th>Level</th><th>Shape</th><th></th></tr></thead><tbody>${rows.map((r, i) => `<tr data-i="${i}">
+      <td><input type="checkbox" data-f="on" ${r.on ? 'checked' : ''} aria-label="Include source"></td>
+      <td><input type="text" data-f="name" value="${TK.esc(r.name)}" aria-label="Source name" style="width:100%;min-width:140px"></td>
+      <td><select data-f="type" aria-label="Spectrum type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${k === r.type ? 'selected' : ''}>${t.name}</option>`).join('')}</select></td>
+      <td><input type="number" step="any" data-f="p1" value="${TK.esc(r.p1)}" aria-label="${TYPES[r.type].p1}" title="${TYPES[r.type].p1}" style="min-width:110px"><small class="note">${TYPES[r.type].p1}</small></td>
+      <td><input type="text" data-f="p2" value="${TK.esc(r.p2)}" aria-label="${TYPES[r.type].p2}" title="${TYPES[r.type].p2}" style="min-width:90px"><small class="note">${TYPES[r.type].p2}</small></td>
+      <td><button class="btn" data-del aria-label="Remove source">✕</button></td></tr>`).join('')}</tbody></table>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>Add source</button><button class="btn" data-def>Restore example budget</button></div>`;
+  };
+  const save = () => { TK.store.set('deb-rows', rows); if (last) upd(last, elRef); };
+  let upd;
+  TK.register({
+    id: 'deb', short: 'Error budget', title: 'Dynamic error budget', area: 'Measurement', chapter: '8.1',
+    blurb: 'Combine noise and disturbance spectra into a cumulative power spectrum and total RMS error.',
+    lede: 'Uncorrelated error sources add in power, not in amplitude. Describe each source by its spectrum. The cumulative power spectrum then shows which source dominates and in which frequency band to attack it.',
+    inputs: [
+      { id: 'req', label: 'Requirement (3σ)', unit: 'm', value: 3e-9, min: 1e-12, max: 1e-5, log: true, group: 'Budget' },
+      { id: 'f0', label: 'Lowest frequency', unit: 'Hz', value: 0.1, min: 1e-3, max: 10, log: true },
+      { id: 'f1', label: 'Highest frequency', unit: 'Hz', value: 5000, min: 10, max: 1e6, log: true },
+    ],
+    layout: `<p class="note card" id="deb-pid" hidden style="margin:0"></p><div class="card"><h3>Error sources</h3><div class="scroll" id="deb-table"></div></div>
+      <div class="grid2"><div class="card"><div class="fig" id="deb-psd"></div></div><div class="card"><div class="fig" id="deb-cps"></div></div></div>
+      <div class="card"><h3>Contribution to total variance</h3><div id="deb-bars"></div></div>`,
+    explain: `<div><h2>Power adds, amplitudes don't</h2><p>For independent random sources the variances add. The total standard deviation is the root of the summed powers (RSS). The power spectral density (PSD) gives the power per hertz. Integrating it from low to high frequency gives the cumulative power spectrum (CPS), whose end value is σ². Steps in the CPS show exactly where the error comes from.</p>
+      <div class="eq"><div data-tex="\\sigma^2=\\int_{f_0}^{f_1}S_{xx}(f)\\,df,\\qquad \\sigma_{tot}=\\sqrt{\\textstyle\\sum_i\\sigma_i^2},\\qquad \\text{tone: }\\sigma=\\frac{\\hat{x}}{\\sqrt2}"></div><div data-tex="S_{x,\\,closed}(f)=|T|^2S_{noise}+|S|^2S_{dist}+|GS|^2S_{F}"></div></div>
+      <p>The book warns not to plot a "cumulative amplitude spectrum" (the integral of the ASD). It overweights broad, low-level noise and its end value is not the RMS.</p></div>
+      <div><h3>How to use this budget</h3><ul><li>Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do the shaping for you with the loop from the PID designer: sensor noise passes through T, floor or reference disturbances through S, and force noise (amplifier, cables, air flow) through the process sensitivity G·S.</li><li>Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the total.</li><li>Tones add a vertical step to the CPS. One tone can use up the whole budget.</li></ul><p class="ref-tag">Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumulative power, noise sources).</p></div>`,
+    init(el) {
+      elRef = el; renderTable();
+      window.addEventListener('pid-changed', () => { if (last && rows.some((r) => r.on && r.type.startsWith('pid'))) upd(last, el); });
+      const host = el.querySelector('#deb-table');
+      host.addEventListener('input', (e) => { const tr = e.target.closest('tr'); if (!tr) return; const r = rows[+tr.dataset.i], k = e.target.dataset.f; r[k] = k === 'on' ? e.target.checked : e.target.value; if (k === 'type') renderTable(); save(); });
+      host.addEventListener('change', (e) => { if (e.target.dataset.f === 'type') renderTable(); });
+      host.addEventListener('click', (e) => {
+        if (e.target.dataset.add !== undefined) { rows.push({ on: true, name: 'New source', type: 'white', p1: 1e-12, p2: '100' }); renderTable(); save(); }
+        if (e.target.dataset.def !== undefined) { rows = DEF.map((r) => ({ ...r })); renderTable(); save(); }
+        if (e.target.dataset.del !== undefined) { rows.splice(+e.target.closest('tr').dataset.i, 1); renderTable(); save(); }
+      });
+    },
+    update: (upd = (v, el) => {
+      last = v; elRef = el;
+      const f = TK.logspace(v.f0, v.f1, 2500);
+      const act = rows.filter((r) => r.on && isFinite(+r.p1));
+      const usesPid = act.some((r) => r.type.startsWith('pid'));
+      let loop = null;
+      if (usesPid) { try { loop = TK.pidLoop(); } catch (e) { loop = null; } }
+      const pidNote = el.querySelector('#deb-pid');
+      if (usesPid && loop) {
+        const pv = loop.v, pl = { mass: 'mass', coll: 'two-body collocated', noncoll: 'two-body non-collocated', measured: 'measured FRF' }[pv.plant];
+        pidNote.innerHTML = `PID-shaped sources use the current <a href="#pid">PID designer</a> loop: ${TK.esc(pl)} plant${pv.plant === 'measured' ? '' : `, m = ${TK.esc(TK.si(pv.m, 'kg'))}`}, f<sub>c</sub> = ${TK.esc(TK.si(pv.fc, 'Hz'))}, α = ${TK.esc(TK.num(pv.alpha, 3))}${pv.td ? `, delay ${TK.esc(TK.si(pv.td, 's'))}` : ''}. Change the loop there and this budget follows.`;
+        pidNote.hidden = false;
+      } else pidNote.hidden = true;
+      const res = act.map((r, i) => {
+        let psd = f.map((x) => psdOf(r, x, loop)), cps = [0];
+        for (let k = 1; k < f.length; k++) cps.push(cps[k - 1] + ((psd[k] + psd[k - 1]) / 2) * (f[k] - f[k - 1]));
+        if (r.type === 'tone') { const ft = +r.p2, a = +r.p1; cps = f.map((x) => (x >= ft ? a * a : 0)); psd = f.map(() => NaN); }
+        return { r, psd, cps, var: cps[cps.length - 1], color: TK.palette[(i + 1) % 6] };
+      });
+      const total = f.map((_, k) => res.reduce((s, q) => s + q.cps[k], 0));
+      const vt = total[total.length - 1], sig = Math.sqrt(vt);
+      const top = [...res].sort((a, b) => b.var - a.var)[0];
+      TK.readouts(el.querySelector('.readouts'), [
+        { label: 'Total 3σ', value: TK.si(3 * sig, 'm'), big: true, sub: `requirement ${TK.si(v.req, 'm')} · ${3 * sig <= v.req ? 'meets' : 'exceeds'}`, warn: 3 * sig > v.req },
+        { label: 'Total σ (RMS)', value: TK.si(sig, 'm') },
+        { label: 'Margin', value: TK.num((v.req / (3 * sig)) * 100, 3) + ' %', sub: 'requirement ÷ 3σ', ok: 3 * sig <= v.req, warn: 3 * sig > v.req },
+        { label: 'Largest contributor', wide: true, value: top ? TK.esc(top.r.name) : '—', sub: top ? `${TK.num((100 * top.var) / vt, 3)} % of variance` : '' },
+      ]);
+      TK.plot(el.querySelector('#deb-psd'), {
+        title: 'Power spectral density per source', xlog: true, ylog: true, xlabel: 'Frequency [Hz]', ylabel: 'PSD [m²/Hz]', xname: 'f', xfmt: (x) => TK.si(x, 'Hz'), yfmt: (y) => TK.num(y, 3),
+        series: res.filter((q) => q.r.type !== 'tone').map((q) => ({ x: f, y: q.psd, name: q.r.name, color: q.color })),
+        vlines: res.filter((q) => q.r.type === 'tone').map((q) => ({ x: +q.r.p2, label: q.r.name })), legend: true,
+      });
+      TK.plot(el.querySelector('#deb-cps'), {
+        title: 'Cumulative power spectrum', xlog: true, xlabel: 'Frequency [Hz]', ylabel: 'Cumulative variance [m²]', xname: 'f', xfmt: (x) => TK.si(x, 'Hz'), yfmt: (y) => `${TK.num(y, 3)} (σ ${TK.si(Math.sqrt(Math.max(0, y)), 'm')})`,
+        series: [{ x: f, y: total, name: 'total', width: 2.6 }, ...res.map((q) => ({ x: f, y: q.cps, name: q.r.name, color: q.color, width: 1.4 }))],
+        hlines: [{ y: (v.req / 3) ** 2, label: '(req/3)²' }], legend: true,
+      });
+      el.querySelector('#deb-bars').innerHTML = [...res].sort((a, b) => b.var - a.var).map((q) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:center;margin:6px 0"><div><div style="font-size:14px">${TK.esc(q.r.name)} <span class="note">σ = ${TK.si(Math.sqrt(q.var), 'm')}</span></div><div style="height:10px;border-radius:5px;background:var(--panel2)"><div style="height:100%;border-radius:5px;width:${((100 * q.var) / vt).toFixed(1)}%;background:${q.color}"></div></div></div><b style="font:500 15px var(--mono);text-align:right">${TK.num((100 * q.var) / vt, 3)} %</b></div>`).join('') || '<p class="note">No active sources. Add one above.</p>';
+    }),
+  });
+}

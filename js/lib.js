@@ -1,0 +1,487 @@
+/* Mechatronics Design Toolkit — shared library
+   Complex maths, polynomials, transfer functions, simulation, SVG plots, input UI. */
+(function () {
+  'use strict';
+  const TK = (window.TK = { modules: [], byId: {} });
+  const TAU = 2 * Math.PI;
+  TK.TAU = TAU;
+  TK.mu0 = 4e-7 * Math.PI;
+  TK.eps0 = 8.8541878128e-12;
+  TK.kB = 1.380649e-23;
+
+  /* ---------- complex numbers as [re, im] ---------- */
+  const C = (TK.C = {
+    add: (a, b) => [a[0] + b[0], a[1] + b[1]],
+    sub: (a, b) => [a[0] - b[0], a[1] - b[1]],
+    mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]],
+    div: (a, b) => {
+      const d = b[0] * b[0] + b[1] * b[1];
+      return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d];
+    },
+    abs: (a) => Math.hypot(a[0], a[1]),
+    arg: (a) => Math.atan2(a[1], a[0]),
+    expj: (th) => [Math.cos(th), Math.sin(th)],
+    scale: (a, k) => [a[0] * k, a[1] * k],
+  });
+
+  /* ---------- polynomials, descending powers of s ---------- */
+  const P = (TK.P = {
+    mul(a, b) {
+      const r = new Array(a.length + b.length - 1).fill(0);
+      for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) r[i + j] += a[i] * b[j];
+      return r;
+    },
+    add(a, b) {
+      const n = Math.max(a.length, b.length), r = new Array(n).fill(0);
+      for (let i = 0; i < a.length; i++) r[n - a.length + i] += a[i];
+      for (let i = 0; i < b.length; i++) r[n - b.length + i] += b[i];
+      return r;
+    },
+    trim(a) { let i = 0; while (i < a.length - 1 && Math.abs(a[i]) === 0) i++; return a.slice(i); },
+    evalC(a, s) { let r = [0, 0]; for (const c of a) r = C.add(C.mul(r, s), [c, 0]); return r; },
+    /* Durand–Kerner roots, with frequency scaling w0 for conditioning */
+    roots(a, w0 = 1) {
+      a = P.trim(a);
+      const n = a.length - 1;
+      if (n < 1) return [];
+      const b = a.map((c, i) => c * Math.pow(w0, n - i));
+      const lead = b[0], m = b.map((c) => c / lead);
+      let z = Array.from({ length: n }, (_, i) => C.scale(C.expj((TAU * i) / n + 0.4), 1 + 0.05 * i / n));
+      for (let it = 0; it < 800; it++) {
+        let delta = 0;
+        for (let i = 0; i < n; i++) {
+          let den = [1, 0];
+          for (let j = 0; j < n; j++) if (j !== i) den = C.mul(den, C.sub(z[i], z[j]));
+          const step = C.div(P.evalC(m, z[i]), den);
+          z[i] = C.sub(z[i], step);
+          delta = Math.max(delta, C.abs(step) / (1 + C.abs(z[i])));
+        }
+        if (delta < 1e-13) break;
+      }
+      return z.map((r) => C.scale(r, w0));
+    },
+  });
+
+  /* ---------- transfer functions {num, den, delay} ---------- */
+  TK.tf = (num, den, delay = 0) => ({ num, den, delay });
+  TK.series = (...tfs) => tfs.reduce((a, b) => TK.tf(P.mul(a.num, b.num), P.mul(a.den, b.den), (a.delay || 0) + (b.delay || 0)));
+  TK.evalTF = (g, w) => {
+    const s = [0, w];
+    let h = C.div(P.evalC(g.num, s), P.evalC(g.den, s));
+    if (g.delay) h = C.mul(h, C.expj(-w * g.delay));
+    return h;
+  };
+  TK.logspace = (f0, f1, n) => {
+    const a = Math.log10(f0), b = Math.log10(f1), r = [];
+    for (let i = 0; i < n; i++) r.push(Math.pow(10, a + ((b - a) * i) / (n - 1)));
+    return r;
+  };
+  /* frequency response over Hz vector → {f, H, mag, db, ph(unwrapped deg)} */
+  TK.freqResp = (g, f) => {
+    const H = f.map((fi) => (typeof g === 'function' ? g(TAU * fi) : TK.evalTF(g, TAU * fi)));
+    return TK.respFromH(f, H);
+  };
+  TK.respFromH = (f, H) => {
+    const mag = H.map(C.abs), db = mag.map((m) => 20 * Math.log10(m));
+    const ph = [];
+    let prev = 0, off = 0;
+    H.forEach((h, i) => {
+      let p = (C.arg(h) * 180) / Math.PI;
+      if (i) { while (p + off - prev > 180) off -= 360; while (p + off - prev < -180) off += 360; }
+      prev = p + off; ph.push(prev);
+    });
+    return { f, H, mag, db, ph };
+  };
+  /* bilinear (Tustin) transform, optional prewarp at fw [Hz]. Returns {b, a} in descending powers of z, a[0] = 1 */
+  TK.c2d = (g, fs, fw) => {
+    const T = 1 / fs, K = fw ? (TAU * fw) / Math.tan((TAU * fw * T) / 2) : 2 * fs;
+    const num = P.trim(g.num), den = P.trim(g.den), N = Math.max(num.length, den.length) - 1;
+    const pw = (p, k) => { let r = [1]; for (let i = 0; i < k; i++) r = P.mul(r, p); return r; };
+    const map = (c) => {
+      let r = new Array(N + 1).fill(0);
+      const n = c.length - 1;
+      c.forEach((ci, idx) => { const i = n - idx; if (!ci) return; r = P.add(r, P.mul(pw([1, -1], i), pw([1, 1], N - i)).map((x) => x * ci * Math.pow(K, i))); });
+      return r;
+    };
+    const b = map(num), a = map(den), a0 = a[0];
+    return { b: b.map((x) => x / a0), a: a.map((x) => x / a0), K };
+  };
+  TK.evalZ = (d, w, fs) => { const z = C.expj(w / fs); return C.div(P.evalC(d.b, z), P.evalC(d.a, z)); };
+  /* interpolated measured FRF: rows [f, mag(abs), phase(deg)] sorted by f */
+  TK.frfInterp = (rows) => (w) => {
+    const f = w / TAU;
+    if (!rows.length || f < rows[0][0] || f > rows[rows.length - 1][0]) return [NaN, NaN];
+    let i = 1; while (i < rows.length - 1 && rows[i][0] < f) i++;
+    const [f0, m0, p0] = rows[i - 1], [f1, m1, p1] = rows[i];
+    const t = f1 === f0 ? 0 : Math.log(f / f0) / Math.log(f1 / f0);
+    const m = Math.exp(Math.log(m0) + t * (Math.log(m1) - Math.log(m0))), p = ((p0 + t * (p1 - p0)) * Math.PI) / 180;
+    return [m * Math.cos(p), m * Math.sin(p)];
+  };
+  TK.parseFRF = (text, dB) => {
+    const rows = [];
+    String(text).split(/\r?\n/).forEach((ln) => {
+      const v = ln.trim().split(/[\s,;\t]+/).map(Number);
+      if (v.length >= 3 && v.every(isFinite) && v[0] > 0) rows.push([v[0], dB ? Math.pow(10, v[1] / 20) : v[1], v[2]]);
+    });
+    rows.sort((a, b) => a[0] - b[0]);
+    // unwrap phase along frequency
+    for (let i = 1; i < rows.length; i++) { while (rows[i][2] - rows[i - 1][2] > 180) rows[i][2] -= 360; while (rows[i][2] - rows[i - 1][2] < -180) rows[i][2] += 360; }
+    return rows.filter((r) => r[1] > 0);
+  };
+  TK.copyBtn = (btn, getText) => btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(getText()); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Copy blocked: select the text manually'; }
+    setTimeout(() => (btn.textContent = 'Copy'), 1800);
+  });
+  TK.pade2 = (T) => TK.tf([T * T / 12, -T / 2, 1], [T * T / 12, T / 2, 1]);
+
+  /* ---------- margins from open-loop response ---------- */
+  /* margins; with several 0 dB crossings: fc = crossing nearest `target` (or the last), pm = worst over all crossings */
+  TK.margins = (r, target) => {
+    const { f, mag, ph, H } = r;
+    const xs = [];
+    for (let i = 1; i < f.length; i++) {
+      if (isFinite(mag[i - 1]) && isFinite(mag[i]) && (mag[i - 1] - 1) * (mag[i] - 1) <= 0 && mag[i - 1] !== mag[i]) {
+        const t = Math.log(mag[i - 1]) / (Math.log(mag[i - 1]) - Math.log(mag[i]));
+        const fx = Math.exp(Math.log(f[i - 1]) + t * (Math.log(f[i]) - Math.log(f[i - 1])));
+        const p = ph[i - 1] + t * (ph[i] - ph[i - 1]);
+        xs.push({ f: fx, pm: ((((p + 180) % 360) + 540) % 360) - 180 });
+      }
+    }
+    let fc = null, pm = null, fg = null, gm = null, fcLast = null, fpm = null;
+    if (xs.length) {
+      fcLast = xs[xs.length - 1].f;
+      fc = target ? xs.reduce((a, b) => (Math.abs(Math.log(b.f / target)) < Math.abs(Math.log(a.f / target)) ? b : a)).f : fcLast;
+      const worst = xs.reduce((a, b) => (b.pm < a.pm ? b : a));
+      pm = worst.pm; fpm = worst.f;
+    }
+    // gain margin: phase crossings of -180 (mod 360) above fc with |L|<1
+    for (let i = 1; i < f.length; i++) {
+      const a = ph[i - 1], b = ph[i];
+      const ka = Math.floor((a + 180) / 360), kb = Math.floor((b + 180) / 360);
+      if (ka !== kb && fcLast && f[i] > fcLast) {
+        const g = 1 / mag[i];
+        if (gm === null || g < gm) { gm = g; fg = f[i]; }
+      }
+    }
+    // lower gain margin: -180 crossings below fc where |L|>1 (conditional stability)
+    let gmLow = null, fgLow = null;
+    for (let i = 1; i < f.length; i++) {
+      const a = ph[i - 1], b = ph[i];
+      const ka = Math.floor((a + 180) / 360), kb = Math.floor((b + 180) / 360);
+      if (ka !== kb && fc && f[i] < fc && mag[i] > 1) { const g = mag[i]; if (gmLow === null || g < gmLow) { gmLow = g; fgLow = f[i]; } }
+    }
+    let ms = 0, fms = null;
+    H.forEach((h, i) => { const s = 1 / C.abs(C.add([1, 0], h)); if (s > ms) { ms = s; fms = f[i]; } });
+    return { fc, pm, fpm, fg, gm, ms, fms, gmLow, fgLow, crossings: xs };
+  };
+
+  /* ---------- state-space realisation (controllable canonical) ---------- */
+  TK.ss = (g) => {
+    let num = P.trim(g.num), den = P.trim(g.den);
+    const a0 = den[0];
+    num = num.map((c) => c / a0); den = den.map((c) => c / a0);
+    const n = den.length - 1;
+    while (num.length < n + 1) num.unshift(0);
+    const D = num[0];
+    const Cv = [];
+    for (let i = 1; i <= n; i++) Cv.push(num[i] - D * den[i]);
+    // x' = A x + B u ; A companion: x1' = -a1 x1 - a2 x2 ... ; xi' = x(i-1)
+    return { n, a: den.slice(1), c: Cv, d: D, x: new Array(n).fill(0) };
+  };
+  const ssDeriv = (m, x, u) => {
+    const dx = new Array(m.n);
+    let s = u;
+    for (let i = 0; i < m.n; i++) s -= m.a[i] * x[i];
+    dx[0] = s;
+    for (let i = 1; i < m.n; i++) dx[i] = x[i - 1];
+    return dx;
+  };
+  const ssStep = (m, u, dt) => {
+    if (!m.n) return;
+    const x = m.x;
+    const k1 = ssDeriv(m, x, u);
+    const k2 = ssDeriv(m, x.map((v, i) => v + 0.5 * dt * k1[i]), u);
+    const k3 = ssDeriv(m, x.map((v, i) => v + 0.5 * dt * k2[i]), u);
+    const k4 = ssDeriv(m, x.map((v, i) => v + dt * k3[i]), u);
+    for (let i = 0; i < m.n; i++) x[i] += (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  };
+  const ssOut = (m, u) => m.c.reduce((s, c, i) => s + c * m.x[i], 0) + m.d * u;
+  /* open-loop step / arbitrary input response */
+  TK.simulate = (g, uFn, tEnd, dt) => {
+    const m = TK.ss(g), t = [], y = [];
+    const N = Math.min(200000, Math.ceil(tEnd / dt));
+    const every = Math.max(1, Math.floor(N / 1500));
+    for (let k = 0; k <= N; k++) {
+      const tk = k * dt, u = uFn(tk - (g.delay || 0));
+      if (k % every === 0) { t.push(tk); y.push(ssOut(m, u)); }
+      ssStep(m, u, dt);
+    }
+    return { t, y };
+  };
+  /* closed-loop: r → e → Cc → (delay) → G → y, unity feedback. Returns y, u, e */
+  TK.simLoop = (Cc, G, delay, rFn, tEnd, dt) => {
+    const mc = TK.ss(Cc), mg = TK.ss(G);
+    const N = Math.min(250000, Math.ceil(tEnd / dt));
+    const nd = Math.round(delay / dt), buf = new Array(nd + 1).fill(0);
+    const every = Math.max(1, Math.floor(N / 1500));
+    const t = [], y = [], u = [];
+    let bi = 0;
+    for (let k = 0; k <= N; k++) {
+      const tk = k * dt, yk = ssOut(mg, 0);
+      const e = rFn(tk) - yk;
+      const uk = ssOut(mc, e);
+      buf[bi] = uk; const ud = buf[(bi + 1) % buf.length]; bi = (bi + 1) % buf.length;
+      if (k % every === 0) { t.push(tk); y.push(yk); u.push(uk); }
+      if (!isFinite(yk) || Math.abs(yk) > 1e12) break;
+      ssStep(mc, e, dt);
+      ssStep(mg, nd ? ud : uk, dt);
+    }
+    return { t, y, u };
+  };
+
+  /* ---------- formatting ---------- */
+  const PFX = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p'], [1e-15, 'f']];
+  TK.si = (v, unit = '', d = 3) => {
+    if (unit === 'kg' && isFinite(v) && Math.abs(v) < 1 && v !== 0) return TK.si(v * 1000, 'g', d);
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    if (v === 0) return '0 ' + unit;
+    const a = Math.abs(v);
+    for (const [k, p] of PFX) if (a >= k * 0.9995) return trimNum(v / k, d) + ' ' + p + unit;
+    return v.toExponential(d - 1) + ' ' + unit;
+  };
+  const trimNum = (x, d) => {
+    const a = Math.abs(x), dec = Math.max(0, d - 1 - Math.floor(Math.log10(a || 1)));
+    return x.toFixed(Math.min(dec, 6));
+  };
+  TK.num = (v, d = 3) => (isFinite(v) ? (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(d - 1) : trimNum(v, d)) : '—');
+  TK.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- SVG plotting ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const niceTicksLin = (a, b, n = 6) => {
+    const span = b - a || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => span / s <= n) || 10 * mag;
+    const t = [];
+    for (let v = Math.ceil(a / step) * step; v <= b + step * 1e-9; v += step) t.push(+v.toPrecision(12));
+    return t;
+  };
+  const fmtTick = (v, log) => {
+    if (log) {
+      const e = Math.round(Math.log10(v));
+      if (Math.abs(v - Math.pow(10, e)) / v < 1e-6) {
+        if (e >= -2 && e <= 3) return String(+Math.pow(10, e).toPrecision(3));
+        return '10' + String(e).replace('-', '−').split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '−' ? '⁻' : c)).join('');
+      }
+      return '';
+    }
+    const a = Math.abs(v);
+    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(0).replace('e', 'e');
+    return String(+v.toPrecision(4));
+  };
+  TK.palette = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)'];
+
+  /* cfg: {xlog, ylog, xlabel, ylabel, series:[{x,y,name,color,dash,width}], xr:[a,b], yr:[a,b], vlines:[{x,label}], hlines:[{y,label}], points:[{x,y,label}], height} */
+  TK.plot = (host, cfg) => {
+    host.classList.add('plot');
+    let svg = host.querySelector('svg');
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg'); host.appendChild(svg);
+      const tip = document.createElement('div'); tip.className = 'tip'; host.appendChild(tip);
+    }
+    host._cfg = cfg;
+    if (!host._ro) {
+      host._ro = new ResizeObserver(() => draw(host));
+      host._ro.observe(host);
+      host.addEventListener('pointermove', (ev) => hover(host, ev));
+      host.addEventListener('pointerleave', () => { host.querySelector('.tip').style.display = 'none'; const c = host.querySelector('.cross'); if (c) c.style.display = 'none'; });
+    }
+    draw(host);
+  };
+  function extent(arrs, log) {
+    let lo = Infinity, hi = -Infinity;
+    for (const a of arrs) for (const v of a) if (isFinite(v) && (!log || v > 0)) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (!isFinite(lo)) return [log ? 1 : 0, log ? 10 : 1];
+    if (lo === hi) { if (log) { lo /= 10; hi *= 10; } else { lo -= 1; hi += 1; } }
+    return [lo, hi];
+  }
+  function draw(host) {
+    const cfg = host._cfg, svg = host.querySelector('svg');
+    const W = host.clientWidth, H = host.clientHeight;
+    if (!W || !H) return;
+    const narrow = W < 440;
+    const m = { l: narrow ? 44 : 58, r: 12, t: cfg.title ? 24 : 10, b: cfg.xlabel ? 38 : 22 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    let xr = cfg.xr || extent(cfg.series.map((s) => s.x), cfg.xlog);
+    let yr = cfg.yr || extent(cfg.series.map((s) => s.y), cfg.ylog);
+    if (!cfg.yr && !cfg.ylog) { const pad = (yr[1] - yr[0]) * 0.06; yr = [yr[0] - pad, yr[1] + pad]; }
+    if (!cfg.yr && cfg.ylog) {
+      // clamp dynamic range to keep plot readable
+      if (yr[1] / yr[0] > 1e12) yr[0] = yr[1] / 1e12;
+      yr = [yr[0] / 1.5, yr[1] * 1.5];
+    }
+    const tx = (v) => m.l + (cfg.xlog ? (Math.log10(v) - Math.log10(xr[0])) / (Math.log10(xr[1]) - Math.log10(xr[0])) : (v - xr[0]) / (xr[1] - xr[0])) * iw;
+    const ty = (v) => m.t + ih - (cfg.ylog ? (Math.log10(v) - Math.log10(yr[0])) / (Math.log10(yr[1]) - Math.log10(yr[0])) : (v - yr[0]) / (yr[1] - yr[0])) * ih;
+    host._map = { tx, ty, xr, yr, m, iw, ih, cfg };
+    let o = '';
+    const ticks = (r, log, n) => {
+      if (!log) return niceTicksLin(r[0], r[1], n);
+      const t = [], e0 = Math.floor(Math.log10(r[0])), e1 = Math.ceil(Math.log10(r[1]));
+      const stepE = Math.max(1, Math.ceil((e1 - e0) / n));
+      for (let e = e0; e <= e1; e += stepE) { const v = Math.pow(10, e); if (v >= r[0] * 0.999 && v <= r[1] * 1.001) t.push(v); }
+      return t;
+    };
+    const xt = ticks(xr, cfg.xlog, narrow ? 4 : 8), yt = ticks(yr, cfg.ylog, Math.max(3, Math.floor(ih / 42)));
+    // minor log grid
+    if (cfg.xlog) {
+      const e0 = Math.floor(Math.log10(xr[0])), e1 = Math.ceil(Math.log10(xr[1]));
+      if (e1 - e0 <= 8) for (let e = e0; e <= e1; e++) for (let k = 2; k < 10; k++) { const v = k * Math.pow(10, e); if (v > xr[0] && v < xr[1]) o += `<line class="gm" x1="${tx(v)}" x2="${tx(v)}" y1="${m.t}" y2="${m.t + ih}"/>`; }
+    }
+    xt.forEach((v) => { const x = tx(v); o += `<line class="g" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}"/><text class="tk" x="${x}" y="${m.t + ih + 15}" text-anchor="middle">${fmtTick(v, cfg.xlog)}</text>`; });
+    yt.forEach((v) => { const y = ty(v); o += `<line class="g" x1="${m.l}" x2="${m.l + iw}" y1="${y}" y2="${y}"/><text class="tk" x="${m.l - 6}" y="${y + 4}" text-anchor="end">${fmtTick(v, cfg.ylog)}</text>`; });
+    o += `<rect class="frame" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/>`;
+    o += `<clipPath id="cp-${host.id}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath><g clip-path="url(#cp-${host.id})">`;
+    (cfg.bands || []).forEach((b) => { o += `<rect class="band-fill" x="${tx(b.x0)}" y="${m.t}" width="${Math.max(0, tx(b.x1) - tx(b.x0))}" height="${ih}" style="fill:${b.color || 'var(--acc)'}"/>`; });
+    (cfg.hlines || []).forEach((h) => { const y = ty(h.y); o += `<line class="ref" x1="${m.l}" x2="${m.l + iw}" y1="${y}" y2="${y}"/>`; });
+    (cfg.vlines || []).forEach((v) => { const x = tx(v.x); o += `<line class="ref" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}"/>`; });
+    cfg.series.forEach((s, i) => {
+      let d = '', pen = false;
+      for (let k = 0; k < s.x.length; k++) {
+        const xv = s.x[k], yv = s.y[k];
+        if (!isFinite(yv) || !isFinite(xv) || (cfg.ylog && yv <= 0) || (cfg.xlog && xv <= 0)) { pen = false; continue; }
+        let py = ty(yv); py = Math.max(-1e4, Math.min(1e4, py));
+        d += (pen ? 'L' : 'M') + tx(xv).toFixed(1) + ' ' + py.toFixed(1); pen = true;
+      }
+      o += `<path d="${d}" fill="${s.fill ? s.fill : 'none'}" stroke="${s.color || TK.palette[i % 6]}" stroke-width="${s.width || 2}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} stroke-linejoin="round"/>`;
+    });
+    (cfg.points || []).forEach((p) => { o += `<circle class="pt" cx="${tx(p.x)}" cy="${ty(p.y)}" r="4.5"/>`; });
+    o += '</g>';
+    (cfg.vlines || []).forEach((v) => { if (v.label) { const x = tx(v.x); if (x > m.l && x < m.l + iw) o += `<text class="rl" x="${x + 4}" y="${m.t + 12}">${TK.esc(v.label)}</text>`; } });
+    (cfg.hlines || []).forEach((h) => { if (h.label) { const y = ty(h.y); if (y > m.t && y < m.t + ih) o += `<text class="rl" x="${m.l + iw - 4}" y="${y - 4}" text-anchor="end">${TK.esc(h.label)}</text>`; } });
+    (cfg.points || []).forEach((p) => { if (p.label) { const x = tx(p.x), y = ty(p.y); if (x > m.l && x < m.l + iw && y > m.t && y < m.t + ih) o += `<text class="rl" x="${x + 7}" y="${y - 7}">${TK.esc(p.label)}</text>`; } });
+    if (cfg.title) o += `<text class="pt-title" x="${m.l}" y="15">${TK.esc(cfg.title)}</text>`;
+    if (cfg.xlabel) o += `<text class="al" x="${m.l + iw / 2}" y="${H - 6}" text-anchor="middle">${TK.esc(cfg.xlabel)}</text>`;
+    if (cfg.ylabel) o += `<text class="al" transform="translate(12 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle">${TK.esc(cfg.ylabel)}</text>`;
+    o += `<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" style="display:none"/>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = o;
+    // legend
+    let lg = host.querySelector('.legend');
+    const named = cfg.series.filter((s) => s.name);
+    if (!cfg.noLegend && (named.length > 1 || cfg.legend)) {
+      if (!lg) { lg = document.createElement('div'); lg.className = 'legend'; host.appendChild(lg); }
+      lg.innerHTML = cfg.series.map((s, i) => (s.name ? `<span><i style="background:${s.color || TK.palette[i % 6]}"></i>${TK.esc(s.name)}</span>` : '')).join('');
+      lg.style.left = m.l + 8 + 'px'; lg.style.top = m.t + 6 + 'px';
+    } else if (lg) lg.remove();
+  }
+  function hover(host, ev) {
+    const mp = host._map; if (!mp) return;
+    const r = host.getBoundingClientRect(), px = ev.clientX - r.left;
+    const tip = host.querySelector('.tip'), cross = host.querySelector('.cross');
+    if (px < mp.m.l || px > mp.m.l + mp.iw) { tip.style.display = 'none'; cross.style.display = 'none'; return; }
+    const fr = (px - mp.m.l) / mp.iw;
+    const xv = mp.cfg.xlog ? Math.pow(10, Math.log10(mp.xr[0]) + fr * (Math.log10(mp.xr[1]) - Math.log10(mp.xr[0]))) : mp.xr[0] + fr * (mp.xr[1] - mp.xr[0]);
+    const lines = mp.cfg.series.filter((s) => !s.noTip).map((s, i) => {
+      let k = 0, best = Infinity;
+      for (let j = 0; j < s.x.length; j++) { const d = Math.abs(s.x[j] - xv); if (d < best) { best = d; k = j; } }
+      const fy = mp.cfg.yfmt || ((v) => TK.num(v, 4));
+      return `<div><i style="background:${s.color || TK.palette[i % 6]}"></i>${s.name ? TK.esc(s.name) + ': ' : ''}<b>${fy(s.y[k])}</b></div>`;
+    });
+    const fx = mp.cfg.xfmt || ((v) => TK.num(v, 4));
+    tip.innerHTML = `<div class="tx">${TK.esc(mp.cfg.xname || 'x')} = ${fx(xv)}</div>` + lines.join('');
+    tip.style.display = 'block';
+    const left = px + 14 + tip.offsetWidth > r.width ? px - 14 - tip.offsetWidth : px + 14;
+    tip.style.left = left + 'px'; tip.style.top = mp.m.t + 8 + 'px';
+    cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.style.display = '';
+  }
+
+  /* Bode helper: host gets two stacked plots */
+  TK.bode = (host, cfg) => {
+    if (!host.querySelector('.bm')) host.innerHTML = `<div class="bm fig" id="${host.id}-m"></div><div class="bp fig short" id="${host.id}-p"></div>`;
+    const fmtF = (v) => TK.si(v, 'Hz', 3);
+    const magAbs = cfg.abs;
+    TK.plot(host.querySelector('.bm'), {
+      title: cfg.title, xlog: true, ylog: magAbs, xr: cfg.xr, yr: cfg.yr,
+      ylabel: cfg.ylabel || (magAbs ? 'Magnitude' : 'Magnitude [dB]'), xname: 'f', xfmt: fmtF,
+      yfmt: magAbs ? (v) => TK.num(v, 3) : (v) => TK.num(v, 3) + ' dB',
+      series: cfg.series.map((s) => ({ ...s, x: s.r.f, y: magAbs ? s.r.mag : s.r.db })),
+      vlines: cfg.vlines, hlines: cfg.hlines, points: cfg.points, bands: cfg.bands, legend: cfg.legend,
+    });
+    TK.plot(host.querySelector('.bp'), {
+      xlog: true, xr: cfg.xr, yr: cfg.phr, xlabel: 'Frequency [Hz]', ylabel: 'Phase [°]', xname: 'f', xfmt: fmtF,
+      yfmt: (v) => TK.num(v, 3) + '°',
+      series: cfg.series.map((s) => ({ ...s, name: s.name, x: s.r.f, y: s.r.ph })), vlines: cfg.vlines, hlines: cfg.phlines, noLegend: true,
+    });
+  };
+
+  /* ---------- module registration & UI ---------- */
+  TK.register = (m) => { TK.modules.push(m); TK.byId[m.id] = m; };
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem('mtk:' + k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem('mtk:' + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  TK.store = store;
+
+  /* Build input panel. inputs: [{id,label,unit,value,min,max,step,log,type:'select',options,group,help}] */
+  TK.inputs = (host, mod, onChange) => {
+    const saved = store.get(mod.id) || {};
+    const vals = {};
+    mod.inputs.forEach((d) => { vals[d.id] = saved[d.id] !== undefined && saved[d.id] !== null ? saved[d.id] : d.value; });
+    let html = '';
+    if (mod.presets) html += `<label class="fld preset"><span>Preset</span><select data-preset>${['<option value="">Choose a preset…</option>'].concat(mod.presets.map((p, i) => `<option value="${i}">${TK.esc(p.name)}</option>`)).join('')}</select></label>`;
+    let grp = null;
+    mod.inputs.forEach((d) => {
+      if (d.group && d.group !== grp) { grp = d.group; html += `<h4>${TK.esc(grp)}</h4>`; }
+      const id = `in-${mod.id}-${d.id}`;
+      if (d.type === 'select') {
+        html += `<label class="fld" for="${id}"><span>${d.label}</span><select id="${id}" data-k="${d.id}">${d.options.map((o) => `<option value="${o[0]}">${TK.esc(o[1])}</option>`).join('')}</select></label>`;
+      } else {
+        html += `<div class="fld num"><label for="${id}">${d.label}${d.help ? ` <small>${d.help}</small>` : ''}</label><div class="nr"><input id="${id}" data-k="${d.id}" type="number" inputmode="decimal" step="any"><em>${d.unit || ''}</em></div>${d.min !== undefined ? `<input type="range" data-r="${d.id}" min="0" max="1000" aria-label="${TK.esc(d.label.replace(/<[^>]+>/g, ''))} slider">` : ''}</div>`;
+      }
+    });
+    html += `<button class="btn ghost" data-reset>Reset to defaults</button>`;
+    host.innerHTML = html;
+    const def = Object.fromEntries(mod.inputs.map((d) => [d.id, d]));
+    const toR = (d, v) => (d.log ? (Math.log(v / d.min) / Math.log(d.max / d.min)) * 1000 : ((v - d.min) / (d.max - d.min)) * 1000);
+    const fromR = (d, r) => { let v = d.log ? d.min * Math.pow(d.max / d.min, r / 1000) : d.min + ((d.max - d.min) * r) / 1000; return +v.toPrecision(3); };
+    const sync = () => {
+      mod.inputs.forEach((d) => {
+        const el = host.querySelector(`[data-k="${d.id}"]`);
+        if (document.activeElement !== el) el.value = vals[d.id];
+        const r = host.querySelector(`[data-r="${d.id}"]`);
+        if (r) r.value = Math.max(0, Math.min(1000, toR(d, +vals[d.id])));
+      });
+    };
+    let raf = 0;
+    const fire = () => { clearTimeout(raf); raf = setTimeout(() => { store.set(mod.id, vals); onChange({ ...vals }); }, 16); };
+    host.addEventListener('input', (e) => {
+      const k = e.target.dataset.k, r = e.target.dataset.r;
+      if (k) {
+        const d = def[k];
+        if (d.type === 'select') vals[k] = e.target.value;
+        else { const v = parseFloat(e.target.value); if (!isFinite(v)) return; vals[k] = v; const rr = host.querySelector(`[data-r="${k}"]`); if (rr) rr.value = toR(d, v); }
+        fire();
+      } else if (r) { vals[r] = fromR(def[r], +e.target.value); host.querySelector(`[data-k="${r}"]`).value = vals[r]; fire(); }
+    });
+    host.addEventListener('change', (e) => {
+      if (e.target.dataset.preset !== undefined && e.target.value !== '') {
+        Object.assign(vals, mod.presets[+e.target.value].values); sync(); fire(); e.target.value = '';
+      }
+    });
+    host.querySelector('[data-reset]').addEventListener('click', () => { mod.inputs.forEach((d) => (vals[d.id] = d.value)); sync(); fire(); });
+    sync();
+    return vals;
+  };
+
+  /* readouts: [{label, value(string), sub, big, warn}] */
+  TK.readouts = (host, list) => {
+    host.innerHTML = list.map((r) => `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${r.label}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}</div>`).join('');
+  };
+
+  TK.tex = (root) => {
+    if (!window.katex) return;
+    root.querySelectorAll('[data-tex]').forEach((el) => {
+      if (el.dataset.done) return;
+      try { katex.render(el.dataset.tex, el, { displayMode: el.tagName === 'DIV', throwOnError: false }); el.dataset.done = 1; } catch (e) {}
+    });
+  };
+})();

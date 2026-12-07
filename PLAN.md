@@ -1,0 +1,72 @@
+# Mechatronics Design Toolkit — Feasibility & Plan
+
+Source: *The Design of High Performance Mechatronics*, 3rd revised ed. (Munnig Schmidt, Schitter, Rankers, van Eijk; IOS Press / Delft University Press, 2020). 949 PDF pages, 9 chapters.
+
+## 1. Feasibility
+
+**Extraction.** The PDF has a real text layer (1.82 M characters) and a 532-entry bookmark tree down to sub-sub-section level, so every chapter, equation and design rule can be located and read programmatically. Figures are vector or embedded raster. They are not reused: copyright applies, and redrawn interactive versions are more useful anyway. Equations come through as text. Some symbols arrive garbled (Greek letters, sub/superscripts), so each formula was checked against the surrounding text and standard theory before it was implemented.
+
+**What the book offers per chapter, and whether it can become a tool:**
+
+| Ch | Topic | Calculable content | Visual content | Verdict |
+|---|---|---|---|---|
+| 1 | Dutch high-tech history, systems engineering | none (qualitative) | V-model | Reference only |
+| 2 | Applied physics: mechanics, E&M, signals, Laplace, Bode/Nyquist | impedances, step/impulse, pole locations | Bode/Nyquist | **Yes** (supports every module) |
+| 3 | Dynamics: stiffness, mass-spring-damper, Q, transmissibility, 4th-order, modal decomposition, FRF Types I–IV | f_n, ζ, Q, compliance, transmissibility, eigenfrequencies, mode shapes, (anti)resonances | Bode, mode shapes | **Yes, core** |
+| 4 | Motion control: feedforward, trajectory, sensitivity S/T, PID design steps (α≈3), loop-shaping, notches, Z-domain, state-space | k_p, k_d, k_i, f_i/f_d/f_t, margins, S/T, delay phase loss, jerk-limited profiles | Bode, Nyquist, step | **Yes, flagship** |
+| 5 | Actuators: magnetics, Lorentz, reluctance, hybrid PM-biased, piezo | Bl, steepness, power, τ_e, damping, jerk limit, reluctance force/negative stiffness, piezo stroke/blocked force/capacitance | force–current, force–gap, load line | **Yes, core** |
+| 6 | Analogue electronics: filters, op-amps, power amplifiers | RC/LC filters, op-amp gains, amplifier current/voltage needs | Bode | Partly (Phase 2) |
+| 7 | Optics: geometric, diffraction, NA, depth of focus, Zernike | Rayleigh limit, DOF, f-number | ray diagrams | Small calculators |
+| 8 | Measurement: dynamic error budgeting (PSD/CPS), noise, ADCs, sampling, capacitive/inductive sensors, encoders, interferometers, Abbe | CPS & RMS budgets, quantisation noise, aliasing, sensor sensitivity, Abbe error, air-index errors | PSD/CPS plots, aliasing | **Yes, core** |
+| 9 | Wafer-scanner case study, 7 main design rules | balance mass, isolation | | Design-rule reference |
+
+**Conclusion:** highly feasible. About 70% of the engineering content reduces to closed-form or small-numeric models that run in a browser without a backend. The rest (case studies, history, optics theory) works better as short visual explainers than as calculators.
+
+**Delivery format.** A static web toolkit (HTML + vanilla JS + SVG plots, no build step and no server) that works offline from this folder and is also published as a private claude.ai artifact. Each module pairs a **visual explanation** (a schematic plus the key equations and the book section it comes from) with a **live calculator** (inputs that persist, large readouts and interactive plots).
+
+## 2. Plan
+
+### Phase 1 (this session)
+| # | Module | Book | Calculator outputs | Visuals |
+|---|---|---|---|---|
+| 1 | Mass–spring–damper | 3.2 | f_n, ζ, Q, peak compliance, transmissibility, settling | compliance + transmissibility Bode, step response, schematic |
+| 2 | Two-body system & eigenmodes | 3.2.5, 3.3, 3.4 | eigenfrequencies, anti-resonance, mode shapes, FRF Type (collocated / non-collocated) | FRF Bode, animated mode shapes |
+| 3 | PID loop-shaping designer | 4.3, 4.4 (design steps 4.4.8) | k_p, k_d, k_i, f_i/f_d/f_t, PM, GM, modulus margin, closed-loop stability (pole check), optional 2nd-order taming + notch + delay | C, L, S, T Bode, Nyquist, closed-loop step |
+| 4 | Trajectory & feedforward | 4.2.4 | jerk-limited 3rd-order profile, move time, peak/RMS force, motor heat | s/v/a/j profiles |
+| 5 | Lorentz actuator | 5.2, 5.4 | Bl, steepness F²/P, current, power, τ_e, motion damping vs source impedance, jerk limit | force-per-volt response |
+| 6 | Reluctance & hybrid actuator | 5.3 | force, flux density & saturation, inductance, negative stiffness, PM-biased linear force constant | force vs current / gap |
+| 7 | Piezoelectric actuator | 5.5 | free stroke, stiffness, blocked force, loaded stroke, capacitance, current-limited bandwidth, resonance | load line, amplitude vs frequency limit |
+| 8 | Dynamic error budget | 8.1 | per-source RMS, total RMS (RSS), 3σ, contribution % | PSD + cumulative power spectrum |
+| 9 | Sampling, delay & ADC | 4.5, 8.4 | delay phase loss at f_c, max bandwidth for a phase budget, quantisation noise, SNR, aliasing | phase-lag plot, aliasing fold diagram |
+| 10 | Precision quick-calcs | 7, 8.5, 8.7, 3.1 | Abbe & cosine error, capacitive sensor, interferometer resolution & air-index error, thermal expansion, Johnson noise, Rayleigh/DOF | cards |
+| — | Design-rule reference | 4.4.8, 9.7 | | checklist |
+
+### Phase 2 (done, 2026-12-07)
+| Item | Where | Notes |
+|---|---|---|
+| Tustin discretisation + C code export | PID designer | prewarp at f_c, coefficient table, transposed DF-II C function, continuous vs discrete Bode (4.5) |
+| Measured FRF import | PID designer | paste f / magnitude (dB or linear) / phase; margins and S, T from data; example data button |
+| Multiple 0 dB crossings | PID designer | crossover nearest target, phase margin = worst over all crossings |
+| PID → error budget coupling | Error budget | new sources: sensor noise × T, disturbance × S, force noise × G·S, live with the PID loop |
+| Op-amp stages & active filters | new module (6.2) | GBW, slew rate, noise; Sallen-Key values and phase cost at loop f_c; photodiode TIA C_f |
+| Switched-mode power amplifier | new module (6.3) | LC filter with R–L actuator load, Zobel damping, ripple, losses; book example 1 mH / 0.33 µF preset |
+| Vibration isolation & balance mass | new module (9.2) | skyhook vs passive, payload internal mode, VC criteria, balance-mass travel and frame force |
+
+Verified against the book: f_0 = 8.76 kHz for the 6.3 output filter (book ≈ 8.6 kHz), peak 41.5 dB without and 0.65 dB with Zobel; 248 mm static sag for 2500 kg at 1 Hz (book "a quarter of a metre"); 48 mm balance-mass travel for 80 kg / 500 kg / 0.3 m; error-budget force noise scales ∝ 1/f_c² and sensor noise ∝ √f_c.
+
+### Phase 3 (ideas)
+- Second-order-section export and fixed-point scaling for the digital controller.
+- Multi-mode plant builder (sum of modes with α per mode) feeding the PID designer.
+- Thermal module (heat flow, time constants, drift in the metrology loop).
+- Export/import of a whole design (all module inputs) as a JSON file.
+
+### Architecture
+```
+toolkit/
+  index.html        shell + hash router (#msd, #pid, …)
+  css/style.css
+  js/lib.js         complex maths, polynomials, root finder, LTI simulation, SVG plots, input UI
+  js/m-*.js         one file per module (register → inputs, compute, render)
+                    msd, twomass, vib, pid, traj, lorentz, reluct, piezo, opamp, pwm, deb, digital, quick
+```
+Verification: each module is checked against the book's worked examples. Example: Section 4.4.2, a mass–spring system with 100 Hz crossover, gives k_p ≈ 3.3·10⁴ N/m, f_i = 10 Hz, f_d = 33 Hz, f_t = 330 Hz and about 55° phase lead.

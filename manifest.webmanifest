@@ -1,0 +1,19 @@
+{
+  "id": "/mechatronics-design-toolkit/",
+  "name": "Mechatronics Design Toolkit",
+  "short_name": "Mechatronics",
+  "description": "Design calculators and visual explainers for precision motion systems.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#1f5ea8",
+  "icons": [
+    { "src": "icons/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "lang": "en",
+  "categories": ["productivity", "utilities", "education"],
+  "orientation": "any"
+}

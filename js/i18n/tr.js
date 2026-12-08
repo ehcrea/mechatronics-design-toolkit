@@ -512,7 +512,7 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "15cxpvp": "Sürüm 1.4 · E. Tozlu", // Version 1.4 · by E. Tozlu
+  "9js9y2": "Sürüm 1.5 · E. Tozlu", // Version 1.5 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1158,4 +1158,34 @@ TK_I18N.tr = {
   "to8z8y": "Tümünü seç", // Select all
   "mobjyh": "Hiçbirini seçme", // Select none
   "auazde": "Raporu oluştur", // Build the report
+  "bk85tv": "Oynat", // Play
+  "j4z771": "Duraklat", // Pause
+  "6k4ohi": "Animasyon zamanı", // Animation time
+  "gbxw42": "Animasyon hızı", // Animation speed
+  "17305b4": "Animasyonun gösterdiği", // What the animation shows
+  "1einr10": "giriş çizilemeyecek kadar hızlı", // input too fast to draw
+  "jg2mmk": "Kütle hareketi kırpıldı: ölçekli değil", // Mass motion clipped: not to scale
+  "vf07aq": "Ağır çekimde örnekleme", // Sampling in slow motion
+  "1at17ig": "Noktalar örneklerdir. Tutulan çıkış her örneği bir sonrakine kadar tutar ve ancak hesaplama gecikmesinden sonra görünür; bu nedenle girişin ortalama yarım örnek artı bu gecikme kadar gerisinde kalır. Nyquist frekansının üzerinde örnekler girişi daha yavaş bir sinyalden ayıramaz: fazör her örnekte neredeyse tam bir tur döner ve bir filmdeki araba tekerleği gibi yavaşça dönüyormuş gibi görünür.", // The dots are the samples. The held output keeps each sample until the next one and only ap
+  "1xbmwzf": "giriş", // input
+  "3og4kr": "tutulan çıkış", // held output
+  "7il644": "örneklerin gösterdiği", // what the samples show
+  "1f3ie84": "Her örnekteki fazör", // Phasor at each sample
+  "1mwodsv": "ince: giriş · solan: son örnekler", // thin: input · fading: last samples
+  "ya0l88": "Örneklenen ve tutulan bir sinüsün fazörüyle birlikte animasyonu", // Animation of a sine being sampled and held, with its phasor
+  "o5flu7": "Giriş örnek başına # tur döner; örnekler # tur görür, bu yüzden # değerinde görünür", // The input makes # turns per sample; the samples see # turns, so it appears at #
+  "zlm8vf": "Nyquist frekansının altında: periyot başına # örnek", // Below the Nyquist frequency: # samples per cycle
+  "m8tzos": "Sarsma tablası: zemin titreşir ve kütle onu izler", // Shake table: the floor vibrates and the mass follows
+  "yv61b9": "Saniyede bir periyoda yavaşlatıldı. f₀ altında kütle zemini izler. f₀ yakınında zeminden daha fazla hareket eder ve yaklaşık 90° geride kalır. √2·f₀ üzerinde zeminden daha az ve ters fazda hareket eder.", // Slowed down to one cycle per second. Below f₀ the mass follows the floor. Near f₀ it moves
+  "1q04x5d": "kütle", // mass
+  "12dhq1h": "İletkenlik |T|", // Transmissibility |T|
+  "t0xrx8": "frekans (log)", // frequency (log)
+  "ev1sy2": "Titreşen bir zemin üzerinde yay ve sönümleyici üzerindeki bir kütlenin animasyonu", // Animation of a mass on a spring and damper on a vibrating floor
+  "1v8kodg": "# · |T| = # · kütle zeminin #° gerisinde", // # · |T| = # · mass lags the floor by #°
+  "1jwi4ah": "Bozucu frekansta", // At the disturbance frequency
+  "ap4v9d": "Rezonans boyunca tarama", // Sweep through the resonance
+  "9m63vt": "Kaynak açıldıktan sonra ısınma", // Warming up after the source is switched on
+  "1d4hvwt": "Renkler yukarıdaki kararlı durum haritasının ölçeğini kullanır. Çubuk, A ile B arasındaki kaymayı son değerinin oranı olarak gösterir: bir zaman sabiti τ sonra yaklaşık üçte ikisine ulaşır.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
+  "1sbdwv2": "A ile B arasındaki kayma, son değerinin oranı olarak", // Drift between A and B as a share of its final value
+  "1ilocwv": "# τ · A–B kayması #", // # τ · drift A–B #
 };

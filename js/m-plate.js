@@ -149,7 +149,45 @@
   TK.plateBend = bend;
 
   const VIR = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]];
-  const col = (u) => { u = Math.max(0, Math.min(1, u)) * 4; const i = Math.min(3, Math.floor(u)), f = u - i, A = VIR[i], B = VIR[i + 1]; return `rgb(${A.map((c, j) => Math.round(c + f * (B[j] - c))).join(',')})`; };
+  const rgb = (u) => { u = Math.max(0, Math.min(1, u)) * 4; const i = Math.min(3, Math.floor(u)), f = u - i, A = VIR[i], B = VIR[i + 1]; return A.map((c, j) => Math.round(c + f * (B[j] - c))); };
+  const col = (u) => `rgb(${rgb(u).join(',')})`;
+
+  /* warming up: the field at 161 times over 5 τ₁ (series: computed per frame when first shown; grid: the BDF2 snapshots),
+     drawn on a canvas on the steady-state colour scale, with the drift A–B as a share of its final value */
+  const warm = (host, p) => {
+    const { W, H, overlay, tt, dv, dSS, tau1, Tmax, fieldAt } = p, K = tt.length - 1, DUR = 12, cache = [];
+    const frame = (k) => cache[k] || (cache[k] = fieldAt(tt[k], k));
+    let img = null;
+    TK.anim(host, {
+      id: 'plate',
+      dur: DUR, hold: 2,
+      label: (t) => { const s = (t / DUR) * K, k = Math.min(K - 1, Math.floor(s)), w = s - k, time = tt[k] + w * (tt[k + 1] - tt[k]), d = dv[k] + w * (dv[k + 1] - dv[k]);
+        return `t = ${TK.td(fmtT(time))} · ${TK.td(`${TK.num(time / tau1, 2)} τ · drift A–B ${TK.si(d, 'm')}`)}`; },
+      setup(stage) {
+        stage.innerHTML = `<div class="an-map" style="aspect-ratio:${W}/${H}"><canvas></canvas><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${overlay}<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="var(--line2)"/></svg></div>
+          <svg viewBox="0 0 600 34" style="max-width:600px" role="img" aria-label="${TK.esc(TK.t('Drift between A and B as a share of its final value'))}"><rect x="0" y="8" width="600" height="12" rx="3" fill="var(--panel2)" stroke="var(--line)"/><rect class="pl-bar" x="0" y="8" width="0" height="12" rx="3" fill="var(--acc)"/>
+          <line x1="${600 * (1 - Math.exp(-1))}" x2="${600 * (1 - Math.exp(-1))}" y1="4" y2="24" stroke="var(--line2)" stroke-dasharray="3 3"/><text x="${600 * (1 - Math.exp(-1)) + 4}" y="32" class="mt" style="font-size:12px">63 % (τ)</text></svg>`;
+        img = null;
+      },
+      draw(t, stage) {
+        const s = (t / DUR) * K, k = Math.min(K - 1, Math.floor(s)), w = s - k;
+        const A = frame(k), B = frame(k + 1);
+        if (!A || !A.T || !B || !B.T) return;
+        const cv = stage.querySelector('canvas'), cx = cv && cv.getContext && cv.getContext('2d');
+        const bar = stage.querySelector('.pl-bar'), d = dv[k] + w * (dv[k + 1] - dv[k]);
+        if (bar && bar.setAttribute) bar.setAttribute('width', (600 * Math.max(0, Math.min(1, dSS ? d / dSS : 0))).toFixed(1));
+        if (!cx) return;
+        const { nx, ny } = A;
+        if (cv.width !== nx || cv.height !== ny) { cv.width = nx; cv.height = ny; img = null; }
+        img = img || cx.createImageData(nx, ny);
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+          const q = j * nx + i, c = rgb(((1 - w) * A.T[q] + w * B.T[q]) / Tmax), r = ((ny - 1 - j) * nx + i) * 4;
+          img.data[r] = c[0]; img.data[r + 1] = c[1]; img.data[r + 2] = c[2]; img.data[r + 3] = 255;
+        }
+        cx.putImageData(img, 0, 0);
+      },
+    });
+  };
 
   TK.register({
     id: 'plate', short: 'Heat on a plate', title: 'Local heat source on a plate', area: 'Measurement', chapter: '8.1.7, 9.5.1.1',
@@ -189,6 +227,8 @@
       { name: 'Aluminium plate on 3 kinematic mounts, free edges', values: { mat: 'al', a: 400, b: 300, t: 20, h: 5, edge: 'free', P: 5, x0: 100, y0: 100, s: 40, spm: 'none', mnt: '3', mi: 30, mg: 0.2, xa: 200, ya: 150, xb: 350, yb: 150 } },
     ],
     layout: `<div class="card"><h3>Temperature rise in the plate (steady state)</h3><div id="pl-map" class="plate-map"></div></div>
+      <div class="card"><h3>Warming up after the source is switched on</h3><div id="pl-anim"></div>
+        <p class="an-cap">The colours use the scale of the steady-state map above. The bar shows the drift between A and B as a share of its final value: after one time constant τ it has reached about two thirds.</p></div>
       <div class="grid2"><div class="card"><div class="fig" id="pl-drift"></div></div><div class="card"><div class="fig" id="pl-bend"></div></div></div>`,
     explain: `<div><h2>Where the heat goes</h2>
       <p>The heat of a local source spreads through the plate to the edges, which the frame keeps at ambient temperature, and leaves through both faces to the air. The temperature peaks at the source and falls off over a distance set by the ratio of conduction in the plate to the loss to the air. A thick plate of a good conductor spreads the heat widely and keeps the peak low. A thin plate of a poor conductor gets a hot, local spot.</p>
@@ -219,12 +259,23 @@
       const mounts = v.mnt === '4' ? [[mi, mi], [a - mi, mi], [mi, b - mi], [a - mi, b - mi]] : v.mnt === '3' ? [[mi, mi], [mi, b - mi], [a - mi, b / 2]] : [];
       if (v.edge === 'free' && !mounts.length) g.h = Math.max(g.h, 1e-3); // a free plate needs some way out for the heat
       const useFD = v.spm !== 'none' || mounts.length > 0 || v.edge === 'free';
-      let Tat, Tpk, tau1, dSS, toAir, toMounts = 0, driftCurve, mapGrid, LL = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
+      let fieldAt, snaps, Tat, Tpk, tau1, dSS, toAir, toMounts = 0, driftCurve, mapGrid, LL = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
       if (!useFD) {
         const F = field(M, g), LI = F.lineInt(pA, pB);
         const driftAt = (time) => { let d = 0; for (let m = 0; m < NM; m++) for (let n = 0; n < NM; n++) d += F.A[m][n] * LI.I[m][n] * (time === Infinity ? 1 : 1 - Math.exp(-time / F.tau[m][n])); return M.alpha * d; };
         Tat = F.T; Tpk = F.T(g.x0, g.y0); tau1 = F.tau1; dSS = driftAt(Infinity); toAir = v.P > 0 ? (2 * v.h * F.intT) / v.P : 0;
         driftCurve = (tt) => tt.map(driftAt);
+        let basis = null; // sin(mπx/a), sin(nπy/b) at 64 × ny cell centres, made on first use
+        fieldAt = (time) => {
+          if (!basis) { const nx = 64, ny = Math.max(8, Math.min(64, Math.round((64 * b) / a))); basis = { nx, ny, Sx: [], Sy: [] }; for (let m = 0; m < NM; m++) { basis.Sx.push(Float64Array.from({ length: nx }, (_, i) => Math.sin(((m + 1) * Math.PI * (i + 0.5)) / nx))); basis.Sy.push(Float64Array.from({ length: ny }, (_, j) => Math.sin(((m + 1) * Math.PI * (j + 0.5)) / ny))); } }
+          const { nx, ny, Sx, Sy } = basis, out = new Float32Array(nx * ny);
+          for (let m = 0; m < NM; m++) {
+            const Bm = new Float64Array(ny);
+            for (let n = 0; n < NM; n++) { const c = F.A[m][n] * (1 - Math.exp(-time / F.tau[m][n])); if (c) for (let j = 0; j < ny; j++) Bm[j] += c * Sy[n][j]; }
+            for (let j = 0; j < ny; j++) { const bj = Bm[j], row = j * nx; for (let i = 0; i < nx; i++) out[row + i] += Sx[m][i] * bj; }
+          }
+          return { nx, ny, T: out };
+        };
         mapGrid = () => { // series evaluated at 64 × ny cell centres
           const nx = 64, ny = Math.max(8, Math.min(64, Math.round((64 * b) / a))), Sx = [], Sy = [];
           for (let m = 0; m < NM; m++) { Sx.push(Array.from({ length: nx }, (_, i) => Math.sin(((m + 1) * Math.PI * (i + 0.5)) / nx))); Sy.push(Array.from({ length: ny }, (_, j) => Math.sin(((m + 1) * Math.PI * (j + 0.5)) / ny))); }
@@ -236,7 +287,8 @@
         const D = fdModel(M, g, { nx: 64, edges: v.edge, spreader: sp, mounts, G: v.mg });
         Tat = D.at; Tpk = D.Tmax; tau1 = D.tau1; dSS = M.alpha * D.lineInt(pA, pB);
         toAir = v.P > 0 ? D.air / v.P : 0; toMounts = v.P > 0 ? D.mounts / v.P : 0;
-        driftCurve = (tt) => D.transient(tt, (T) => M.alpha * D.lineIntOf(T, pA, pB));
+        driftCurve = (tt) => { const fr = TK._cap ? null : [new Float32Array(D.nx * D.ny)]; snaps = fr; return D.transient(tt, (T) => { if (fr) fr.push(Float32Array.from(T)); return M.alpha * D.lineIntOf(T, pA, pB); }); };
+        fieldAt = (time, k) => ({ nx: D.nx, ny: D.ny, T: snaps[k] });
         mapGrid = () => ({ nx: D.nx, ny: D.ny, grid: Array.from({ length: D.ny }, (_, j) => Array.from(D.T.slice(j * D.nx, (j + 1) * D.nx))) });
       }
       const F = { tau1 };
@@ -257,12 +309,14 @@
       const cw = W / nx, ch = H / ny, X = (x) => (x / a) * W, Y = (y) => H - (y / b) * H;
       let o = '';
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) o += `<rect x="${(i * cw).toFixed(1)}" y="${(H - (j + 1) * ch).toFixed(1)}" width="${(cw + 0.6).toFixed(1)}" height="${(ch + 0.6).toFixed(1)}" fill="${col(grid[j][i] / Tmax)}"/>`;
+      const cells = o; o = '';
       const sx0 = X(Math.max(0, g.x0 - g.s / 2)), sx1 = X(Math.min(a, g.x0 + g.s / 2)), sy0 = Y(Math.min(b, g.y0 + g.s / 2)), sy1 = Y(Math.max(0, g.y0 - g.s / 2));
       o += `<rect x="${sx0}" y="${sy0}" width="${sx1 - sx0}" height="${sy1 - sy0}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>`;
       if (v.spm !== 'none') { const hs = (v.sps * mm) / 2, u0 = X(Math.max(0, g.x0 - hs)), u1 = X(Math.min(a, g.x0 + hs)), w0 = Y(Math.min(b, g.y0 + hs)), w1 = Y(Math.max(0, g.y0 - hs)); o += `<rect x="${u0}" y="${w0}" width="${u1 - u0}" height="${w1 - w0}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".7"/>`; }
       mounts.forEach(([mx, my]) => (o += `<path d="M${X(mx) - 7} ${Y(my)}h14M${X(mx)} ${Y(my) - 7}v14" stroke="#fff" stroke-width="2.5"/><circle cx="${X(mx)}" cy="${Y(my)}" r="5" fill="none" stroke="#fff" stroke-width="1.5"/>`));
       o += `<line x1="${X(pA[0])}" y1="${Y(pA[1])}" x2="${X(pB[0])}" y2="${Y(pB[1])}" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>`;
       [[pA, 'A'], [pB, 'B']].forEach(([p, l]) => (o += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="${X(p[0]) + 9}" y="${Y(p[1]) - 8}" style="fill:#fff;font:600 15px system-ui;paint-order:stroke;stroke:#000;stroke-width:3px">${l}</text>`));
+      const overlay = o; o = cells + overlay;
       const gid = TK.uid('pl-cb');
       const bar = Array.from({ length: 5 }, (_, i) => `<stop offset="${i / 4}" stop-color="${col(i / 4)}"/>`).join('');
       el.querySelector('#pl-map').innerHTML = `<svg viewBox="0 0 ${W} ${H + 34}" shape-rendering="crispEdges" role="img" aria-label="Temperature map of the plate" style="width:100%;max-width:${W}px;display:block">
@@ -271,13 +325,14 @@
         <text x="${W * 0.5}" y="${H + 33}" text-anchor="end" style="font-size:12px;fill:var(--mute)">${TK.num(Tmax * 1e3, 3)} mK</text>
         <text x="${W}" y="${H + 20}" text-anchor="end" style="font-size:12px;fill:var(--mute)">${TK.num(v.a, 4)} × ${TK.num(v.b, 4)} mm</text></svg>`;
       // drift after switching on the source
-      const tEnd = 5 * F.tau1, tt = Array.from({ length: 161 }, (_, i) => (tEnd * i) / 160);
+      const tEnd = 5 * F.tau1, tt = Array.from({ length: 161 }, (_, i) => (tEnd * i) / 160), dv = driftCurve(tt);
       const sc = tEnd > 7200 ? [3600, 'h'] : tEnd > 120 ? [60, 'min'] : [1, 's'];
       TK.plot(el.querySelector('#pl-drift'), {
         title: `Drift A–B after switching on ${TK.si(v.P, 'W')}`, xlabel: `Time [${sc[1]}]`, ylabel: 'δ [m]', xname: 't', xfmt: (x) => TK.num(x, 3) + ' ' + sc[1], yfmt: (y) => TK.si(y, 'm'),
-        series: [{ x: tt.map((x) => x / sc[0]), y: driftCurve(tt), name: M.name }, { x: [0, tEnd / sc[0]], y: [dSS, dSS], name: 'steady state', color: 'var(--s4)', dash: '5 4', width: 1.2, noTip: true }],
+        series: [{ x: tt.map((x) => x / sc[0]), y: dv, name: M.name }, { x: [0, tEnd / sc[0]], y: [dSS, dSS], name: 'steady state', color: 'var(--s4)', dash: '5 4', width: 1.2, noTip: true }],
         vlines: [{ x: F.tau1 / sc[0], label: 'τ' }],
       });
+      warm(el.querySelector('#pl-anim'), { W, H, overlay, tt, dv, dSS, tau1: F.tau1, Tmax, fieldAt });
       // bending after the face heating starts
       const tE = 5 * tauB, tb = Array.from({ length: 161 }, (_, i) => (tE * i) / 160);
       const sb = tE > 7200 ? [3600, 'h'] : tE > 120 ? [60, 'min'] : [1, 's'];

@@ -791,6 +791,64 @@
   };
   TK.moduleDefaults = (id) => Object.fromEntries(TK.byId[id].inputs.map((d) => [d.id, d.value]));
 
+  /* ---------- animation player ----------
+     TK.anim(host, {dur, hold, modes:[[id, label]], setup(stage, mode), draw(t, stage, mode), label(t, mode)}):
+     a stage and a bar (play/pause, scrubber, speed, optional mode). t runs 0…dur seconds of animation, holds, then loops.
+     It plays only while on screen, never starts by itself under prefers-reduced-motion or in the combined report,
+     and keeps its time, mode and play state when the inputs change (the module calls TK.anim again on every update). */
+  const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  TK.anim = (host, o) => {
+    if (!host || TK._cap) return null;
+    let A = host._an;
+    if (!A) {
+      host.classList.add('anim');
+      host.innerHTML = `<div class="an-stage"></div><div class="an-bar"><button type="button" class="an-play"></button>
+        <input type="range" class="an-pos" min="0" max="1000" step="1" value="0" aria-label="${TK.esc(TK.t('Animation time'))}">
+        <span class="an-t" aria-live="off"></span><select class="an-mode" hidden aria-label="${TK.esc(TK.t('What the animation shows'))}"></select>
+        <select class="an-sp" aria-label="${TK.esc(TK.t('Animation speed'))}">${[0.25, 0.5, 1, 2, 4].map((s) => `<option value="${s}"${s === 1 ? ' selected' : ''}>${s}×</option>`).join('')}</select></div>`;
+      A = host._an = { t: 0, user: null, vis: false, raf: 0, last: 0, sp: 1, mode: null, stage: host.querySelector('.an-stage'),
+        btn: host.querySelector('.an-play'), pos: host.querySelector('.an-pos'), lab: host.querySelector('.an-t'), sel: host.querySelector('.an-mode') };
+      A.auto = !reduceMotion() && !host.closest('.rep-mod');
+      A.btn.addEventListener('click', () => { const p = !on(); if (p && A.t >= dur()) A.t = 0; A.user = p; A.last = 0; paint(); loop(); });
+      A.pos.addEventListener('input', () => { A.user = false; A.t = (A.pos.value / 1000) * dur(); paint(); });
+      host.querySelector('.an-sp').addEventListener('change', (e) => { A.sp = +e.target.value; });
+      A.sel.addEventListener('change', () => { A.mode = A.sel.value; A.t = 0; if (A.o.setup) A.o.setup(A.stage, A.mode); paint(); });
+      if (typeof IntersectionObserver === 'function') new IntersectionObserver((es) => { A.vis = es[es.length - 1].isIntersecting; A.last = 0; loop(); }).observe(host);
+    }
+    const dur = () => (typeof A.o.dur === 'function' ? A.o.dur(A.mode) : A.o.dur);
+    const on = () => (A.user ?? A.auto);
+    function paint() {
+      const D = dur(), t = Math.min(A.t, D);
+      A.o.draw(t, A.stage, A.mode);
+      A.pos.value = Math.round((t / D) * 1000);
+      A.lab.textContent = A.o.label ? A.o.label(t, A.mode) : '';
+      const p = on();
+      A.btn.textContent = p ? '❚❚' : '▶';
+      A.btn.setAttribute('aria-label', TK.t(p ? 'Pause' : 'Play'));
+      A.btn.title = A.btn.getAttribute('aria-label');
+    }
+    function tick(now) {
+      A.raf = 0;
+      if (!host.isConnected || !on() || !A.vis) { A.last = 0; return; }
+      if (A.last) A.t += Math.min(0.1, (now - A.last) / 1000) * A.sp;
+      A.last = now;
+      if (A.t > dur() + (A.o.hold || 0)) A.t = 0;
+      paint();
+      A.raf = requestAnimationFrame(tick);
+    }
+    function loop() { if (!A.raf && on() && A.vis) A.raf = requestAnimationFrame(tick); }
+    A.o = o;
+    const modes = o.modes || [];
+    if (!modes.some((m) => m[0] === A.mode)) A.mode = modes.length ? modes[0][0] : null;
+    A.sel.hidden = !modes.length;
+    A.sel.innerHTML = modes.map((m) => `<option value="${m[0]}"${m[0] === A.mode ? ' selected' : ''}>${TK.esc(TK.t(m[1]))}</option>`).join('');
+    if (o.setup) o.setup(A.stage, A.mode);
+    A.t = Math.min(A.t, dur());
+    paint();
+    loop();
+    return A;
+  };
+
   TK.tex = (root) => {
     if (!window.katex) return;
     root.querySelectorAll('[data-tex]').forEach((el) => {

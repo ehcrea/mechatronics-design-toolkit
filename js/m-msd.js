@@ -1,6 +1,67 @@
 /* Module: mass–spring–damper (Ch. 3.2) */
 {
   const { TAU, C } = TK;
+  /* shake table: floor x_f = sin θ, mass x_m = |T| sin(θ + ∠T), shown at one cycle per second of animation.
+     Mode 'fx' stays at the disturbance frequency; 'sweep' runs f from f₀/5 to 5·f₀ (steady-state amplitude at each f). */
+  const Tn = (r, z) => { const h = C.div([1, 2 * z * r], [1 - r * r, 2 * z * r]); return { a: C.abs(h), ph: C.arg(h) }; };
+  const SW = 5, DUR = { fx: 8, sweep: 30 };
+  const shake = (host, p) => {
+    const { f0, z, fx } = p;
+    const fAt = (t, mode) => (mode === 'sweep' ? f0 * SW ** ((2 * t) / DUR.sweep - 1) : fx);
+    const fL = Math.min(f0 / SW, fx / 2), fH = Math.max(f0 * SW, fx * 2);
+    const curve = Array.from({ length: 241 }, (_, i) => { const f = fL * (fH / fL) ** (i / 240); return { f, a: Tn(f / f0, z).a }; });
+    const peak = Math.max(...curve.filter((c) => c.f >= f0 / SW && c.f <= f0 * SW).map((c) => c.a));
+    let Tlo = Math.min(...curve.map((c) => c.a)), Thi = Math.max(2, ...curve.map((c) => c.a));
+    Tlo = Math.max(Tlo / 1.5, Thi / 1e5); Thi *= 1.5;
+    const X0 = 478, X1 = 648, Y0 = 34, Y1 = 214;
+    const cx = (f) => X0 + ((Math.log(f) - Math.log(fL)) / Math.log(fH / fL)) * (X1 - X0);
+    const cy = (a) => Y1 - ((Math.log(Math.max(a, Tlo)) - Math.log(Tlo)) / Math.log(Thi / Tlo)) * (Y1 - Y0);
+    const path = (pts) => pts.map((c, i) => `${i ? 'L' : 'M'}${cx(c.f).toFixed(1)} ${cy(c.a).toFixed(1)}`).join('');
+    const zig = (x, ya, yb) => { let d = `M${x} ${ya}`; const n = 10, h = (yb - ya) / (n + 2); d += `L${x} ${ya + h}`; for (let i = 0; i < n; i++) d += `L${x + (i % 2 ? -11 : 11)} ${ya + h * (i + 1.5)}`; return d + `L${x} ${yb - h}L${x} ${yb}`; };
+    TK.anim(host, {
+      id: 'msd',
+      dur: (mode) => DUR[mode], hold: 0,
+      modes: [['fx', 'At the disturbance frequency'], ['sweep', 'Sweep through the resonance']],
+      label: (t, mode) => { const f = fAt(t, mode), r = Tn(f / f0, z); return TK.td(`${TK.si(f, 'Hz')} · |T| = ${TK.num(r.a, 3)} · mass lags the floor by ${TK.num((-r.ph * 180) / Math.PI, 3)}°`); },
+      draw(t, stage, mode) {
+        const Tmax = mode === 'sweep' ? peak : Tn(fx / f0, z).a;
+        const Af = Math.max(2, Math.min(12, 40 / Tmax)), clip = Tmax * Af > 40.5;
+        const th = TAU * t, f = fAt(t, mode), r = Tn(f / f0, z);
+        const ym = (a, ph, th) => Math.max(-40, Math.min(40, a * Af * Math.sin(th + ph)));
+        const yF = 200 - Af * Math.sin(th), yM = 110 - ym(r.a, r.ph, th);
+        // traces: the last three cycles, now at the right edge
+        const tr = (fn) => Array.from({ length: 181 }, (_, i) => { const tt = t - 3 * (1 - i / 180); return `${i ? 'L' : 'M'}${(232 + i * (210 / 180)).toFixed(1)} ${fn(tt).toFixed(1)}`; }).join('');
+        const past = (tt) => { const q = Tn(fAt(Math.max(0, tt), mode) / f0, z); return { q }; };
+        const trF = tr((tt) => 211 - Af * Math.sin(TAU * tt));
+        const trM = tr((tt) => { const { q } = past(tt); return 85 - ym(q.a, q.ph, TAU * tt); });
+        let o = `<line x1="232" x2="442" y1="85" y2="85" stroke="var(--grid)"/><line x1="232" x2="442" y1="211" y2="211" stroke="var(--grid)"/>
+          <path d="${trF}" fill="none" stroke="var(--s4)" stroke-width="2"/><path d="${trM}" fill="none" stroke="var(--s1)" stroke-width="2"/>
+          <line x1="160" x2="442" y1="${yM - 25}" y2="${yM - 25}" stroke="var(--s1)" stroke-dasharray="2 4" stroke-opacity=".6"/>
+          <line x1="190" x2="442" y1="${yF + 11}" y2="${yF + 11}" stroke="var(--s4)" stroke-dasharray="2 4" stroke-opacity=".6"/>
+          <circle cx="442" cy="${yM - 25}" r="4.5" fill="var(--s1)"/><circle cx="442" cy="${yF + 11}" r="4.5" fill="var(--s4)"/>
+          <text x="236" y="${Y0 + 2}" class="mt">${TK.t('mass')}</text><text x="236" y="245" class="mt">${TK.t('floor')}</text>`;
+        // mechanism
+        o += `<path d="${zig(85, yM, yF)}" class="s-ink" stroke-linejoin="round"/>
+          <path d="M123 ${yF - 48}V${yF}H147V${yF - 48}" class="s-ink"/><path d="M135 ${yM}V${yM + 45}M126 ${yM + 45}H144" class="s-ink"/>
+          <rect x="60" y="${yM - 50}" width="100" height="50" rx="6" class="f-body"/><text x="110" y="${yM - 20}" text-anchor="middle" style="font-size:18px">m</text>
+          <rect x="30" y="${yF}" width="160" height="22" fill="var(--panel2)" stroke="var(--s4)" stroke-width="2"/>
+          ${Array.from({ length: 9 }, (_, i) => `<line x1="${38 + i * 18}" y1="${yF + 22}" x2="${30 + i * 18}" y2="${yF + 32}" class="hatch"/>`).join('')}
+          <text x="72" y="${(yM + yF) / 2 + 4}" text-anchor="end" class="mt">k</text><text x="152" y="${(yM + yF) / 2 + 4}" class="mt">c</text>`;
+        if (clip) o += `<text x="20" y="22" class="mt" style="font-size:12px">${TK.t('Mass motion clipped: not to scale')}</text>`;
+        // transmissibility with the current frequency
+        const done = mode === 'sweep' ? curve.filter((c) => c.f <= f) : [];
+        o += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="var(--line)"/>
+          <line x1="${X0}" x2="${X1}" y1="${cy(1)}" y2="${cy(1)}" stroke="var(--line2)" stroke-dasharray="4 4"/>
+          <line x1="${cx(f0)}" x2="${cx(f0)}" y1="${Y0}" y2="${Y1}" stroke="var(--line2)" stroke-dasharray="4 4"/><text x="${cx(f0) + 4}" y="${Y0 + 14}" class="mt">f₀</text>
+          <text x="${X1 - 4}" y="${cy(1) - 5}" text-anchor="end" class="mt">1</text>
+          <path d="${path(curve)}" fill="none" stroke="var(--s2)" stroke-width="1.5" stroke-opacity="${mode === 'sweep' ? 0.3 : 1}"/>
+          ${done.length > 1 ? `<path d="${path(done)}" fill="none" stroke="var(--s2)" stroke-width="2.5"/>` : ''}
+          <circle cx="${cx(f)}" cy="${cy(r.a)}" r="5.5" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/>
+          <text x="${X0}" y="${Y0 - 8}">${TK.t('Transmissibility |T|')}</text><text x="${(X0 + X1) / 2}" y="${Y1 + 18}" text-anchor="middle" class="mt">${TK.t('frequency (log)')}</text>`;
+        stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of a mass on a spring and damper on a vibrating floor'))}">${o}</svg>`;
+      },
+    });
+  };
   TK.register({
     id: 'msd', short: 'Mass–spring', title: 'Mass–spring–damper', area: 'Dynamics', chapter: '3.2',
     blurb: 'Natural frequency, damping, Q, compliance, transmissibility and step response of a single DOF.',
@@ -19,6 +80,8 @@
       { name: 'Book 4.4.2 spring-supported mass, f₀ ≈ 3.3 Hz', values: { m: 0.25, k: 0.25 * (TAU * 3.3) ** 2, z: 0.01 } },
     ],
     layout: `
+      <div class="card"><h3>Shake table: the floor vibrates and the mass follows</h3><div id="msd-anim"></div>
+        <p class="an-cap">Slowed down to one cycle per second. Below f₀ the mass follows the floor. Near f₀ it moves more than the floor and lags it by about 90°. Above √2·f₀ it moves less than the floor, in opposite phase.</p></div>
       <div class="grid2">
         <div class="card"><div class="bode" id="msd-bode"></div></div>
         <div class="card"><div class="bode" id="msd-tr"></div></div>
@@ -102,6 +165,7 @@
         hlines: [{ y: 1, label: '1' }], vlines: [{ x: f0 * Math.SQRT2, label: '√2·f₀' }, { x: fx }],
         points: [{ x: fx, y: Tx }], phr: [-190, 10],
       });
+      shake(el.querySelector('#msd-anim'), { f0, z, fx });
       // step response (analytic via simulation)
       const tEnd = Math.min(ts * 1.5, 400 / f0) || 10 / f0, dt = 1 / (f0 * 200);
       const s = TK.simulate(TK.tf([F], [m, c, k]), (t) => (t >= 0 ? 1 : 0), tEnd, Math.min(dt, tEnd / 2000));

@@ -58,6 +58,20 @@ function load(initial) {
   TK.bode = (host, cfg) => (TK._cap ? bode(host, cfg) : void cfg.series.forEach((x) => x.name && TK.td(x.name)), cfg.title && TK.td(cfg.title));
   TK.readouts = (host, list) => { if (TK._cap) return readouts(host, list); list.forEach(TK.tRO); captured = list; };
   TK.tex = () => {};
+  // animations: setup and draw on a stand-in stage at a few times in each mode, so their texts are looked up too;
+  // the last options per host stay in TK._anims for the tests
+  TK._anims = {};
+  TK.anim = (host, o) => {
+    if (TK._cap || !host) return null;
+    TK._anims[o.id || Object.keys(TK._anims).length] = o;
+    for (const [mode] of o.modes || [[null]]) {
+      const st = fakeEl(), D = typeof o.dur === 'function' ? o.dur(mode) : o.dur;
+      if (o.setup) o.setup(st, mode);
+      for (const f of [0, 0.3, 0.5, 1]) { o.draw(f * D, st, mode); if (o.label) o.label(f * D, mode); }
+      (o.modes || []).forEach((m) => TK.t(m[1]));
+    }
+    return null;
+  };
 
   /* default values of a module, then a preset (by index or name), then overrides */
   function values(id, preset, over) {

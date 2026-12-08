@@ -211,7 +211,21 @@ table.t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .rep-cols .t td{padding:3px 8px}
 .rep-ex{margin-top:14px;padding:12px 0 0;border-top:1px dashed var(--line)}
 @media (max-width:800px){.rep-cols{grid-template-columns:1fr}}
+/* animations (TK.anim) */
+.anim .an-stage svg{width:100%;height:auto;display:block}
+.anim .an-stage text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:var(--ink)}
+.anim .an-stage .mt{fill:var(--mute)}
+.an-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:8px}
+.an-play{font:14px/1 system-ui;width:40px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;flex:none}
+.an-pos{flex:1 1 160px;accent-color:var(--acc)}
+.an-t{font:13px var(--mono);color:var(--mute);flex:1 1 100%;order:5}
+.an-bar select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.an-cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.an-map{position:relative;width:100%;max-width:600px}
+@media (max-width:600px){.anim .an-stage text{font-size:17px}}
+.an-map canvas,.an-map svg{position:absolute;inset:0;width:100%;height:100%}
 @media print{
+  .an-bar{display:none!important}
   :root,:root[data-theme]{color-scheme:light!important}
   body{background:#fff;font-size:12px}
   .rail,.site-footer,.about,.head-tools,.refmenu,.inputs,.foot,.en-note,#pid-copy,.btn,.plot .csv{display:none!important}

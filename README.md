@@ -10,7 +10,7 @@ The models follow *The Design of High Performance Mechatronics*, 3rd revised edi
 
 | Module | Book | What it gives you |
 |---|---|---|
-| Mass–spring–damper | 3.2 | f<sub>n</sub>, ζ, Q, compliance and transmissibility Bode, step response |
+| Mass–spring–damper | 3.2 | f<sub>n</sub>, ζ, Q, compliance and transmissibility Bode, step response; animated shake table (at one frequency or sweeping through the resonance) |
 | Two-body system & eigenmodes | 3.2.5–3.4 | eigenfrequencies, anti-resonance, animated mode shapes, collocated vs non-collocated FRF |
 | Vibration isolation & balance mass | 9.2 | passive vs skyhook transmissibility, VC criteria check, payload mode, balance-mass travel |
 | PID loop-shaping designer | 3.3, 4.3–4.5 | k<sub>p</sub>, f<sub>i</sub>/f<sub>d</sub>/f<sub>t</sub> by the α-rule, margins (multiple crossings), S/T, Nyquist, step; plant from a model, a **multi-mode modal sum** (rigid body + modes with effective modal mass) or a measured FRF; Tustin discretisation; C export as **second-order sections** in double or **16/32-bit fixed point** with a quantisation check |
@@ -23,8 +23,8 @@ The models follow *The Design of High Performance Mechatronics*, 3rd revised edi
 | Switched-mode power amplifier | 6.3 | LC output filter with R–L load, Zobel damping, ripple, losses, efficiency |
 | Dynamic error budget | 8.1 | PSD and cumulative power spectrum, RSS budget, sources shaped live by the PID loop |
 | Thermal drift | 8.1.7, 8.5.2, 9.5.1.1 | drift from a heat load (1-D heat equation) and from air-temperature swings, conduction and convection time constants, material comparison (α/λ), thermal-centre compensation, heat loss along the sides (fin model), bending from a temperature difference across the thickness (κ = αΔT/t) |
-| Heat on a plate | 8.1.7, 9.5.1.1 | 2-D temperature field around a local heat source (heat map), drift between two chosen points, heat lost to the air, plate time constant, transient bending when one face is heated (other face insulated or cooled); a copper or aluminium heat spreader, 3 or 4 mounting points and free edges (solved on a grid) |
-| Sampling, delay & ADC | 4.5, 8.4 | delay phase loss, max bandwidth, quantisation noise, aliasing |
+| Heat on a plate | 8.1.7, 9.5.1.1 | 2-D temperature field around a local heat source (heat map), drift between two chosen points, heat lost to the air, plate time constant, transient bending when one face is heated (other face insulated or cooled); a copper or aluminium heat spreader, 3 or 4 mounting points and free edges (solved on a grid); animation of the plate warming up |
+| Sampling, delay & ADC | 4.5, 8.4 | delay phase loss, max bandwidth, quantisation noise, aliasing; slow-motion animation of sampling, hold and aliasing |
 | Precision quick-calcs | 3.1, 7, 8 | Abbe and cosine error, capacitive sensor, interferometer, thermal expansion, Johnson noise, Rayleigh/DOF |
 
 ## Validation
@@ -44,6 +44,7 @@ Examples of what is checked:
 - Isolation, Section 9.2: 248 mm static sag for a 1 Hz suspension (book: "a quarter of a metre"); 48 mm balance-mass travel; skyhook −39 dB vs passive −24 dB at 10 Hz.
 - Thermal, Section 9.5.1.1: 1 K over a 300 mm silicon wafer moves its edge ≈ 390 nm (book: approximately 400 nm). The heat-equation series agrees with an independent finite-difference solution.
 - Thermal side losses: the fin-model series agrees with a finite-difference solution; bending matches κL²/2 (cantilever) and κL²/8 (bow at mid-span).
+- Animations: the shake table shows the same |T| as the readout and lags 90° − atan 2ζ at f₀; the sampling animation shows the alias frequency of the readout; the plate warm-up ends at the steady drift.
 - Heat on a plate: the 2-D double-sine series agrees with a finite-difference solution; transient bending agrees with a 1-D finite-difference solution through the thickness and settles at κ = αq/λ (cooled face) or αq/(2λ) (insulated face).
 - Share links reproduce a module's inputs; every interface string, explanation and plot label is translated in each language with the same HTML tags and placeholders.
 - Plate grid model (spreader, mounts, free edges): without them it matches the exact series to 0.5 % (temperature, drift, time constant, heat to the air, transient); with free edges all heat leaves through the air and the mounts; a copper spreader lowers the peak on a stainless plate.

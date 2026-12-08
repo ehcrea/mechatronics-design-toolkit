@@ -564,3 +564,24 @@ test('Tolerance analysis: gain spread moves the crossover by √gain; mass and g
   // the module runs on every PID preset (an unstable nominal loop is reported, not hidden)
   TK.byId.pid.presets.forEach((p, i) => { h.run('pid', i); const r = h.run('robust'); assert.ok(Object.keys(r.ro).length >= 1); });
 });
+
+test('Animations: shake table at the readout transmissibility, sampling at the alias frequency, plate warms to the steady drift', () => {
+  // shake table: the label at the disturbance frequency shows the same |T| as the readout; the sweep passes f₀ halfway
+  const r = h.run('msd', null, { m: 1, k: 1e4, z: 0.05, fx: 50 }), A = TK._anims.msd;
+  const lab = A.label(0, 'fx'), Tro = parse(Object.entries(r.ro).find(([k]) => k.startsWith('Transmissibility @'))[1]);
+  near(parse(lab.split('|T| = ')[1].split(' · ')[0]), Tro, 1e-3, '|T| in the animation');
+  const f0 = Math.sqrt(1e4) / TAU, mid = A.label(A.dur('sweep') / 2, 'sweep');
+  near(parse(mid.split(' · ')[0]), f0, 1e-3, 'sweep at f₀ halfway');
+  near(parse(mid.split('by ')[1]), 90 - (Math.atan(2 * 0.05) * 180) / Math.PI, 1e-3, 'the mass lags 90° − atan 2ζ at f₀');
+  // sampling: 9.3 kHz at 10 kHz is seen at 700 Hz; below Nyquist the samples per cycle are f_s/f_in
+  h.run('digital', null, { fs: 10000, fin: 9300 });
+  assert.match(TK._anims.digital.label(0), /appears at 700\sHz/);
+  h.run('digital', null, { fs: 10000, fin: 1000 });
+  assert.match(TK._anims.digital.label(0), /10\.0 samples per cycle/);
+  // plate: the drift shown at the end of the warm-up (5 τ) is close to the steady drift readout (modes of both signs
+  // contribute along A–B, so the net drift can lag the 99.3 % of the slowest mode a little)
+  for (const p of [0, 5]) {
+    const q = h.run('plate', p), P = TK._anims.plate, end = P.label(P.dur);
+    near(parse(end.split('drift A–B ')[1]), parse(q.ro['Drift between A and B']), 0.03, 'warm-up ends at the steady drift');
+  }
+});

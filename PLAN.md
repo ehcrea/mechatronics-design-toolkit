@@ -94,7 +94,16 @@ Verified: plate field against finite differences; transient bending against a 1-
 
 Verified: grid model against the series (0.5 %) and the heat balance; crossover ∝ √gain; mass and inverse gain give the same loop.
 
-### Phase 7 (ideas)
+### Phase 7: animations (pilot, v1.5)
+| Done | What |
+|---|---|
+| ✓ | Shared animation player `TK.anim` in lib.js: play/pause, scrubber, speed, optional mode; plays only while on screen, not by itself under reduced motion or in the combined report; bar hidden in print |
+| ✓ | Mass–spring–damper: shake table at the disturbance frequency or sweeping through the resonance, with traces and the transmissibility marker |
+| ✓ | Sampling & ADC: sine, samples, held output after the computation delay, alias and a phasor (wagon-wheel effect) |
+| ✓ | Heat on a plate: the field warming up over 5 τ on the steady-state colour scale, with the drift A–B as a share of its final value |
+
+### Phase 8 (ideas)
+- More animations if the pilot works: two-mass (anti-resonance), PID step and disturbance, trajectory cursors, PWM ripple and Lorentz force, Monte Carlo samples filling the histograms.
 - Feed the thermal and plate drift into the error budget as slow (quasi-static) sources.
 - Tolerance analysis for the notch and for the digital implementation (coefficient word length).
 - Plate with holes or several heat sources.

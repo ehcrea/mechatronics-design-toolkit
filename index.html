@@ -24,7 +24,7 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Toolkit home">
       <img class="logo" src="icons/favicon.svg" width="30" height="30" alt="">
-      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.4</small></span>
+      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.5</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
@@ -81,7 +81,7 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close" data-i18n-title>✕</button></form>
-  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.4 · by E. Tozlu</p></div></div>
+  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.5 · by E. Tozlu</p></div></div>
   <p data-i18n>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file. Every module has a share link and a printable report, and the interface is available in English, German, Dutch, Turkish and Spanish.</p>
   <p data-i18n>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
   <p data-i18n>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
@@ -197,7 +197,7 @@
       try { if (m.init) m.init(box); m.update(TK.moduleValues(id), box); } catch (e) { console.error(e); }
       box.querySelectorAll('input,textarea,select,button:not(.csv)').forEach(x => { if (!x.closest('.inputs')) x.disabled = true; });
     }
-    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.4 · tools.ehcrea.com</p>`;
+    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.5 · tools.ehcrea.com</p>`;
     TK.tex(repOut);
   };
   document.getElementById('rep-all').addEventListener('click', () => repList.querySelectorAll('input').forEach(i => (i.checked = true)));
@@ -241,7 +241,7 @@
     const id = (location.hash || '').slice(1).split('?')[0];
     if (!mounted[id]) return;
     const link = location.origin + location.pathname + TK.shareHash(id);
-    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.4 · tools.ehcrea.com</p>
+    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.5 · tools.ehcrea.com</p>
       <h3>${t('Inputs')}</h3>${TK.inputsSummary(id)}<p class="note">${t('Open these inputs again:')} <a href="${TK.esc(link)}">${TK.esc(link.length > 90 ? link.slice(0, 90) + '…' : link)}</a></p>`;
   });
   route();

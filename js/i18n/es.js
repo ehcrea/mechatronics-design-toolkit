@@ -512,7 +512,7 @@ TK_I18N.es = {
   "vbjc34": "Modelos simplificados, lineales y de parámetros concentrados, pensados para el diseño conceptual y comprobaciones de coherencia. Verifique los diseños finales con modelos detallados y mediciones. Los números de sección se refieren a la 3.ª edición revisada (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Más herramientas de ingeniería", // More engineering tools
   "dpmjo6": "Licencia MIT", // MIT License
-  "15cxpvp": "Versión 1.4 · por E. Tozlu", // Version 1.4 · by E. Tozlu
+  "9js9y2": "Versión 1.5 · por E. Tozlu", // Version 1.5 · by E. Tozlu
   "1b6d3z8": "Un conjunto gratuito de calculadoras y explicaciones visuales en el navegador para ingenieros, diseñadores y estudiantes que trabajan en sistemas de movimiento de alta precisión: dinámica masa-muelle y modos propios, aislamiento de vibraciones, conformación del lazo PID con exportación a código C digital, trayectorias y prealimentación, actuadores Lorentz, de reluctancia y piezoeléctricos, filtros con amplificador operacional, amplificadores conmutados, presupuestos dinámicos de error, deriva térmica, muestreo y cálculos rápidos de precisión. Todos los cálculos se ejecutan en su navegador y cada módulo muestra sus ecuaciones. Los diseños se pueden guardar en un archivo y abrir desde él. Cada módulo tiene un enlace para compartir y un informe imprimible, y la interfaz está disponible en inglés, alemán, neerlandés, turco y español.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Los modelos siguen la literatura pública sobre diseño mecatrónico, principalmente <i>The Design of High Performance Mechatronics</i>, 3.ª edición revisada, de R. Munnig Schmidt, G. Schitter, A. Rankers y J. van Eijk (IOS Press / Delft University Press, 2020). Los números de sección se refieren a ese libro. Las figuras están redibujadas y el texto parafraseado. Sin afiliación ni respaldo de los autores o la editorial.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Hecho por E. Tozlu. Más herramientas de ingeniería en <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> y <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1158,4 +1158,34 @@ TK_I18N.es = {
   "to8z8y": "Seleccionar todo", // Select all
   "mobjyh": "No seleccionar nada", // Select none
   "auazde": "Generar el informe", // Build the report
+  "bk85tv": "Reproducir", // Play
+  "j4z771": "Pausa", // Pause
+  "6k4ohi": "Tiempo de la animación", // Animation time
+  "gbxw42": "Velocidad de la animación", // Animation speed
+  "17305b4": "Qué muestra la animación", // What the animation shows
+  "1einr10": "entrada demasiado rápida para dibujarla", // input too fast to draw
+  "jg2mmk": "Movimiento de la masa recortado: no está a escala", // Mass motion clipped: not to scale
+  "vf07aq": "Muestreo a cámara lenta", // Sampling in slow motion
+  "1at17ig": "Los puntos son las muestras. La salida retenida mantiene cada muestra hasta la siguiente y solo aparece tras el retardo de cálculo, por lo que en promedio va retrasada respecto a la entrada media muestra más ese retardo. Por encima de la frecuencia de Nyquist las muestras no pueden distinguir la entrada de una señal más lenta: el fasor gira casi una vuelta entera por muestra y parece girar despacio, como la rueda de un carro en una película.", // The dots are the samples. The held output keeps each sample until the next one and only ap
+  "1xbmwzf": "entrada", // input
+  "3og4kr": "salida retenida", // held output
+  "7il644": "lo que muestran las muestras", // what the samples show
+  "1f3ie84": "Fasor en cada muestra", // Phasor at each sample
+  "1mwodsv": "fino: entrada · difuminado: últimas muestras", // thin: input · fading: last samples
+  "ya0l88": "Animación de un seno que se muestrea y se retiene, con su fasor", // Animation of a sine being sampled and held, with its phasor
+  "o5flu7": "La entrada da # vueltas por muestra; las muestras ven # vueltas, así que aparece a #", // The input makes # turns per sample; the samples see # turns, so it appears at #
+  "zlm8vf": "Por debajo de la frecuencia de Nyquist: # muestras por ciclo", // Below the Nyquist frequency: # samples per cycle
+  "m8tzos": "Mesa vibratoria: el suelo vibra y la masa lo sigue", // Shake table: the floor vibrates and the mass follows
+  "yv61b9": "Ralentizado a un ciclo por segundo. Por debajo de f₀ la masa sigue al suelo. Cerca de f₀ se mueve más que el suelo y va unos 90° retrasada. Por encima de √2·f₀ se mueve menos que el suelo, en oposición de fase.", // Slowed down to one cycle per second. Below f₀ the mass follows the floor. Near f₀ it moves
+  "1q04x5d": "masa", // mass
+  "12dhq1h": "Transmisibilidad |T|", // Transmissibility |T|
+  "t0xrx8": "frecuencia (log)", // frequency (log)
+  "ev1sy2": "Animación de una masa sobre un muelle y un amortiguador sobre un suelo que vibra", // Animation of a mass on a spring and damper on a vibrating floor
+  "1v8kodg": "# · |T| = # · la masa va #° retrasada respecto al suelo", // # · |T| = # · mass lags the floor by #°
+  "1jwi4ah": "A la frecuencia de perturbación", // At the disturbance frequency
+  "ap4v9d": "Barrido a través de la resonancia", // Sweep through the resonance
+  "9m63vt": "Calentamiento tras encender la fuente", // Warming up after the source is switched on
+  "1d4hvwt": "Los colores usan la escala del mapa estacionario de arriba. La barra muestra la deriva entre A y B como fracción de su valor final: tras una constante de tiempo τ ha alcanzado unos dos tercios.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
+  "1sbdwv2": "Deriva entre A y B como fracción de su valor final", // Drift between A and B as a share of its final value
+  "1ilocwv": "# τ · deriva A–B #", // # τ · drift A–B #
 };

@@ -512,7 +512,7 @@ TK_I18N.de = {
   "vbjc34": "Vereinfachte, lineare Modelle mit konzentrierten Parametern für den Konzeptentwurf und Plausibilitätsprüfungen. Prüfen Sie endgültige Entwürfe mit detaillierten Modellen und Messungen. Abschnittsnummern beziehen sich auf die 3. überarbeitete Auflage (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Weitere Ingenieurwerkzeuge", // More engineering tools
   "dpmjo6": "MIT-Lizenz", // MIT License
-  "15cxpvp": "Version 1.4 · von E. Tozlu", // Version 1.4 · by E. Tozlu
+  "9js9y2": "Version 1.5 · von E. Tozlu", // Version 1.5 · by E. Tozlu
   "1b6d3z8": "Eine kostenlose, browserbasierte Sammlung von Rechnern und visuellen Erklärungen für Ingenieure, Konstrukteure und Studierende, die an hochpräzisen Bewegungssystemen arbeiten: Masse-Feder-Dynamik und Eigenmoden, Schwingungsisolation, PID-Loop-Shaping mit Export als digitaler C-Code, Trajektorien und Vorsteuerung, Lorentz-, Reluktanz- und Piezoaktoren, OPV-Filter, Schaltverstärker, dynamische Fehlerbudgets, thermische Drift, Abtastung und Präzisions-Schnellrechner. Alle Berechnungen laufen in Ihrem Browser, und jedes Modul zeigt seine Gleichungen. Entwürfe lassen sich in einer Datei speichern und daraus öffnen. Jedes Modul hat einen Link zum Teilen und einen druckbaren Bericht, und die Oberfläche gibt es auf Englisch, Deutsch, Niederländisch, Türkisch und Spanisch.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Die Modelle folgen der öffentlichen Literatur zum mechatronischen Entwurf, vor allem <i>The Design of High Performance Mechatronics</i>, 3. überarbeitete Auflage, von R. Munnig Schmidt, G. Schitter, A. Rankers und J. van Eijk (IOS Press / Delft University Press, 2020). Abschnittsnummern beziehen sich auf dieses Buch. Abbildungen sind neu gezeichnet und der Text ist sinngemäß wiedergegeben. Keine Verbindung zu den Autoren oder dem Verlag und nicht von ihnen unterstützt.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge auf <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> und <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1158,4 +1158,34 @@ TK_I18N.de = {
   "to8z8y": "Alle auswählen", // Select all
   "mobjyh": "Keine auswählen", // Select none
   "auazde": "Bericht erstellen", // Build the report
+  "bk85tv": "Abspielen", // Play
+  "j4z771": "Pause", // Pause
+  "6k4ohi": "Animationszeit", // Animation time
+  "gbxw42": "Animationsgeschwindigkeit", // Animation speed
+  "17305b4": "Was die Animation zeigt", // What the animation shows
+  "1einr10": "Eingangssignal zu schnell zum Zeichnen", // input too fast to draw
+  "jg2mmk": "Bewegung der Masse abgeschnitten: nicht maßstäblich", // Mass motion clipped: not to scale
+  "vf07aq": "Abtastung in Zeitlupe", // Sampling in slow motion
+  "1at17ig": "Die Punkte sind die Abtastwerte. Der gehaltene Ausgang behält jeden Abtastwert bis zum nächsten und erscheint erst nach der Rechenverzögerung, sodass er dem Eingang im Mittel um einen halben Abtastschritt plus diese Verzögerung nacheilt. Oberhalb der Nyquist-Frequenz können die Abtastwerte den Eingang nicht von einem langsameren Signal unterscheiden: Der Zeiger dreht sich pro Abtastung fast eine ganze Umdrehung und scheint sich langsam zu drehen, wie ein Wagenrad im Film.", // The dots are the samples. The held output keeps each sample until the next one and only ap
+  "1xbmwzf": "Eingang", // input
+  "3og4kr": "gehaltener Ausgang", // held output
+  "7il644": "was die Abtastwerte zeigen", // what the samples show
+  "1f3ie84": "Zeiger bei jeder Abtastung", // Phasor at each sample
+  "1mwodsv": "dünn: Eingang · verblassend: letzte Abtastungen", // thin: input · fading: last samples
+  "ya0l88": "Animation eines Sinus, der abgetastet und gehalten wird, mit seinem Zeiger", // Animation of a sine being sampled and held, with its phasor
+  "o5flu7": "Der Eingang macht # Umdrehungen pro Abtastung; die Abtastwerte sehen # Umdrehungen, daher erscheint er bei #", // The input makes # turns per sample; the samples see # turns, so it appears at #
+  "zlm8vf": "Unterhalb der Nyquist-Frequenz: # Abtastungen pro Periode", // Below the Nyquist frequency: # samples per cycle
+  "m8tzos": "Schütteltisch: Der Boden vibriert und die Masse folgt", // Shake table: the floor vibrates and the mass follows
+  "yv61b9": "Verlangsamt auf eine Schwingung pro Sekunde. Unterhalb von f₀ folgt die Masse dem Boden. Nahe f₀ bewegt sie sich stärker als der Boden und eilt ihm um etwa 90° nach. Oberhalb von √2·f₀ bewegt sie sich weniger als der Boden, in Gegenphase.", // Slowed down to one cycle per second. Below f₀ the mass follows the floor. Near f₀ it moves
+  "1q04x5d": "Masse", // mass
+  "12dhq1h": "Übertragbarkeit |T|", // Transmissibility |T|
+  "t0xrx8": "Frequenz (log)", // frequency (log)
+  "ev1sy2": "Animation einer Masse auf Feder und Dämpfer auf einem vibrierenden Boden", // Animation of a mass on a spring and damper on a vibrating floor
+  "1v8kodg": "# · |T| = # · die Masse eilt dem Boden um #° nach", // # · |T| = # · mass lags the floor by #°
+  "1jwi4ah": "Bei der Störfrequenz", // At the disturbance frequency
+  "ap4v9d": "Durchlauf durch die Resonanz", // Sweep through the resonance
+  "9m63vt": "Aufwärmen nach dem Einschalten der Quelle", // Warming up after the source is switched on
+  "1d4hvwt": "Die Farben verwenden die Skala der stationären Karte oben. Der Balken zeigt die Drift zwischen A und B als Anteil ihres Endwerts: Nach einer Zeitkonstante τ hat sie etwa zwei Drittel erreicht.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
+  "1sbdwv2": "Drift zwischen A und B als Anteil ihres Endwerts", // Drift between A and B as a share of its final value
+  "1ilocwv": "# τ · Drift A–B #", // # τ · drift A–B #
 };

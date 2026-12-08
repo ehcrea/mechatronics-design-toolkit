@@ -512,7 +512,7 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "15cxpvp": "Versie 1.4 · door E. Tozlu", // Version 1.4 · by E. Tozlu
+  "9js9y2": "Versie 1.5 · door E. Tozlu", // Version 1.5 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1158,4 +1158,34 @@ TK_I18N.nl = {
   "to8z8y": "Alles selecteren", // Select all
   "mobjyh": "Niets selecteren", // Select none
   "auazde": "Rapport opbouwen", // Build the report
+  "bk85tv": "Afspelen", // Play
+  "j4z771": "Pauzeren", // Pause
+  "6k4ohi": "Animatietijd", // Animation time
+  "gbxw42": "Animatiesnelheid", // Animation speed
+  "17305b4": "Wat de animatie laat zien", // What the animation shows
+  "1einr10": "ingangssignaal te snel om te tekenen", // input too fast to draw
+  "jg2mmk": "Beweging van de massa afgekapt: niet op schaal", // Mass motion clipped: not to scale
+  "vf07aq": "Bemonstering in slow motion", // Sampling in slow motion
+  "1at17ig": "De stippen zijn de samples. De vastgehouden uitgang houdt elk sample vast tot het volgende en verschijnt pas na de rekenvertraging, zodat hij gemiddeld een half sample plus die vertraging achterloopt op de ingang. Boven de Nyquistfrequentie kunnen de samples de ingang niet onderscheiden van een langzamer signaal: de fasor draait bijna een hele slag per sample en lijkt langzaam te draaien, zoals een wagenwiel in een film.", // The dots are the samples. The held output keeps each sample until the next one and only ap
+  "1xbmwzf": "ingang", // input
+  "3og4kr": "vastgehouden uitgang", // held output
+  "7il644": "wat de samples laten zien", // what the samples show
+  "1f3ie84": "Fasor bij elk sample", // Phasor at each sample
+  "1mwodsv": "dun: ingang · vervagend: laatste samples", // thin: input · fading: last samples
+  "ya0l88": "Animatie van een sinus die bemonsterd en vastgehouden wordt, met zijn fasor", // Animation of a sine being sampled and held, with its phasor
+  "o5flu7": "De ingang maakt # slagen per sample; de samples zien # slagen, dus verschijnt hij bij #", // The input makes # turns per sample; the samples see # turns, so it appears at #
+  "zlm8vf": "Onder de Nyquistfrequentie: # samples per periode", // Below the Nyquist frequency: # samples per cycle
+  "m8tzos": "Trilplaat: de vloer trilt en de massa volgt", // Shake table: the floor vibrates and the mass follows
+  "yv61b9": "Vertraagd tot één periode per seconde. Onder f₀ volgt de massa de vloer. Rond f₀ beweegt ze meer dan de vloer en loopt ze ongeveer 90° achter. Boven √2·f₀ beweegt ze minder dan de vloer, in tegenfase.", // Slowed down to one cycle per second. Below f₀ the mass follows the floor. Near f₀ it moves
+  "1q04x5d": "massa", // mass
+  "12dhq1h": "Transmissibiliteit |T|", // Transmissibility |T|
+  "t0xrx8": "frequentie (log)", // frequency (log)
+  "ev1sy2": "Animatie van een massa op een veer en demper op een trillende vloer", // Animation of a mass on a spring and damper on a vibrating floor
+  "1v8kodg": "# · |T| = # · de massa loopt #° achter op de vloer", // # · |T| = # · mass lags the floor by #°
+  "1jwi4ah": "Bij de storingsfrequentie", // At the disturbance frequency
+  "ap4v9d": "Sweep door de resonantie", // Sweep through the resonance
+  "9m63vt": "Opwarmen na het inschakelen van de bron", // Warming up after the source is switched on
+  "1d4hvwt": "De kleuren gebruiken de schaal van de stationaire kaart hierboven. De balk toont de drift tussen A en B als deel van de eindwaarde: na één tijdconstante τ is ongeveer twee derde bereikt.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
+  "1sbdwv2": "Drift tussen A en B als deel van de eindwaarde", // Drift between A and B as a share of its final value
+  "1ilocwv": "# τ · drift A–B #", // # τ · drift A–B #
 };

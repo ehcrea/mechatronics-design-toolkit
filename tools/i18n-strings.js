@@ -18,7 +18,8 @@ const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the i
   'Compare', 'Add the current design as a reference', 'Add a reference from a design file…', 'Clear the references', 'Up to three references. Adding a fourth replaces the oldest.',
   'Reference', 'Reference #', 'Keep these inputs as a reference: plots and results then show it next to your changes',
   'This is not a Mechatronics Design Toolkit file.', 'This file has no inputs for this module.', 'Could not open this file.', 'Choose at least one module.',
-  'Dotted curves and the “Reference” lines show the reference design.', 'Download the plotted data as CSV'];
+  'Dotted curves and the “Reference” lines show the reference design.', 'Download the plotted data as CSV',
+  'Play', 'Pause', 'Animation time', 'Animation speed', 'What the animation shows', 'input too fast to draw', 'Mass motion clipped: not to scale'];
 
 /* Runs every module (defaults, every preset, every option of every select) in collection mode: each string the
    page would look up is recorded, values in dynamic texts replaced by # (TK.tpl). */

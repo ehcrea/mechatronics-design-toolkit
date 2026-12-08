@@ -348,3 +348,87 @@ test('Design file: save, open in a fresh browser, and reject invalid values', ()
   assert.equal(c.TK.pidValues().fc, 100, 'invalid fc ignored, default kept');
   assert.throws(() => c.TK.designApply({ format: 'other', data: {} }), /not a Mechatronics Design Toolkit file/);
 });
+
+/* ---------------- Phase 4: share links ---------------- */
+test('Share link: carries every input of a module (and its mode table) to a fresh browser', () => {
+  const a = load();
+  a.TK.store.set('pid', a.values('pid', 'Multi-mode', { fc: 88, impl: 'q32' }));
+  a.TK.store.set('pid-modes', { text: '650, 0.02, 9\n1700, 0.01, -30' });
+  const hash = a.TK.shareHash('pid');
+  assert.match(hash, /^#pid\?s=[A-Za-z0-9_-]+$/, 'URL-safe hash');
+  const b = load({ 'mtk:pid': JSON.stringify({ fc: 300, alpha: 5 }) }); // the recipient had other inputs
+  assert.equal(b.TK.shareApply(hash), 'pid');
+  const plain = (x) => JSON.parse(JSON.stringify(x));
+  assert.deepEqual(plain(b.TK.moduleValues('pid')), plain(a.TK.moduleValues('pid')));
+  assert.deepEqual(plain(b.TK.store.get('pid-modes')), plain(a.TK.store.get('pid-modes')));
+  // Unicode in stored state survives the base64 encoding
+  a.TK.store.set('deb-rows', [{ on: true, name: 'Ström · ζ ≈ 0.5 · Ölçüm', type: 'white', p1: 1e-12, p2: '50' }]);
+  const c = load();
+  c.TK.shareApply(a.TK.shareHash('deb'));
+  assert.equal(c.TK.store.get('deb-rows')[0].name, 'Ström · ζ ≈ 0.5 · Ölçüm');
+  // anything that is not a share link is ignored
+  assert.equal(c.TK.shareApply('#pid'), null);
+  assert.equal(c.TK.shareApply('#nosuchmodule?s=e30'), null);
+});
+
+/* ---------------- Phase 4: thermal side losses and bending ---------------- */
+test('Thermal: heat loss along the sides (fin model) against finite differences; no loss gives the insulated result', () => {
+  const M = { alpha: 23.6e-6, lam: 167, rho: 2700, c: 896 }; M.a = M.lam / (M.rho * M.c);
+  const L = 0.5, A = 25e-4, P = 5, h0 = 30, per = 4 * Math.sqrt(A), mf = Math.sqrt((h0 * per) / (M.lam * A));
+  near(TK.thermalDrift(M, P, A, L, 1e9, 1e-9), TK.thermalDrift(M, P, A, L, 1e9, 0), 1e-6, 'mf → 0 limit');
+  const ssFin = TK.thermalDrift(M, P, A, L, 1e9, mf), ssIns = TK.thermalDrift(M, P, A, L, 1e9, 0);
+  assert.ok(ssFin < ssIns, 'side losses reduce the drift');
+  const tau = 1 / (M.a * ((Math.PI / (2 * L)) ** 2 + mf * mf));
+  const n = 60, dx = L / n, dt = (0.4 * dx * dx) / M.a, tEnd = 0.5 * tau, k2 = mf * mf;
+  let T = new Array(n + 1).fill(0);
+  for (let t = 0; t < tEnd; t += dt) {
+    const N = T.slice();
+    for (let i = 1; i < n; i++) N[i] = T[i] + M.a * dt * ((T[i + 1] - 2 * T[i] + T[i - 1]) / (dx * dx) - k2 * T[i]);
+    N[n] = T[n] + M.a * dt * (2 * (T[n - 1] - T[n]) / (dx * dx) + (2 * P) / (A * M.lam * dx) - k2 * T[n]);
+    T = N;
+  }
+  const fd = M.alpha * dx * (T.slice(1, n).reduce((s, x) => s + x, 0) + T[n] / 2);
+  near(TK.thermalDrift(M, P, A, L, Math.ceil(tEnd / dt) * dt, mf), fd, 0.02, 'series vs finite differences with side losses');
+  const { ro } = h.run('thermal', 'Aluminium frame', { side: 'conv' });
+  near(parse(ro['Drift from the heat load']), ssFin, 0.005, 'module readout with side losses');
+});
+
+test('Thermal: bending from a temperature difference across the thickness, κ = α·ΔT/t', () => {
+  const cant = h.run('thermal', 'Steel metrology bar', { dTx: 50, th: 20, sup: 'cant' });
+  const kap = (11.5e-6 * 0.05) / 0.02, L = cant.v.L * 1e-3;
+  near(parse(cant.ro['Bending deflection at the end']), (kap * L * L) / 2, 0.005, 'cantilever end deflection');
+  const ss = h.run('thermal', 'Steel metrology bar', { dTx: 50, th: 20, sup: 'ss' });
+  near(parse(ss.ro['Bow at mid-span']), (kap * L * L) / 8, 0.005, 'bow at mid-span');
+});
+
+/* ---------------- Phase 4: interface translations ---------------- */
+test('Translations: every interface string is translated in DE/NL/TR/ES, with the same HTML tags', () => {
+  const { strings } = require('../tools/i18n-strings.js');
+  const fs = require('fs'), path = require('path'), vm = require('vm');
+  const list = strings();
+  const tags = (x) => (x.match(/<[^>]+>/g) || []).sort().join('');
+  for (const lang of TK.langs.filter((l) => l !== 'en')) {
+    const ctx = {}; ctx.window = ctx;
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js/i18n', lang + '.js'), 'utf8'), ctx);
+    const d = ctx.TK_I18N[lang];
+    const missing = list.filter((x) => !d[TK.key(x)]);
+    assert.deepEqual(missing, [], `${lang}: untranslated strings`);
+    for (const x of list) {
+      assert.equal(tags(d[TK.key(x)]), tags(x), `${lang}: HTML tags differ in "${x.slice(0, 50)}"`);
+      for (const ph of ['#', '{}']) assert.equal(d[TK.key(x)].split(ph).length, x.split(ph).length, `${lang}: placeholder ${ph} in "${x}"`);
+    }
+  }
+});
+
+test('Translations: modules render with translated labels when a language is chosen', () => {
+  const tr = load({ 'ehcrea.lang': 'tr' });
+  assert.equal(tr.TK.lang, 'tr');
+  const { list } = tr.run('msd'); // the harness captures readouts before TK.readouts translates them
+  assert.ok(list.length > 3 && list.every((r) => tr.TK.t(r.label) !== r.label), 'every readout label has a Turkish text');
+  assert.equal(tr.TK.t('Transmissibility @ 1.25 kHz'), 'İletkenlik @ 1.25 kHz', 'label with a value, as a template');
+  assert.ok(tr.run('thermal', 'Steel metrology bar').list.some((r) => r.label === 'Alüminyum 6061 içinde geri giren uzunluk'), 're-entrant label with a material');
+  assert.equal(tr.TK.t('Natural frequency f₀'), 'Doğal frekans f₀');
+  assert.equal(tr.TK.t('Share link'), 'Bağlantıyı paylaş');
+  assert.equal(tr.TK.t('not a known string'), 'not a known string', 'unknown text falls back to English');
+  assert.equal(load({ 'ehcrea.lang': 'en' }).TK.t('Share link'), 'Share link');
+});

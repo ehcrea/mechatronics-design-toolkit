@@ -40,13 +40,14 @@ function load(initial) {
     addEventListener() {}, removeEventListener() {}, dispatchEvent() {},
     CustomEvent: function CustomEvent(type) { this.type = type; },
     Blob: function Blob() {}, URL: { createObjectURL: () => '', revokeObjectURL() {} },
-    navigator: {},
+    navigator: {}, TextEncoder, TextDecoder, atob, btoa, Uint8Array,
     document: { activeElement: null, createElement: fakeEl, createElementNS: fakeEl, querySelector: () => null, getElementById: () => null, body: fakeEl(), documentElement: fakeEl() },
   };
   ctx.window = ctx;
   ctx.globalThis = ctx;
   vm.createContext(ctx);
-  const files = ['js/lib.js', ...fs.readdirSync(path.join(ROOT, 'js')).filter((f) => /^m-.*\.js$/.test(f)).sort().map((f) => 'js/' + f)];
+  const lang = mem.get('ehcrea.lang');
+  const files = [...(lang && lang !== 'en' ? [`js/i18n/${lang}.js`] : []), 'js/lib.js', ...fs.readdirSync(path.join(ROOT, 'js')).filter((f) => /^m-.*\.js$/.test(f)).sort().map((f) => 'js/' + f)];
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
   const TK = ctx.TK;
   let captured = [];

@@ -175,4 +175,24 @@ table.t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .about a.btn-support:hover{background:#c42b35}
 .about .about-meta{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
 @media (max-width:700px){.brand small,.brand b{display:none}.tools .txt{display:none}}
-@media print{.rail,.site-footer,.about{display:none}.inputs{position:static;max-height:none}}
+/* module head tools, language menu */
+.head-row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.head-tools{display:flex;gap:8px;margin-bottom:12px}
+.head-tools .btn{min-height:38px;padding:6px 12px}
+.tools select.lang{width:auto;min-height:36px;height:36px;padding:0 6px;font:500 13px system-ui,sans-serif}
+.en-note{margin:6px 0 0}
+.print-only{display:none}
+/* printed report: light colours, no navigation or input panel, inputs listed as a table */
+@media print{
+  :root,:root[data-theme]{color-scheme:light!important}
+  body{background:#fff;font-size:12px}
+  .rail,.site-footer,.about,.head-tools,.inputs,.foot,.en-note,#pid-copy,.btn{display:none!important}
+  .print-only{display:block}
+  .band{padding:10px 0}
+  .work .wrap{display:block}
+  .card,.ro,.schem,.fig,.bode,tr{break-inside:avoid}
+  .head h1{font-size:26px}
+  .print-meta .t td{padding:2px 8px}
+  .explain{break-before:page}
+  pre{white-space:pre-wrap;max-height:none!important}
+}

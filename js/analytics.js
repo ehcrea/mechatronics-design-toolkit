@@ -1,4 +1,6 @@
-/* Google Analytics and the About-page privacy note, shared with the other ehcrea calculators (from bolted-joint-calculator). */
+/* Google Analytics and the About-page privacy note, shared with the other ehcrea calculators (from bolted-joint-calculator).
+ * One change for this toolkit: its modules are pages behind the #, so the module name is reported
+ * as #<module> (only a known module id; share-link data after "?" is never sent). */
 // Google Analytics 4 (one property and stream for all ehcrea calculators on ehcrea.github.io)
 // plus a short "Privacy" section on the About page with an off switch. Texts in EN/DE/NL/TR/ES.
 // - Loads only on ehcrea.github.io, and never when the browser sends Do Not Track / Global
@@ -20,14 +22,19 @@
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* private mode */ } }
   function browserOptOut() { return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1'; }
-  function url() { return location.origin + location.pathname; }
+  function moduleId() {
+    var id = (location.hash || '').slice(1).split('?')[0];
+    return window.TK && TK.byId && TK.byId[id] ? id : '';
+  }
+  function url() { var id = moduleId(); return location.origin + location.pathname + (id ? '#' + id : ''); }
+  function title() { var id = moduleId(); return id ? TK.byId[id].title + ' · Mechatronics Design Toolkit' : document.title; }
 
   var loaded = false, lastPath = null;
   function pageView() {
-    if (!loaded || window['ga-disable-' + ID] || location.pathname === lastPath) return;
-    lastPath = location.pathname;
+    if (!loaded || window['ga-disable-' + ID] || url() === lastPath) return;
+    lastPath = url();
     window.gtag('set', { page_location: url() });
-    window.gtag('event', 'page_view', { page_location: url(), page_title: document.title });
+    window.gtag('event', 'page_view', { page_location: url(), page_title: title() });
   }
   function load() {
     if (loaded || location.hostname !== 'ehcrea.github.io' || stored() === 'off' || browserOptOut()) return;
@@ -48,6 +55,7 @@
       history[m] = function () { var r = orig.apply(this, arguments); setTimeout(pageView, 0); return r; };
     });
     window.addEventListener('popstate', pageView);
+    window.addEventListener('hashchange', function () { setTimeout(pageView, 0); });
     pageView();
   }
   function setOff(off) {

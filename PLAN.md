@@ -65,11 +65,20 @@ Verified against the book: f_0 = 8.76 kHz for the 6.3 output filter (book ≈ 8.
 
 Verified: 390 nm for 1 K over a 300 mm silicon wafer (book ≈ 400 nm); modal sum equals the two-body model with M_eff = m₁(m₁+m₂)/m₂; heat-equation series within 2 % of a finite-difference solution; exported fixed-point C within 2·10⁻⁴ RMS of the designed filter.
 
-### Phase 4 (ideas)
-- Share links that carry a module's inputs; print/PDF report of one module.
-- Per-module analytics page views.
-- Translations (EN/DE/NL/TR/ES) like the other ehcrea tools.
-- Thermal: 2-D bending from a gradient across the section, heat loss along the sides.
+### Phase 4 (done, 2026-12-08)
+| Item | Where | Notes |
+|---|---|---|
+| Share links | every module | `#module?s=…` carries all inputs (and the measured FRF, modal table or budget rows); opening it loads them and cleans the address |
+| Print / PDF report | every module | print stylesheet: inputs table, results, plots and explanation, date and a link back to the same inputs |
+| Per-module analytics | analytics.js | a page view per module (`/#pid`, …) with the module title |
+| Thermal bending and side losses | thermal module | fin model for heat loss to the air (drift, time constant), bending from ΔT across the thickness, cantilever or simply supported |
+| Translations | js/i18n/ | interface in DE/NL/TR/ES (shell, About, module names, inputs, presets, readouts); explanations, plots and tables stay in English with a note |
+
+### Phase 5 (ideas)
+- Translate the explanation sections and plot labels.
+- Compare two designs side by side (e.g. before/after a share link).
+- 2-D thermal model (plate with a local heat source), transient bending.
+- Export the error budget and Bode data as CSV.
 
 ### Architecture
 ```

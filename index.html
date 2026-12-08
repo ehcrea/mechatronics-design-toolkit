@@ -24,11 +24,12 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Toolkit home">
       <img class="logo" src="icons/favicon.svg" width="30" height="30" alt="">
-      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.1</small></span>
+      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.2</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
-      <button type="button" class="btn" id="about-open">About</button>
+      <select id="lang" class="lang" aria-label="Language" data-i18n-title title="Language"><option value="en">EN</option><option value="de">DE</option><option value="nl">NL</option><option value="tr">TR</option><option value="es">ES</option></select>
+      <button type="button" class="btn" id="about-open" data-i18n>About</button>
       <button type="button" class="btn btn-icon" id="theme" title="Toggle light/dark theme" aria-label="Toggle theme">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
@@ -39,47 +40,51 @@
   <section id="view-home" class="view">
     <div class="band"><div class="wrap hero">
       <div>
-        <p class="ch">Built on <b>The Design of High Performance Mechatronics</b>, 3rd ed.</p>
-        <h1>Design calculators and visual explainers for precision motion systems</h1>
-        <p class="lede">Each module puts a live calculator next to the physics it comes from: schematic, key equations and the book's design rules. Inputs are remembered in this browser. Hover over any plot to read values.</p>
+        <p class="ch" data-i18n>Built on <b>The Design of High Performance Mechatronics</b>, 3rd ed.</p>
+        <h1 data-i18n>Design calculators and visual explainers for precision motion systems</h1>
+        <p class="lede" data-i18n>Each module puts a live calculator next to the physics it comes from: schematic, key equations and the book's design rules. Inputs are remembered in this browser. Hover over any plot to read values.</p>
       </div>
       <div class="fig tall" id="home-fig" aria-label="Example open-loop Bode magnitude of a PID-controlled mass"></div>
     </div></div>
     <div class="band" style="padding-top:0"><div class="wrap">
       <div class="tiles" id="tiles"></div>
-      <div class="design-home"><p class="note">Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save">Save design</button><button class="btn" id="home-open">Open design</button></div>
+      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button></div>
     </div></div>
     <div class="band"><div class="wrap">
-      <h2 style="font-weight:500;font-size:26px;margin:0 0 6px">Main design rules for precision</h2>
-      <p class="note" style="margin:0 0 14px">Paraphrased from the closing rules of Chapter 9 and the PID design steps of Section 4.4.8.</p>
+      <h2 style="font-weight:500;font-size:26px;margin:0 0 6px" data-i18n>Main design rules for precision</h2>
+      <p class="note" style="margin:0 0 14px" data-i18n>Paraphrased from the closing rules of Chapter 9 and the PID design steps of Section 4.4.8.</p>
       <ol class="rules">
-        <li><b>Know your problem</b>Pin down requirements and specifications early, and keep the customer involved in design decisions.</li>
-        <li><b>Don't create your own problem</b>Solve disturbance sources at the source instead of compensating for them downstream.</li>
-        <li><b>Know your hardware</b>Aim for a balanced hardware concept with the most deterministic dynamics. Mechatronics is integral design.</li>
-        <li><b>Software won't save weak hardware</b>Control software mostly hides hardware flaws at the cost of time and performance.</li>
-        <li><b>Feedback only for robustness</b>Use feedforward as much as possible. Feedback handles the undetermined disturbances.</li>
-        <li><b>Measuring is knowing</b>Only what can be measured can be precise. Design the whole metrology loop.</li>
-        <li><b>Timing is essential</b>Latency in sampling, computation and communication eats phase margin. Budget it.</li>
-        <li><b>PID starting point</b>f<sub>d</sub> = f<sub>c</sub>/3, f<sub>t</sub> = 3·f<sub>c</sub>, f<sub>i</sub> = f<sub>c</sub>/10 (α ≈ 3) gives about 45–55° of phase margin. Refine by loop-shaping.</li>
+        <li data-i18n><b>Know your problem</b>Pin down requirements and specifications early, and keep the customer involved in design decisions.</li>
+        <li data-i18n><b>Don't create your own problem</b>Solve disturbance sources at the source instead of compensating for them downstream.</li>
+        <li data-i18n><b>Know your hardware</b>Aim for a balanced hardware concept with the most deterministic dynamics. Mechatronics is integral design.</li>
+        <li data-i18n><b>Software won't save weak hardware</b>Control software mostly hides hardware flaws at the cost of time and performance.</li>
+        <li data-i18n><b>Feedback only for robustness</b>Use feedforward as much as possible. Feedback handles the undetermined disturbances.</li>
+        <li data-i18n><b>Measuring is knowing</b>Only what can be measured can be precise. Design the whole metrology loop.</li>
+        <li data-i18n><b>Timing is essential</b>Latency in sampling, computation and communication eats phase margin. Budget it.</li>
+        <li data-i18n><b>PID starting point</b>f<sub>d</sub> = f<sub>c</sub>/3, f<sub>t</sub> = 3·f<sub>c</sub>, f<sub>i</sub> = f<sub>c</sub>/10 (α ≈ 3) gives about 45–55° of phase margin. Refine by loop-shaping.</li>
       </ol>
     </div></div>
   </section>
 </main>
-<footer class="band foot"><div class="wrap">Simplified, linear, lumped-parameter models intended for concept design and sanity checks. Verify final designs with detailed models and measurements. Section numbers refer to the 3rd revised edition (2020).</div></footer>
-<footer class="site-footer"><span>© 2026 E. Tozlu</span><a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a><a href="https://tools.ehcrea.com" target="_blank" rel="noopener">More engineering tools</a><a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a><a href="#about" id="about-link">About</a></footer>
+<footer class="band foot"><div class="wrap" data-i18n>Simplified, linear, lumped-parameter models intended for concept design and sanity checks. Verify final designs with detailed models and measurements. Section numbers refer to the 3rd revised edition (2020).</div></footer>
+<footer class="site-footer"><span>© 2026 E. Tozlu</span><a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a><a href="https://tools.ehcrea.com" target="_blank" rel="noopener" data-i18n>More engineering tools</a><a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n>MIT License</a><a href="#about" id="about-link" data-i18n>About</a></footer>
 
 <dialog class="about" id="about" aria-labelledby="about-title">
-  <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close">✕</button></form>
-  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p>Version 1.1 · by E. Tozlu</p></div></div>
-  <p>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file.</p>
-  <p>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
-  <p>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
-  <p>Open source under the <a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>; the source code is on <a href="https://github.com/ehcrea/mechatronics-design-toolkit" target="_blank" rel="noopener">GitHub</a>.</p>
-  <div class="about-support"><p><strong>Finding it useful?</strong> The tool is free for everyone and I build it in my spare time. You can support its development on Patreon.</p><a class="btn-support" href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support me on Patreon</a></div>
-  <p class="about-meta">Results are design guidance from simplified linear models. Confirm critical designs with detailed models and measurements.</p>
+  <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close" data-i18n-title>✕</button></form>
+  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.2 · by E. Tozlu</p></div></div>
+  <p data-i18n>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file. Every module has a share link and a printable report, and the interface is available in English, German, Dutch, Turkish and Spanish.</p>
+  <p data-i18n>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
+  <p data-i18n>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
+  <p data-i18n>Open source under the <a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>; the source code is on <a href="https://github.com/ehcrea/mechatronics-design-toolkit" target="_blank" rel="noopener">GitHub</a>.</p>
+  <div class="about-support"><p data-i18n><strong>Finding it useful?</strong> The tool is free for everyone and I build it in my spare time. You can support its development on Patreon.</p><a class="btn-support" data-i18n href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support me on Patreon</a></div>
+  <p class="about-meta" data-i18n>Results are design guidance from simplified linear models. Confirm critical designs with detailed models and measurements.</p>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script>/* load only the interface strings of the chosen language (same rule as TK.lang in lib.js) */
+(function () { var L = ['de', 'nl', 'tr', 'es'], l = null; try { l = localStorage.getItem('ehcrea.lang'); } catch (e) {}
+  if (!l || (l !== 'en' && L.indexOf(l) < 0)) l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (L.indexOf(l) >= 0) document.write('<script src="js/i18n/' + l + '.js"><\/script>'); })();</script>
 <script src="js/lib.js"></script>
 <script src="js/m-msd.js"></script>
 <script src="js/m-twomass.js"></script>
@@ -101,17 +106,39 @@
 {
   const mods = TK.modules;
   const nav = document.getElementById('nav'), main = document.getElementById('main');
-  nav.innerHTML = '<a href="#home">Overview</a>' + mods.map(m => `<a href="#${m.id}">${TK.esc(m.short || m.title)}</a>`).join('');
-  document.getElementById('tiles').innerHTML = mods.map(m => `<a class="tile" href="#${m.id}"><b>${TK.esc(m.title)}</b><span>${TK.esc(m.blurb)}</span><em>${TK.esc(m.area)} · Section ${TK.esc(m.chapter)}</em></a>`).join('');
+  const t = TK.t;
+  document.documentElement.lang = TK.lang;
+  // static interface text marked data-i18n: the English inner HTML is the key
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.innerHTML.trim().replace(/\s+/g, ' '); const v = t(k); if (v !== k) el.innerHTML = v; });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.title); el.setAttribute('aria-label', t(el.getAttribute('aria-label') || el.title)); });
+  nav.innerHTML = `<a href="#home">${t('Overview')}</a>` + mods.map(m => `<a href="#${m.id}">${TK.esc(t(m.short || m.title))}</a>`).join('');
+  document.getElementById('tiles').innerHTML = mods.map(m => `<a class="tile" href="#${m.id}"><b>${TK.esc(t(m.title))}</b><span>${TK.esc(t(m.blurb))}</span><em>${TK.esc(t(m.area))} · ${t('Section')} ${TK.esc(m.chapter)}</em></a>`).join('');
+  // language menu (same key as the other ehcrea tools)
+  const langSel = document.getElementById('lang');
+  langSel.value = TK.lang;
+  langSel.addEventListener('change', () => { try { localStorage.setItem('ehcrea.lang', langSel.value); } catch (e) { /* ignore */ } location.reload(); });
   const mounted = {};
   function mount(m) {
     const sec = document.createElement('section');
     sec.className = 'view'; sec.id = 'view-' + m.id;
     sec.innerHTML = `
-      <div class="band head"><div class="wrap"><p class="ch"><b>${TK.esc(m.area)}</b> · Section ${TK.esc(m.chapter)}</p><h1>${TK.esc(m.title)}</h1><p class="lede">${m.lede}</p></div></div>
+      <div class="band head"><div class="wrap"><div class="head-row"><div><p class="ch"><b>${TK.esc(t(m.area))}</b> · ${t('Section')} ${TK.esc(m.chapter)}</p><h1>${TK.esc(t(m.title))}</h1></div>
+        <div class="head-tools"><button class="btn" data-share>${t('Share link')}</button><button class="btn" data-print>${t('Print report')}</button></div></div>
+        <p class="lede">${t(m.lede)}</p>${TK.lang !== 'en' ? `<p class="note en-note">${t('Explanations, plots and tables are in English.')}</p>` : ''}
+        <div class="print-only print-meta"></div></div></div>
       <div class="band work" style="padding-top:0"><div class="wrap"><aside class="inputs" aria-label="Inputs"></aside><div class="out"><div class="readouts"></div>${m.layout || ''}</div></div></div>
       <div class="band explain"><div class="wrap">${m.explain || ''}</div></div>`;
     main.appendChild(sec);
+    const shareBtn = sec.querySelector('[data-share]');
+    shareBtn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + TK.shareHash(m.id);
+      let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; } catch (e) { /* no clipboard access */ }
+      if (!ok) prompt(t('Copy this link:'), url);
+      shareBtn.textContent = ok ? t('Link copied') : t('Share link');
+      setTimeout(() => (shareBtn.textContent = t('Share link')), 2000);
+    });
+    sec.querySelector('[data-print]').addEventListener('click', () => window.print());
     const run = (v) => { try { m.update(v, sec); } catch (e) { console.error(e); } };
     const vals = TK.inputs(sec.querySelector('.inputs'), m, run);
     if (m.init) m.init(sec);
@@ -120,7 +147,16 @@
     mounted[m.id] = sec;
   }
   function route() {
-    const id = (location.hash || '#home').slice(1);
+    // a share link (#module?s=…) sets that module's inputs, then the address goes back to #module
+    if (/\?s=/.test(location.hash)) {
+      let sid = null;
+      try { sid = TK.shareApply(location.hash); } catch (e) { console.error(e); }
+      if (sid) {
+        if (mounted[sid]) { mounted[sid].remove(); delete mounted[sid]; }
+        history.replaceState(null, '', '#' + sid);
+      }
+    }
+    const id = (location.hash || '#home').slice(1).split('?')[0];
     const m = TK.byId[id];
     document.querySelectorAll('.view').forEach(v => v.hidden = true);
     if (m) { if (!mounted[id]) mount(m); mounted[id].hidden = false; }
@@ -141,6 +177,14 @@
     try { localStorage.setItem('ehcrea.theme', next); } catch (e) { /* ignore */ }
   });
   window.addEventListener('hashchange', route);
+  // printed report: date, link back to these inputs, and the input values (the input panel is not printed)
+  window.addEventListener('beforeprint', () => {
+    const id = (location.hash || '').slice(1).split('?')[0];
+    if (!mounted[id]) return;
+    const link = location.origin + location.pathname + TK.shareHash(id);
+    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.2 · tools.ehcrea.com</p>
+      <h3>${t('Inputs')}</h3>${TK.inputsSummary(id)}<p class="note">${t('Open these inputs again:')} <a href="${TK.esc(link)}">${TK.esc(link.length > 90 ? link.slice(0, 90) + '…' : link)}</a></p>`;
+  });
   route();
   // home hero: PID-controlled mass open loop
   {

@@ -19,27 +19,32 @@
   const mat = (id) => { const m = MAT.find((x) => x[0] === id) || MAT[0]; return { id: m[0], name: m[1], alpha: m[2], lam: m[3], rho: m[4], c: m[5], a: m[3] / (m[4] * m[5]) }; };
   TK.thermalMaterials = MAT;
 
-  /* rod 0…L: x = 0 held at the reference temperature, heat P enters at x = L.
-     Length change δL(t) = α ∫T dx. Series solution of the 1-D heat equation (fixed / flux ends). */
-  const drift = (M, P, A, L, t) => {
-    const q = P / A, ss = (q * L * L) / (2 * M.lam);
+  /* rod 0…L: x = 0 held at the reference temperature, heat P enters at x = L, optional loss to the air
+     along the sides (fin parameter mf = √(h·p/(λA)), 0 = insulated). Length change δL(t) = α ∫T dx.
+     Series solution of the 1-D heat equation: modes sin(β_n x), decay a(β_n² + mf²). */
+  const steadyInt = (q, lam, L, mf) => (mf * L < 1e-4 ? (q * L * L) / (2 * lam) : (q / (lam * mf * mf)) * (1 - 1 / Math.cosh(mf * L)));
+  const drift = (M, P, A, L, t, mf = 0) => {
+    const q = P / A, ss = steadyInt(q, M.lam, L, mf);
     let s = 0;
-    for (let n = 1; n <= 60; n++) {
+    for (let n = 1; n <= 80; n++) {
       const b = ((2 * n - 1) * Math.PI) / (2 * L);
-      s += (((n % 2 ? 1 : -1) * 2 * q) / (M.lam * L * b ** 3)) * Math.exp(-M.a * b * b * t);
+      s += (((n % 2 ? 1 : -1) * 2 * q) / (M.lam * L * b * (b * b + mf * mf))) * Math.exp(-M.a * (b * b + mf * mf) * t);
     }
     return M.alpha * (ss - s);
   };
   TK.thermalDrift = drift;
   const calc = (M, v) => {
     const L = v.L * 1e-3, A = v.A * 1e-6, per = 4 * Math.sqrt(A);
-    const dTgrad = (v.P * L) / (M.lam * A);
+    const mf = v.side === 'conv' ? Math.sqrt((v.h * per) / (M.lam * A)) : 0;
+    const dTgrad = mf * L < 1e-4 ? (v.P * L) / (M.lam * A) : (v.P / (M.lam * A * mf)) * Math.tanh(mf * L);
+    const kap = (M.alpha * v.dTx * 1e-3) / (v.th * 1e-3), cant = v.sup !== 'ss';
     return {
-      L, A,
+      L, A, mf,
       dTgrad,
-      ss: (M.alpha * v.P * L * L) / (2 * M.lam * A),
+      ss: M.alpha * steadyInt(v.P / A, M.lam, L, mf),
       uni: M.alpha * L * v.dTu * 1e-3,
-      tauK: (4 * L * L) / (Math.PI ** 2 * M.a),
+      tauK: 1 / (M.a * ((Math.PI / (2 * L)) ** 2 + mf * mf)),
+      kap, bend: cant ? (kap * L * L) / 2 : (kap * L * L) / 8, tilt: cant ? kap * L : (kap * L) / 2,
       rate0: (M.alpha * v.P) / (M.rho * M.c * A),
       tauC: (M.rho * M.c * A) / (v.h * per),
       amb: (P) => (M.alpha * L * v.dTa * 1e-3) / Math.sqrt(1 + ((TAU * ((M.rho * M.c * A) / (v.h * per))) / P) ** 2),
@@ -60,6 +65,10 @@
       { id: 'dTa', label: 'Air temperature swing (amplitude)', unit: 'mK', value: 50, min: 0, max: 5000 },
       { id: 'per', label: 'Period of the swing', unit: 'min', value: 30, min: 0.5, max: 1440, log: true, help: 'air-conditioning cycle' },
       { id: 'h', label: 'Heat transfer to air h', unit: 'W/(m²·K)', value: 5, min: 0.5, max: 200, log: true, help: '≈ 5 still air, 20–50 forced' },
+      { id: 'side', label: 'Heat loss along the sides', type: 'select', value: 'none', options: [['none', 'None (insulated, worst case)'], ['conv', 'To the air, with h above']] },
+      { id: 'dTx', label: 'Temperature difference across the thickness', unit: 'mK', value: 20, min: 0, max: 1e4, group: 'Bending from a gradient', help: 'one side warmer than the other' },
+      { id: 'th', label: 'Thickness in the gradient direction', unit: 'mm', value: 20, min: 0.1, max: 1000, log: true },
+      { id: 'sup', label: 'Support', type: 'select', value: 'cant', options: [['cant', 'Clamped at the reference (cantilever)'], ['ss', 'Supported at both ends (bow at mid-span)']] },
       { id: 'mat2', label: 'Compensating material', type: 'select', value: 'al', group: 'Thermal-centre compensation', options: MAT.map((m) => [m[0], m[1]]) },
     ],
     presets: [
@@ -76,6 +85,8 @@
       <div class="eq"><div data-tex="\\delta L_{ss}=\\frac{\\alpha}{\\lambda}\\,\\frac{P\\,L^2}{2A},\\qquad \\Delta T_{part}=\\frac{P\\,L}{\\lambda A}"></div>
       <div data-tex="\\tau_{cond}=\\frac{4L^2}{\\pi^2 a},\\qquad a=\\frac{\\lambda}{\\rho c},\\qquad \\left.\\frac{d\\,\\delta L}{dt}\\right|_{t=0}=\\frac{\\alpha\\,P}{\\rho c A}"></div>
       <div data-tex="\\delta L_{amb}=\\frac{\\alpha L\\,\\delta T_{air}}{\\sqrt{1+(\\omega\\tau_{conv})^2}},\\quad \\tau_{conv}=\\frac{\\rho c A}{h\\,p}"></div>
+      <div data-tex="\\text{side losses: }\\int_0^L T\\,dx=\\frac{q}{\\lambda m^2}\\Big(1-\\frac{1}{\\cosh mL}\\Big),\\quad m=\\sqrt{\\frac{h\\,p}{\\lambda A}}"></div>
+      <div data-tex="\\text{bending: }\\kappa=\\frac{\\alpha\\,\\Delta T_{thick}}{t},\\quad \\delta_{cant}=\\frac{\\kappa L^2}{2},\\quad \\delta_{mid}=\\frac{\\kappa L^2}{8}"></div>
       <div data-tex="\\text{thermal centre:}\\quad \\alpha_1L_1=\\alpha_2L_2\\;\\Rightarrow\\;\\delta L_{net}=0"></div></div>
       <div class="schem"><svg viewBox="0 0 460 150" role="img" aria-label="A bar held at the reference temperature at one end and heated at the other, with the linear temperature profile above it">
         <defs><linearGradient id="th-g" x1="0" x2="1"><stop offset="0" stop-color="var(--s1)" stop-opacity=".15"/><stop offset="1" stop-color="var(--s2)" stop-opacity=".6"/></linearGradient></defs>
@@ -89,28 +100,30 @@
         <li>Keep heat sources out of the metrology loop, or remove the heat where it enters (water cooling, Peltier) so that P in the formula above is what remains.</li>
         <li>Steady drift from a heat load scales with α/λ. Compare the column in the table: aluminium and SiSiC are often better than stainless steel, despite α.</li>
         <li>For slow room changes a heavy, well-insulated frame is a low-pass filter. For fast changes only a small α helps.</li>
+        <li>A temperature difference across the thickness bends a part: one side grows more than the other. A few tens of millikelvin across a 20 mm steel beam already tilt a 300 mm cantilever by microradians, which an Abbe offset turns into position error. Symmetric heat paths avoid it.</li>
         <li>Place the sensor at the thermal centre (Section 8.5.2), the point that does not move when the temperature changes. A re-entrant part of a second material with α₁L₁ = α₂L₂ moves it there.</li>
         <li>One degree over a 300 mm silicon wafer moves its edge by about 400 nm (Section 9.5.1.1). This is why wafers are clamped on many small pimples.</li></ul>
-        <p class="note">Model: a uniform bar, one end at a fixed temperature, heat entering the other end, no heat loss along the sides (worst case for the gradient). The air-temperature response uses a lumped convective time constant (valid when λ is large compared with h times the thickness). Material data are typical room-temperature values: check your supplier's data sheet.</p>
+        <p class="note">Model: a uniform bar, one end at a fixed temperature, heat entering the other end; along the sides either no heat loss (worst case) or convection to the air (fin model). Bending assumes a linear temperature profile through the thickness and a free, unloaded beam. The air-temperature response uses a lumped convective time constant (valid when λ is large compared with h times the thickness). Material data are typical room-temperature values: check your supplier's data sheet.</p>
         <p class="ref-tag">Book: 8.1.7 (thermal root cause of disturbances), 8.5.2 (thermal centre of capacitive sensors), 9.5.1.1 (thermal effects in wafer scanners). Heat-equation solution: standard conduction theory.</p></div>`,
     update(v, el) {
       const M = mat(v.mat), M2 = mat(v.mat2), r = calc(M, v);
       const L2 = (M.alpha * r.L) / M2.alpha;
       TK.readouts(el.querySelector('.readouts'), [
-        { label: 'Drift from the heat load', value: TK.si(r.ss, 'm'), big: true, sub: `steady state · ${TK.num(r.dTgrad * 1e3, 3)} mK across the part` },
+        { label: 'Drift from the heat load', value: TK.si(r.ss, 'm'), big: true, sub: `steady state · ${TK.num(r.dTgrad * 1e3, 3)} mK across the part${r.mf ? ' · with side losses' : ''}` },
         { label: 'Uniform ΔT expansion', value: TK.si(r.uni, 'm'), sub: `α·L·ΔT, ${TK.num(M.alpha * 1e6, 3)} ppm/K` },
-        { label: 'Conduction time constant', value: fmtT(r.tauK), sub: '63 % of the steady drift' },
+        { label: 'Conduction time constant', value: fmtT(r.tauK), sub: 'slowest mode of the heat flow' },
         { label: 'Initial drift rate', value: TK.si(r.rate0, 'm/s'), sub: `${TK.si(r.rate0 * 60, 'm')} per minute after switch-on` },
         { label: 'Convective time constant', value: fmtT(r.tauC), sub: `h = ${TK.num(v.h, 3)} W/(m²·K)` },
         { label: 'Drift from air swing', value: TK.si(r.amb(v.per * 60), 'm'), sub: `amplitude, ${TK.num(v.dTa, 3)} mK every ${TK.num(v.per, 3)} min` },
-        { label: `Re-entrant length in ${M2.name}`, wide: true, value: isFinite(L2) && L2 < 1e3 ? TK.si(L2, 'm') : '—', sub: L2 > 10 * r.L ? 'impractically long: choose a material with a larger α' : 'puts the thermal centre at the sensor (α₁L₁ = α₂L₂)', warn: L2 > 10 * r.L },
+        { label: v.sup === 'ss' ? 'Bow at mid-span' : 'Bending deflection at the end', value: TK.si(r.bend, 'm'), sub: `curvature ${TK.num(r.kap, 3)} 1/m · tilt ${TK.si(r.tilt, 'rad')}` },
+        { label: TK.t('Re-entrant length in {}').replace('{}', TK.t(M2.name)), wide: true, value: isFinite(L2) && L2 < 1e3 ? TK.si(L2, 'm') : '—', sub: L2 > 10 * r.L ? 'impractically long: choose a material with a larger α' : 'puts the thermal centre at the sensor (α₁L₁ = α₂L₂)', warn: L2 > 10 * r.L },
       ]);
       // step response after switching on P
       const tEnd = 5 * r.tauK, t = Array.from({ length: 241 }, (_, i) => (tEnd * i) / 240);
       const sc = tEnd > 7200 ? [3600, 'h'] : tEnd > 120 ? [60, 'min'] : [1, 's'];
       TK.plot(el.querySelector('#th-step'), {
         title: `Drift after switching on ${TK.si(v.P, 'W')}`, xlabel: `Time [${sc[1]}]`, ylabel: 'δL [m]', xname: 't', xfmt: (x) => TK.num(x, 3) + ' ' + sc[1], yfmt: (y) => TK.si(y, 'm'),
-        series: [{ x: t.map((x) => x / sc[0]), y: t.map((x) => drift(M, v.P, r.A, r.L, x)), name: M.name },
+        series: [{ x: t.map((x) => x / sc[0]), y: t.map((x) => drift(M, v.P, r.A, r.L, x, r.mf)), name: M.name },
           { x: [0, tEnd / sc[0]], y: [r.ss, r.ss], name: 'steady state', color: 'var(--s4)', dash: '5 4', width: 1.2, noTip: true }],
         vlines: [{ x: r.tauK / sc[0], label: 'τ' }],
       });

@@ -3,6 +3,29 @@
 (function () {
   'use strict';
   const TK = (window.TK = { modules: [], byId: {} });
+  /* interface translations: js/i18n/<lang>.js fill window.TK_I18N[lang] = { "English": "translation" } */
+  const LANGS = ['en', 'de', 'nl', 'tr', 'es'];
+  TK.langs = LANGS;
+  TK.lang = (() => {
+    let l = null;
+    try { l = localStorage.getItem('ehcrea.lang'); } catch (e) { /* private mode */ }
+    if (!LANGS.includes(l)) l = ((typeof navigator !== 'undefined' && navigator.language) || 'en').slice(0, 2).toLowerCase();
+    return LANGS.includes(l) ? l : 'en';
+  })();
+  /* key = FNV-1a hash of the English text, base 36 (see tools/i18n-strings.js) */
+  TK.key = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+  /* labels with a value in them ("Transmissibility @ 50.0 Hz") are looked up as a template ("Transmissibility @ #") */
+  const NUM = /[-−]?\d+(?:\.\d+)?(?:\s[TGMkmµunp]?(?:Hz|m\/N|m|s|V|W|N|A|K))?/g;
+  TK.tpl = (s) => s.replace(NUM, '#');
+  TK.t = (s) => {
+    const d = (window.TK_I18N || {})[TK.lang];
+    if (!d || typeof s !== 'string') return s;
+    const x = d[TK.key(s)];
+    if (x || !/\d/.test(s)) return x || s;
+    const y = d[TK.key(TK.tpl(s))], nums = s.match(NUM);
+    let i = 0;
+    return y ? y.replace(/#/g, () => nums[i++] ?? '#') : s;
+  };
   const TAU = 2 * Math.PI;
   TK.TAU = TAU;
   TK.mu0 = 4e-7 * Math.PI;
@@ -545,6 +568,34 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  /* share link: #<module>?s=<base64url(JSON)> with all inputs of the module and the extra state it needs */
+  const SHARE_EXTRA = { pid: (v) => (v.plant === 'modes' ? ['pid-modes'] : v.plant === 'measured' ? ['pid-frf'] : []), deb: () => ['deb-rows'] };
+  const b64e = (str) => { const b = new TextEncoder().encode(str); let bin = ''; b.forEach((x) => (bin += String.fromCharCode(x))); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const b64d = (str) => { const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); };
+  TK.moduleValues = (id) => { const m = TK.byId[id]; return { ...Object.fromEntries(m.inputs.map((d) => [d.id, d.value])), ...(store.get(id) || {}) }; };
+  TK.shareHash = (id) => {
+    const v = TK.moduleValues(id), data = { [id]: v };
+    for (const k of (SHARE_EXTRA[id] || (() => []))(v)) { const x = store.get(k); if (x !== null && x !== undefined) data[k] = x; }
+    return `#${id}?s=${b64e(JSON.stringify(data))}`;
+  };
+  /* applies the inputs carried by a share link; returns the module id or null */
+  TK.shareApply = (hash) => {
+    const m = /^#?([a-z0-9]+)\?s=([A-Za-z0-9_-]+)$/.exec(hash || '');
+    if (!m || !TK.byId[m[1]]) return null;
+    const data = JSON.parse(b64d(m[2]));
+    const own = data[m[1]];
+    if (own && typeof own === 'object') store.set(m[1], {}); // a share link sets every input, not a mix with yours
+    TK.designApply({ format: DESIGN, version: 1, data });
+    return m[1];
+  };
+  /* table of a module's inputs, for the printed report */
+  TK.inputsSummary = (id) => {
+    const m = TK.byId[id], v = TK.moduleValues(id), t = TK.t;
+    return `<table class="t"><tbody>${m.inputs.map((d) => {
+      const val = d.type === 'select' ? t((d.options.find((o) => o[0] === v[d.id]) || [, v[d.id]])[1]) : `${TK.num(+v[d.id], 4)} ${d.unit || ''}`;
+      return `<tr><td>${t(d.label)}</td><td class="n">${TK.esc(val)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+  };
   TK.designOpen = () => {
     const inp = document.createElement('input');
     inp.type = 'file'; inp.accept = 'application/json,.json';
@@ -568,19 +619,20 @@
     const vals = {};
     mod.inputs.forEach((d) => { vals[d.id] = saved[d.id] !== undefined && saved[d.id] !== null ? saved[d.id] : d.value; });
     let html = '';
-    if (mod.presets) html += `<label class="fld preset"><span>Preset</span><select data-preset>${['<option value="">Choose a preset…</option>'].concat(mod.presets.map((p, i) => `<option value="${i}">${TK.esc(p.name)}</option>`)).join('')}</select></label>`;
+    const t = TK.t;
+    if (mod.presets) html += `<label class="fld preset"><span>${t('Preset')}</span><select data-preset>${[`<option value="">${t('Choose a preset…')}</option>`].concat(mod.presets.map((p, i) => `<option value="${i}">${TK.esc(t(p.name))}</option>`)).join('')}</select></label>`;
     let grp = null;
     mod.inputs.forEach((d) => {
-      if (d.group && d.group !== grp) { grp = d.group; html += `<h4>${TK.esc(grp)}</h4>`; }
+      if (d.group && d.group !== grp) { grp = d.group; html += `<h4>${TK.esc(t(grp))}</h4>`; }
       const id = `in-${mod.id}-${d.id}`;
       if (d.type === 'select') {
-        html += `<label class="fld" for="${id}"><span>${d.label}</span><select id="${id}" data-k="${d.id}">${d.options.map((o) => `<option value="${o[0]}">${TK.esc(o[1])}</option>`).join('')}</select></label>`;
+        html += `<label class="fld" for="${id}"><span>${t(d.label)}</span><select id="${id}" data-k="${d.id}">${d.options.map((o) => `<option value="${o[0]}">${TK.esc(t(o[1]))}</option>`).join('')}</select></label>`;
       } else {
-        html += `<div class="fld num"><label for="${id}">${d.label}${d.help ? ` <small>${d.help}</small>` : ''}</label><div class="nr"><input id="${id}" data-k="${d.id}" type="number" inputmode="decimal" step="any"><em>${d.unit || ''}</em></div>${d.min !== undefined ? `<input type="range" data-r="${d.id}" min="0" max="1000" aria-label="${TK.esc(d.label.replace(/<[^>]+>/g, ''))} slider">` : ''}</div>`;
+        html += `<div class="fld num"><label for="${id}">${t(d.label)}${d.help ? ` <small>${t(d.help)}</small>` : ''}</label><div class="nr"><input id="${id}" data-k="${d.id}" type="number" inputmode="decimal" step="any"><em>${d.unit || ''}</em></div>${d.min !== undefined ? `<input type="range" data-r="${d.id}" min="0" max="1000" aria-label="${TK.esc(t(d.label).replace(/<[^>]+>/g, ''))}">` : ''}</div>`;
       }
     });
-    html += `<button class="btn ghost" data-reset>Reset to defaults</button>
-      <div class="design-io"><button class="btn ghost" data-design-save title="Download the inputs of every module as one JSON file">Save design</button><button class="btn ghost" data-design-open title="Load a design file saved earlier">Open design</button></div>`;
+    html += `<button class="btn ghost" data-reset>${t('Reset to defaults')}</button>
+      <div class="design-io"><button class="btn ghost" data-design-save title="${t('Download the inputs of every module as one JSON file')}">${t('Save design')}</button><button class="btn ghost" data-design-open title="${t('Load a design file saved earlier')}">${t('Open design')}</button></div>`;
     host.innerHTML = html;
     const def = Object.fromEntries(mod.inputs.map((d) => [d.id, d]));
     const toR = (d, v) => (d.log ? (Math.log(v / d.min) / Math.log(d.max / d.min)) * 1000 : ((v - d.min) / (d.max - d.min)) * 1000);
@@ -618,7 +670,7 @@
 
   /* readouts: [{label, value(string), sub, big, warn}] */
   TK.readouts = (host, list) => {
-    host.innerHTML = list.map((r) => `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${r.label}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}</div>`).join('');
+    host.innerHTML = list.map((r) => `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${TK.t(r.label)}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}</div>`).join('');
   };
 
   TK.tex = (root) => {

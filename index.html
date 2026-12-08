@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mechatronics Design Toolkit: calculators for precision motion systems</title>
-<meta name="description" content="Free browser-based design calculators and visual explainers for high-precision mechatronics: dynamics and eigenmodes, PID loop-shaping with C code export, actuators, amplifiers, vibration isolation and dynamic error budgets.">
+<meta name="description" content="Free browser-based design calculators and visual explainers for high-precision mechatronics: dynamics and eigenmodes, PID loop-shaping with C code export, actuators, amplifiers, vibration isolation, thermal drift and dynamic error budgets.">
 <meta name="claude:search" content="An interactive toolkit of design calculators and visual explainers for high-precision mechatronic systems: mass-spring dynamics, eigenmodes, vibration isolation, PID loop-shaping with digital code export, trajectories, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, sampling delay and precision sensor quick-calcs. Engineers enter parameters and see live Bode plots, Nyquist plots, step responses and readouts. It works like an engineering calculator set or an instrument panel.">
 <meta property="og:title" content="Mechatronics Design Toolkit">
 <meta property="og:description" content="Free design calculators and visual explainers for precision motion systems.">
@@ -24,7 +24,7 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Toolkit home">
       <img class="logo" src="icons/favicon.svg" width="30" height="30" alt="">
-      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.0</small></span>
+      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.1</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
@@ -47,6 +47,7 @@
     </div></div>
     <div class="band" style="padding-top:0"><div class="wrap">
       <div class="tiles" id="tiles"></div>
+      <div class="design-home"><p class="note">Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save">Save design</button><button class="btn" id="home-open">Open design</button></div>
     </div></div>
     <div class="band"><div class="wrap">
       <h2 style="font-weight:500;font-size:26px;margin:0 0 6px">Main design rules for precision</h2>
@@ -69,8 +70,8 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close">✕</button></form>
-  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p>Version 1.0 · by E. Tozlu</p></div></div>
-  <p>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations.</p>
+  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p>Version 1.1 · by E. Tozlu</p></div></div>
+  <p>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file.</p>
   <p>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
   <p>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
   <p>Open source under the <a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>; the source code is on <a href="https://github.com/ehcrea/mechatronics-design-toolkit" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -91,6 +92,7 @@
 <script src="js/m-opamp.js"></script>
 <script src="js/m-pwm.js"></script>
 <script src="js/m-deb.js"></script>
+<script src="js/m-thermal.js"></script>
 <script src="js/m-digital.js"></script>
 <script src="js/m-quick.js"></script>
 <script src="js/pwa.js"></script>
@@ -127,6 +129,8 @@
     const cur = nav.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     window.scrollTo(0, 0);
   }
+  document.getElementById('home-save').addEventListener('click', TK.designSave);
+  document.getElementById('home-open').addEventListener('click', TK.designOpen);
   // About dialog and theme toggle (shared with the other ehcrea tools)
   const about = document.getElementById('about');
   ['about-open', 'about-link'].forEach(id => document.getElementById(id).addEventListener('click', e => { e.preventDefault(); about.showModal(); }));

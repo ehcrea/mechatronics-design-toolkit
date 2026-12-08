@@ -52,13 +52,24 @@ Source: *The Design of High Performance Mechatronics*, 3rd revised ed. (Munnig S
 | Switched-mode power amplifier | new module (6.3) | LC filter with R–L actuator load, Zobel damping, ripple, losses; book example 1 mH / 0.33 µF preset |
 | Vibration isolation & balance mass | new module (9.2) | skyhook vs passive, payload internal mode, VC criteria, balance-mass travel and frame force |
 
-Verified against the book: f_0 = 8.76 kHz for the 6.3 output filter (book ≈ 8.6 kHz), peak 41.5 dB without and 0.65 dB with Zobel; 248 mm static sag for 2500 kg at 1 Hz (book "a quarter of a metre"); 48 mm balance-mass travel for 80 kg / 500 kg / 0.3 m; error-budget force noise scales ∝ 1/f_c² and sensor noise ∝ √f_c.
+Verified against the book: f_0 = 8.76 kHz for the 6.3 output filter (book ≈ 8.6 kHz), peak 41.5 dB without and 0.65 dB with Zobel; 248 mm static sag for 2500 kg at 1 Hz (book "a quarter of a metre"); 48 mm balance-mass travel for 80 kg / 500 kg / 0.3 m; error-budget RMS from white force noise scales ∝ f_c^−3/2 and from sensor noise ∝ √f_c.
 
-### Phase 3 (ideas)
-- Second-order-section export and fixed-point scaling for the digital controller.
-- Multi-mode plant builder (sum of modes with α per mode) feeding the PID designer.
-- Thermal module (heat flow, time constants, drift in the metrology loop).
-- Export/import of a whole design (all module inputs) as a JSON file.
+### Phase 3 (done, 2026-12-08)
+| Item | Where | Notes |
+|---|---|---|
+| Automated tests | tests/ | module code run headless in Node and checked against the book's examples and closed-form solutions; runs in CI |
+| Multi-mode plant builder | PID designer | rigid body + up to 8 modes, f / ζ / effective modal mass (eq. 3.97), feeds margins, step and the error budget |
+| Second-order sections and fixed point | PID designer | bilinear map of the s-domain poles and zeros, nearest-zero pairing, integrator last; 16/32-bit coefficients with per-section Q format, exact integrator pole, deviation and stability check; C export compiled and run in the tests |
+| Thermal module | new module (8.1.7, 8.5.2, 9.5.1.1) | heat-load drift from the 1-D heat equation, conduction and convection time constants, air-swing drift vs period, material table, thermal-centre compensation |
+| Design file | all modules | save / open the inputs of every module as one JSON file, validated on load |
+
+Verified: 390 nm for 1 K over a 300 mm silicon wafer (book ≈ 400 nm); modal sum equals the two-body model with M_eff = m₁(m₁+m₂)/m₂; heat-equation series within 2 % of a finite-difference solution; exported fixed-point C within 2·10⁻⁴ RMS of the designed filter.
+
+### Phase 4 (ideas)
+- Share links that carry a module's inputs; print/PDF report of one module.
+- Per-module analytics page views.
+- Translations (EN/DE/NL/TR/ES) like the other ehcrea tools.
+- Thermal: 2-D bending from a gradient across the section, heat loss along the sides.
 
 ### Architecture
 ```
@@ -67,6 +78,7 @@ toolkit/
   css/style.css
   js/lib.js         complex maths, polynomials, root finder, LTI simulation, SVG plots, input UI
   js/m-*.js         one file per module (register → inputs, compute, render)
-                    msd, twomass, vib, pid, traj, lorentz, reluct, piezo, opamp, pwm, deb, digital, quick
+                    msd, twomass, vib, pid, traj, lorentz, reluct, piezo, opamp, pwm, deb, thermal, digital, quick
+  tests/            calc.test.js (node tests/calc.test.js), harness.js (headless loader)
 ```
 Verification: each module is checked against the book's worked examples. Example: Section 4.4.2, a mass–spring system with 100 Hz crossover, gives k_p ≈ 3.3·10⁴ N/m, f_i = 10 Hz, f_d = 33 Hz, f_t = 330 Hz and about 55° phase lead.

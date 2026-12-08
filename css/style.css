@@ -56,6 +56,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0;height:22px}
 .btn{font:inherit;font-size:14px;border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .btn.ghost{background:transparent;width:100%;margin-top:8px}
+.design-io{display:flex;gap:8px}
+.design-home{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:16px}.design-home .note{margin:0;flex:1 1 320px}.design-io .btn{font-size:13px;padding:6px 8px;min-height:36px}
 .btn:hover{border-color:var(--acc)}
 .out{display:grid;gap:16px}
 .readouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}

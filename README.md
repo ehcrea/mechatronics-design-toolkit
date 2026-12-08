@@ -2,7 +2,7 @@
 
 **Live page:** https://ehcrea.github.io/mechatronics-design-toolkit/
 
-Free, browser-based design calculators and visual explainers for **high-precision motion systems**. Each module pairs a live calculator (inputs, readouts, Bode, Nyquist and time plots) with the physics behind it: a schematic, the key equations and the design rules. Everything runs in the browser, with no server and no build step. Inputs and results stay on your device. It also works **offline** and can be installed as an app (Chrome/Edge: Install; Safari on a Mac: File › Add to Dock; iPhone/iPad: Share › Add to Home Screen).
+Free, browser-based design calculators and visual explainers for **high-precision motion systems**. Each module pairs a live calculator (inputs, readouts, Bode, Nyquist and time plots) with the physics behind it: a schematic, the key equations and the design rules. Everything runs in the browser, with no server and no build step. Inputs and results stay on your device; **Save design / Open design** store the inputs of all modules in one JSON file. It also works **offline** and can be installed as an app (Chrome/Edge: Install; Safari on a Mac: File › Add to Dock; iPhone/iPad: Share › Add to Home Screen).
 
 The models follow *The Design of High Performance Mechatronics*, 3rd revised edition (R. Munnig Schmidt, G. Schitter, A. Rankers, J. van Eijk; IOS Press / Delft University Press, 2020). Section numbers in the tool refer to that book. Figures are redrawn and the text is paraphrased; the book itself is not part of this repository. This project is not affiliated with or endorsed by the authors or the publisher.
 
@@ -13,7 +13,7 @@ The models follow *The Design of High Performance Mechatronics*, 3rd revised edi
 | Mass–spring–damper | 3.2 | f<sub>n</sub>, ζ, Q, compliance and transmissibility Bode, step response |
 | Two-body system & eigenmodes | 3.2.5–3.4 | eigenfrequencies, anti-resonance, animated mode shapes, collocated vs non-collocated FRF |
 | Vibration isolation & balance mass | 9.2 | passive vs skyhook transmissibility, VC criteria check, payload mode, balance-mass travel |
-| PID loop-shaping designer | 4.3–4.5 | k<sub>p</sub>, f<sub>i</sub>/f<sub>d</sub>/f<sub>t</sub> by the α-rule, margins (multiple crossings), S/T, Nyquist, step, measured-FRF import, Tustin discretisation and C code export |
+| PID loop-shaping designer | 3.3, 4.3–4.5 | k<sub>p</sub>, f<sub>i</sub>/f<sub>d</sub>/f<sub>t</sub> by the α-rule, margins (multiple crossings), S/T, Nyquist, step; plant from a model, a **multi-mode modal sum** (rigid body + modes with effective modal mass) or a measured FRF; Tustin discretisation; C export as **second-order sections** in double or **16/32-bit fixed point** with a quantisation check |
 | Trajectory & feedforward | 4.2.4 | jerk-limited 3rd-order profile, move time, peak/RMS force, motor heat |
 | Lorentz actuator | 5.2, 5.4 | Bl, steepness F²/P, power, τ<sub>e</sub>, motion damping vs source impedance |
 | Reluctance & hybrid actuator | 5.3 | force, flux density and saturation, negative stiffness, PM-biased force constant |
@@ -21,17 +21,28 @@ The models follow *The Design of High Performance Mechatronics*, 3rd revised edi
 | Op-amp stages & active filters | 6.2 | GBW, slew rate, noise, Sallen-Key values and phase cost, photodiode TIA |
 | Switched-mode power amplifier | 6.3 | LC output filter with R–L load, Zobel damping, ripple, losses, efficiency |
 | Dynamic error budget | 8.1 | PSD and cumulative power spectrum, RSS budget, sources shaped live by the PID loop |
+| Thermal drift | 8.1.7, 8.5.2, 9.5.1.1 | drift from a heat load (1-D heat equation) and from air-temperature swings, conduction and convection time constants, material comparison (α/λ), thermal-centre compensation |
 | Sampling, delay & ADC | 4.5, 8.4 | delay phase loss, max bandwidth, quantisation noise, aliasing |
 | Precision quick-calcs | 3.1, 7, 8 | Abbe and cosine error, capacitive sensor, interferometer, thermal expansion, Johnson noise, Rayleigh/DOF |
 
 ## Validation
 
-Modules were checked against the book's worked examples, for example:
+`tests/calc.test.js` runs the real module code headless in Node (`tests/harness.js` stands in for the browser) and checks it against the book's worked examples and against closed-form or independent solutions. It runs on every push (GitHub Actions). Run it locally with:
 
-- PID, Section 4.4.2 (mass with 100 Hz crossover): f<sub>i</sub> / f<sub>d</sub> / f<sub>t</sub> = 10 / 31.6 / 316 Hz, k<sub>p</sub> = 3.1·10⁴ N/m, phase margin 49°. Tustin with prewarp matches the continuous controller at f<sub>c</sub>.
+```
+node tests/calc.test.js
+```
+
+Examples of what is checked:
+
+- PID, Section 4.4.2 (mass with 100 Hz crossover): f<sub>i</sub> / f<sub>d</sub> / f<sub>t</sub> = 10 / 31.6 / 316 Hz, k<sub>p</sub> ≈ mω<sub>c</sub>²/α, phase margin 49°, delay phase 360·f<sub>c</sub>·T<sub>d</sub>. Tustin with prewarp matches the continuous controller exactly at f<sub>c</sub>.
+- Modal sum, Section 3.3 eq. 3.97: a two-body system equals rigid body + one mode with M<sub>eff</sub> = m₁(m₁+m₂)/m₂.
+- Second-order sections reproduce the direct-form filter to 10⁻⁸; 32-bit fixed point stays within 10⁻³ dB and keeps the integrator pole exactly at z = 1. The exported C code (double, direct form, 16- and 32-bit fixed point) is **compiled and run**, and its output compared with the designed filter.
 - Power amplifier, Section 6.3 (1 mH / 0.33 µF, 5 Ω + 8 mH coil): f₀ = 8.76 kHz (book ≈ 8.6 kHz); resonance peak 41.5 dB without and 0.65 dB with the Zobel network.
-- Isolation, Section 9.2: 248 mm static sag for a 1 Hz suspension (book: "a quarter of a metre"); 48 mm balance-mass travel for 80 kg / 500 kg / 0.3 m.
-- Error budget: force-noise contribution scales with 1/f<sub>c</sub>², sensor noise with √f<sub>c</sub>, as the book derives.
+- Isolation, Section 9.2: 248 mm static sag for a 1 Hz suspension (book: "a quarter of a metre"); 48 mm balance-mass travel; skyhook −39 dB vs passive −24 dB at 10 Hz.
+- Thermal, Section 9.5.1.1: 1 K over a 300 mm silicon wafer moves its edge ≈ 390 nm (book: approximately 400 nm). The heat-equation series agrees with an independent finite-difference solution.
+- Error budget: white force noise on a mass gives σ ∝ f<sub>c</sub><sup>−3/2</sup> and sensor noise σ ∝ √f<sub>c</sub> through the PID loop.
+- Every module runs with its defaults and every preset without non-finite results; design files round-trip and invalid values are rejected.
 
 ## Files
 
@@ -40,6 +51,7 @@ index.html            shell, hash router (#pid, #deb, …), About dialog
 css/style.css         shared ehcrea tools palette, light/dark theme
 js/lib.js             complex maths, polynomials and roots, LTI simulation, Tustin, SVG plots, input UI
 js/m-*.js             one file per module (TK.register → inputs, update, explainer)
+tests/                calculation tests (node tests/calc.test.js) and the headless harness
 js/pwa.js             service-worker registration and the "Install app" button / About section
 js/analytics.js       Google Analytics (page address only, ehcrea.github.io only, off with Do Not Track / GPC or the About-page switch)
 sw.js                 offline cache, GENERATED by tools/build-sw.js from tools/sw.template.js

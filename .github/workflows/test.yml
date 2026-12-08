@@ -19,5 +19,7 @@ jobs:
           node-version: 20
       - name: Scripts parse
         run: for f in js/*.js tools/*.js; do node --check "$f"; done
+      - name: Calculation tests (book examples, closed-form checks, compiled C export)
+        run: node tests/calc.test.js
       - name: Offline cache (sw.js) is up to date
         run: node tools/build-sw.js --check

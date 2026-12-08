@@ -107,6 +107,89 @@
     return { b: b.map((x) => x / a0), a: a.map((x) => x / a0), K };
   };
   TK.evalZ = (d, w, fs) => { const z = C.expj(w / fs); return C.div(P.evalC(d.b, z), P.evalC(d.a, z)); };
+
+  const conj = (z) => [z[0], -z[1]];
+  /* roots of a real polynomial, with exact zeros split off and near-real roots made real */
+  const realRoots = (a, w0) => {
+    a = P.trim(a);
+    let zeros = 0;
+    while (a.length > 1 && a[a.length - 1] === 0) { a = a.slice(0, -1); zeros++; }
+    const r = P.roots(a, w0).map((z) => (Math.abs(z[1]) <= 1e-7 * Math.max(C.abs(z), 1e-300) ? [z[0], 0] : z));
+    for (let i = 0; i < zeros; i++) r.push([0, 0]);
+    return r;
+  };
+  /* group roots into pairs: complex conjugate pairs, then real roots two by two, most critical first */
+  const pairUp = (roots, crit) => {
+    const cplx = roots.filter((z) => z[1] > 0).map((z) => [z, conj(z)]);
+    const real = roots.filter((z) => z[1] === 0).sort((x, y) => crit(x) - crit(y));
+    return { cplx, real };
+  };
+  /* Tustin → cascade of second-order sections (bilinear map of the s-domain poles and zeros, which
+     is better conditioned than factorising the z polynomial). Each numerator is scaled to
+     max |b_i| = 1, which keeps fixed-point coefficients in range; g carries the overall gain.
+     Returns { sections: [{ b: [b0,b1,b2], a: [1,a1,a2], poles, zeros }], g, K } in run order. */
+  TK.sos = (g, fs, fw) => {
+    const T = 1 / fs, K = fw ? (TAU * fw) / Math.tan((TAU * fw * T) / 2) : 2 * fs;
+    const w0 = fw ? TAU * fw : TAU * fs / 10;
+    const toZ = (s) => C.div(C.add([K, 0], s), C.sub([K, 0], s));
+    const ps = realRoots(g.den, w0).map(toZ), zs = realRoots(g.num, w0).map(toZ);
+    while (zs.length < ps.length) zs.push([-1, 0]); // zeros at s = ∞ land on z = −1
+    const dist = (z) => 1 - C.abs(z); // distance inside the unit circle: small = critical
+    const pp = pairUp(ps, dist);
+    const groups = [...pp.cplx];
+    for (let i = 0; i < pp.real.length; i += 2) groups.push(pp.real.slice(i, i + 2));
+    // zeros: assign the nearest ones to each pole group, single-pole group first, then by criticality
+    let pool = zs.slice();
+    const near = (z, grp) => Math.min(...grp.map((p) => C.abs(C.sub(z, p))));
+    const take = (z) => { const i = pool.findIndex((q) => q === z); pool.splice(i, 1); return z; };
+    const order = groups.map((grp, i) => i).sort((x, y) => (groups[x].length - groups[y].length) || (Math.min(...groups[x].map(dist)) - Math.min(...groups[y].map(dist))));
+    const zg = [];
+    for (const gi of order) {
+      const grp = groups[gi];
+      if (grp.length === 1) { const z = pool.filter((q) => q[1] === 0).sort((x, y) => near(x, grp) - near(y, grp))[0]; zg[gi] = [take(z)]; continue; }
+      const cz = pool.filter((q) => q[1] > 0).sort((x, y) => near(x, grp) - near(y, grp))[0];
+      const rz = pool.filter((q) => q[1] === 0).sort((x, y) => near(x, grp) - near(y, grp)).slice(0, 2);
+      const useC = cz && (rz.length < 2 || near(cz, grp) <= Math.max(near(rz[0], grp), near(rz[1], grp)));
+      if (useC) {
+        take(cz);
+        const mate = pool.filter((q) => q[1] < 0).sort((x, y) => C.abs(C.sub(x, conj(cz))) - C.abs(C.sub(y, conj(cz))))[0];
+        if (mate) take(mate);
+        zg[gi] = [cz, conj(cz)];
+      }
+      else zg[gi] = rz.map(take);
+    }
+    const poly = (r) => (r.length === 2 ? [1, -(r[0][0] + r[1][0]), C.mul(r[0], r[1])[0]] : [1, -r[0][0], 0]);
+    const wn = w0 * T;
+    let sections = groups.map((grp, i) => {
+      const a = poly(grp), b = poly(zg[i]);
+      const h = Math.max(...b.map(Math.abs));
+      return { b: b.map((x) => x / h), a, poles: grp, zeros: zg[i], rmax: Math.max(...grp.map(C.abs)) };
+    });
+    sections.sort((x, y) => x.rmax - y.rmax); // poles closest to the unit circle (integrator) last
+    const dz = TK.c2d(g, fs, fw);
+    const prod = sections.reduce((acc, s) => C.mul(acc, C.div(P.evalC(s.b, C.expj(wn)), P.evalC(s.a, C.expj(wn)))), [1, 0]);
+    const ratio = C.div(TK.evalZ(dz, w0, fs), prod);
+    return { sections, g: ratio[0], K, w0 };
+  };
+  TK.evalSOS = (sos, w, fs) => sos.sections.reduce((acc, s) => { const z = C.expj(w / fs); return C.mul(acc, C.div(P.evalC(s.b, z), P.evalC(s.a, z))); }, [sos.g, 0]);
+  /* fixed-point coefficients: each section in its own Q format (word length `bits`, signed).
+     An integrator pole at z = 1 is kept exact: a1 is rounded so that 1 + a1 + a2 = 0 in integers. */
+  TK.quantSOS = (sos, bits) => {
+    const qf = (maxAbs) => bits - 1 - (maxAbs >= 1 ? Math.floor(Math.log2(maxAbs)) + 1 : 0);
+    const sections = sos.sections.map((s) => {
+      const c = [...s.b, s.a[1], s.a[2]], F = qf(Math.max(...c.map(Math.abs))), sc = 2 ** F;
+      const q = c.map((x) => Math.round(x * sc));
+      const integ = Math.abs(1 + s.a[1] + s.a[2]) < 1e-12;
+      if (integ) q[3] = -sc - q[4];
+      const qa = [1, q[3] / sc, q[4] / sc];
+      const disc = qa[1] * qa[1] - 4 * qa[2];
+      const r = disc < 0 ? Math.sqrt(qa[2]) : Math.max(Math.abs((-qa[1] + Math.sqrt(disc)) / 2), Math.abs((-qa[1] - Math.sqrt(disc)) / 2));
+      return { b: q.slice(0, 3).map((x) => x / sc), a: qa, q, F, integ, rmax: r };
+    });
+    const Fg = bits - 1 - (Math.abs(sos.g) >= 1 ? Math.floor(Math.log2(Math.abs(sos.g))) + 1 : 0);
+    const gq = Math.round(sos.g * 2 ** Fg);
+    return { sections, g: gq / 2 ** Fg, gq, Fg, bits };
+  };
   /* interpolated measured FRF: rows [f, mag(abs), phase(deg)] sorted by f */
   TK.frfInterp = (rows) => (w) => {
     const f = w / TAU;
@@ -421,6 +504,64 @@
   };
   TK.store = store;
 
+  /* ---------- whole design as a JSON file ---------- */
+  const DESIGN = 'mechatronics-design-toolkit';
+  const EXTRA = { 'pid-frf': 'object', 'pid-modes': 'object', 'deb-rows': 'array' }; // non-input state
+  TK.designData = () => {
+    const data = {};
+    for (const m of TK.modules) { const v = store.get(m.id); if (v && typeof v === 'object') data[m.id] = v; }
+    for (const k of Object.keys(EXTRA)) { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; }
+    return { format: DESIGN, version: 1, saved: new Date().toISOString(), data };
+  };
+  /* checks a design file and stores what is valid; returns { applied: [...], skipped: [...] } */
+  TK.designApply = (obj) => {
+    if (!obj || obj.format !== DESIGN || typeof obj.data !== 'object' || !obj.data) throw new Error('This is not a Mechatronics Design Toolkit file.');
+    const applied = [], skipped = [];
+    for (const [k, val] of Object.entries(obj.data)) {
+      const m = TK.byId[k];
+      if (m) {
+        if (!val || typeof val !== 'object' || Array.isArray(val)) { skipped.push(k); continue; }
+        const clean = {};
+        for (const d of m.inputs) {
+          const x = val[d.id];
+          if (x === undefined) continue;
+          if (d.type === 'select') { if (d.options.some((o) => o[0] === x)) clean[d.id] = x; else skipped.push(`${k}.${d.id}`); }
+          else if (typeof x === 'number' && isFinite(x)) clean[d.id] = x;
+          else skipped.push(`${k}.${d.id}`);
+        }
+        store.set(k, { ...(store.get(k) || {}), ...clean }); applied.push(k);
+      } else if (EXTRA[k]) {
+        const ok = EXTRA[k] === 'array' ? Array.isArray(val) : val && typeof val === 'object' && !Array.isArray(val);
+        if (ok) { store.set(k, val); applied.push(k); } else skipped.push(k);
+      } else skipped.push(k);
+    }
+    return { applied, skipped };
+  };
+  TK.designSave = () => {
+    const blob = new Blob([JSON.stringify(TK.designData(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `mechatronics-design-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  TK.designOpen = () => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'application/json,.json';
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      try {
+        const obj = JSON.parse(await f.text());
+        if (!confirm(`Replace the inputs of all modules with the design in "${f.name}"?`)) return;
+        const r = TK.designApply(obj);
+        if (r.skipped.length) alert(`Loaded ${r.applied.length} modules. Skipped values that were not valid: ${r.skipped.join(', ')}.`);
+        location.reload();
+      } catch (e) { alert(`Could not open "${f.name}": ${e.message}`); }
+    });
+    inp.click();
+  };
+
   /* Build input panel. inputs: [{id,label,unit,value,min,max,step,log,type:'select',options,group,help}] */
   TK.inputs = (host, mod, onChange) => {
     const saved = store.get(mod.id) || {};
@@ -438,7 +579,8 @@
         html += `<div class="fld num"><label for="${id}">${d.label}${d.help ? ` <small>${d.help}</small>` : ''}</label><div class="nr"><input id="${id}" data-k="${d.id}" type="number" inputmode="decimal" step="any"><em>${d.unit || ''}</em></div>${d.min !== undefined ? `<input type="range" data-r="${d.id}" min="0" max="1000" aria-label="${TK.esc(d.label.replace(/<[^>]+>/g, ''))} slider">` : ''}</div>`;
       }
     });
-    html += `<button class="btn ghost" data-reset>Reset to defaults</button>`;
+    html += `<button class="btn ghost" data-reset>Reset to defaults</button>
+      <div class="design-io"><button class="btn ghost" data-design-save title="Download the inputs of every module as one JSON file">Save design</button><button class="btn ghost" data-design-open title="Load a design file saved earlier">Open design</button></div>`;
     host.innerHTML = html;
     const def = Object.fromEntries(mod.inputs.map((d) => [d.id, d]));
     const toR = (d, v) => (d.log ? (Math.log(v / d.min) / Math.log(d.max / d.min)) * 1000 : ((v - d.min) / (d.max - d.min)) * 1000);
@@ -468,6 +610,8 @@
       }
     });
     host.querySelector('[data-reset]').addEventListener('click', () => { mod.inputs.forEach((d) => (vals[d.id] = d.value)); sync(); fire(); });
+    host.querySelector('[data-design-save]').addEventListener('click', TK.designSave);
+    host.querySelector('[data-design-open]').addEventListener('click', TK.designOpen);
     sync();
     return vals;
   };

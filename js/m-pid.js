@@ -356,7 +356,7 @@ int32_t pid_step(int32_t e)
         series: [{ x: f, y: rG.mag, name: 'G (no control)', color: 'var(--s4)' }, { x: f, y: PS.map(C.abs), name: 'G·S (servo)', color: 'var(--s2)' }], vlines: fcv,
       });
       const row = (a, b, c) => `<tr><td>${a}</td><td class="n">${b}</td><td>${c}</td></tr>`;
-      el.querySelector('#pid-coef').innerHTML = `<table class="t"><thead><tr><th>Quantity</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
+      el.querySelector('#pid-coef').innerHTML = TK.tHTML(`<table class="t"><thead><tr><th>Quantity</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
         ${row('k<sub>p</sub> (series)', TK.si(kp, 'N/m'), 'Gain of the series form above')}
         ${row('k<sub>p</sub> (parallel)', TK.si(kpPar, 'N/m'), 'k<sub>p</sub>(1 + ω<sub>i</sub>/ω<sub>d</sub>)')}
         ${row('k<sub>d</sub>', TK.si(kd, 'N·s/m'), 'k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>')}
@@ -364,7 +364,7 @@ int32_t pid_step(int32_t e)
         ${row('τ<sub>d</sub>, τ<sub>t</sub>', `${TK.si(1 / wd, 's')}, ${TK.si(1 / wt, 's')}`, 'Differentiator and taming time constants')}
         ${Gtf ? row('Closed-loop poles', roots.length, `Max normalised real part ${TK.num(maxRe, 3)} (negative = stable). The delay is modelled as a 2nd-order Padé.`) : row('Stability', stable ? 'margins OK' : 'check', 'From the measured FRF via margins. Assumes the open loop itself is stable.')}
         ${sim ? row('Peak force, unit step', TK.si(Math.max(...sim.u.map(Math.abs)), 'N/m'), 'Controller output per metre of step. Use feedforward for large moves.') : ''}
-      </tbody></table>`;
+      </tbody></table>`, true);
       // ---- digital implementation ----
       const fs = v.fsd, fny = fs / 2;
       const fw = v.prew === 'fc' && v.fc < fny * 0.95 ? v.fc : 0;
@@ -377,14 +377,14 @@ int32_t pid_step(int32_t e)
       const dc = at(wc), dPh = (C.arg(dc) * 180) / Math.PI, dMag = 20 * Math.log10(C.abs(dc));
       const zoh = 180 * v.fc / fs;
       const warn = wt / TAU > 0.25 * fs;
-      el.querySelector('#pid-dnote').innerHTML = `Controller order ${dz.a.length - 1}. At f<sub>c</sub> the discrete filter differs from the continuous one by ${TK.num(dMag, 3)} dB and ${TK.num(dPh, 3)}°. In the real loop, a zero-order hold adds about ${TK.num(zoh, 3)}° more lag at f<sub>c</sub> (half a sample); include it in the loop delay above. ${warn ? '<b style="color:var(--warn)">f<sub>t</sub> is above f<sub>s</sub>/4: the taming filter is distorted by the transform. Raise the sample rate.</b>' : ''}`;
+      el.querySelector('#pid-dnote').innerHTML = TK.tHTML(`Controller order ${dz.a.length - 1}. At f<sub>c</sub> the discrete filter differs from the continuous one by ${TK.num(dMag, 3)} dB and ${TK.num(dPh, 3)}°. In the real loop, a zero-order hold adds about ${TK.num(zoh, 3)}° more lag at f<sub>c</sub> (half a sample); include it in the loop delay above. ${warn ? '<b style="color:var(--warn)">f<sub>t</sub> is above f<sub>s</sub>/4: the taming filter is distorted by the transform. Raise the sample rate.</b>' : ''}`, true);
       TK.bode(el.querySelector('#pid-dz'), {
         title: `Controller: continuous vs. Tustin at ${TK.si(fs, 'Hz')}`, legend: true,
         series: [{ r: rCc, name: 'continuous C(s)', color: 'var(--s3)' }, { r: rCd, name: 'discrete C(z)', color: 'var(--s2)', dash: '6 3' },
           ...(qs ? [(() => { const r = TK.freqResp((w) => TK.evalSOS(qs, w, fs), fdz); norm(r, rCc.ph[0]); return { r, name: `${qbits}-bit coefficients`, color: 'var(--s5)', dash: '2 3', width: 1.6 }; })()] : [])],
         vlines: [...fcv, { x: fny, label: 'f_s/2' }],
       });
-      el.querySelector('#pid-dtab').innerHTML = `<table class="t"><thead><tr><th>i</th><th>b<sub>i</sub> (numerator)</th><th>a<sub>i</sub> (denominator)</th></tr></thead><tbody>${dz.b.map((b, i) => `<tr><td>${i}</td><td class="n">${b.toPrecision(10)}</td><td class="n">${dz.a[i].toPrecision(10)}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:6px 0 0">Direct form: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥1</sub> a<sub>i</sub>·u[n−i]. Poles near z = 1 make these coefficients sensitive to rounding, so the export uses second-order sections unless you choose the direct form.</p>`;
+      el.querySelector('#pid-dtab').innerHTML = TK.tHTML(`<table class="t"><thead><tr><th>i</th><th>b<sub>i</sub> (numerator)</th><th>a<sub>i</sub> (denominator)</th></tr></thead><tbody>${dz.b.map((b, i) => `<tr><td>${i}</td><td class="n">${b.toPrecision(10)}</td><td class="n">${dz.a[i].toPrecision(10)}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:6px 0 0">Direct form: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥1</sub> a<sub>i</sub>·u[n−i]. Poles near z = 1 make these coefficients sensitive to rounding, so the export uses second-order sections unless you choose the direct form.</p>`, true);
       // second-order sections: table, fixed-point check and code
       const secs = qs ? qs.sections : sos.sections;
       const peak = sos.sections.map((sec, i) => { let mx = 0; const part = { sections: sos.sections.slice(0, i + 1), g: 1 }; for (const ff of TK.logspace(Math.max(fLo, v.fc / 100), fny * 0.99, 200)) mx = Math.max(mx, C.abs(TK.evalSOS(part, TAU * ff, fs))); return mx; });
@@ -396,8 +396,8 @@ int32_t pid_step(int32_t e)
         const unstable = qs.sections.some((q) => q.rmax > 1 + 1e-12 || (!q.integ && q.rmax >= 1));
         qNote = `<p class="note" style="margin:6px 0 0"><b>${qbits}-bit coefficients:</b> at f<sub>c</sub> the response changes by ${TK.num(20 * Math.log10(C.abs(dev)), 3)} dB and ${TK.num((C.arg(dev) * 180) / Math.PI, 3)}°. Largest deviation ${TK.num(worst, 3)} dB at ${TK.si(fWorst, 'Hz')} (from f<sub>c</sub>/100 to f<sub>s</sub>/2). ${unstable ? '<b style="color:var(--warn)">A quantised pole lies on or outside the unit circle: use more bits.</b>' : 'All quantised poles stay inside the unit circle; an integrator pole is kept exactly at z = 1.'} ${worst > 1 ? '<b style="color:var(--warn)">The deviation is large: use 32-bit coefficients or a higher-precision format.</b>' : ''}</p>`;
       }
-      el.querySelector('#pid-sostab').innerHTML = `<b style="font-size:14px">Second-order sections (run in this order)</b><table class="t"><thead><tr><th>#</th><th>b₀, b₁, b₂</th><th>a₁, a₂</th><th>${qs ? 'Q format' : 'Pole radius'}</th><th>Peak gain so far</th></tr></thead><tbody>${secs.map((q, i) => `<tr><td>${i + 1}</td><td class="n">${q.b.map((x) => x.toPrecision(qs ? 8 : 10)).join(', ')}</td><td class="n">${q.a.slice(1).map((x) => x.toPrecision(qs ? 8 : 10)).join(', ')}</td><td class="n">${qs ? `Q${qbits - 1 - q.F}.${q.F}` : TK.num(sos.sections[i].rmax, 6)}${sos.sections[i].rmax > 0.999999 ? ' (integrator)' : ''}</td><td class="n">${TK.num(20 * Math.log10(peak[i]), 3)} dB</td></tr>`).join('')}<tr><td>g</td><td class="n" colspan="4">${(qs ? qs.g : sos.g).toPrecision(10)} ${qs ? (qs.Fg > 0 ? `(Q${qbits - 1 - qs.Fg}.${qs.Fg})` : `(${qs.gq} × 2^${-qs.Fg})`) : ''} overall gain, applied after the last section</td></tr></tbody></table>
-        <p class="note" style="margin:6px 0 0">Poles are paired with their nearest zeros and the sections with poles closest to z = 1 run last, as is usual for low round-off noise. "Peak gain so far" is the largest gain from the input to that section's output between f<sub>c</sub>/100 and f<sub>s</sub>/2: it shows the headroom each stage needs.</p>${qNote}`;
+      el.querySelector('#pid-sostab').innerHTML = TK.tHTML(`<h4 style="margin:0 0 4px;font-size:14px">Second-order sections (run in this order)</h4><table class="t"><thead><tr><th>#</th><th>b₀, b₁, b₂</th><th>a₁, a₂</th><th>${qs ? 'Q format' : 'Pole radius'}</th><th>Peak gain so far</th></tr></thead><tbody>${secs.map((q, i) => `<tr><td>${i + 1}</td><td class="n">${q.b.map((x) => x.toPrecision(qs ? 8 : 10)).join(', ')}</td><td class="n">${q.a.slice(1).map((x) => x.toPrecision(qs ? 8 : 10)).join(', ')}</td><td class="n">${qs ? `Q${qbits - 1 - q.F}.${q.F}` : TK.num(sos.sections[i].rmax, 6)}${sos.sections[i].rmax > 0.999999 ? ' (integrator)' : ''}</td><td class="n">${TK.num(20 * Math.log10(peak[i]), 3)} dB</td></tr>`).join('')}<tr><td>g</td><td class="n" colspan="4">${(qs ? qs.g : sos.g).toPrecision(10)} ${qs ? (qs.Fg > 0 ? `(Q${qbits - 1 - qs.Fg}.${qs.Fg})` : `(${qs.gq} × 2^${-qs.Fg})`) : ''} overall gain, applied after the last section</td></tr></tbody></table>
+        <p class="note" style="margin:6px 0 0">Poles are paired with their nearest zeros and the sections with poles closest to z = 1 run last, as is usual for low round-off noise. "Peak gain so far" is the largest gain from the input to that section's output between f<sub>c</sub>/100 and f<sub>s</sub>/2: it shows the headroom each stage needs.</p>${qNote}`, true);
       el.querySelector('#pid-code').textContent = v.impl === 'df' ? cCode(dz, v) : qs ? cFixed(qs, v, TK.pidGuard(20 * Math.log10(Math.max(...peak)))) : cSOS(sos, v);
       window.dispatchEvent(new CustomEvent('pid-changed'));
     },

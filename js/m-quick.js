@@ -47,7 +47,7 @@
       const dn = -9.3e-7 * v.if_T * 1e-3 + 2.7e-9 * v.if_p - 8.5e-9 * v.if_h, eAir = Math.abs(v.if_L * 1e-3 * dn);
       const vn = Math.sqrt(4 * kB * v.jn_T * v.jn_R * v.jn_B);
       const ray = (0.61 * v.op_l * 1e-9) / v.op_na, dof = (v.op_l * 1e-9) / (2 * v.op_na ** 2);
-      el.querySelector('#qk-out').innerHTML = [
+      el.querySelector('#qk-out').innerHTML = TK.tHTML([
         card('Abbe error', [['Error = d·tan θ', TK.si(abbe, 'm')], ['Per µrad of tilt', TK.si(v.ab_d * 1e-9, 'm')]], 'Reduce the offset d or measure the rotation and correct for it.'),
         card('Cosine error', [['Error = L(1 − cos φ)', TK.si(cosE, 'm')], ['Relative', TK.num((cosE / (v.co_L * 1e-3)) * 1e6, 3) + ' ppm']], 'Second order in angle, so alignment to 1 mrad is often enough.'),
         card('Thermal expansion', [['ΔL = α·L·ΔT', TK.si(dL, 'm')], ['α', TK.num(mat[2] * 1e6, 3) + ' ppm/K'], ['ΔT for 1 nm', TK.si(1e-9 / (mat[2] * v.th_L * 1e-3), 'K')]]),
@@ -55,7 +55,7 @@
         card('Laser interferometer', [['Resolution', TK.si(res, 'm')], ['Δn of air', TK.num(dn * 1e9, 3) + ' ppb'], ['Air path error', TK.si(eAir, 'm'), eAir > 10 * res], ['Fringe period', TK.si((v.if_l * 1e-9) / +v.if_k, 'm')]]),
         card('Johnson noise', [['RMS voltage', TK.si(vn, 'V')], ['Density', TK.si(vn / Math.sqrt(v.jn_B), 'V/√Hz')], ['Current noise', TK.si(vn / v.jn_R, 'A')]]),
         card('Optical resolution', [['Rayleigh limit', TK.si(ray, 'm')], ['Depth of focus ±', TK.si(dof, 'm')], ['f-number ≈ 1/(2NA)', TK.num(1 / (2 * v.op_na), 3)]]),
-      ].join('');
+      ].join(''), true);
       TK.readouts(el.querySelector('.readouts'), [
         { label: 'Abbe error', value: TK.si(abbe, 'm'), big: true, sub: `${TK.num(v.ab_d, 3)} mm × ${TK.num(v.ab_t, 3)} µrad` },
         { label: 'Thermal ΔL', value: TK.si(dL, 'm') },

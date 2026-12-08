@@ -13,7 +13,6 @@ TK_I18N.es = {
   "cms19o": "Sección", // Section
   "kzs3eg": "Compartir enlace", // Share link
   "uwo24i": "Imprimir informe", // Print report
-  "69s8gq": "Las explicaciones, gráficas y tablas están en inglés.", // Explanations, plots and tables are in English.
   "p4774m": "Copie este enlace:", // Copy this link:
   "foo2qb": "Enlace copiado", // Link copied
   "jka5fv": "Informe", // Report
@@ -57,7 +56,6 @@ TK_I18N.es = {
   "qygugk": "Sensor capacitivo 10 V / 100 µm, 18 bits", // Capacitive sensor 10 V / 100 µm, 18-bit
   "1hmqfa3": "Fase perdida en f_c", // Phase lost at f_c
   "a6gevn": "f_c máx. para el presupuesto", // Max f_c for budget
-  "1n6ad8a": "f_s / f_c", // f_s / f_c
   "gxpjho": "Frecuencia de Nyquist", // Nyquist frequency
   "cllq8o": "LSB (posición)", // LSB (position)
   "nangqy": "Ruido de cuantificación σ", // Quantisation noise σ
@@ -222,7 +220,6 @@ TK_I18N.es = {
   "28es2n": "Pila", // Stack
   "wqg6ai": "Área de la sección", // Cross-section area
   "uidfjw": "Espesor de capa", // Layer thickness
-  "eswwq1": "d₃₃", // d₃₃
   "y5fal6": "Módulo de Young (E)", // Young's modulus (E)
   "xvtikr": "Permitividad relativa εᵣ", // Relative permittivity εᵣ
   "1q5zigr": "Densidad", // Density
@@ -435,7 +432,6 @@ TK_I18N.es = {
   "rzqk5f": "Fuerza RMS (ciclo)", // RMS force (cycle)
   "7s2jw9": "Calor medio del motor", // Average motor heat
   "gh2dit": "Tiempo de jerk t_j", // Jerk time t_j
-  "1x1i4xn": "t_a · t_v", // t_a · t_v
   "xj1q6s": "Sistema de dos cuerpos y modos propios", // Two-body system and eigenmodes
   "1sdojrd": "Modos propios", // Eigenmodes
   "tcpj8a": "Frecuencias propias, formas modales, antirresonancias y los cuatro tipos característicos de FRF.", // Eigenfrequencies, mode shapes, anti-resonances and the four characteristic FRF types.
@@ -516,7 +512,7 @@ TK_I18N.es = {
   "vbjc34": "Modelos simplificados, lineales y de parámetros concentrados, pensados para el diseño conceptual y comprobaciones de coherencia. Verifique los diseños finales con modelos detallados y mediciones. Los números de sección se refieren a la 3.ª edición revisada (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Más herramientas de ingeniería", // More engineering tools
   "dpmjo6": "Licencia MIT", // MIT License
-  "11tt3an": "Versión 1.2 · por E. Tozlu", // Version 1.2 · by E. Tozlu
+  "pzb6pw": "Versión 1.3 · por E. Tozlu", // Version 1.3 · by E. Tozlu
   "1b6d3z8": "Un conjunto gratuito de calculadoras y explicaciones visuales en el navegador para ingenieros, diseñadores y estudiantes que trabajan en sistemas de movimiento de alta precisión: dinámica masa-muelle y modos propios, aislamiento de vibraciones, conformación del lazo PID con exportación a código C digital, trayectorias y prealimentación, actuadores Lorentz, de reluctancia y piezoeléctricos, filtros con amplificador operacional, amplificadores conmutados, presupuestos dinámicos de error, deriva térmica, muestreo y cálculos rápidos de precisión. Todos los cálculos se ejecutan en su navegador y cada módulo muestra sus ecuaciones. Los diseños se pueden guardar en un archivo y abrir desde él. Cada módulo tiene un enlace para compartir y un informe imprimible, y la interfaz está disponible en inglés, alemán, neerlandés, turco y español.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Los modelos siguen la literatura pública sobre diseño mecatrónico, principalmente <i>The Design of High Performance Mechatronics</i>, 3.ª edición revisada, de R. Munnig Schmidt, G. Schitter, A. Rankers y J. van Eijk (IOS Press / Delft University Press, 2020). Los números de sección se refieren a ese libro. Las figuras están redibujadas y el texto parafraseado. Sin afiliación ni respaldo de los autores o la editorial.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Hecho por E. Tozlu. Más herramientas de ingeniería en <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> y <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -530,4 +526,529 @@ TK_I18N.es = {
   "1dvu333": "Establecimiento al # % ≈", // # % settling ≈
   "mkg1lk": "Transmisibilidad @ #", // Transmissibility @ #
   "epochj": "Flexibilidad @ #", // Compliance @ #
+  "14khayg": "Fijar como referencia", // Set as reference
+  "32z6tv": "Quitar referencia", // Clear reference
+  "1c7vrcq": "Referencia", // Reference
+  "6cub1w": "Guardar estas entradas como referencia: los gráficos y resultados la mostrarán junto a tus cambios", // Keep these inputs as a reference: plots and results then show it next to your changes
+  "14f44q1": "Las curvas punteadas y las líneas «Referencia» muestran el diseño de referencia.", // Dotted curves and the “Reference” lines show the reference design.
+  "gykjr6": "Descargar los datos del gráfico como CSV", // Download the plotted data as CSV
+  "16derum": "Las potencias se suman, las amplitudes no", // Power adds, amplitudes don't
+  "1wy92cg": "Con fuentes aleatorias independientes, las varianzas se suman. La desviación típica total es la raíz de las potencias sumadas (RSS). La densidad espectral de potencia (PSD) da la potencia por hercio. Integrar de baja a alta frecuencia da el espectro de potencia acumulada (CPS), cuyo valor final es σ². Los escalones del CPS muestran exactamente de dónde viene el error.", // For independent random sources the variances add. The total standard deviation is the root
+  "gvvurp": "El libro advierte que no se dibuje un «espectro de amplitud acumulada» (la integral de la ASD). Da demasiado peso al ruido ancho y débil, y su valor final no es el RMS.", // The book warns not to plot a "cumulative amplitude spectrum" (the integral of the ASD). It
+  "1h188e4": "Cómo usar este presupuesto", // How to use this budget
+  "q2f1d6": "Introduce cada fuente tal como aparece <em>en el punto de interés</em>. Los tipos «(PID)» hacen la conformación por ti con el lazo del diseñador PID: el ruido del sensor pasa por T, las perturbaciones del suelo o de la consigna por S, y el ruido de fuerza (amplificador, cables, flujo de aire) por la sensibilidad del proceso G·S.", // Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do th
+  "1i7sxbm": "Ordena por contribución y ataca la mayor. Reducir a la mitad una contribución del 10 % apenas cambia el total.", // Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the
+  "1yq99m5": "Los tonos dan un escalón vertical en el CPS. Un solo tono puede consumir todo el presupuesto.", // Tones add a vertical step to the CPS. One tone can use up the whole budget.
+  "1t16g6e": "Libro: 8.1.1–8.1.7 (estadística del error, distribución normal, combinación de fuentes, PSD y potencia acumulada, fuentes de ruido).", // Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumul
+  "1krddy7": "Fuentes de error", // Error sources
+  "1as0bqd": "Contribución a la varianza total", // Contribution to total variance
+  "r5qyuw": "Fuente", // Source
+  "vwifbe": "Espectro", // Spectrum
+  "i4lhtp": "Nivel", // Level
+  "iq9t52": "Forma", // Shape
+  "lbatlv": "Blanco, paso bajo de orden #", // White, #st-order LP
+  "1q4pi26": "Blanco × T (lazo cerrado)", // White × T (closed loop)
+  "2rfs9h": "Ruido #/f", // #/f noise
+  "1bem14e": "Tono (seno)", // Tone (sinusoid)
+  "1tahfj8": "Plano de banda limitada", // Band-limited flat
+  "xd63b4": "Ruido del sensor × |T| (PID)", // Sensor noise × |T| (PID)
+  "fco5v6": "Perturbación de desplazamiento × |S| (PID)", // Displacement dist. × |S| (PID)
+  "olnj0q": "Ruido de fuerza × |G·S| (PID)", // Force noise × |G·S| (PID)
+  "wtge7t": "ASD [m/√Hz]", // ASD [m/√Hz]
+  "yqjhuv": "sin uso", // not used
+  "7yq7w6": "RMS [m]", // RMS [m]
+  "i25y42": "f_baja–f_alta p. ej. ##", // f_low–f_high e.g. ##
+  "1mhf9am": "ASD [N/√Hz]", // ASD [N/√Hz]
+  "joww7e": "ASD @# [m/√Hz]", // ASD @# [m/√Hz]
+  "4qjpby": "esquina a blanco [Hz]", // corner to white [Hz]
+  "ex7mih": "frecuencia [Hz]", // frequency [Hz]
+  "6s185z": "Las fuentes conformadas por el PID usan el lazo actual del <a href=\"#pid\">diseñador PID</a>: proceso de masa, m = # g, f<sub>c</sub> = #, α = #. Cambia allí el lazo y este presupuesto lo sigue.", // PID-shaped sources use the current <a href="#pid">PID designer</a> loop: mass plant, m = #
+  "osxrft": "requisito # · superado", // requirement # · exceeds
+  "gtjajh": "requisito ÷ #σ", // requirement ÷ #σ
+  "83a6q5": "# % de la varianza", // # % of variance
+  "1qh6aer": "Ruido de fuerza del amplificador/actuador", // Amplifier/actuator force noise
+  "10d4e1q": "Densidad espectral de potencia por fuente", // Power spectral density per source
+  "iscrvd": "Frecuencia [Hz]", // Frequency [Hz]
+  "6i86aw": "PSD [m²/Hz]", // PSD [m²/Hz]
+  "jcafuz": "Ruido del sensor (interferómetro)", // Sensor noise (interferometer)
+  "1kxyii": "Residuo de vibración del suelo", // Floor vibration residual
+  "1gq0zb7": "Deriva #/f de la electrónica", // Electronics #/f drift
+  "gyaj7c": "Tono de la bomba de agua de refrigeración", // Cooling-water pump tone
+  "aqnopu": "Espectro de potencia acumulada", // Cumulative power spectrum
+  "1qhtj2e": "Varianza acumulada [m²]", // Cumulative variance [m²]
+  "1c3cot": "total", // total
+  "myfn8w": "(requisito/#)²", // (req/#)²
+  "7ajrw7": "El retardo es fase", // Delay is phase
+  "1ci66f4": "Un retenedor de orden cero se comporta en promedio como medio periodo de muestreo de retardo. Suma una muestra de tiempo de cálculo y la latencia del convertidor, y el retardo total T<sub>d</sub> cuesta 360·f·T<sub>d</sub> grados de fase a la frecuencia f. Esa fase se resta directamente del margen en la frecuencia de cruce. Una frecuencia de muestreo de 20–40 veces la de cruce es una regla habitual.", // A zero-order hold behaves on average like half a sample of delay. Add a sample of computat
+  "qidsmh": "Consejos de diseño", // Design hints
+  "1aa51n2": "Filtra antes de muestrear. Un filtro antialiasing debe suprimir todo por encima de f<sub>s</sub>/2 y añade por sí mismo retraso de fase en la frecuencia de cruce.", // Filter before sampling. An anti-alias filter must suppress everything above f<sub>s</sub>/
+  "gdc1m9": "Los ADC sigma-delta dan muchos bits pero tienen una latencia larga (filtrado digital). Para realimentación suelen ser mejores los convertidores de aproximaciones sucesivas (SAR) de baja latencia.", // Sigma-delta ADCs give many bits but have long latency (digital filtering). For feedback, s
+  "33jkmy": "El ruido de cuantificación es blanco hasta f<sub>s</sub>/2. El sobremuestreo y el promediado compran resolución a cambio de retardo.", // Quantisation noise is white up to f<sub>s</sub>/2. Oversampling and averaging buy resoluti
+  "els6hx": "Libro: 4.5.1–4.5.7 (dominio Z, muestreo, filtros), 8.4.2 (Nyquist–Shannon, antialiasing), 8.4.3 (ADC y latencia), 9.7 regla 7 «la temporización es esencial».", // Book: 4.5.1–4.5.7 (Z-domain, sampling, filters), 8.4.2 (Nyquist–Shannon, anti-aliasing), 8
+  "1rc9szu": "retardo total # = # muestras", // total delay # = # samples
+  "r2fckz": "presupuesto #°", // #° budget
+  "v5r4rx": "# por paso", // # per step
+  "1gwsbj5": "ASD #/√Hz", // ASD #/√Hz
+  "43xn9x": "¡plegado!", // aliased!
+  "1aqxl2n": "Retraso de fase por el retardo", // Phase lag from delay
+  "e5q8lu": "Fase [°]", // Phase [°]
+  "j2ma1i": "retardo total", // total delay
+  "17evpmw": "solo retenedor", // ZOH only
+  "g0n05k": "presupuesto", // budget
+  "lvzyix": "Aliasing: frecuencia aparente y real", // Aliasing: apparent vs true frequency
+  "j9ih45": "Frecuencia de entrada [Hz]", // Input frequency [Hz]
+  "1bhrlxy": "Aparente [Hz]", // Apparent [Hz]
+  "1f8i3r1": "f_ent", // f_in
+  "ld4ukc": "aparente", // apparent
+  "1xpk8mv": "señal de prueba", // test signal
+  "1xhbk7r": "bajo Nyquist", // below Nyquist
+  "1dolh3f": "Del flujo a la fuerza y al calor", // From flux to force to heat
+  "p67wt1": "La fuerza sobre una corriente en un campo magnético es F = Bℓ·I. El mismo Bℓ es la constante de fuerza contraelectromotriz, porque una bobina en movimiento actúa como generador. El calor en la bobina es I²R. Juntos dan la <b>pendiente</b> S, una cifra de mérito que no depende de cómo se bobina la bobina. Rebobinar con hilo más fino y más espiras cambia tensión y corriente, pero no S.", // The force on a current in a magnetic field is F = Bℓ·I. The same Bℓ is the back-EMF consta
+  "1dsow7a": "Un amplificador de baja impedancia (fuente de tensión) deja circular corrientes por la fuerza contraelectromotriz. Eso da amortiguamiento, bueno en un altavoz y malo en una plataforma de precisión, porque transmite la vibración del suelo a través del actuador. Por eso los sistemas de precisión usan amplificadores de fuente de corriente (R<sub>s</sub> alta) y mantienen pequeño τ<sub>e</sub> = L/R.", // A low-impedance (voltage) amplifier lets back-EMF currents flow. That adds damping, which 
+  "8w8cmn": "corriente de bobina fuera del plano · campo hacia abajo · fuerza lateral", // coil current out of page · field down · force sideways
+  "nlh6d5": "Elige S a partir de la fuerza RMS del módulo de trayectoria y del calor que admite la plataforma: S ≥ F²<sub>rms</sub>/P<sub>máx</sub>.", // Choose S from the trajectory module's RMS force and the heat the stage can take: S ≥ F²<su
+  "1sa39u4": "Las bobinas cortas (bobina más corta que el entrehierro) mantienen Bℓ constante en toda la carrera. Las bobinas largas dan más fuerza por imán, pero necesitan espacio para la parte que sobresale.", // Under-hung coils (coil shorter than the gap) keep Bℓ constant over the stroke. Over-hung c
+  "jevjak": "Comprueba el margen de tensión: V<sub>s</sub> &gt; IR + Bℓ·v + L·dI/dt en el peor punto.", // Check the voltage headroom: V<sub>s</sub> &gt; IR + Bℓ·v + L·dI/dt at the worst point.
+  "17p8x4p": "Libro: 5.2.1 (fuerza de Lorentz), 5.2.2 (generador), 5.2.6 (cifras de mérito), 5.4.1 (autoinducción, límite de sacudida, amortiguamiento electromagnético).", // Book: 5.2.1 (Lorentz force), 5.2.2 (generator), 5.2.6 (figures of merit), 5.4.1 (self-indu
+  "4a1f7k": "IR + Bℓv, margen #", // IR + Bℓv, headroom #
+  "gphbm1": "esquina #", // corner #
+  "1g6kbac": "const. de tiempo m/c = #", // time const. m/c = #
+  "omgj85": "sacudida #/s³", // jerk #/s³
+  "vbiksb": "V_s/R·Bℓ (breve)", // V_s/R·Bℓ (short term)
+  "11u7iu5": "Fuerza por voltio F/V (bobina bloqueada)", // Force per volt F/V (blocked coil)
+  "1ozyk2d": "Calor frente a fuerza", // Heat vs force
+  "1qntxv8": "Fuerza [N]", // Force [N]
+  "x8xmcr": "Potencia [W]", // Power [W]
+  "y8zoce": "P_máx", // P_max
+  "1uyk0pa": "punto de trabajo", // operating point
+  "crb36n": "Qué dice el modelo", // What the model says
+  "9ukrji": "Una masa unida a un muelle con un amortiguador es un sistema de segundo orden. Por debajo de la frecuencia propia manda el muelle (la flexibilidad es 1/k). Por encima manda la masa (la flexibilidad cae con 1/(mω²), la pendiente −2 o «línea de masa»). En la frecuencia propia la respuesta presenta un pico con el factor de calidad Q. Solo el amortiguamiento limita ese pico.", // A mass on a spring with a damper is a second-order system. Below the natural frequency the
+  "1e7zr1d": "Transmisibilidad", // Transmissibility
+  "vi5gm5": "Si la «pared» (un suelo o el bastidor de una máquina) se mueve, el muelle y el amortiguador transmiten ese movimiento a la masa. El aislamiento solo empieza por encima de √2·f₀. Por encima de ese punto el amortiguador <em>perjudica</em>, porque da una caída de −1 en lugar de −2. Por eso los aisladores de precisión usan baja rigidez y poco amortiguamiento, y amortiguan activamente (skyhook) donde hace falta.", // When the "wall" (a floor or machine frame) moves, the spring and damper pass that motion o
+  "mrx4m9": "La rigidez, no la masa, fija la precisión estática: una perturbación de 1 N sobre un apoyo de 10⁶ N/m da 1 µm.", // Stiffness, not mass, sets static precision: a 1 N disturbance on a 10⁶ N/m support gives 1
+  "1yytd8w": "El amortiguamiento del material en metales es ζ ≈ 0,001–0,01, así que las articulaciones flexibles resuenan con una Q de 50–500.", // Material damping in metals is ζ ≈ 0.001–0.01, so flexures resonate with Q of 50–500.
+  "ynsc2m": "Estabilizarse al 2 % tarda unos 4/(ζω₀). Los modos poco amortiguados se estabilizan despacio.", // Settling to 2 % takes about 4/(ζω₀). Lightly damped modes settle slowly.
+  "koels1": "El amortiguamiento crítico (ζ = 1) es la respuesta más rápida sin sobreoscilación. ζ ≈ 0,7 da la amplitud más plana.", // Critical damping (ζ = 1) is the fastest response without overshoot. ζ ≈ 0.7 gives the flat
+  "10qja12": "Libro: 3.2.1–3.2.4 (flexibilidad dinámica, amortiguamiento, factor Q, transmisibilidad).", // Book: 3.2.1–3.2.4 (dynamic compliance, damping, Q-factor, transmissibility).
+  "187p1k": "amortiguamiento c = #·s/m", // damping c = #·s/m
+  "16xhvg": "× # respecto a la estática", // × # vs static
+  "j4iqi7": "muelle #/k", // spring #/k
+  "1jd3l61": "línea de masa", // mass line
+  "1kqqpv7": "Flexibilidad X/F", // Compliance X/F
+  "ty7bzb": "Transmisibilidad X/X_suelo", // Transmissibility X/X_floor
+  "1uj9u8t": "Respuesta al escalón para F₀ = #", // Step response to F₀ = #
+  "1o46ljx": "Tiempo [s]", // Time [s]
+  "9mmmnh": "Desplazamiento [m]", // Displacement [m]
+  "14juluq": "Polos en el plano s", // Poles in the s-plane
+  "taaeu1": "Re(s) [rad/s]", // Re(s) [rad/s]
+  "ypmdi4": "Im(s) [rad/s]", // Im(s) [rad/s]
+  "ix62v0": "sobreamortiguado", // overdamped
+  "15w888f": "Un amplificador operacional no es ideal por encima de GBW/G", // An op-amp is not ideal above GBW/G
+  "wgk365": "Con realimentación, las resistencias fijan la ganancia en lazo cerrado, pero solo hasta la frecuencia en que se agota la ganancia en lazo abierto: f<sub>-3dB</sub> ≈ GBW/G<sub>ruido</sub>. Por debajo, la etapa también añade retraso de fase. Un filtro «muy por encima» del cruce sigue costando fase allí. Ese retraso actúa como retardo adicional en el lazo.", // With feedback the closed-loop gain is set by resistors, but only up to the frequency where
+  "kxfppw": "Reglas de diseño del libro para amplificadores operacionales: con realimentación negativa las entradas están a la misma tensión y no entra corriente en ellas.", // Book design rules for op-amps: with negative feedback the inputs are at equal voltage, and
+  "srh7w4": "Para un filtro antialiasing en un lazo de movimiento, prefiere Bessel. Tiene la fase más lineal y se comporta como un retardo puro de aproximadamente 1/(Qω₀).", // For an anti-alias filter in a motion loop, prefer Bessel. It has the most linear phase, so
+  "1qdrviw": "Los valores bajos de resistencia mantienen bajos el ruido térmico y el de corriente. Valores muy bajos cargan la salida del operacional y aumentan la distorsión.", // Low resistor values keep thermal and current noise down. Very low values load the op-amp o
+  "g17kee": "En un amplificador de fotodiodo, la capacidad del diodo y R<sub>f</sub> forman un polo dentro del lazo de realimentación. Sin C<sub>f</sub> la etapa oscila o resuena.", // In a photodiode amplifier, the diode capacitance and R<sub>f</sub> form a pole inside the 
+  "oxprfo": "Libro: 6.2.3–6.2.4 (operacional con realimentación, reglas de diseño, amplificadores no inversor y de transimpedancia), 6.2.7 (filtros de orden superior), 6.2.8 (limitaciones de los operacionales reales), 8.1.7.2 (ruido electrónico).", // Book: 6.2.3–6.2.4 (op-amp with feedback, design rules, non-inverting and transimpedance am
+  "zxi983": "Valores de componentes Sallen-Key", // Sallen-Key component values
+  "1hsxdr0": "Amplificador de transimpedancia", // Transimpedance amplifier
+  "xz5j5p": "filtro #° + amplificador #° a #", // filter #° + amplifier #° at #
+  "f6pl9d": "GBW / G", // GBW / G
+  "68vh4x": "limitado por el slew rate", // slew-rate limited
+  "1plt578": "#/√Hz sobre #", // #/√Hz over #
+  "sqdpea": "≈ #° en f_c como retardo", // ≈ #° at f_c as delay
+  "5eupgh": "ancho de banda de señal #", // signal bandwidth #
+  "5yizvo": "Ganancia frente a frecuencia", // Amplifier gain vs frequency
+  "1gt1o1p": "Ganancia [V/V]", // Gain [V/V]
+  "zockrk": "lazo abierto (un polo)", // open loop (single pole)
+  "1gc667u": "lazo cerrado G = #", // closed loop G = #
+  "1rpzqpj": "GBW/G", // GBW/G
+  "11y44iv": "f_c del lazo", // loop f_c
+  "1bumcs1": "Butterworth", // Butterworth
+  "h0yf5z": "Bessel", // Bessel
+  "1w29n2x": "Chebyshev # dB", // Chebyshev # dB
+  "1d3vovd": "Respuestas de filtros paso bajo", // Low-pass filter responses
+  "i3gxwe": "entrada", // in
+  "1bh3dy7": "salida", // out
+  "5rr0mp": "R (ambas)", // R (both)
+  "izf7v1": "C₁ (realimentación)", // C₁ (feedback)
+  "13lndkf": "C₂ (a masa)", // C₂ (to ground)
+  "12bxua6": "GBW necesario del operacional (≳ #·Q·f₀)", // Op-amp GBW needed (≳ #·Q·f₀)
+  "hhm4vw": "Elige los valores E#/E# más cercanos. Usa condensadores C#G/NP#, porque la capacidad del cerámico X#R varía con la tensión.", // Pick the nearest E#/E# values. Use C#G/NP# capacitors, because ceramic X#R capacitance dri
+  "13mxzwf": "Transimpedancia", // Transimpedance
+  "1c1monk": "Condensador de realimentación C<sub>f</sub>", // Feedback capacitor C<sub>f</sub>
+  "106npz7": "Ancho de banda de señal #/(#πR<sub>f</sub>C<sub>f</sub>)", // Signal bandwidth #/(#πR<sub>f</sub>C<sub>f</sub>)
+  "1j1ddny": "Resonancia sin compensar en", // Uncompensated ringing at
+  "1vq2ual": "Ruido térmico de R<sub>f</sub> (salida)", // R<sub>f</sub> thermal noise (output)
+  "smcxkq": "Ruido de corriente equivalente en la entrada", // Equivalent input current noise
+  "1p7ao5b": "Una R<sub>f</sub> mayor da más ganancia y menos ruido de corriente (∝ #/√R<sub>f</sub>), pero menos ancho de banda (∝ #/√R<sub>f</sub>). A alta frecuencia domina el término e<sub>n</sub>·C<sub>d</sub> del ruido.", // Higher R<sub>f</sub> gives more gain and less current noise (∝ #/√R<sub>f</sub>), but less
+  "mm2o92": "La regla α para un PID domado", // The α-rule for a tamed PID
+  "1n9224z": "Por encima de su frecuencia de suspensión, una plataforma de posicionamiento parece una masa pura con −180° de fase. Un controlador PID añade avance de fase alrededor del cruce con un derivador «domado» por un paso bajo, más un integrador que solo actúa a baja frecuencia. El libro separa estas frecuencias de esquina por un factor α ≈ 3:", // Above its suspension frequency a positioning stage looks like a pure mass with −180° phase
+  "93mezq": "Con α = 3, el avance de fase en el cruce es de unos 53° antes de las pérdidas por integrador y retardo. Un α mayor compra margen a cambio de ganancia a baja frecuencia. Un α menor hace lo contrario. Un retardo T<sub>d</sub> cuesta 360·f<sub>c</sub>·T<sub>d</sub> grados.", // With α = 3 the phase lead at crossover is about 53° before integrator and delay losses. Ra
+  "16uhcgz": "Pasos de diseño del libro (4.4.8), resumidos", // Book design steps (4.4.8), condensed
+  "1mn5dt0": "<b>P:</b> deduce la ganancia de lazo mínima a partir de la sensibilidad admisible en las frecuencias de perturbación. Eso da la primera frecuencia de cruce f<sub>c,1</sub>.", // <b>P:</b> derive the minimum loop gain from the allowed sensitivity at the disturbance fre
+  "1alblmp": "<b>D:</b> empieza a derivar en f<sub>d</sub> ≈ 0,6·f<sub>c,1</sub> y para en f<sub>t</sub> = 10·f<sub>d</sub>. El cruce se desplaza a f<sub>c,2</sub> ≈ 3·f<sub>d</sub>.", // <b>D:</b> start differentiating at f<sub>d</sub> ≈ 0.6·f<sub>c,1</sub> and stop at f<sub>t
+  "y6chnm": "<b>I:</b> integra por debajo de f<sub>i</sub> ≈ f<sub>d</sub>/3 ≈ 0,1·f<sub>c,2</sub>.", // <b>I:</b> integrate below f<sub>i</sub> ≈ f<sub>d</sub>/3 ≈ 0.1·f<sub>c,2</sub>.
+  "ap7sw2": "<b>Optimizar:</b> desplaza todo el lazo a izquierda o derecha respecto a los requisitos. Después conforma con α, filtros notch y pasos bajos.", // <b>Optimise:</b> shift the whole loop left or right against the requirements. Then loop-sh
+  "gs23em": "Cómo leer los resultados", // Reading the results
+  "1jmvoi0": "Apunta a un margen de fase de 35–50°, un margen de ganancia por encima de 6 dB y una sensibilidad pico |S|<sub>máx</sub> por debajo de 6 dB (margen de módulo por encima de 0,5).", // Aim for a phase margin of 35–50°, a gain margin above 6 dB, and a peak sensitivity |S|<sub
+  "10tjx44": "El efecto colchón de agua: suprimir S a baja frecuencia lo eleva cerca del cruce.", // The waterbed effect: suppressing S at low frequency raises it near crossover.
+  "1h7xs9q": "Estabilidad condicional: con integrador y masa hay tres integradores. Una caída de ganancia de unas 10 veces también hace inestable el lazo.", // Conditional stability: with integrator and a mass there are three integrators. A gain drop
+  "kkij6x": "Muchos modos: la suma modal", // Many modes: the modal sum
+  "1flidi1": "Una plataforma real tiene más de una resonancia. La sección 3.3 escribe la respuesta en el actuador como el cuerpo rígido más un término masa-muelle por cada modo propio, cada uno con su masa modal efectiva M<sub>eff</sub>. El constructor de procesos modales usa exactamente esta suma, para que puedas introducir modos de un modelo FE o de un ensayo modal.", // A real stage has more than one resonance. Section 3.3 writes its response at the actuator 
+  "1if6kln": "Un modo en fase con el cuerpo rígido (M<sub>eff</sub> positiva) da una resonancia tras una antirresonancia: fácil de controlar. Un modo en contrafase (M<sub>eff</sub> negativa) da una resonancia sin antirresonancia previa y una caída de fase de 360°: mantén el cruce bastante por debajo.", // A mode in phase with the rigid body (positive M<sub>eff</sub>) gives a resonance after an 
+  "1qw48fj": "De s a z", // From s to z
+  "1td7f2k": "La transformación de Tustin (bilineal) lleva s a K(z−1)/(z+1). Con prewarping en f<sub>c</sub>, el controlador discreto coincide exactamente con el continuo en el cruce. Mantén f<sub>s</sub> al menos en 10× f<sub>c</sub> (mejor 20–40×) y suma medio periodo de muestreo (retenedor) más el tiempo de cálculo al retardo del lazo.", // The Tustin (bilinear) transform maps s → K(z−1)/(z+1). With prewarping at f<sub>c</sub> th
+  "da5ltq": "Para la implementación, el filtro se divide en secciones de segundo orden. Un único polinomio de orden alto con polos cerca de z = 1 pierde precisión rápidamente al redondear los coeficientes; una cascada de biquads no. La opción de coma fija redondea cada coeficiente a la longitud de palabra elegida, muestra lo que eso hace a la respuesta y mantiene un polo integrador exactamente en z = 1.", // For the implementation, the filter is split into second-order sections. One high-order pol
+  "78jstw": "Libro: 4.5 (dominio Z, Tustin), 4.3.1 (funciones de sensibilidad), 4.3.2 (márgenes de estabilidad), 4.4.2 (masa sobre muelles), 4.4.7 (conformación del lazo, α, notches), 4.4.8 (pasos de diseño).", // Book: 4.5 (Z-domain, Tustin), 4.3.1 (sensitivity functions), 4.3.2 (stability margins), 4.
+  "1wa9fvs": "Constructor de procesos modales", // Modal plant builder
+  "1ywyr0b": "El proceso es el cuerpo rígido (masa móvil m, suspensión k, ζ de arriba) más una línea por cada modo propio: <code>f [Hz], ζ, M_eff [kg]</code>. M<sub>eff</sub> es la masa modal efectiva en actuador y sensor (sección 3.3, ec. 3.97). Una M<sub>eff</sub> pequeña significa un modo fuerte. Una M<sub>eff</sub> negativa pone el modo en contrafase con el cuerpo rígido, como con un sensor no colocado. Máximo 8 modos.", // The plant is the rigid body (moving mass m, suspension k, ζ above) plus one row per eigenm
+  "12r543u": "Respuesta en frecuencia medida", // Measured frequency response
+  "gubrbw": "Pega una línea por frecuencia: <code>f [Hz], amplitud, fase [grados]</code>, separadas por comas, tabuladores o espacios. Usa el proceso desde la entrada del actuador hasta la salida del sensor, en m/N (o tus propias unidades coherentes). Las líneas que empiezan por # se ignoran. Los datos se quedan en este navegador.", // Paste one row per frequency: <code>f [Hz], magnitude, phase [deg]</code>, separated by com
+  "1jx5bvi": "Amplitud en dB", // Magnitude in dB
+  "1haenuq": "Amplitud lineal", // Magnitude linear
+  "6jkp31": "Coeficientes del controlador", // Controller coefficients
+  "1uom25b": "Implementación digital (Tustin)", // Digital implementation (Tustin)
+  "64ciqk": "margen de fase #° · |S|máx # dB", // phase margin #° · |S|max # dB
+  "quoqe": "Estable", // Stable
+  "qa2rw6": "forma serie", // series form
+  "ezgnkb": "condicionalmente estable · #", // conditionally stable · #
+  "jky36t": "Lazo abierto L = C·G, controlador C y proceso G", // Open loop L = C·G, controller C and plant G
+  "1ez9ov1": "Sensibilidad S y sensibilidad complementaria T", // Sensitivity S and complementary sensitivity T
+  "1xbvid5": "Amplitud [dB]", // Magnitude [dB]
+  "fp8k6i": "Nyquist de L alrededor de #", // Nyquist of L near #
+  "7eg2dg": "círculo |S| = # dB", // |S| = # dB circle
+  "mfmazt": "círculo unidad", // unit circle
+  "5etmp1": "Respuesta al escalón de consigna (sobreoscilación # %)", // Reference step response (overshoot # %)
+  "og2xid": "posición y", // position y
+  "9fp8lh": "Fuerza perturbadora a posición: lazo abierto frente a lazo cerrado", // Force disturbance to position: open loop vs. closed loop
+  "dhmuty": "Flexibilidad [m/N]", // Compliance [m/N]
+  "qeeik3": "G (sin control)", // G (no control)
+  "ea748": "G·S (servo)", // G·S (servo)
+  "c75rso": "Magnitud", // Quantity
+  "1m2g8kq": "Valor", // Value
+  "1az3v8k": "Significado", // Meaning
+  "1azdhu1": "k<sub>p</sub> (serie)", // k<sub>p</sub> (series)
+  "10a8wy4": "Ganancia de la forma serie de arriba", // Gain of the series form above
+  "159nv33": "k<sub>p</sub> (paralelo)", // k<sub>p</sub> (parallel)
+  "dhow9y": "k<sub>p</sub>(# + ω<sub>i</sub>/ω<sub>d</sub>)", // k<sub>p</sub>(# + ω<sub>i</sub>/ω<sub>d</sub>)
+  "o1rczz": "k<sub>d</sub>", // k<sub>d</sub>
+  "1ja290n": "k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>", // k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>
+  "f2adv8": "k<sub>i</sub>", // k<sub>i</sub>
+  "1u6pxwh": "k<sub>p</sub>·ω<sub>i</sub>", // k<sub>p</sub>·ω<sub>i</sub>
+  "xlp8hq": "Constantes de tiempo del derivador y del domado", // Differentiator and taming time constants
+  "1gbztah": "Polos en lazo cerrado", // Closed-loop poles
+  "1eqh9t0": "Mayor parte real normalizada # (negativa = estable). El retardo se modela como Padé de orden #.", // Max normalised real part # (negative = stable). The delay is modelled as a #nd-order Padé.
+  "h8dk0j": "Fuerza pico, escalón unitario", // Peak force, unit step
+  "3vijaj": "Salida del controlador por metro de escalón. Usa prealimentación para movimientos grandes.", // Controller output per metre of step. Use feedforward for large moves.
+  "17io2do": "Orden del controlador #. En f<sub>c</sub> el filtro discreto difiere del continuo #e# dB y #e#°. En el lazo real, un retenedor de orden cero añade unos #° de retraso adicional en f<sub>c</sub> (medio periodo de muestreo); inclúyelo en el retardo del lazo de arriba.", // Controller order #. At f<sub>c</sub> the discrete filter differs from the continuous one b
+  "10lp5xd": "continuo C(s)", // continuous C(s)
+  "1dlb790": "discreto C(z)", // discrete C(z)
+  "2c1xdu": "Controlador: continuo frente a Tustin a #", // Controller: continuous vs. Tustin at #
+  "1bd79t9": "b<sub>i</sub> (numerador)", // b<sub>i</sub> (numerator)
+  "1d5k9td": "a<sub>i</sub> (denominador)", // a<sub>i</sub> (denominator)
+  "1on40b8": "Forma directa: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥#</sub> a<sub>i</sub>·u[n−i]. Los polos cerca de z = # hacen estos coeficientes sensibles al redondeo, por eso la exportación usa secciones de segundo orden salvo que elijas la forma directa.", // Direct form: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥#</sub> a<sub>i</sub>·u[n−i]. Poles n
+  "1hd2qof": "Secciones de segundo orden (ejecutar en este orden)", // Second-order sections (run in this order)
+  "y4psuv": "Radio del polo", // Pole radius
+  "e7m88k": "Ganancia pico hasta aquí", // Peak gain so far
+  "18m3j5e": "# (integrador)", // # (integrator)
+  "1kocah5": "# ganancia total, aplicada tras la última sección", // # overall gain, applied after the last section
+  "1my4vqv": "Los polos se emparejan con sus ceros más cercanos y las secciones con polos más próximos a z = # van al final, como es habitual para un ruido de redondeo bajo. «Ganancia pico hasta aquí» es la mayor ganancia de la entrada a la salida de esa sección entre f<sub>c</sub>/# y f<sub>s</sub>/#: muestra el margen que necesita cada etapa.", // Poles are paired with their nearest zeros and the sections with poles closest to z = # run
+  "114l631": "INESTABLE", // UNSTABLE
+  "49jnvl": "# cruces por # dB", // # crossings of # dB
+  "c0cnn1": "peor caso, @ #", // worst case, @ #
+  "13pudlw": "Respuesta al escalón de consigna (sobreoscilación #e+# %)", // Reference step response (overshoot #e+# %)
+  "1wuj8pg": "pega una FRF abajo", // paste an FRF below
+  "y1y3f2": "Sin datos", // No data
+  "e2q44o": "no condicionalmente estable", // not conditionally stable
+  "1c6lasb": "ninguno", // none
+  "17xi1wo": "Orden del controlador #. En f<sub>c</sub> el filtro discreto difiere del continuo # dB y #°. En el lazo real, un retenedor de orden cero añade unos #° de retraso adicional en f<sub>c</sub> (medio periodo de muestreo); inclúyelo en el retardo del lazo de arriba.", // Controller order #. At f<sub>c</sub> the discrete filter differs from the continuous one b
+  "tqotr2": "Coeficientes de # bits", // #-bit coefficients
+  "1wjuh3": "Formato Q", // Q format
+  "on9hgv": "Q# (integrador)", // Q# (integrator)
+  "j6sbv4": "# (Q#) ganancia total, aplicada tras la última sección", // # (Q#) overall gain, applied after the last section
+  "hofvbx": "<b>Coeficientes de # bits:</b> en f<sub>c</sub> la respuesta cambia #e# dB y #e#°. Mayor desviación #e# dB en # (de f<sub>c</sub>/# a f<sub>s</sub>/#). Todos los polos cuantificados quedan dentro del círculo unidad; un polo integrador queda exactamente en z = #.", // <b>#-bit coefficients:</b> at f<sub>c</sub> the response changes by #e# dB and #e#°. Large
+  "196megi": "# (# × #^#) ganancia total, aplicada tras la última sección", // # (# × #^#) overall gain, applied after the last section
+  "cm61mt": "<b>Coeficientes de # bits:</b> en f<sub>c</sub> la respuesta cambia # dB y #°. Mayor desviación # dB en # (de f<sub>c</sub>/# a f<sub>s</sub>/#). Todos los polos cuantificados quedan dentro del círculo unidad; un polo integrador queda exactamente en z = #.", // <b>#-bit coefficients:</b> at f<sub>c</sub> the response changes by # dB and #°. Largest d
+  "vnmzgk": "Un muelle controlado por tensión", // A voltage-controlled spring
+  "1qafjqx": "Cada capa cerámica se dilata d₃₃·V. Apilar n capas multiplica la carrera, mientras la rigidez sigue siendo la de una barra maciza. Contra un muelle externo, la pila pierde carrera en proporción a las rigideces. La línea de carga va de la carrera libre (sin fuerza) a la fuerza de bloqueo (sin movimiento).", // Each ceramic layer expands by d₃₃·V. Stacking n layers multiplies the stroke, while the st
+  "tohe2m": "La histéresis (10–15 %) y la fluencia hacen imprecisa la excitación por tensión en lazo abierto. La excitación por carga reduce la histéresis unas 5 veces. El control con un sensor de posición la elimina.", // Hysteresis (10–15 %) and creep make open-loop voltage control inaccurate. Charge control c
+  "1lpfq0v": "La cerámica es débil a tracción. Precarga la pila y evita cortante y flexión con guías flexibles.", // Ceramic is weak in tension. Preload the stack and keep shear and bending off it with flexu
+  "1o0prp6": "La amplificación mecánica (palancas, articulaciones flexibles) cambia rigidez por carrera con el cuadrado de la relación de palanca.", // Mechanical amplification (levers, flexure hinges) trades stiffness for stroke by the lever
+  "rnxd0v": "El ancho de banda útil en lazo cerrado es una fracción de f₀. El límite de corriente suele restringir mucho más la frecuencia a carrera completa.", // Usable bandwidth in closed loop is a fraction of f₀. The current limit often caps full-str
+  "1im02ra": "Libro: 5.5.1–5.5.5 (piezoelectricidad, modelos de transductor, no linealidad, aspectos mecánicos y eléctricos), 4.4.5 (control PID de un piezo).", // Book: 5.5.1–5.5.5 (piezoelectricity, transducer models, non-linearity, mechanical and elec
+  "wcrwyb": "carrera libre # · # %", // free stroke # · # %
+  "1cz3la9": "deformación # ‰", // strain # ‰
+  "1g1ol5t": "carga # µC", // charge # µC
+  "gwoq7q": "masa de la pila # g", // stack mass # g
+  "17gpa6n": "Línea de carga: fuerza frente a carrera", // Load line: force vs stroke
+  "1032bh6": "Carrera [m]", // Stroke [m]
+  "1kng244": "piezo a V_máx", // piezo at V_max
+  "an6x98": "muelle de carga k_L", // load spring k_L
+  "1i19oqu": "piezo a V_máx/#", // piezo at V_max/#
+  "pvci8t": "Carrera senoidal máxima (pico a pico) frente a frecuencia", // Max sinusoidal stroke (peak-to-peak) vs frequency
+  "p6867f": "Carrera pico a pico [m]", // Stroke p-p [m]
+  "19hc2gf": "carrera limitada por corriente", // current-limited stroke
+  "1g00k3h": "límite de corriente", // current limit
+  "u1jp9l": "carga # mC", // charge # mC
+  "i86qqb": "Fuente de calor local en una placa", // Local heat source on a plate
+  "9ra9pf": "Calor en una placa", // Heat on a plate
+  "18tsyp8": "Campo de temperatura 2D alrededor de una fuente de calor local, deriva entre dos puntos, pérdida de calor al aire y flexión transitoria al calentar una cara.", // 2-D temperature field around a local heat source, drift between two points, heat lost to t
+  "1v7htwu": "Un motor, un cabezal de sensor o un amplificador sobre una placa base crea un punto caliente. La placa se dilata más allí, de modo que la distancia entre dos puntos de la placa deriva en una cantidad que depende de dónde están. Calentar una cara además curva la placa, primero mucho y después menos a medida que el calor penetra. Coloca la fuente y los puntos de medida y mira qué se mueve y con qué rapidez.", // A motor, a sensor head or an amplifier on a base plate makes a warm spot. The plate grows 
+  "1702v8j": "Placa", // Plate
+  "re1651": "Longitud x", // Length x
+  "ub5wik": "Anchura y", // Width y
+  "1l8hu45": "Espesor", // Thickness
+  "1q4a202": "Transferencia de calor al aire h (cada cara)", // Heat transfer to air h (each face)
+  "14xbc6a": "el bastidor mantiene los bordes a temperatura ambiente", // edges are held at ambient by the frame
+  "xgdpyw": "Calor de la fuente", // Heat of the source
+  "ereddv": "Fuente de calor local", // Local heat source
+  "15awhob": "Posición de la fuente x", // Source position x
+  "150wvzc": "Posición de la fuente y", // Source position y
+  "1ph1sp5": "Tamaño de la fuente (cuadrada)", // Source size (square)
+  "sy1ofx": "Punto de referencia A, x", // Reference point A, x
+  "1n6em0i": "Puntos de medida", // Measurement points
+  "so22qy": "Punto de referencia A, y", // Reference point A, y
+  "1uqcvt5": "Punto del sensor B, x", // Sensor point B, x
+  "1ugda46": "Punto del sensor B, y", // Sensor point B, y
+  "qoilfl": "Flujo de calor en una cara", // Heat flux into one face
+  "1ga9uum": "radiación, una lámpara o una manta calefactora", // radiation, a lamp or a heater mat
+  "rxe4wy": "Calentar una cara (flexión)", // Heating one face (bending)
+  "vki4me": "Otra cara", // Other face
+  "mggxkn": "Aislada (la placa se calienta)", // Insulated (the plate warms up)
+  "1sg2s0m": "Mantenida a temperatura ambiente (placa refrigerada)", // Held at ambient (cooled plate)
+  "1pc8t51": "Apoyo a lo largo de x", // Support along x
+  "ioz0xv": "Empotrada en un extremo (voladizo)", // Clamped at one end (cantilever)
+  "1wlrj7g": "Placa base de aluminio, motor de 5 W cerca de una esquina", // Aluminium base plate, 5 W motor near a corner
+  "19ip9bt": "La misma placa en acero inoxidable", // Same plate in stainless steel
+  "mb2un5": "Mesa de granito, cabezal de sensor de 2 W en el centro", // Granite table, 2 W sensor head in the middle
+  "1nfnthg": "Mandril de SiSiC, punto caliente de 0,5 W, 20 W/m² desde arriba", // SiSiC chuck, 0.5 W hot spot, 20 W/m² on top
+  "1aqgmyj": "Adónde va el calor", // Where the heat goes
+  "13v2t3r": "El calor de una fuente local se reparte por la placa hacia los bordes, que el bastidor mantiene a temperatura ambiente, y sale por ambas caras al aire. La temperatura tiene su pico en la fuente y cae a lo largo de una distancia fijada por la relación entre la conducción en la placa y la pérdida al aire. Una placa gruesa de buen conductor reparte el calor lejos y mantiene bajo el pico. Una placa fina de mal conductor tiene un punto caliente y local.", // The heat of a local source spreads through the plate to the edges, which the frame keeps a
+  "255jxh": "Deriva entre dos puntos", // Drift between two points
+  "1u45cc8": "Una pieza que puede dilatarse libremente crece α por la temperatura integrada a lo largo de la línea entre dos puntos. Dos puntos cerca de la fuente derivan entre sí mucho más que dos puntos a la misma distancia en el lado frío. Coloca la referencia y el sensor de modo que la línea entre ellos quede lejos del calor, o ponlos simétricos a ambos lados si solo importa su suma.", // A part that is free to expand grows by α times the temperature integrated along the line b
+  "1l2mfeo": "Flexión al calentar una cara", // Bending when one face is heated
+  "yhw0gv": "El calor que entra por una cara la hace más caliente que la otra; se dilata más y la placa se curva. Si la otra cara se refrigera, queda una diferencia de temperatura estacionaria y la placa sigue curvada. Si la otra cara está aislada, la placa en conjunto sigue calentándose, pero la curvatura se estabiliza en la mitad del valor refrigerado. En ambos casos la curvatura no depende del espesor, solo del flujo de calor y de α/λ.", // Heat entering one face makes that face warmer than the other, so it expands more and the p
+  "1rmyhri": "Reparte el calor antes de que llegue al bastidor de medida: un difusor de cobre o aluminio bajo un motor reduce la temperatura pico y la deriva local.", // Spread the heat before it reaches the metrology frame: a copper or aluminium heat spreader
+  "fjqf6": "La deriva térmica en una placa es un efecto local. Mantén las fuentes de calor lejos de la línea entre referencia y sensor.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
+  "1w9smj2": "La flexión por calentar una cara escala con α/λ, igual que la deriva por una carga térmica. El SiSiC y el aluminio se curvan menos que el acero inoxidable o el granito con el mismo flujo de calor.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
+  "lumi60": "La constante de tiempo crece con el cuadrado del tamaño de la placa: las mesas grandes de granito tardan horas en estabilizarse tras un cambio de carga térmica.", // The time constant grows with the square of the plate size: large granite tables take hours
+  "j8miot": "Modelo: una placa homogénea, bordes a temperatura ambiente, el mismo coeficiente de transferencia en ambas caras, temperatura uniforme en el espesor para el campo en el plano. La deriva entre dos puntos supone dilatación libre a lo largo de la línea (sin tensiones de restricción). La flexión usa un modelo 1D a través del espesor con un flujo de calor uniforme y trata la placa como una viga a lo largo de x. Usa un modelo de elementos finitos para formas y fijaciones complejas.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
+  "d62492": "Libro: 8.1.7 (perturbaciones térmicas), 9.5.1.1 (efectos térmicos en escáneres de obleas). Soluciones: teoría clásica de conducción del calor (serie doble de Fourier; conducción 1D transitoria).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
+  "1y74yso": "Aumento de temperatura en la placa (estacionario)", // Temperature rise in the plate (steady state)
+  "1yacoy8": "Deriva entre A y B", // Drift between A and B
+  "1ueirou": "estacionario · # de separación · aumento medio #", // steady state · # apart · mean rise #
+  "czqvfd": "Aumento máximo de temperatura", // Peak temperature rise
+  "1md11bo": "en la fuente", // at the source
+  "d6at2": "Temperatura en A y B", // Temperature at A and B
+  "qqokis": "Constante de tiempo de la placa", // Plate time constant
+  "10a14uj": "modo más lento de la placa", // slowest mode of the plate
+  "1wpxr1r": "Calor perdido al aire", // Heat lost to the air
+  "bkaxd5": "el resto fluye a los bordes", // the rest flows to the edges
+  "18h616d": "Flecha en el centro", // Bow at mid-span
+  "wwp6ry": "una cara calentada · curvatura #e# #/m", // heating one face · curvature #e# #/m
+  "hqavi9": "Constante de tiempo de flexión", // Bending time constant
+  "1mvg0y5": "a través del espesor · la placa se calienta # por hora", // through the thickness · the plate warms # per hour
+  "xktxnc": "Deriva A–B tras encender #", // Drift A–B after switching on #
+  "184ehim": "Tiempo [min]", // Time [min]
+  "3ffj9m": "estacionario", // steady state
+  "1jhvg3w": "Flexión tras empezar #/m² en una cara", // Bending after #/m² starts on one face
+  "35l6pm": "Flecha en el centro [m]", // Bow at mid-span [m]
+  "1rrppfr": "otra cara aislada", // other face insulated
+  "1df2o7a": "otra cara refrigerada", // other face cooled
+  "1o6fyge": "Tiempo [h]", // Time [h]
+  "1tdihz": "a través del espesor", // through the thickness
+  "1t5gi7i": "Flecha en el extremo [m]", // Deflection at the end [m]
+  "1aycqdi": "Filtra la conmutación, no la señal", // Filter the switching, not the signal
+  "1bzsbj": "El puente genera una onda cuadrada cuyo promedio sigue la consigna. El filtro LC deja pasar el promedio de baja frecuencia y atenúa la frecuencia de conmutación aproximadamente en (f₀/f<sub>sw</sub>)². El amortiguamiento del filtro proviene de su carga. Una bobina móvil se comporta como resistiva a baja frecuencia, pero casi puramente inductiva alrededor de f₀. Por eso el filtro queda casi sin amortiguar. Una RC serie (Zobel) en la salida le da una carga resistiva por encima de 1 kHz aprox. sin disipar potencia en DC.", // The bridge produces a square wave whose average follows the command. The LC filter passes 
+  "6ptp6t": "Los accionamientos de precisión prefieren el control de corriente (alta impedancia de salida). Así el amortiguamiento por fuerza contraelectromotriz no puede transmitir la vibración del suelo a la plataforma, como se explica en el módulo Lorentz.", // Precision drives prefer current control (a high output impedance). Then back-EMF damping c
+  "j6iv93": "Mantén f₀ unas 10 veces por encima del ancho de banda del lazo de corriente y f<sub>sw</sub> al menos 10 veces por encima de f₀.", // Keep f₀ about 10× above the current-loop bandwidth and f<sub>sw</sub> at least 10× above f
+  "2s4o1j": "La resistencia Zobel ve la tensión de rizado. Comprueba su potencia a f<sub>sw</sub>.", // The Zobel resistor sees the ripple voltage. Check its power at f<sub>sw</sub>.
+  "13w1s99": "En un piezo la carga es capacitiva y se suma a C. Aun así hace falta una red de amortiguamiento, y a veces una bobina en serie.", // For a piezo the load is capacitive and adds to C. It still needs a damping network, and so
+  "3qe4nt": "Las etapas resonantes (sección 6.3.3) conmutan a tensión cero. Eso elimina la mayor parte de las pérdidas de conmutación y de la EMI.", // Resonant-mode stages (Section 6.3.3) switch at zero voltage. That removes most switching l
+  "lwd5s1": "Libro: 6.3.1 (requisitos del accionamiento de actuadores), 6.3.2 (amplificadores conmutados, flujo de energía, puente H, filtro de salida), 6.3.3 (amplificadores resonantes).", // Book: 6.3.1 (actuator drive requirements), 6.3.2 (switched-mode amplifiers, energy flow, H
+  "1pxsbrp": "Reparto de pérdidas", // Loss breakdown
+  "19xvero": "a # · con red de amortiguamiento", // at # · with damping network
+  "1c7qfzq": "# % de la corriente pico de carga", // # % of peak load current
+  "1vwk9x0": "pico a pico, aprox.", // p-p, approx.
+  "hv00ns": "carga #", // load #
+  "12dby2k": "necesario ≥ # + L·dI/dt + FCEM", // need ≥ # + L·dI/dt + EMF
+  "1tof6qj": "con Zobel", // with Zobel
+  "hqqig3": "sin", // without
+  "12ouycg": "Filtro de salida V_sal / V_puente", // Output filter V_out / V_bridge
+  "1e6ifpw": "Impedancia de carga vista por el filtro", // Load impedance seen by the filter
+  "nzrrc4": "solo actuador", // actuator only
+  "1uzxt47": "√(L/C): carga crítica", // √(L/C): critical load
+  "7rwfgs": "Las pérdidas son estimaciones para conmutación dura. No se incluyen el accionamiento de puerta, la recuperación inversa de diodos ni las pérdidas en el núcleo de la bobina.", // Losses are estimates for hard switching. Gate-drive, diode reverse-recovery and inductor c
+  "1nwh46o": "a # · sin red de amortiguamiento", // at # · without damping network
+  "t1yohj": "De dónde salen estos valores", // Where these come from
+  "1fxq4wb": "Las sensibilidades del índice de refracción del aire son las aproximaciones de Edlén habituales alrededor de 20 °C, 101,3 kPa y 50 % HR.", // Air-index sensitivities are the usual Edlén approximations near 20 °C, 101.3 kPa and 50 %R
+  "vlfh8u": "eje de la regla", // scale axis
+  "1tow7e0": "punto de interés", // point of interest
+  "1pusmo1": "El principio de Abbe: alinea la regla con el punto de interés. Si no, cada µrad de cabeceo de la guía cuesta d·µrad.", // The Abbe principle: put the scale in line with the point of interest. Otherwise every µrad
+  "11epbvv": "Muchas plataformas de gama alta miden con interferómetros en el plano de la pieza y añaden medición de rotación para corregir el resto.", // Many high-end stages measure in the plane of the work with interferometers, and add rotati
+  "jeji4w": "El índice de refracción del aire es una gran fuente de error en caminos largos de interferómetro. Acorta el camino muerto, acondiciona el aire o usa vacío.", // Air refractive index is a major error source for long interferometer paths. Shorten dead p
+  "pvz38n": "Libro: 8.7.3.1 (error de Abbe), 8.5.2 (sensores capacitivos), 8.7.2 (interferómetros láser e incertidumbre), 8.1.7.2 (ruido electrónico), 7.4.4 (NA y profundidad de campo).", // Book: 8.7.3.1 (Abbe error), 8.5.2 (capacitive sensors), 8.7.2 (laser interferometers and u
+  "1daoyau": "Error = d·tan θ", // Error = d·tan θ
+  "gimbuy": "Por µrad de inclinación", // Per µrad of tilt
+  "agb2by": "Reduce el desplazamiento d o mide la rotación y corrígela.", // Reduce the offset d or measure the rotation and correct for it.
+  "1de6zrk": "Error de coseno", // Cosine error
+  "1gf13zf": "Error = L(# − cos φ)", // Error = L(# − cos φ)
+  "17qd4ql": "Relativo", // Relative
+  "hu95ay": "Es de segundo orden en el ángulo, así que alinear a # suele bastar.", // Second order in angle, so alignment to # is often enough.
+  "19vks6v": "ΔT para #", // ΔT for #
+  "4pjtu": "Sensibilidad dC/dd", // Sensitivity dC/dd
+  "1sn6mfl": "Por nm", // Per nm
+  "1vpbnrk": "Cambios del orden de femtofaradios: usa anillos de guarda y cables apantallados cortos.", // Femtofarad-level changes: use guard rings and short shielded cables.
+  "1cj3d7z": "Resolución", // Resolution
+  "1kjfows": "Δn del aire", // Δn of air
+  "9cgv90": "Error en el camino de aire", // Air path error
+  "1o339zv": "Periodo de rayas", // Fringe period
+  "cgjakb": "Tensión RMS", // RMS voltage
+  "1khe3mw": "Ruido de corriente", // Current noise
+  "nn2rwr": "Límite de Rayleigh", // Rayleigh limit
+  "oxb58w": "Profundidad de campo ±", // Depth of focus ±
+  "mxrniw": "número f ≈ #/(#NA)", // f-number ≈ #/(#NA)
+  "1l01i5d": "La energía en el entrehierro atrae el hierro", // Energy in the gap pulls the iron in
+  "8ndrtk": "Casi toda la energía magnética está en el entrehierro, porque el hierro tiene una reluctancia mucho menor. La fuerza es el cambio de esa energía con la longitud del entrehierro. Al cerrarse el entrehierro, la reluctancia baja y el flujo sube con la misma corriente. Así que la fuerza aumenta al cerrarse el entrehierro: una rigidez negativa.", // Almost all magnetic energy sits in the air gap, because iron has a much lower reluctance. 
+  "15xeyzh": "Linealizar con un imán permanente", // Linearising with a permanent magnet
+  "qpk07f": "En un actuador de doble cara, un imán permanente aporta un flujo de polarización B₀ a ambos entrehierros, y la bobina suma +B<sub>c</sub> en un lado y −B<sub>c</sub> en el otro. Los términos cuadráticos se cancelan y la fuerza se vuelve lineal en la corriente. La polarización sigue dando una rigidez negativa que hay que estabilizar.", // In a double-sided actuator a permanent magnet supplies a bias flux B₀ to both gaps, and th
+  "11jthn9": "Mantén B en el entrehierro por debajo de unos 1,2–1,5 T para quedar lejos de la saturación del hierro y de la histéresis.", // Keep the gap B below about 1.2–1.5 T to stay clear of iron saturation and hysteresis.
+  "1wanbkz": "El controlador debe aportar una rigidez positiva superior a k<sub>neg</sub>. Por eso el control P de un cojinete magnético necesita una ganancia mínima (sección 4.4.6).", // The controller must provide positive stiffness above k<sub>neg</sub>. That is why P-contro
+  "yhepgj": "Lamina o usa núcleos de ferrita o SMC para limitar las corrientes de Foucault a alta frecuencia.", // Laminate or use ferrite or SMC cores to cut eddy currents at high frequency.
+  "1dn49sy": "Para mejor repetibilidad, controla el flujo (con un sensor Hall o una bobina de medida) en lugar de la corriente. Es la linealización activa, sección 5.3.5.", // For better repeatability, control flux (with a Hall sensor or sense coil) instead of curre
+  "1pqrr81": "Libro: 5.1.1 (ley de Hopkinson), 5.3.2–5.3.5 (fuerza de reluctancia, actuador híbrido, cojinetes magnéticos, linealización).", // Book: 5.1.1 (Hopkinson's law), 5.3.2–5.3.5 (reluctance force, hybrid actuator, magnetic be
+  "1siiuk8": "B = # mT en el entrehierro", // B = # mT in gap
+  "1p4fpa9": "a esta corriente", // at this current
+  "1ti1xkn": "lineal: #/A", // linear: #/A
+  "191kkqi": "Fuerza frente a corriente", // Force vs current
+  "8bofyt": "Corriente [A]", // Current [A]
+  "haqwv1": "reluctancia F ∝ I²", // reluctance F ∝ I²
+  "4lkhyi": "híbrido, lineal", // hybrid, linear
+  "1w5lbih": "saturación", // saturation
+  "1u43pwn": "Fuerza frente a entrehierro a corriente fija", // Force vs gap at fixed current
+  "1ft16ls": "Entrehierro [m]", // Gap [m]
+  "1kaylab": "nominal", // nominal
+  "1954f8": "ajusta B₀ > #", // set B₀ > #
+  "6vgnen": "Dos formas en que el calor mueve un bastidor", // Two ways heat moves a frame
+  "61hnpo": "Una <b>carga térmica</b>, como la bobina de un motor, un cabezal de sensor o la electrónica, fluye a través de la pieza hasta donde se refrigera. En régimen estacionario la temperatura sube linealmente a lo largo del camino, y la pieza crece α por el área bajo ese perfil de temperatura. Ese crecimiento depende de α/λ, así que un buen conductor con α moderado puede superar a un mal conductor con α pequeño. Un <b>cambio ambiental</b> calienta toda la pieza. Crece α·L·ΔT, suavizado por su constante de tiempo convectiva: las piezas gruesas y pesadas en aire quieto siguen la sala solo lentamente.", // A <b>heat load</b>, such as a motor coil, a sensor head or electronics, flows through the 
+  "9a52jn": "T(x): lineal en régimen estacionario", // T(x): linear in steady state
+  "1scwzbv": "referencia, T = T₀", // reference, T = T₀
+  "gapne5": "sensor / fuente de calor", // sensor / heat source
+  "abxdti": "Mantén las fuentes de calor fuera del lazo de medida, o extrae el calor donde entra (refrigeración por agua, Peltier), para que P en la fórmula de arriba sea solo el residuo.", // Keep heat sources out of the metrology loop, or remove the heat where it enters (water coo
+  "1f9d53t": "La deriva estacionaria por una carga térmica escala con α/λ. Compara la columna de la tabla: el aluminio y el SiSiC suelen ser mejores que el acero inoxidable pese a su α.", // Steady drift from a heat load scales with α/λ. Compare the column in the table: aluminium 
+  "184bkxo": "Para cambios lentos en la sala, un bastidor pesado y bien aislado es un filtro paso bajo. Con cambios rápidos solo ayuda un α pequeño.", // For slow room changes a heavy, well-insulated frame is a low-pass filter. For fast changes
+  "1x8y2l9": "Una diferencia de temperatura en el espesor curva una pieza: un lado crece más que el otro. Unas decenas de milikelvin en una viga de acero de 20 mm ya inclinan un voladizo de 300 mm microrradianes, que un desplazamiento de Abbe convierte en error de posición. Los caminos térmicos simétricos lo evitan.", // A temperature difference across the thickness bends a part: one side grows more than the o
+  "1wvqtw4": "Coloca el sensor en el centro térmico (sección 8.5.2), el punto que no se mueve cuando cambia la temperatura. Una pieza de retorno de un segundo material con α₁L₁ = α₂L₂ lo traslada allí.", // Place the sensor at the thermal centre (Section 8.5.2), the point that does not move when 
+  "ex5q08": "Un grado sobre una oblea de silicio de 300 mm mueve el borde unos 400 nm (sección 9.5.1.1). Por eso las obleas se sujetan sobre muchos pequeños nódulos.", // One degree over a 300 mm silicon wafer moves its edge by about 400 nm (Section 9.5.1.1). T
+  "kcm2n": "Modelo: una barra homogénea, un extremo a temperatura fija, el calor entra por el otro extremo; en los laterales, o bien sin pérdida de calor (peor caso) o bien convección al aire (modelo de aleta). La flexión supone un perfil de temperatura lineal en el espesor y una viga libre y sin carga. La respuesta a la temperatura del aire usa una constante de tiempo convectiva concentrada (válida si λ es grande frente a h por el espesor). Los datos de materiales son valores típicos a temperatura ambiente: consulta la hoja de datos de tu proveedor.", // Model: a uniform bar, one end at a fixed temperature, heat entering the other end; along t
+  "husxe7": "Libro: 8.1.7 (causas térmicas de perturbaciones), 8.5.2 (centro térmico de sensores capacitivos), 9.5.1.1 (efectos térmicos en escáneres de obleas). Solución de la ecuación del calor: teoría clásica de conducción del calor.", // Book: 8.1.7 (thermal root cause of disturbances), 8.5.2 (thermal centre of capacitive sens
+  "afizp5": "Comparación de materiales para esta geometría y carga", // Material comparison for this geometry and load
+  "1lqqwh5": "estacionario · # a lo largo de la pieza", // steady state · # across the part
+  "iwlvzc": "α·L·ΔT, # ppm/K", // α·L·ΔT, # ppm/K
+  "1hqre0h": "modo más lento del flujo de calor", // slowest mode of the heat flow
+  "12p5yb7": "# por minuto tras encender", // # per minute after switch-on
+  "ks6bi9": "amplitud, # cada # min", // amplitude, # every # min
+  "anun7": "curvatura #e# #/m · inclinación #", // curvature #e# #/m · tilt #
+  "1e9tfmg": "sitúa el centro térmico en el sensor (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
+  "1vs7gk6": "Deriva tras encender #", // Drift after switching on #
+  "1n6s6n": "Deriva por oscilaciones de aire de ±#", // Drift from ±# air swings
+  "1eketzi": "Periodo [min]", // Period [min]
+  "b4p03v": "Amplitud δL [m]", // δL amplitude [m]
+  "16o4lqc": "periodo", // period
+  "13ypk7k": "tu ciclo", // your cycle
+  "eq57d1": "α [ppm/K]", // α [ppm/K]
+  "1snbhdr": "α/λ [nm·m/W]", // α/λ [nm·m/W]
+  "72f6pq": "Deriva, carga térmica", // Drift, heat load
+  "4fc5on": "τ conducción", // τ conduction
+  "ht3n0e": "Deriva por K uniforme", // Drift per K uniform
+  "1sl2m1s": "Misma longitud, sección y carga térmica para cada material. ★ = menor deriva por la carga térmica.", // Same length, cross-section and heat load for every material. ★ = least drift from the heat
+  "82o9kk": "estacionario · #e+# a lo largo de la pieza", // steady state · #e+# across the part
+  "704w16": "estacionario · # a lo largo de la pieza · con pérdidas laterales", // steady state · # across the part · with side losses
+  "1euuw0r": "poco práctico de largo: elige un material con un α mayor", // impractically long: choose a material with a larger α
+  "1auvs2k": "Por qué limitar la sacudida", // Why limit jerk
+  "17s6ndi": "Un escalón en la aceleración significa un escalón en la fuerza. Ese escalón excita todos los modos de la máquina y del bastidor. Limitar la sacudida convierte la fuerza en rampas, de modo que llega menos energía a las frecuencias de resonancia. El movimiento se alarga un poco y la estabilización se acorta mucho.", // A step in acceleration means a step in force. That step excites every mode of the machine 
+  "3ordqa": "En una carrera corta el perfil nunca alcanza el límite de velocidad (ni siquiera el de aceleración). La herramienta reduce entonces la velocidad pico por bisección hasta que la distancia cuadra.", // When the stroke is short, the profile never reaches the velocity limit (or even the accele
+  "136xorq": "La prealimentación reduce el error del servo según la precisión de la estimación de masa: un error de masa del 1 % deja el 1 % de la fuerza a la realimentación.", // Feedforward cuts the servo error by the accuracy of the mass estimate: a 1 % mass error le
+  "1tgiej2": "Elige la sacudida de modo que el tiempo de sacudida t<sub>j</sub> sea mayor que aproximadamente 1/f₀ del modo dominante. Así llega poca energía a f₀.", // Choose the jerk so the jerk time t<sub>j</sub> is longer than about 1/f₀ of the dominant m
+  "1y92d9b": "El calor va con F²<sub>rms</sub>. Esperas más cortas o aceleraciones mayores aumentan rápidamente el calentamiento del motor.", // Heat goes with F²<sub>rms</sub>. Shorter dwell times or higher accelerations raise motor h
+  "1fuh4nl": "El input shaping y la prealimentación adaptativa (que aprende) lo refinan aún más (sección 4.2.2–4.2.3).", // Input shaping and adaptive (learning) feedforward refine this further (Section 4.2.2–4.2.3
+  "1caqjc6": "Libro: 4.1.2 (visión general de la prealimentación), 4.2.1 (prealimentación basada en modelo), 4.2.4 (generación de perfiles de trayectoria), 5.2.6 (pendiente).", // Book: 4.1.2 (feedforward overview), 4.2.1 (model-based FF), 4.2.4 (trajectory profile gene
+  "xy7916": "ciclo incl. espera #", // cycle incl. dwell #
+  "hj80cm": "límite alcanzado", // limit reached
+  "1c36irz": "pico #", // peak #
+  "1quewx6": "Posición", // Position
+  "tkd2ga": "fin", // end
+  "1fof39u": "Velocidad", // Velocity
+  "14tec5i": "Fuerza de prealimentación m·a", // Feedforward force m·a
+  "1heugnz": "Sacudida", // Jerk
+  "1yi1ahz": "límite no alcanzado", // limit not reached
+  "1s693mm": "La descomposición modal de un vistazo", // Modal decomposition in one picture
+  "df16gj": "Toda estructura poco amortiguada puede escribirse como suma de modos propios. Cada modo es un sistema masa-muelle en su propia coordenada. Para un cuerpo libre más un modo interno, la respuesta de fuerza a sensor es", // Every lightly damped structure can be written as a sum of eigenmodes. Each mode is a mass–
+  "1o8hyug": "α compara con qué fuerza se ve el modo en el sensor respecto al movimiento de cuerpo rígido. α positiva significa que los puntos del actuador y del sensor se mueven en fase en ese modo (colocados). α negativa significa que se mueven en oposición. El signo y la magnitud de α dan los cuatro tipos característicos de respuesta de la sección 3.4.2.", // α compares how strongly the mode shows up at the sensor with the rigid-body motion. Positi
+  "1m2zofh": "Tipo", // Type
+  "ryxthk": "Orden", // Sequence
+  "15tuga": "α &gt; 0", // α &gt; 0
+  "1mb9168": "par de ceros, luego par de polos", // zero pair, then pole pair
+  "1guslbz": "−1 &lt; α &lt; 0", // −1 &lt; α &lt; 0
+  "fnz93s": "par de polos, luego par de ceros", // pole pair, then zero pair
+  "1wduxwv": "par de polos, luego pendiente −4", // pole pair, then −4 slope
+  "1c0gbyc": "α &lt; −1", // α &lt; −1
+  "kfp5f1": "par de polos, luego ceros de fase no mínima", // pole pair, then non-minimum-phase zeros
+  "1scx49j": "Ecuaciones del sistema de dos cuerpos", // Two-body equations
+  "8xchig": "Mide donde empujas (colocación). La antirresonancia llega entonces siempre antes de la resonancia, así que la fase se mantiene por encima de −180°.", // Measure where you push (collocate). The anti-resonance always comes before the resonance, 
+  "bosowi": "Si el punto de interés es la masa lejana (un sensor no colocado), mantén el cruce por debajo de aproximadamente f₀/3 a f₀/5, o añade amortiguamiento al modo interno.", // If the point of interest is the far mass (a non-collocated sensor), keep crossover below a
+  "19t6tub": "Rigidiza la unión o aligera la carga para subir f₀. f₀ escala con √(k/μ), donde μ es la masa reducida.", // Stiffen the link or lighten the payload to raise f₀. f₀ scales with √(k/μ), where μ is the
+  "5j2uqg": "Libro: 3.2.5 (sistema de cuarto orden), 3.3 (descomposición modal), 3.4.2 (tipos de FRF I–IV).", // Book: 3.2.5 (fourth-order system), 3.3 (modal decomposition), 3.4.2 (FRF Types I–IV).
+  "70gk9s": "Formas modales", // Mode shapes
+  "d1tpga": "Explorador de tipos de FRF", // FRF type explorer
+  "1wdvkbs": "flotando libre", // free-floating
+  "avkw1g": "fuerza y sensor en m₁", // force and sensor on m₁
+  "6efc62": "Tipo I", // Type I
+  "1e2miqz": "sensor en m₂", // sensor on m₂
+  "znfrhc": "Tipo III", // Type III
+  "1wpisrt": "x₁/F colocado", // x₁/F collocated
+  "1wh09a4": "x₂/F no colocado", // x₂/F non-collocated
+  "1gmzqm8": "cuerpo rígido", // rigid body
+  "1ol6xh8": "Fuerza a posición", // Force to position
+  "15kocs5": "Modo # (cuerpo rígido) · #", // Mode # (rigid body) · #
+  "9vezwb": "Modo # · #", // Mode # · #
+  "rnewvd": "Tipo II", // Type II
+  "1oi2gr8": "x_s/F_a (m = # kg)", // x_s/F_a (m = # kg)
+  "1tgd7jf": "Nyquist (escalado)", // Nyquist (scaled)
+  "11uz1wk": "similar al tipo III", // Type III-like
+  "11eq4dg": "Skyhook: amortiguamiento sin conexión al suelo", // Skyhook: damping without a connection to the floor
+  "1p6jvdi": "Un amortiguador pasivo entre suelo y bastidor amortigua la resonancia de 1 Hz. Por encima, el mismo amortiguador transmite la velocidad del suelo al bastidor y la caída pasa a ser −1 en lugar de −2. El amortiguamiento skyhook mide la velocidad absoluta del bastidor (con un geófono o un acelerómetro integrado) y le opone una fuerza con un actuador Lorentz. El bastidor queda amortiguado como si colgara de un punto fijo en el aire, y la caída a alta frecuencia sigue siendo −2.", // A passive damper between floor and frame damps the 1 Hz resonance. Above it, the same damp
+  "hwif7d": "Un modo interno de la carga (la lente en su montura) añade una resonancia que el aislador no suprime. Mantenlo alto y bien amortiguado.", // An internal mode of the payload (the lens on its frame) adds a resonance that the isolator
+  "10wcoj4": "El hundimiento estático es g/ω₀² (25 cm a 1 Hz). Los muelles neumáticos con control de nivel dan baja rigidez sin el hundimiento.", // Static sag is g/ω₀² (25 cm at 1 Hz). Air mounts with level control give low stiffness with
+  "1egke5x": "Una masa de equilibrado más pesada significa menos desplazamiento, pero requiere más espacio y superficie de cojinete de aire. En el ejemplo del libro, una plataforma de 80 kg necesita unos 500 kg de masa de equilibrado.", // A heavier balance mass means less travel, but needs more space and air-bearing area. In th
+  "12on57w": "La carrera del motor crece con (1 + m<sub>s</sub>/m<sub>b</sub>), y también la tensión contraelectromotriz.", // The motor stroke grows by (1 + m<sub>s</sub>/m<sub>b</sub>), and so does the back-EMF volt
+  "1qyybqq": "Aplica las fuerzas por el centro de gravedad. Cualquier desplazamiento convierte las fuerzas de reacción en momentos que balancean el bastidor.", // Apply forces through the centre of mass. Any offset turns reaction forces into torques tha
+  "12iils0": "Los criterios de vibración (VC) son velocidades RMS por banda de tercio de octava. Las curvas son planas de 8 a 80 Hz y tienen aceleración constante por debajo de 8 Hz. La herramienta aplica esa forma al requisito. El suelo se modela como un nivel de velocidad plano, lo que es realista para un suelo de fábrica (VC-C o VC-D).", // Vibration criteria (VC) are RMS velocities per one-third-octave band. The curves are flat 
+  "hmj69r": "Libro: 9.2.1 (masas de equilibrado), 9.2.2 (aislamiento de vibraciones, amortiguamiento skyhook), 9.2.2.1 (dinámica propia de partes sensibles), 3.2.4 (transmisibilidad).", // Book: 9.2.1 (balance masses), 9.2.2 (vibration isolation, skyhook damping), 9.2.2.1 (eigen
+  "aeslyq": "La masa de equilibrado de un vistazo", // Balance mass in one picture
+  "5dq3uz": "# a #, admisible #", // # at #, allowed #
+  "1kax3i8": "RMS, #–#", // RMS, #–#
+  "1ogcnmv": "carrera del motor #", // motor stroke #
+  "1vst58z": "al bastidor sin masa de equilibrado", // to the frame without a balance mass
+  "lp60vl": "con masa de equilibrado a #", // with balance mass at #
+  "1w7lcw7": "Transmisibilidad suelo → carga", // Transmissibility floor → payload
+  "fvw9sn": "|x / x_suelo|", // |x / x_floor|
+  "nvg46d": "carga, skyhook", // payload, skyhook
+  "1qdrv38": "bastidor, skyhook", // frame, skyhook
+  "10n0380": "carga, mismo amortiguamiento pasivo", // payload, same damping passive
+  "16v016o": "interno", // internal
+  "9sqkxw": "Velocidad por tercio de octava: suelo frente a carga", // One-third-octave velocity: floor vs payload
+  "oa3coh": "Centro de banda [Hz]", // Band centre [Hz]
+  "1quqg19": "Velocidad RMS [m/s]", // RMS velocity [m/s]
+  "1faxtzx": "suelo", // floor
+  "e610o5": "carga", // payload
+  "1lr09bc": "requisito", // requirement
+  "unwua4": "Fuerza de reacción que llega al bastidor", // Reaction force reaching the frame
+  "44w4ry": "F_bastidor / F_actuador", // F_frame / F_actuator
+  "ipf7ze": "estátor en el bastidor", // stator on frame
+  "1skekyf": "con masa de equilibrado", // with balance mass
+  "19strtx": "se mueve", // moves
+  "1lghunq": "masa de equilibrado # kg", // balance mass # kg
+  "1evkzlq": "plataforma # kg", // stage # kg
 };

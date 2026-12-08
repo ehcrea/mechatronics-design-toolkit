@@ -13,7 +13,6 @@ TK_I18N.nl = {
   "cms19o": "Paragraaf", // Section
   "kzs3eg": "Link delen", // Share link
   "uwo24i": "Rapport afdrukken", // Print report
-  "69s8gq": "Uitleg, grafieken en tabellen zijn in het Engels.", // Explanations, plots and tables are in English.
   "p4774m": "Kopieer deze link:", // Copy this link:
   "foo2qb": "Link gekopieerd", // Link copied
   "jka5fv": "Rapport", // Report
@@ -57,7 +56,6 @@ TK_I18N.nl = {
   "qygugk": "Capacitieve sensor 10 V / 100 µm, 18 bit", // Capacitive sensor 10 V / 100 µm, 18-bit
   "1hmqfa3": "Faseverlies bij f_c", // Phase lost at f_c
   "a6gevn": "Max. f_c voor het budget", // Max f_c for budget
-  "1n6ad8a": "f_s / f_c", // f_s / f_c
   "gxpjho": "Nyquistfrequentie", // Nyquist frequency
   "cllq8o": "LSB (positie)", // LSB (position)
   "nangqy": "Kwantisatieruis σ", // Quantisation noise σ
@@ -222,7 +220,6 @@ TK_I18N.nl = {
   "28es2n": "Stapel", // Stack
   "wqg6ai": "Doorsnede-oppervlak", // Cross-section area
   "uidfjw": "Laagdikte", // Layer thickness
-  "eswwq1": "d₃₃", // d₃₃
   "y5fal6": "Elasticiteitsmodulus (E)", // Young's modulus (E)
   "xvtikr": "Relatieve permittiviteit εᵣ", // Relative permittivity εᵣ
   "1q5zigr": "Dichtheid", // Density
@@ -435,7 +432,6 @@ TK_I18N.nl = {
   "rzqk5f": "RMS-kracht (cyclus)", // RMS force (cycle)
   "7s2jw9": "Gemiddelde motorwarmte", // Average motor heat
   "gh2dit": "Schoktijd t_j", // Jerk time t_j
-  "1x1i4xn": "t_a · t_v", // t_a · t_v
   "xj1q6s": "Tweelichamensysteem en eigenmodes", // Two-body system and eigenmodes
   "1sdojrd": "Eigenmodes", // Eigenmodes
   "tcpj8a": "Eigenfrequenties, modevormen, antiresonanties en de vier karakteristieke FRF-typen.", // Eigenfrequencies, mode shapes, anti-resonances and the four characteristic FRF types.
@@ -516,7 +512,7 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "11tt3an": "Versie 1.2 · door E. Tozlu", // Version 1.2 · by E. Tozlu
+  "pzb6pw": "Versie 1.3 · door E. Tozlu", // Version 1.3 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -530,4 +526,529 @@ TK_I18N.nl = {
   "1dvu333": "# %-insteltijd ≈", // # % settling ≈
   "mkg1lk": "Transmissibiliteit @ #", // Transmissibility @ #
   "epochj": "Compliantie @ #", // Compliance @ #
+  "14khayg": "Als referentie instellen", // Set as reference
+  "32z6tv": "Referentie wissen", // Clear reference
+  "1c7vrcq": "Referentie", // Reference
+  "6cub1w": "Deze invoer als referentie bewaren: grafieken en resultaten tonen die dan naast je wijzigingen", // Keep these inputs as a reference: plots and results then show it next to your changes
+  "14f44q1": "Gestippelde curves en de regels „Referentie” tonen het referentieontwerp.", // Dotted curves and the “Reference” lines show the reference design.
+  "gykjr6": "De getoonde gegevens als CSV downloaden", // Download the plotted data as CSV
+  "16derum": "Vermogens tellen op, amplitudes niet", // Power adds, amplitudes don't
+  "1wy92cg": "Bij onafhankelijke toevalsbronnen tellen de varianties op. De totale standaardafwijking is de wortel van de opgetelde vermogens (RSS). De spectrale vermogensdichtheid (PSD) geeft het vermogen per hertz. Integreren van lage naar hoge frequentie geeft het cumulatieve vermogensspectrum (CPS), waarvan de eindwaarde σ² is. Stappen in het CPS laten precies zien waar de fout vandaan komt.", // For independent random sources the variances add. The total standard deviation is the root
+  "gvvurp": "Het boek waarschuwt om geen „cumulatief amplitudespectrum” (de integraal van de ASD) te tekenen. Dat geeft breed, zwak ruis te veel gewicht en de eindwaarde is niet de RMS.", // The book warns not to plot a "cumulative amplitude spectrum" (the integral of the ASD). It
+  "1h188e4": "Zo gebruik je dit budget", // How to use this budget
+  "q2f1d6": "Voer elke bron in zoals die <em>op het punt van interesse</em> verschijnt. De typen „(PID)” doen de vormgeving voor je met de lus uit de PID-ontwerper: sensorruis gaat door T, vloer- of setpointverstoringen door S, en krachtruis (versterker, kabels, luchtstroming) door de procesgevoeligheid G·S.", // Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do th
+  "1i7sxbm": "Sorteer op bijdrage en pak de grootste aan. Een bijdrage van 10 % halveren verandert het totaal nauwelijks.", // Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the
+  "1yq99m5": "Tonen geven een verticale stap in het CPS. Eén toon kan het hele budget opgebruiken.", // Tones add a vertical step to the CPS. One tone can use up the whole budget.
+  "1t16g6e": "Boek: 8.1.1–8.1.7 (foutstatistiek, normale verdeling, combineren van bronnen, PSD en cumulatief vermogen, ruisbronnen).", // Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumul
+  "1krddy7": "Foutbronnen", // Error sources
+  "1as0bqd": "Bijdrage aan de totale variantie", // Contribution to total variance
+  "r5qyuw": "Bron", // Source
+  "vwifbe": "Spectrum", // Spectrum
+  "i4lhtp": "Niveau", // Level
+  "iq9t52": "Vorm", // Shape
+  "lbatlv": "Wit, laagdoorlaat #e orde", // White, #st-order LP
+  "1q4pi26": "Wit × T (gesloten lus)", // White × T (closed loop)
+  "2rfs9h": "#/f-ruis", // #/f noise
+  "1bem14e": "Toon (sinus)", // Tone (sinusoid)
+  "1tahfj8": "Bandbegrensd vlak", // Band-limited flat
+  "xd63b4": "Sensorruis × |T| (PID)", // Sensor noise × |T| (PID)
+  "fco5v6": "Verplaatsingsverstoring × |S| (PID)", // Displacement dist. × |S| (PID)
+  "olnj0q": "Krachtruis × |G·S| (PID)", // Force noise × |G·S| (PID)
+  "wtge7t": "ASD [m/√Hz]", // ASD [m/√Hz]
+  "yqjhuv": "niet gebruikt", // not used
+  "7yq7w6": "RMS [m]", // RMS [m]
+  "i25y42": "f_laag–f_hoog bv. ##", // f_low–f_high e.g. ##
+  "1mhf9am": "ASD [N/√Hz]", // ASD [N/√Hz]
+  "joww7e": "ASD @# [m/√Hz]", // ASD @# [m/√Hz]
+  "4qjpby": "overgang naar wit [Hz]", // corner to white [Hz]
+  "ex7mih": "frequentie [Hz]", // frequency [Hz]
+  "6s185z": "PID-gevormde bronnen gebruiken de huidige lus uit de <a href=\"#pid\">PID-ontwerper</a>: massaproces, m = # g, f<sub>c</sub> = #, α = #. Wijzig daar de lus en dit budget volgt.", // PID-shaped sources use the current <a href="#pid">PID designer</a> loop: mass plant, m = #
+  "osxrft": "eis # · overschreden", // requirement # · exceeds
+  "gtjajh": "eis ÷ #σ", // requirement ÷ #σ
+  "83a6q5": "# % van de variantie", // # % of variance
+  "1qh6aer": "Krachtruis versterker/actuator", // Amplifier/actuator force noise
+  "10d4e1q": "Spectrale vermogensdichtheid per bron", // Power spectral density per source
+  "iscrvd": "Frequentie [Hz]", // Frequency [Hz]
+  "6i86aw": "PSD [m²/Hz]", // PSD [m²/Hz]
+  "jcafuz": "Sensorruis (interferometer)", // Sensor noise (interferometer)
+  "1kxyii": "Rest van vloertrillingen", // Floor vibration residual
+  "1gq0zb7": "Elektronica-#/f-drift", // Electronics #/f drift
+  "gyaj7c": "Toon van de koelwaterpomp", // Cooling-water pump tone
+  "aqnopu": "Cumulatief vermogensspectrum", // Cumulative power spectrum
+  "1qhtj2e": "Cumulatieve variantie [m²]", // Cumulative variance [m²]
+  "1c3cot": "totaal", // total
+  "myfn8w": "(eis/#)²", // (req/#)²
+  "7ajrw7": "Vertraging is fase", // Delay is phase
+  "1ci66f4": "Een nulde-orde-houdschakeling gedraagt zich gemiddeld als een halve sample vertraging. Tel daar een sample rekentijd en de latentie van de omzetter bij, en de totale vertraging T<sub>d</sub> kost bij frequentie f 360·f·T<sub>d</sub> graden fase. Die fase gaat direct van de marge bij de kruisfrequentie af. Een bemonsteringsfrequentie van 20–40× de kruisfrequentie is een gangbare regel.", // A zero-order hold behaves on average like half a sample of delay. Add a sample of computat
+  "qidsmh": "Ontwerptips", // Design hints
+  "1aa51n2": "Filter vóór het bemonsteren. Een anti-aliasingfilter moet alles boven f<sub>s</sub>/2 onderdrukken en voegt zelf fasenaijling toe bij de kruisfrequentie.", // Filter before sampling. An anti-alias filter must suppress everything above f<sub>s</sub>/
+  "gdc1m9": "Sigma-delta-ADC's geven veel bits maar hebben een lange latentie (digitale filtering). Voor terugkoppeling zijn successieve-approximatie-omzetters (SAR) met korte latentie meestal beter.", // Sigma-delta ADCs give many bits but have long latency (digital filtering). For feedback, s
+  "33jkmy": "Kwantisatieruis is wit tot f<sub>s</sub>/2. Overbemonsteren en middelen kopen resolutie ten koste van vertraging.", // Quantisation noise is white up to f<sub>s</sub>/2. Oversampling and averaging buy resoluti
+  "els6hx": "Boek: 4.5.1–4.5.7 (Z-domein, bemonstering, filters), 8.4.2 (Nyquist–Shannon, anti-aliasing), 8.4.3 (ADC's en latentie), 9.7 regel 7 „timing is essentieel”.", // Book: 4.5.1–4.5.7 (Z-domain, sampling, filters), 8.4.2 (Nyquist–Shannon, anti-aliasing), 8
+  "1rc9szu": "totale vertraging # = # samples", // total delay # = # samples
+  "r2fckz": "budget #°", // #° budget
+  "v5r4rx": "# per stap", // # per step
+  "1gwsbj5": "ASD #/√Hz", // ASD #/√Hz
+  "43xn9x": "gevouwen!", // aliased!
+  "1aqxl2n": "Fasenaijling door vertraging", // Phase lag from delay
+  "e5q8lu": "Fase [°]", // Phase [°]
+  "j2ma1i": "totale vertraging", // total delay
+  "17evpmw": "alleen houdschakeling", // ZOH only
+  "g0n05k": "budget", // budget
+  "lvzyix": "Aliasing: schijnbare en ware frequentie", // Aliasing: apparent vs true frequency
+  "j9ih45": "Ingangsfrequentie [Hz]", // Input frequency [Hz]
+  "1bhrlxy": "Schijnbaar [Hz]", // Apparent [Hz]
+  "1f8i3r1": "f_in", // f_in
+  "ld4ukc": "schijnbaar", // apparent
+  "1xpk8mv": "testsignaal", // test signal
+  "1xhbk7r": "onder Nyquist", // below Nyquist
+  "1dolh3f": "Van flux via kracht naar warmte", // From flux to force to heat
+  "p67wt1": "De kracht op een stroom in een magneetveld is F = Bℓ·I. Dezelfde Bℓ is de tegen-EMK-constante, want een bewegende spoel werkt als generator. De warmte in de spoel is I²R. Samen geven ze de <b>steilheid</b> S, een kengetal dat niet afhangt van hoe de spoel gewikkeld is. Opnieuw wikkelen met dunnere draad en meer windingen verandert spanning en stroom, maar niet S.", // The force on a current in a magnetic field is F = Bℓ·I. The same Bℓ is the back-EMF consta
+  "1dsow7a": "Een laagohmige versterker (spanningsbron) laat stromen door de tegen-EMK lopen. Dat geeft demping, goed in een luidspreker en slecht in een precisiestage, omdat het vloertrillingen via de actuator doorgeeft. Precisiesystemen gebruiken daarom stroombronversterkers (hoge R<sub>s</sub>) en houden τ<sub>e</sub> = L/R klein.", // A low-impedance (voltage) amplifier lets back-EMF currents flow. That adds damping, which 
+  "8w8cmn": "spoelstroom uit het vlak · veld omlaag · kracht zijwaarts", // coil current out of page · field down · force sideways
+  "nlh6d5": "Kies S op basis van de RMS-kracht uit de trajectmodule en de warmte die de stage aankan: S ≥ F²<sub>rms</sub>/P<sub>max</sub>.", // Choose S from the trajectory module's RMS force and the heat the stage can take: S ≥ F²<su
+  "1sa39u4": "Korte spoelen (spoel korter dan de spleet) houden Bℓ constant over de slag. Lange spoelen geven meer kracht per magneet, maar hebben ruimte nodig voor het overstekende deel.", // Under-hung coils (coil shorter than the gap) keep Bℓ constant over the stroke. Over-hung c
+  "jevjak": "Controleer de spanningsmarge: V<sub>s</sub> &gt; IR + Bℓ·v + L·dI/dt in het slechtste punt.", // Check the voltage headroom: V<sub>s</sub> &gt; IR + Bℓ·v + L·dI/dt at the worst point.
+  "17p8x4p": "Boek: 5.2.1 (Lorentzkracht), 5.2.2 (generator), 5.2.6 (kengetallen), 5.4.1 (zelfinductie, schokgrens, elektromagnetische demping).", // Book: 5.2.1 (Lorentz force), 5.2.2 (generator), 5.2.6 (figures of merit), 5.4.1 (self-indu
+  "4a1f7k": "IR + Bℓv, marge #", // IR + Bℓv, headroom #
+  "gphbm1": "kantelpunt #", // corner #
+  "1g6kbac": "tijdconst. m/c = #", // time const. m/c = #
+  "omgj85": "schok #/s³", // jerk #/s³
+  "vbiksb": "V_s/R·Bℓ (kortstondig)", // V_s/R·Bℓ (short term)
+  "11u7iu5": "Kracht per volt F/V (geblokkeerde spoel)", // Force per volt F/V (blocked coil)
+  "1ozyk2d": "Warmte tegenover kracht", // Heat vs force
+  "1qntxv8": "Kracht [N]", // Force [N]
+  "x8xmcr": "Vermogen [W]", // Power [W]
+  "y8zoce": "P_max", // P_max
+  "1uyk0pa": "werkpunt", // operating point
+  "crb36n": "Wat het model zegt", // What the model says
+  "9ukrji": "Een massa aan een veer met een demper is een tweede-ordesysteem. Onder de eigenfrequentie bepaalt de veer de responsie (de compliantie is 1/k). Erboven bepaalt de massa de responsie (de compliantie daalt met 1/(mω²), de −2-helling of „massalijn”). Bij de eigenfrequentie piekt de responsie met de kwaliteitsfactor Q. Alleen demping begrenst die piek.", // A mass on a spring with a damper is a second-order system. Below the natural frequency the
+  "1e7zr1d": "Transmissibiliteit", // Transmissibility
+  "vi5gm5": "Als de „muur” (een vloer of machineframe) beweegt, geven veer en demper die beweging door aan de massa. Isolatie begint pas boven √2·f₀. Boven dat punt <em>schaadt</em> de demper, omdat die een afval van −1 geeft in plaats van −2. Daarom gebruiken precisie-isolatoren een lage stijfheid en weinig demping, en dempen ze actief (skyhook) waar nodig.", // When the "wall" (a floor or machine frame) moves, the spring and damper pass that motion o
+  "mrx4m9": "Stijfheid, niet massa, bepaalt de statische precisie: een verstoring van 1 N op een ondersteuning van 10⁶ N/m geeft 1 µm.", // Stiffness, not mass, sets static precision: a 1 N disturbance on a 10⁶ N/m support gives 1
+  "1yytd8w": "Materiaaldemping in metalen is ζ ≈ 0,001–0,01, dus elastische scharnieren resoneren met een Q van 50–500.", // Material damping in metals is ζ ≈ 0.001–0.01, so flexures resonate with Q of 50–500.
+  "ynsc2m": "Inslingeren tot 2 % duurt ongeveer 4/(ζω₀). Licht gedempte modes slingeren langzaam in.", // Settling to 2 % takes about 4/(ζω₀). Lightly damped modes settle slowly.
+  "koels1": "Kritische demping (ζ = 1) is de snelste responsie zonder doorschot. ζ ≈ 0,7 geeft de vlakste amplitude.", // Critical damping (ζ = 1) is the fastest response without overshoot. ζ ≈ 0.7 gives the flat
+  "10qja12": "Boek: 3.2.1–3.2.4 (dynamische compliantie, demping, Q-factor, transmissibiliteit).", // Book: 3.2.1–3.2.4 (dynamic compliance, damping, Q-factor, transmissibility).
+  "187p1k": "demping c = #·s/m", // damping c = #·s/m
+  "16xhvg": "× # ten opzichte van statisch", // × # vs static
+  "j4iqi7": "veer #/k", // spring #/k
+  "1jd3l61": "massalijn", // mass line
+  "1kqqpv7": "Compliantie X/F", // Compliance X/F
+  "ty7bzb": "Transmissibiliteit X/X_vloer", // Transmissibility X/X_floor
+  "1uj9u8t": "Stapresponsie op F₀ = #", // Step response to F₀ = #
+  "1o46ljx": "Tijd [s]", // Time [s]
+  "9mmmnh": "Verplaatsing [m]", // Displacement [m]
+  "14juluq": "Polen in het s-vlak", // Poles in the s-plane
+  "taaeu1": "Re(s) [rad/s]", // Re(s) [rad/s]
+  "ypmdi4": "Im(s) [rad/s]", // Im(s) [rad/s]
+  "ix62v0": "overgedempt", // overdamped
+  "15w888f": "Een opamp is niet ideaal boven GBW/G", // An op-amp is not ideal above GBW/G
+  "wgk365": "Met terugkoppeling bepalen weerstanden de versterking in gesloten lus, maar alleen tot de frequentie waar de openlusversterking opraakt: f<sub>-3dB</sub> ≈ GBW/G<sub>noise</sub>. Daaronder voegt de trap toch fasenaijling toe. Een filter „ver boven” de kruisfrequentie kost daar toch fase. Die naijling werkt als extra vertraging in de lus.", // With feedback the closed-loop gain is set by resistors, but only up to the frequency where
+  "kxfppw": "Ontwerpregels uit het boek voor opamps: met negatieve terugkoppeling staan de ingangen op gelijke spanning en loopt er geen stroom in.", // Book design rules for op-amps: with negative feedback the inputs are at equal voltage, and
+  "srh7w4": "Kies voor een anti-aliasingfilter in een bewegingslus bij voorkeur Bessel. Die heeft de meest lineaire fase en gedraagt zich dus als een zuivere vertraging van ongeveer 1/(Qω₀).", // For an anti-alias filter in a motion loop, prefer Bessel. It has the most linear phase, so
+  "1qdrviw": "Lage weerstandswaarden houden thermische ruis en stroomruis laag. Zeer lage waarden belasten de opamp-uitgang en verhogen de vervorming.", // Low resistor values keep thermal and current noise down. Very low values load the op-amp o
+  "g17kee": "In een fotodiodeversterker vormen de diodecapaciteit en R<sub>f</sub> een pool binnen de terugkoppellus. Zonder C<sub>f</sub> gaat de trap rinkelen of oscilleren.", // In a photodiode amplifier, the diode capacitance and R<sub>f</sub> form a pole inside the 
+  "oxprfo": "Boek: 6.2.3–6.2.4 (opamp met terugkoppeling, ontwerpregels, niet-inverterende en transimpedantieversterkers), 6.2.7 (filters van hogere orde), 6.2.8 (beperkingen van echte opamps), 8.1.7.2 (elektronische ruis).", // Book: 6.2.3–6.2.4 (op-amp with feedback, design rules, non-inverting and transimpedance am
+  "zxi983": "Componentwaarden Sallen-Key", // Sallen-Key component values
+  "1hsxdr0": "Transimpedantieversterker", // Transimpedance amplifier
+  "xz5j5p": "filter #° + versterker #° bij #", // filter #° + amplifier #° at #
+  "f6pl9d": "GBW / G", // GBW / G
+  "68vh4x": "begrensd door slew rate", // slew-rate limited
+  "1plt578": "#/√Hz over #", // #/√Hz over #
+  "sqdpea": "≈ #° bij f_c als vertraging", // ≈ #° at f_c as delay
+  "5eupgh": "signaalbandbreedte #", // signal bandwidth #
+  "5yizvo": "Versterking tegenover frequentie", // Amplifier gain vs frequency
+  "1gt1o1p": "Versterking [V/V]", // Gain [V/V]
+  "zockrk": "open lus (één pool)", // open loop (single pole)
+  "1gc667u": "gesloten lus G = #", // closed loop G = #
+  "1rpzqpj": "GBW/G", // GBW/G
+  "11y44iv": "lus-f_c", // loop f_c
+  "1bumcs1": "Butterworth", // Butterworth
+  "h0yf5z": "Bessel", // Bessel
+  "1w29n2x": "Chebyshev # dB", // Chebyshev # dB
+  "1d3vovd": "Responsies van laagdoorlaatfilters", // Low-pass filter responses
+  "i3gxwe": "in", // in
+  "1bh3dy7": "uit", // out
+  "5rr0mp": "R (beide)", // R (both)
+  "izf7v1": "C₁ (terugkoppeling)", // C₁ (feedback)
+  "13lndkf": "C₂ (naar massa)", // C₂ (to ground)
+  "12bxua6": "Benodigde GBW van de opamp (≳ #·Q·f₀)", // Op-amp GBW needed (≳ #·Q·f₀)
+  "hhm4vw": "Kies de dichtstbijzijnde E#/E#-waarden. Gebruik C#G/NP#-condensatoren, want de capaciteit van keramisch X#R verloopt met de spanning.", // Pick the nearest E#/E# values. Use C#G/NP# capacitors, because ceramic X#R capacitance dri
+  "13mxzwf": "Transimpedantie", // Transimpedance
+  "1c1monk": "Terugkoppelcondensator C<sub>f</sub>", // Feedback capacitor C<sub>f</sub>
+  "106npz7": "Signaalbandbreedte #/(#πR<sub>f</sub>C<sub>f</sub>)", // Signal bandwidth #/(#πR<sub>f</sub>C<sub>f</sub>)
+  "1j1ddny": "Ongecompenseerd rinkelen bij", // Uncompensated ringing at
+  "1vq2ual": "Thermische ruis van R<sub>f</sub> (uitgang)", // R<sub>f</sub> thermal noise (output)
+  "smcxkq": "Equivalente ingangsstroomruis", // Equivalent input current noise
+  "1p7ao5b": "Een hogere R<sub>f</sub> geeft meer versterking en minder stroomruis (∝ #/√R<sub>f</sub>), maar minder bandbreedte (∝ #/√R<sub>f</sub>). Bij hoge frequentie domineert de term e<sub>n</sub>·C<sub>d</sub> de ruis.", // Higher R<sub>f</sub> gives more gain and less current noise (∝ #/√R<sub>f</sub>), but less
+  "mm2o92": "De α-regel voor een getemde PID", // The α-rule for a tamed PID
+  "1n9224z": "Boven zijn ophangfrequentie ziet een positioneerstage eruit als een zuivere massa met −180° fase. Een PID-regelaar voegt rond de kruisfrequentie fasevoorijling toe met een differentiator die door een laagdoorlaat „getemd” wordt, plus een integrator die alleen bij lage frequenties werkt. Het boek legt deze kantelfrequenties een factor α ≈ 3 uit elkaar:", // Above its suspension frequency a positioning stage looks like a pure mass with −180° phase
+  "93mezq": "Met α = 3 is de fasevoorijling bij de kruisfrequentie ongeveer 53° vóór verliezen door integrator en vertraging. Een grotere α koopt marge ten koste van versterking bij lage frequentie. Een kleinere α doet het omgekeerde. Een vertraging T<sub>d</sub> kost 360·f<sub>c</sub>·T<sub>d</sub> graden.", // With α = 3 the phase lead at crossover is about 53° before integrator and delay losses. Ra
+  "16uhcgz": "Ontwerpstappen uit het boek (4.4.8), beknopt", // Book design steps (4.4.8), condensed
+  "1mn5dt0": "<b>P:</b> leid de minimale lusversterking af uit de toegestane gevoeligheid bij de verstoringsfrequenties. Dat geeft de eerste kruisfrequentie f<sub>c,1</sub>.", // <b>P:</b> derive the minimum loop gain from the allowed sensitivity at the disturbance fre
+  "1alblmp": "<b>D:</b> begin te differentiëren bij f<sub>d</sub> ≈ 0,6·f<sub>c,1</sub> en stop bij f<sub>t</sub> = 10·f<sub>d</sub>. De kruisfrequentie schuift dan naar f<sub>c,2</sub> ≈ 3·f<sub>d</sub>.", // <b>D:</b> start differentiating at f<sub>d</sub> ≈ 0.6·f<sub>c,1</sub> and stop at f<sub>t
+  "y6chnm": "<b>I:</b> integreer onder f<sub>i</sub> ≈ f<sub>d</sub>/3 ≈ 0,1·f<sub>c,2</sub>.", // <b>I:</b> integrate below f<sub>i</sub> ≈ f<sub>d</sub>/3 ≈ 0.1·f<sub>c,2</sub>.
+  "ap7sw2": "<b>Optimaliseren:</b> schuif de hele lus naar links of rechts ten opzichte van de eisen. Vorm daarna met α, notches en laagdoorlaatfilters.", // <b>Optimise:</b> shift the whole loop left or right against the requirements. Then loop-sh
+  "gs23em": "De resultaten lezen", // Reading the results
+  "1jmvoi0": "Streef naar een fasemarge van 35–50°, een versterkingsmarge boven 6 dB en een piekgevoeligheid |S|<sub>max</sub> onder 6 dB (modulusmarge boven 0,5).", // Aim for a phase margin of 35–50°, a gain margin above 6 dB, and a peak sensitivity |S|<sub
+  "10tjx44": "Het waterbedeffect: S bij lage frequentie onderdrukken verhoogt het rond de kruisfrequentie.", // The waterbed effect: suppressing S at low frequency raises it near crossover.
+  "1h7xs9q": "Voorwaardelijke stabiliteit: met integrator en massa zijn er drie integratoren. Een versterkingsdaling van ongeveer 10× maakt de lus ook instabiel.", // Conditional stability: with integrator and a mass there are three integrators. A gain drop
+  "kkij6x": "Veel modes: de modale som", // Many modes: the modal sum
+  "1flidi1": "Een echte stage heeft meer dan één resonantie. Paragraaf 3.3 schrijft de responsie bij de actuator als het starre lichaam plus één massa-veerterm per eigenmode, elk met zijn effectieve modale massa M<sub>eff</sub>. De modale procesbouwer gebruikt precies deze som, zodat je modes uit een FE-model of een modale test kunt invoeren.", // A real stage has more than one resonance. Section 3.3 writes its response at the actuator 
+  "1if6kln": "Een mode in fase met het starre lichaam (positieve M<sub>eff</sub>) geeft een resonantie na een antiresonantie: makkelijk te regelen. Een mode in tegenfase (negatieve M<sub>eff</sub>) geeft een resonantie zonder voorafgaande antiresonantie en een fasedaling van 360°: houd de kruisfrequentie daar ruim onder.", // A mode in phase with the rigid body (positive M<sub>eff</sub>) gives a resonance after an 
+  "1qw48fj": "Van s naar z", // From s to z
+  "1td7f2k": "De Tustin-transformatie (bilineair) beeldt s af op K(z−1)/(z+1). Met prewarping bij f<sub>c</sub> komt de discrete regelaar bij de kruisfrequentie exact overeen met de continue. Houd f<sub>s</sub> minstens 10× f<sub>c</sub> (beter 20–40×) en tel een halve sample (houdschakeling) plus rekentijd op bij de lusvertraging.", // The Tustin (bilinear) transform maps s → K(z−1)/(z+1). With prewarping at f<sub>c</sub> th
+  "da5ltq": "Voor de implementatie wordt het filter opgesplitst in tweede-ordesecties. Eén polynoom van hoge orde met polen dicht bij z = 1 verliest snel nauwkeurigheid als de coëfficiënten worden afgerond; een cascade van biquads niet. De vaste-kommaoptie rondt elke coëfficiënt af op de gekozen woordlengte, toont wat dat met de responsie doet en houdt een integratorpool exact op z = 1.", // For the implementation, the filter is split into second-order sections. One high-order pol
+  "78jstw": "Boek: 4.5 (Z-domein, Tustin), 4.3.1 (gevoeligheidsfuncties), 4.3.2 (stabiliteitsmarges), 4.4.2 (veergelagerde massa), 4.4.7 (loop-shaping, α, notches), 4.4.8 (ontwerpstappen).", // Book: 4.5 (Z-domain, Tustin), 4.3.1 (sensitivity functions), 4.3.2 (stability margins), 4.
+  "1wa9fvs": "Modale procesbouwer", // Modal plant builder
+  "1ywyr0b": "Het proces is het starre lichaam (bewegende massa m, ophanging k, ζ hierboven) plus één regel per eigenmode: <code>f [Hz], ζ, M_eff [kg]</code>. M<sub>eff</sub> is de effectieve modale massa bij actuator en sensor (paragraaf 3.3, vgl. 3.97). Een kleine M<sub>eff</sub> betekent een sterke mode. Een negatieve M<sub>eff</sub> zet de mode in tegenfase met het starre lichaam, zoals bij een niet-gecoloceerde sensor. Maximaal 8 modes.", // The plant is the rigid body (moving mass m, suspension k, ζ above) plus one row per eigenm
+  "12r543u": "Gemeten frequentieresponsie", // Measured frequency response
+  "gubrbw": "Plak één regel per frequentie: <code>f [Hz], amplitude, fase [graden]</code>, gescheiden door komma's, tabs of spaties. Gebruik het proces van actuatoringang tot sensoruitgang, in m/N (of je eigen consistente eenheden). Regels die met # beginnen worden genegeerd. De gegevens blijven in deze browser.", // Paste one row per frequency: <code>f [Hz], magnitude, phase [deg]</code>, separated by com
+  "1jx5bvi": "Amplitude in dB", // Magnitude in dB
+  "1haenuq": "Amplitude lineair", // Magnitude linear
+  "6jkp31": "Regelaarcoëfficiënten", // Controller coefficients
+  "1uom25b": "Digitale implementatie (Tustin)", // Digital implementation (Tustin)
+  "64ciqk": "fasemarge #° · |S|max # dB", // phase margin #° · |S|max # dB
+  "quoqe": "Stabiel", // Stable
+  "qa2rw6": "serievorm", // series form
+  "ezgnkb": "voorwaardelijk stabiel · #", // conditionally stable · #
+  "jky36t": "Open lus L = C·G, regelaar C en proces G", // Open loop L = C·G, controller C and plant G
+  "1ez9ov1": "Gevoeligheid S en complementaire gevoeligheid T", // Sensitivity S and complementary sensitivity T
+  "1xbvid5": "Amplitude [dB]", // Magnitude [dB]
+  "fp8k6i": "Nyquist van L rond #", // Nyquist of L near #
+  "7eg2dg": "cirkel |S| = # dB", // |S| = # dB circle
+  "mfmazt": "eenheidscirkel", // unit circle
+  "5etmp1": "Stapresponsie op het setpoint (doorschot # %)", // Reference step response (overshoot # %)
+  "og2xid": "positie y", // position y
+  "9fp8lh": "Krachtverstoring naar positie: open lus tegenover gesloten lus", // Force disturbance to position: open loop vs. closed loop
+  "dhmuty": "Compliantie [m/N]", // Compliance [m/N]
+  "qeeik3": "G (zonder regeling)", // G (no control)
+  "ea748": "G·S (servo)", // G·S (servo)
+  "c75rso": "Grootheid", // Quantity
+  "1m2g8kq": "Waarde", // Value
+  "1az3v8k": "Betekenis", // Meaning
+  "1azdhu1": "k<sub>p</sub> (serie)", // k<sub>p</sub> (series)
+  "10a8wy4": "Versterking van de serievorm hierboven", // Gain of the series form above
+  "159nv33": "k<sub>p</sub> (parallel)", // k<sub>p</sub> (parallel)
+  "dhow9y": "k<sub>p</sub>(# + ω<sub>i</sub>/ω<sub>d</sub>)", // k<sub>p</sub>(# + ω<sub>i</sub>/ω<sub>d</sub>)
+  "o1rczz": "k<sub>d</sub>", // k<sub>d</sub>
+  "1ja290n": "k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>", // k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>
+  "f2adv8": "k<sub>i</sub>", // k<sub>i</sub>
+  "1u6pxwh": "k<sub>p</sub>·ω<sub>i</sub>", // k<sub>p</sub>·ω<sub>i</sub>
+  "xlp8hq": "Tijdconstanten van differentiator en tamming", // Differentiator and taming time constants
+  "1gbztah": "Polen van de gesloten lus", // Closed-loop poles
+  "1eqh9t0": "Grootste genormaliseerde reële deel # (negatief = stabiel). De vertraging is gemodelleerd als Padé van de #e orde.", // Max normalised real part # (negative = stable). The delay is modelled as a #nd-order Padé.
+  "h8dk0j": "Piekkracht, eenheidsstap", // Peak force, unit step
+  "3vijaj": "Regelaaruitgang per meter stap. Gebruik feedforward voor grote verplaatsingen.", // Controller output per metre of step. Use feedforward for large moves.
+  "17io2do": "Regelaarorde #. Bij f<sub>c</sub> wijkt het discrete filter #e# dB en #e#° af van het continue. In de echte lus voegt een nulde-orde-houdschakeling bij f<sub>c</sub> ongeveer #° extra naijling toe (een halve sample); neem dat op in de lusvertraging hierboven.", // Controller order #. At f<sub>c</sub> the discrete filter differs from the continuous one b
+  "10lp5xd": "continu C(s)", // continuous C(s)
+  "1dlb790": "discreet C(z)", // discrete C(z)
+  "2c1xdu": "Regelaar: continu tegenover Tustin bij #", // Controller: continuous vs. Tustin at #
+  "1bd79t9": "b<sub>i</sub> (teller)", // b<sub>i</sub> (numerator)
+  "1d5k9td": "a<sub>i</sub> (noemer)", // a<sub>i</sub> (denominator)
+  "1on40b8": "Directe vorm: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥#</sub> a<sub>i</sub>·u[n−i]. Polen dicht bij z = # maken deze coëfficiënten gevoelig voor afronding, daarom gebruikt de export tweede-ordesecties, tenzij je de directe vorm kiest.", // Direct form: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥#</sub> a<sub>i</sub>·u[n−i]. Poles n
+  "1hd2qof": "Tweede-ordesecties (in deze volgorde uitvoeren)", // Second-order sections (run in this order)
+  "y4psuv": "Poolstraal", // Pole radius
+  "e7m88k": "Piekversterking tot hier", // Peak gain so far
+  "18m3j5e": "# (integrator)", // # (integrator)
+  "1kocah5": "# totale versterking, toegepast na de laatste sectie", // # overall gain, applied after the last section
+  "1my4vqv": "Polen worden gekoppeld aan hun dichtstbijzijnde nulpunten en de secties met polen het dichtst bij z = # komen als laatste, zoals gebruikelijk voor weinig afrondingsruis. „Piekversterking tot hier” is de grootste versterking van de ingang tot de uitgang van die sectie tussen f<sub>c</sub>/# en f<sub>s</sub>/#: het toont de marge die elke trap nodig heeft.", // Poles are paired with their nearest zeros and the sections with poles closest to z = # run
+  "114l631": "INSTABIEL", // UNSTABLE
+  "49jnvl": "# doorgangen door # dB", // # crossings of # dB
+  "c0cnn1": "slechtste geval, @ #", // worst case, @ #
+  "13pudlw": "Stapresponsie op het setpoint (doorschot #e+# %)", // Reference step response (overshoot #e+# %)
+  "1wuj8pg": "plak hieronder een FRF", // paste an FRF below
+  "y1y3f2": "Geen gegevens", // No data
+  "e2q44o": "niet voorwaardelijk stabiel", // not conditionally stable
+  "1c6lasb": "geen", // none
+  "17xi1wo": "Regelaarorde #. Bij f<sub>c</sub> wijkt het discrete filter # dB en #° af van het continue. In de echte lus voegt een nulde-orde-houdschakeling bij f<sub>c</sub> ongeveer #° extra naijling toe (een halve sample); neem dat op in de lusvertraging hierboven.", // Controller order #. At f<sub>c</sub> the discrete filter differs from the continuous one b
+  "tqotr2": "#-bit-coëfficiënten", // #-bit coefficients
+  "1wjuh3": "Q-formaat", // Q format
+  "on9hgv": "Q# (integrator)", // Q# (integrator)
+  "j6sbv4": "# (Q#) totale versterking, toegepast na de laatste sectie", // # (Q#) overall gain, applied after the last section
+  "hofvbx": "<b>#-bit-coëfficiënten:</b> bij f<sub>c</sub> verandert de responsie #e# dB en #e#°. Grootste afwijking #e# dB bij # (van f<sub>c</sub>/# tot f<sub>s</sub>/#). Alle gekwantiseerde polen blijven binnen de eenheidscirkel; een integratorpool blijft exact op z = #.", // <b>#-bit coefficients:</b> at f<sub>c</sub> the response changes by #e# dB and #e#°. Large
+  "196megi": "# (# × #^#) totale versterking, toegepast na de laatste sectie", // # (# × #^#) overall gain, applied after the last section
+  "cm61mt": "<b>#-bit-coëfficiënten:</b> bij f<sub>c</sub> verandert de responsie # dB en #°. Grootste afwijking # dB bij # (van f<sub>c</sub>/# tot f<sub>s</sub>/#). Alle gekwantiseerde polen blijven binnen de eenheidscirkel; een integratorpool blijft exact op z = #.", // <b>#-bit coefficients:</b> at f<sub>c</sub> the response changes by # dB and #°. Largest d
+  "vnmzgk": "Een spanningsgestuurde veer", // A voltage-controlled spring
+  "1qafjqx": "Elke keramische laag zet d₃₃·V uit. Door n lagen te stapelen wordt de slag vermenigvuldigd, terwijl de stijfheid die van een massieve staaf blijft. Tegen een externe veer verliest de stapel slag in verhouding tot de stijfheden. De belastingslijn loopt van de vrije slag (geen kracht) naar de blokkeerkracht (geen beweging).", // Each ceramic layer expands by d₃₃·V. Stacking n layers multiplies the stroke, while the st
+  "tohe2m": "Hysterese (10–15 %) en kruip maken spanningssturing in open lus onnauwkeurig. Ladingssturing verkleint de hysterese ongeveer 5×. Regeling met een positiesensor neemt die weg.", // Hysteresis (10–15 %) and creep make open-loop voltage control inaccurate. Charge control c
+  "1lpfq0v": "Keramiek is zwak op trek. Span de stapel voor en houd afschuiving en buiging weg met elastische geleidingen.", // Ceramic is weak in tension. Preload the stack and keep shear and bending off it with flexu
+  "1o0prp6": "Mechanische versterking (hefbomen, elastische scharnieren) ruilt stijfheid tegen slag met het kwadraat van de hefboomverhouding.", // Mechanical amplification (levers, flexure hinges) trades stiffness for stroke by the lever
+  "rnxd0v": "De bruikbare bandbreedte in gesloten lus is een fractie van f₀. De stroomgrens beperkt de frequentie bij volle slag vaak veel lager.", // Usable bandwidth in closed loop is a fraction of f₀. The current limit often caps full-str
+  "1im02ra": "Boek: 5.5.1–5.5.5 (piëzo-elektriciteit, transducentmodellen, niet-lineariteit, mechanische en elektrische aspecten), 4.4.5 (PID-regeling van een piëzo).", // Book: 5.5.1–5.5.5 (piezoelectricity, transducer models, non-linearity, mechanical and elec
+  "wcrwyb": "vrije slag # · # %", // free stroke # · # %
+  "1cz3la9": "rek # ‰", // strain # ‰
+  "1g1ol5t": "lading # µC", // charge # µC
+  "gwoq7q": "stapelmassa # g", // stack mass # g
+  "17gpa6n": "Belastingslijn: kracht tegenover slag", // Load line: force vs stroke
+  "1032bh6": "Slag [m]", // Stroke [m]
+  "1kng244": "piëzo bij V_max", // piezo at V_max
+  "an6x98": "belastingsveer k_L", // load spring k_L
+  "1i19oqu": "piëzo bij V_max/#", // piezo at V_max/#
+  "pvci8t": "Max. sinusvormige slag (top-top) tegenover frequentie", // Max sinusoidal stroke (peak-to-peak) vs frequency
+  "p6867f": "Slag top-top [m]", // Stroke p-p [m]
+  "19hc2gf": "stroombegrensde slag", // current-limited stroke
+  "1g00k3h": "stroomgrens", // current limit
+  "u1jp9l": "lading # mC", // charge # mC
+  "i86qqb": "Lokale warmtebron op een plaat", // Local heat source on a plate
+  "9ra9pf": "Warmte op een plaat", // Heat on a plate
+  "18tsyp8": "2D-temperatuurveld rond een lokale warmtebron, drift tussen twee punten, warmteverlies naar de lucht en tijdsafhankelijke buiging als één zijde wordt verwarmd.", // 2-D temperature field around a local heat source, drift between two points, heat lost to t
+  "1v7htwu": "Een motor, een sensorkop of een versterker op een basisplaat maakt een warme plek. De plaat zet daar het meest uit, zodat de afstand tussen twee punten op de plaat verloopt met een bedrag dat van hun plaats afhangt. Verwarming van één zijde buigt de plaat bovendien, eerst sterk en daarna minder als de warmte doordringt. Plaats de bron en de meetpunten en zie wat beweegt en hoe snel.", // A motor, a sensor head or an amplifier on a base plate makes a warm spot. The plate grows 
+  "1702v8j": "Plaat", // Plate
+  "re1651": "Lengte x", // Length x
+  "ub5wik": "Breedte y", // Width y
+  "1l8hu45": "Dikte", // Thickness
+  "1q4a202": "Warmteoverdracht naar lucht h (elke zijde)", // Heat transfer to air h (each face)
+  "14xbc6a": "de randen worden door het frame op omgevingstemperatuur gehouden", // edges are held at ambient by the frame
+  "xgdpyw": "Warmte van de bron", // Heat of the source
+  "ereddv": "Lokale warmtebron", // Local heat source
+  "15awhob": "Positie van de bron x", // Source position x
+  "150wvzc": "Positie van de bron y", // Source position y
+  "1ph1sp5": "Grootte van de bron (vierkant)", // Source size (square)
+  "sy1ofx": "Referentiepunt A, x", // Reference point A, x
+  "1n6em0i": "Meetpunten", // Measurement points
+  "so22qy": "Referentiepunt A, y", // Reference point A, y
+  "1uqcvt5": "Sensorpunt B, x", // Sensor point B, x
+  "1ugda46": "Sensorpunt B, y", // Sensor point B, y
+  "qoilfl": "Warmtestroom in één zijde", // Heat flux into one face
+  "1ga9uum": "straling, een lamp of een verwarmingsmat", // radiation, a lamp or a heater mat
+  "rxe4wy": "Eén zijde verwarmen (buiging)", // Heating one face (bending)
+  "vki4me": "Andere zijde", // Other face
+  "mggxkn": "Geïsoleerd (de plaat warmt op)", // Insulated (the plate warms up)
+  "1sg2s0m": "Op omgevingstemperatuur gehouden (gekoelde plaat)", // Held at ambient (cooled plate)
+  "1pc8t51": "Ondersteuning langs x", // Support along x
+  "ioz0xv": "Aan één uiteinde ingeklemd (uitkragend)", // Clamped at one end (cantilever)
+  "1wlrj7g": "Aluminium basisplaat, motor van 5 W nabij een hoek", // Aluminium base plate, 5 W motor near a corner
+  "19ip9bt": "Dezelfde plaat in roestvast staal", // Same plate in stainless steel
+  "mb2un5": "Granieten tafel, sensorkop van 2 W in het midden", // Granite table, 2 W sensor head in the middle
+  "1nfnthg": "SiSiC-chuck, hotspot van 0,5 W, 20 W/m² van boven", // SiSiC chuck, 0.5 W hot spot, 20 W/m² on top
+  "1aqgmyj": "Waar de warmte heen gaat", // Where the heat goes
+  "13v2t3r": "De warmte van een lokale bron verspreidt zich door de plaat naar de randen, die het frame op omgevingstemperatuur houdt, en verlaat de plaat via beide zijden naar de lucht. De temperatuur piekt bij de bron en daalt over een afstand die bepaald wordt door de verhouding tussen geleiding in de plaat en verlies naar de lucht. Een dikke plaat van een goede geleider verspreidt de warmte ver en houdt de piek laag. Een dunne plaat van een slechte geleider krijgt een hete, lokale plek.", // The heat of a local source spreads through the plate to the edges, which the frame keeps a
+  "255jxh": "Drift tussen twee punten", // Drift between two points
+  "1u45cc8": "Een onderdeel dat vrij kan uitzetten groeit met α maal de temperatuur, geïntegreerd langs de lijn tussen twee punten. Twee punten dicht bij de bron verlopen veel meer ten opzichte van elkaar dan twee punten op dezelfde afstand aan de koude kant. Plaats referentie en sensor zo dat de lijn ertussen uit de buurt van de warmte blijft, of zet ze symmetrisch aan weerszijden als alleen hun som telt.", // A part that is free to expand grows by α times the temperature integrated along the line b
+  "1l2mfeo": "Buiging als één zijde wordt verwarmd", // Bending when one face is heated
+  "yhw0gv": "Warmte die één zijde binnenkomt maakt die zijde warmer dan de andere; die zet meer uit en de plaat buigt. Wordt de andere zijde gekoeld, dan blijft er een stationair temperatuurverschil en blijft de plaat gebogen. Is de andere zijde geïsoleerd, dan warmt de plaat als geheel verder op, maar komt de kromming uit op de helft van de gekoelde waarde. In beide gevallen hangt de kromming niet af van de dikte, alleen van de warmtestroom en van α/λ.", // Heat entering one face makes that face warmer than the other, so it expands more and the p
+  "1rmyhri": "Verspreid de warmte voordat die het meetframe bereikt: een warmtespreider van koper of aluminium onder een motor verlaagt de piektemperatuur en de lokale drift.", // Spread the heat before it reaches the metrology frame: a copper or aluminium heat spreader
+  "fjqf6": "Thermische drift in een plaat is een lokaal effect. Houd warmtebronnen uit de buurt van de lijn tussen referentie en sensor.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
+  "1w9smj2": "Buiging door verwarming van één zijde schaalt met α/λ, net als de drift door een warmtelast. SiSiC en aluminium buigen minder dan roestvast staal of graniet bij dezelfde warmtestroom.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
+  "lumi60": "De tijdconstante groeit met het kwadraat van de plaatgrootte: grote granieten tafels hebben uren nodig om te stabiliseren na een verandering in warmtelast.", // The time constant grows with the square of the plate size: large granite tables take hours
+  "j8miot": "Model: een homogene plaat, randen op omgevingstemperatuur, dezelfde warmteoverdrachtscoëfficiënt aan beide zijden, temperatuur uniform over de dikte voor het veld in het vlak. De drift tussen twee punten veronderstelt vrije uitzetting langs de lijn (geen dwangspanningen). Buiging gebruikt een 1D-model over de dikte met een uniforme warmtestroom en behandelt de plaat als een balk langs x. Gebruik een eindige-elementenmodel voor complexe vormen en bevestigingen.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
+  "d62492": "Boek: 8.1.7 (thermische verstoringen), 9.5.1.1 (thermische effecten in waferscanners). Oplossingen: standaard warmtegeleidingstheorie (dubbele fourierreeks; tijdsafhankelijke 1D-geleiding).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
+  "1y74yso": "Temperatuurstijging in de plaat (stationair)", // Temperature rise in the plate (steady state)
+  "1yacoy8": "Drift tussen A en B", // Drift between A and B
+  "1ueirou": "stationair · # uit elkaar · gemiddelde stijging #", // steady state · # apart · mean rise #
+  "czqvfd": "Maximale temperatuurstijging", // Peak temperature rise
+  "1md11bo": "bij de bron", // at the source
+  "d6at2": "Temperatuur bij A en B", // Temperature at A and B
+  "qqokis": "Tijdconstante van de plaat", // Plate time constant
+  "10a14uj": "traagste mode van de plaat", // slowest mode of the plate
+  "1wpxr1r": "Warmteverlies naar de lucht", // Heat lost to the air
+  "bkaxd5": "de rest stroomt naar de randen", // the rest flows to the edges
+  "18h616d": "Doorbuiging in het midden", // Bow at mid-span
+  "wwp6ry": "één zijde verwarmd · kromming #e# #/m", // heating one face · curvature #e# #/m
+  "hqavi9": "Tijdconstante van de buiging", // Bending time constant
+  "1mvg0y5": "over de dikte · de plaat warmt # per uur op", // through the thickness · the plate warms # per hour
+  "xktxnc": "Drift A–B na inschakelen van #", // Drift A–B after switching on #
+  "184ehim": "Tijd [min]", // Time [min]
+  "3ffj9m": "stationair", // steady state
+  "1jhvg3w": "Buiging nadat #/m² op één zijde begint", // Bending after #/m² starts on one face
+  "35l6pm": "Doorbuiging in het midden [m]", // Bow at mid-span [m]
+  "1rrppfr": "andere zijde geïsoleerd", // other face insulated
+  "1df2o7a": "andere zijde gekoeld", // other face cooled
+  "1o6fyge": "Tijd [h]", // Time [h]
+  "1tdihz": "over de dikte", // through the thickness
+  "1t5gi7i": "Uitwijking aan het uiteinde [m]", // Deflection at the end [m]
+  "1aycqdi": "Filter het schakelen, niet het signaal", // Filter the switching, not the signal
+  "1bzsbj": "De brug maakt een blokgolf waarvan het gemiddelde het commando volgt. Het LC-filter laat het laagfrequente gemiddelde door en verzwakt de schakelfrequentie ongeveer met (f₀/f<sub>sw</sub>)². De demping van het filter komt van zijn belasting. Een voice coil gedraagt zich bij lage frequentie resistief, maar rond f₀ bijna zuiver inductief. Daardoor blijft het filter bijna ongedempt. Een serie-RC (Zobel) over de uitgang geeft het boven ongeveer 1 kHz een resistieve belasting zonder bij DC vermogen te verbruiken.", // The bridge produces a square wave whose average follows the command. The LC filter passes 
+  "6ptp6t": "Precisieaandrijvingen gebruiken bij voorkeur stroomregeling (een hoge uitgangsimpedantie). Dan kan demping door de tegen-EMK geen vloertrillingen in de stage doorgeven, zoals in de Lorentz-module besproken.", // Precision drives prefer current control (a high output impedance). Then back-EMF damping c
+  "j6iv93": "Houd f₀ ongeveer 10× boven de bandbreedte van de stroomlus en f<sub>sw</sub> minstens 10× boven f₀.", // Keep f₀ about 10× above the current-loop bandwidth and f<sub>sw</sub> at least 10× above f
+  "2s4o1j": "De Zobel-weerstand ziet de rimpelspanning. Controleer zijn vermogen bij f<sub>sw</sub>.", // The Zobel resistor sees the ripple voltage. Check its power at f<sub>sw</sub>.
+  "13w1s99": "Bij een piëzo is de belasting capacitief en telt op bij C. Er is toch een dempingsnetwerk nodig, en soms een seriespoel.", // For a piezo the load is capacitive and adds to C. It still needs a damping network, and so
+  "3qe4nt": "Resonante trappen (paragraaf 6.3.3) schakelen bij nul volt. Dat neemt het grootste deel van de schakelverliezen en EMI weg.", // Resonant-mode stages (Section 6.3.3) switch at zero voltage. That removes most switching l
+  "lwd5s1": "Boek: 6.3.1 (eisen aan actuatoraansturing), 6.3.2 (geschakelde versterkers, energiestroom, H-brug, uitgangsfilter), 6.3.3 (resonante versterkers).", // Book: 6.3.1 (actuator drive requirements), 6.3.2 (switched-mode amplifiers, energy flow, H
+  "1pxsbrp": "Verdeling van de verliezen", // Loss breakdown
+  "19xvero": "bij # · met dempingsnetwerk", // at # · with damping network
+  "1c7qfzq": "# % van de piekbelastingsstroom", // # % of peak load current
+  "1vwk9x0": "top-top, ca.", // p-p, approx.
+  "hv00ns": "belasting #", // load #
+  "12dby2k": "nodig ≥ # + L·dI/dt + EMK", // need ≥ # + L·dI/dt + EMF
+  "1tof6qj": "met Zobel", // with Zobel
+  "hqqig3": "zonder", // without
+  "12ouycg": "Uitgangsfilter V_uit / V_brug", // Output filter V_out / V_bridge
+  "1e6ifpw": "Belastingsimpedantie die het filter ziet", // Load impedance seen by the filter
+  "nzrrc4": "alleen actuator", // actuator only
+  "1uzxt47": "√(L/C): kritische belasting", // √(L/C): critical load
+  "7rwfgs": "De verliezen zijn schattingen voor hard schakelen. Gate-aansturing, sperhersteltijd van diodes en kernverliezen van de spoel zijn niet meegenomen.", // Losses are estimates for hard switching. Gate-drive, diode reverse-recovery and inductor c
+  "1nwh46o": "bij # · zonder dempingsnetwerk", // at # · without damping network
+  "t1yohj": "Waar deze waarden vandaan komen", // Where these come from
+  "1fxq4wb": "De gevoeligheden van de brekingsindex van lucht zijn de gebruikelijke Edlén-benaderingen rond 20 °C, 101,3 kPa en 50 % RV.", // Air-index sensitivities are the usual Edlén approximations near 20 °C, 101.3 kPa and 50 %R
+  "vlfh8u": "schaalas", // scale axis
+  "1tow7e0": "punt van interesse", // point of interest
+  "1pusmo1": "Het Abbe-principe: plaats de schaal in lijn met het punt van interesse. Anders kost elke µrad slingering van de geleiding d·µrad.", // The Abbe principle: put the scale in line with the point of interest. Otherwise every µrad
+  "11epbvv": "Veel high-end stages meten met interferometers in het vlak van het werkstuk en voegen rotatiemeting toe om de rest te corrigeren.", // Many high-end stages measure in the plane of the work with interferometers, and add rotati
+  "jeji4w": "De brekingsindex van lucht is een grote foutbron bij lange interferometerpaden. Verkort de dode weg, conditioneer de lucht of gebruik vacuüm.", // Air refractive index is a major error source for long interferometer paths. Shorten dead p
+  "pvz38n": "Boek: 8.7.3.1 (Abbe-fout), 8.5.2 (capacitieve sensoren), 8.7.2 (laserinterferometers en onzekerheid), 8.1.7.2 (elektronische ruis), 7.4.4 (NA en scherptediepte).", // Book: 8.7.3.1 (Abbe error), 8.5.2 (capacitive sensors), 8.7.2 (laser interferometers and u
+  "1daoyau": "Fout = d·tan θ", // Error = d·tan θ
+  "gimbuy": "Per µrad kanteling", // Per µrad of tilt
+  "agb2by": "Verklein de offset d of meet de rotatie en corrigeer ervoor.", // Reduce the offset d or measure the rotation and correct for it.
+  "1de6zrk": "Cosinusfout", // Cosine error
+  "1gf13zf": "Fout = L(# − cos φ)", // Error = L(# − cos φ)
+  "17qd4ql": "Relatief", // Relative
+  "hu95ay": "Tweede orde in de hoek, dus uitlijnen op # is vaak genoeg.", // Second order in angle, so alignment to # is often enough.
+  "19vks6v": "ΔT voor #", // ΔT for #
+  "4pjtu": "Gevoeligheid dC/dd", // Sensitivity dC/dd
+  "1sn6mfl": "Per nm", // Per nm
+  "1vpbnrk": "Veranderingen op femtofaradniveau: gebruik guardringen en korte afgeschermde kabels.", // Femtofarad-level changes: use guard rings and short shielded cables.
+  "1cj3d7z": "Resolutie", // Resolution
+  "1kjfows": "Δn van lucht", // Δn of air
+  "9cgv90": "Fout in de luchtweg", // Air path error
+  "1o339zv": "Streepperiode", // Fringe period
+  "cgjakb": "RMS-spanning", // RMS voltage
+  "1khe3mw": "Stroomruis", // Current noise
+  "nn2rwr": "Rayleigh-limiet", // Rayleigh limit
+  "oxb58w": "Scherptediepte ±", // Depth of focus ±
+  "mxrniw": "f-getal ≈ #/(#NA)", // f-number ≈ #/(#NA)
+  "1l01i5d": "Energie in de spleet trekt het ijzer aan", // Energy in the gap pulls the iron in
+  "8ndrtk": "Bijna alle magnetische energie zit in de luchtspleet, omdat ijzer een veel lagere reluctantie heeft. De kracht is de verandering van die energie met de spleetlengte. Als de spleet sluit, daalt de reluctantie en stijgt de flux bij dezelfde stroom. De kracht stijgt dus als de spleet sluit: een negatieve stijfheid.", // Almost all magnetic energy sits in the air gap, because iron has a much lower reluctance. 
+  "15xeyzh": "Lineariseren met een permanente magneet", // Linearising with a permanent magnet
+  "qpk07f": "In een dubbelzijdige actuator levert een permanente magneet een voorspanningsflux B₀ aan beide spleten, en de spoel voegt +B<sub>c</sub> toe aan de ene kant en −B<sub>c</sub> aan de andere. De kwadratische termen vallen tegen elkaar weg en de kracht wordt lineair in de stroom. De voorspanning geeft nog steeds een negatieve stijfheid die gestabiliseerd moet worden.", // In a double-sided actuator a permanent magnet supplies a bias flux B₀ to both gaps, and th
+  "11jthn9": "Houd B in de spleet onder ongeveer 1,2–1,5 T om ver van ijzerverzadiging en hysterese te blijven.", // Keep the gap B below about 1.2–1.5 T to stay clear of iron saturation and hysteresis.
+  "1wanbkz": "De regelaar moet een positieve stijfheid boven k<sub>neg</sub> leveren. Daarom heeft P-regeling van een magnetisch lager een minimale versterking nodig (paragraaf 4.4.6).", // The controller must provide positive stiffness above k<sub>neg</sub>. That is why P-contro
+  "yhepgj": "Lamelleer of gebruik ferriet- of SMC-kernen om wervelstromen bij hoge frequentie te beperken.", // Laminate or use ferrite or SMC cores to cut eddy currents at high frequency.
+  "1dn49sy": "Regel voor betere herhaalbaarheid de flux (met een hallsensor of meetspoel) in plaats van de stroom. Dit is actieve linearisatie, paragraaf 5.3.5.", // For better repeatability, control flux (with a Hall sensor or sense coil) instead of curre
+  "1pqrr81": "Boek: 5.1.1 (wet van Hopkinson), 5.3.2–5.3.5 (reluctantiekracht, hybride actuator, magnetische lagers, linearisatie).", // Book: 5.1.1 (Hopkinson's law), 5.3.2–5.3.5 (reluctance force, hybrid actuator, magnetic be
+  "1siiuk8": "B = # mT in de spleet", // B = # mT in gap
+  "1p4fpa9": "bij deze stroom", // at this current
+  "1ti1xkn": "lineair: #/A", // linear: #/A
+  "191kkqi": "Kracht tegenover stroom", // Force vs current
+  "8bofyt": "Stroom [A]", // Current [A]
+  "haqwv1": "reluctantie F ∝ I²", // reluctance F ∝ I²
+  "4lkhyi": "hybride, lineair", // hybrid, linear
+  "1w5lbih": "verzadiging", // saturation
+  "1u43pwn": "Kracht tegenover spleet bij vaste stroom", // Force vs gap at fixed current
+  "1ft16ls": "Spleet [m]", // Gap [m]
+  "1kaylab": "nominaal", // nominal
+  "1954f8": "stel B₀ > # in", // set B₀ > #
+  "6vgnen": "Twee manieren waarop warmte een frame beweegt", // Two ways heat moves a frame
+  "61hnpo": "Een <b>warmtelast</b>, zoals een motorspoel, een sensorkop of elektronica, stroomt door het onderdeel naar waar het gekoeld wordt. In stationaire toestand stijgt de temperatuur lineair langs de weg, en het onderdeel groeit met α maal het oppervlak onder dat temperatuurprofiel. Die groei hangt af van α/λ, dus een goede geleider met een matige α kan een slechte geleider met een kleine α verslaan. Een <b>verandering van de omgeving</b> warmt het hele onderdeel op. Het groeit met α·L·ΔT, afgevlakt door zijn convectieve tijdconstante: dikke, zware onderdelen in stilstaande lucht volgen de ruimte maar langzaam.", // A <b>heat load</b>, such as a motor coil, a sensor head or electronics, flows through the 
+  "9a52jn": "T(x): lineair in stationaire toestand", // T(x): linear in steady state
+  "1scwzbv": "referentie, T = T₀", // reference, T = T₀
+  "gapne5": "sensor / warmtebron", // sensor / heat source
+  "abxdti": "Houd warmtebronnen uit de meetlus, of voer de warmte af waar die binnenkomt (waterkoeling, Peltier), zodat P in de formule hierboven alleen de rest is.", // Keep heat sources out of the metrology loop, or remove the heat where it enters (water coo
+  "1f9d53t": "Stationaire drift door een warmtelast schaalt met α/λ. Vergelijk de kolom in de tabel: aluminium en SiSiC zijn ondanks α vaak beter dan roestvast staal.", // Steady drift from a heat load scales with α/λ. Compare the column in the table: aluminium 
+  "184bkxo": "Voor trage veranderingen in de ruimte is een zwaar, goed geïsoleerd frame een laagdoorlaatfilter. Bij snelle veranderingen helpt alleen een kleine α.", // For slow room changes a heavy, well-insulated frame is a low-pass filter. For fast changes
+  "1x8y2l9": "Een temperatuurverschil over de dikte buigt een onderdeel: de ene kant groeit meer dan de andere. Enkele tientallen millikelvin over een stalen balk van 20 mm kantelen een uitkraging van 300 mm al met microradialen, die een Abbe-offset omzet in positiefout. Symmetrische warmtepaden voorkomen dit.", // A temperature difference across the thickness bends a part: one side grows more than the o
+  "1wvqtw4": "Plaats de sensor in het thermisch centrum (paragraaf 8.5.2), het punt dat niet beweegt als de temperatuur verandert. Een terugwerkend deel van een tweede materiaal met α₁L₁ = α₂L₂ verplaatst het daarheen.", // Place the sensor at the thermal centre (Section 8.5.2), the point that does not move when 
+  "ex5q08": "Eén graad over een siliciumwafer van 300 mm verplaatst de rand ongeveer 400 nm (paragraaf 9.5.1.1). Daarom worden wafers op veel kleine noppen ingeklemd.", // One degree over a 300 mm silicon wafer moves its edge by about 400 nm (Section 9.5.1.1). T
+  "kcm2n": "Model: een homogene staaf, één uiteinde op vaste temperatuur, warmte komt het andere uiteinde binnen; langs de zijkanten óf geen warmteverlies (slechtste geval) óf convectie naar de lucht (vinmodel). Buiging veronderstelt een lineair temperatuurprofiel over de dikte en een vrije, onbelaste balk. De responsie op de luchttemperatuur gebruikt een geconcentreerde convectieve tijdconstante (geldig als λ groot is ten opzichte van h maal de dikte). Materiaalgegevens zijn typische waarden bij kamertemperatuur: controleer het gegevensblad van je leverancier.", // Model: a uniform bar, one end at a fixed temperature, heat entering the other end; along t
+  "husxe7": "Boek: 8.1.7 (thermische oorzaken van verstoringen), 8.5.2 (thermisch centrum van capacitieve sensoren), 9.5.1.1 (thermische effecten in waferscanners). Oplossing van de warmtevergelijking: standaard warmtegeleidingstheorie.", // Book: 8.1.7 (thermal root cause of disturbances), 8.5.2 (thermal centre of capacitive sens
+  "afizp5": "Materiaalvergelijking voor deze geometrie en belasting", // Material comparison for this geometry and load
+  "1lqqwh5": "stationair · # over het onderdeel", // steady state · # across the part
+  "iwlvzc": "α·L·ΔT, # ppm/K", // α·L·ΔT, # ppm/K
+  "1hqre0h": "traagste mode van de warmtestroom", // slowest mode of the heat flow
+  "12p5yb7": "# per minuut na inschakelen", // # per minute after switch-on
+  "ks6bi9": "amplitude, # elke # min", // amplitude, # every # min
+  "anun7": "kromming #e# #/m · kanteling #", // curvature #e# #/m · tilt #
+  "1e9tfmg": "legt het thermisch centrum bij de sensor (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
+  "1vs7gk6": "Drift na inschakelen van #", // Drift after switching on #
+  "1n6s6n": "Drift door ±# luchtschommelingen", // Drift from ±# air swings
+  "1eketzi": "Periode [min]", // Period [min]
+  "b4p03v": "Amplitude δL [m]", // δL amplitude [m]
+  "16o4lqc": "periode", // period
+  "13ypk7k": "jouw cyclus", // your cycle
+  "eq57d1": "α [ppm/K]", // α [ppm/K]
+  "1snbhdr": "α/λ [nm·m/W]", // α/λ [nm·m/W]
+  "72f6pq": "Drift, warmtelast", // Drift, heat load
+  "4fc5on": "τ geleiding", // τ conduction
+  "ht3n0e": "Drift per K uniform", // Drift per K uniform
+  "1sl2m1s": "Zelfde lengte, doorsnede en warmtelast voor elk materiaal. ★ = minste drift door de warmtelast.", // Same length, cross-section and heat load for every material. ★ = least drift from the heat
+  "82o9kk": "stationair · #e+# over het onderdeel", // steady state · #e+# across the part
+  "704w16": "stationair · # over het onderdeel · met verliezen langs de zijkanten", // steady state · # across the part · with side losses
+  "1euuw0r": "onpraktisch lang: kies een materiaal met een grotere α", // impractically long: choose a material with a larger α
+  "1auvs2k": "Waarom de schok begrenzen", // Why limit jerk
+  "17s6ndi": "Een stap in de versnelling betekent een stap in de kracht. Die stap exciteert elke mode van machine en frame. Schokbegrenzing maakt van de kracht hellingen, zodat minder energie de resonantiefrequenties bereikt. De verplaatsing wordt iets langer en het inslingeren veel korter.", // A step in acceleration means a step in force. That step excites every mode of the machine 
+  "3ordqa": "Bij een korte slag bereikt het profiel de snelheidsgrens nooit (of zelfs de versnellingsgrens niet). Het gereedschap verlaagt dan de piekssnelheid met bisectie tot de afstand past.", // When the stroke is short, the profile never reaches the velocity limit (or even the accele
+  "136xorq": "Feedforward verkleint de servofout met de nauwkeurigheid van de massaschatting: een massafout van 1 % laat 1 % van de kracht aan de terugkoppeling over.", // Feedforward cuts the servo error by the accuracy of the mass estimate: a 1 % mass error le
+  "1tgiej2": "Kies de schok zo dat de schoktijd t<sub>j</sub> langer is dan ongeveer 1/f₀ van de dominante mode. Dan komt er weinig energie op f₀.", // Choose the jerk so the jerk time t<sub>j</sub> is longer than about 1/f₀ of the dominant m
+  "1y92d9b": "Warmte gaat met F²<sub>rms</sub>. Kortere wachttijden of hogere versnellingen verhogen de motoropwarming snel.", // Heat goes with F²<sub>rms</sub>. Shorter dwell times or higher accelerations raise motor h
+  "1fuh4nl": "Input shaping en adaptieve (lerende) feedforward verfijnen dit verder (paragraaf 4.2.2–4.2.3).", // Input shaping and adaptive (learning) feedforward refine this further (Section 4.2.2–4.2.3
+  "1caqjc6": "Boek: 4.1.2 (overzicht feedforward), 4.2.1 (modelgebaseerde FF), 4.2.4 (generatie van trajectprofielen), 5.2.6 (steilheid).", // Book: 4.1.2 (feedforward overview), 4.2.1 (model-based FF), 4.2.4 (trajectory profile gene
+  "xy7916": "cyclus incl. wachttijd #", // cycle incl. dwell #
+  "hj80cm": "grens bereikt", // limit reached
+  "1c36irz": "piek #", // peak #
+  "1quewx6": "Positie", // Position
+  "tkd2ga": "einde", // end
+  "1fof39u": "Snelheid", // Velocity
+  "14tec5i": "Feedforwardkracht m·a", // Feedforward force m·a
+  "1heugnz": "Schok", // Jerk
+  "1yi1ahz": "grens niet bereikt", // limit not reached
+  "1s693mm": "Modale decompositie in één beeld", // Modal decomposition in one picture
+  "df16gj": "Elke licht gedempte constructie kan worden geschreven als een som van eigenmodes. Elke mode is een massa-veersysteem in zijn eigen coördinaat. Voor een vrij lichaam plus één interne mode is de responsie van kracht naar sensor", // Every lightly damped structure can be written as a sum of eigenmodes. Each mode is a mass–
+  "1o8hyug": "α vergelijkt hoe sterk de mode bij de sensor zichtbaar is ten opzichte van de beweging van het starre lichaam. Positieve α betekent dat actuator- en sensorpunt in die mode in fase bewegen (gecoloceerd). Negatieve α betekent dat ze tegen elkaar in bewegen. Teken en grootte van α geven de vier karakteristieke responsietypen van paragraaf 3.4.2.", // α compares how strongly the mode shows up at the sensor with the rigid-body motion. Positi
+  "1m2zofh": "Type", // Type
+  "ryxthk": "Volgorde", // Sequence
+  "15tuga": "α &gt; 0", // α &gt; 0
+  "1mb9168": "nulpuntenpaar, dan polenpaar", // zero pair, then pole pair
+  "1guslbz": "−1 &lt; α &lt; 0", // −1 &lt; α &lt; 0
+  "fnz93s": "polenpaar, dan nulpuntenpaar", // pole pair, then zero pair
+  "1wduxwv": "polenpaar, dan helling −4", // pole pair, then −4 slope
+  "1c0gbyc": "α &lt; −1", // α &lt; −1
+  "kfp5f1": "polenpaar, dan niet-minimumfase-nulpunten", // pole pair, then non-minimum-phase zeros
+  "1scx49j": "Vergelijkingen van het tweelichamensysteem", // Two-body equations
+  "8xchig": "Meet waar je duwt (coloceren). De antiresonantie komt dan altijd vóór de resonantie, dus de fase blijft boven −180°.", // Measure where you push (collocate). The anti-resonance always comes before the resonance, 
+  "bosowi": "Is het punt van interesse de verre massa (een niet-gecoloceerde sensor), houd de kruisfrequentie dan onder ongeveer f₀/3 tot f₀/5, of voeg demping toe aan de interne mode.", // If the point of interest is the far mass (a non-collocated sensor), keep crossover below a
+  "19t6tub": "Verstijf de verbinding of maak de lading lichter om f₀ te verhogen. f₀ schaalt met √(k/μ), waarbij μ de gereduceerde massa is.", // Stiffen the link or lighten the payload to raise f₀. f₀ scales with √(k/μ), where μ is the
+  "5j2uqg": "Boek: 3.2.5 (vierde-ordesysteem), 3.3 (modale decompositie), 3.4.2 (FRF-typen I–IV).", // Book: 3.2.5 (fourth-order system), 3.3 (modal decomposition), 3.4.2 (FRF Types I–IV).
+  "70gk9s": "Modevormen", // Mode shapes
+  "d1tpga": "Verkenner van FRF-typen", // FRF type explorer
+  "1wdvkbs": "vrij zwevend", // free-floating
+  "avkw1g": "kracht en sensor op m₁", // force and sensor on m₁
+  "6efc62": "Type I", // Type I
+  "1e2miqz": "sensor op m₂", // sensor on m₂
+  "znfrhc": "Type III", // Type III
+  "1wpisrt": "x₁/F gecoloceerd", // x₁/F collocated
+  "1wh09a4": "x₂/F niet-gecoloceerd", // x₂/F non-collocated
+  "1gmzqm8": "star lichaam", // rigid body
+  "1ol6xh8": "Kracht naar positie", // Force to position
+  "15kocs5": "Mode # (star lichaam) · #", // Mode # (rigid body) · #
+  "9vezwb": "Mode # · #", // Mode # · #
+  "rnewvd": "Type II", // Type II
+  "1oi2gr8": "x_s/F_a (m = # kg)", // x_s/F_a (m = # kg)
+  "1tgd7jf": "Nyquist (geschaald)", // Nyquist (scaled)
+  "11uz1wk": "type III-achtig", // Type III-like
+  "11eq4dg": "Skyhook: demping zonder verbinding met de vloer", // Skyhook: damping without a connection to the floor
+  "1p6jvdi": "Een passieve demper tussen vloer en frame dempt de resonantie van 1 Hz. Daarboven geeft dezelfde demper de vloersnelheid door aan het frame en wordt de afval −1 in plaats van −2. Skyhook-demping meet de absolute snelheid van het frame (met een geofoon of een geïntegreerde versnellingsopnemer) en zet daar met een Lorentz-actuator een kracht tegenover. Het frame is gedempt alsof het aan een vast punt in de lucht hangt, en de afval bij hoge frequentie blijft −2.", // A passive damper between floor and frame damps the 1 Hz resonance. Above it, the same damp
+  "hwif7d": "Een interne mode van de lading (de lens op zijn frame) voegt een resonantie toe die de isolator niet onderdrukt. Houd die hoog en goed gedempt.", // An internal mode of the payload (the lens on its frame) adds a resonance that the isolator
+  "10wcoj4": "De statische inzakking is g/ω₀² (25 cm bij 1 Hz). Luchtveren met niveauregeling geven een lage stijfheid zonder de inzakking.", // Static sag is g/ω₀² (25 cm at 1 Hz). Air mounts with level control give low stiffness with
+  "1egke5x": "Een zwaardere balansmassa betekent minder verplaatsing, maar vraagt meer ruimte en luchtlageroppervlak. In het voorbeeld uit het boek heeft een stage van 80 kg ongeveer 500 kg balansmassa nodig.", // A heavier balance mass means less travel, but needs more space and air-bearing area. In th
+  "12on57w": "De motorslag groeit met (1 + m<sub>s</sub>/m<sub>b</sub>), en de tegen-EMK-spanning ook.", // The motor stroke grows by (1 + m<sub>s</sub>/m<sub>b</sub>), and so does the back-EMF volt
+  "1qyybqq": "Breng krachten aan door het zwaartepunt. Elke offset maakt van reactiekrachten momenten die het frame doen schommelen.", // Apply forces through the centre of mass. Any offset turns reaction forces into torques tha
+  "12iils0": "Trillingscriteria (VC) zijn RMS-snelheden per tertsband. De curves zijn vlak van 8 tot 80 Hz en hebben onder 8 Hz een constante versnelling. Het gereedschap past die vorm toe op de eis. De vloer is gemodelleerd als een vlak snelheidsniveau, wat realistisch is voor een fabvloer (VC-C of VC-D).", // Vibration criteria (VC) are RMS velocities per one-third-octave band. The curves are flat 
+  "hmj69r": "Boek: 9.2.1 (balansmassa's), 9.2.2 (trillingsisolatie, skyhook-demping), 9.2.2.1 (eigendynamica van gevoelige delen), 3.2.4 (transmissibiliteit).", // Book: 9.2.1 (balance masses), 9.2.2 (vibration isolation, skyhook damping), 9.2.2.1 (eigen
+  "aeslyq": "Balansmassa in één beeld", // Balance mass in one picture
+  "5dq3uz": "# bij #, toegestaan #", // # at #, allowed #
+  "1kax3i8": "RMS, #–#", // RMS, #–#
+  "1ogcnmv": "motorslag #", // motor stroke #
+  "1vst58z": "naar het frame zonder balansmassa", // to the frame without a balance mass
+  "lp60vl": "met balansmassa bij #", // with balance mass at #
+  "1w7lcw7": "Transmissibiliteit vloer → lading", // Transmissibility floor → payload
+  "fvw9sn": "|x / x_vloer|", // |x / x_floor|
+  "nvg46d": "lading, skyhook", // payload, skyhook
+  "1qdrv38": "frame, skyhook", // frame, skyhook
+  "10n0380": "lading, zelfde demping passief", // payload, same damping passive
+  "16v016o": "intern", // internal
+  "9sqkxw": "Tertsbandsnelheid: vloer tegenover lading", // One-third-octave velocity: floor vs payload
+  "oa3coh": "Bandmidden [Hz]", // Band centre [Hz]
+  "1quqg19": "RMS-snelheid [m/s]", // RMS velocity [m/s]
+  "1faxtzx": "vloer", // floor
+  "e610o5": "lading", // payload
+  "1lr09bc": "eis", // requirement
+  "unwua4": "Reactiekracht die het frame bereikt", // Reaction force reaching the frame
+  "44w4ry": "F_frame / F_actuator", // F_frame / F_actuator
+  "ipf7ze": "stator op het frame", // stator on frame
+  "1skekyf": "met balansmassa", // with balance mass
+  "19strtx": "beweegt", // moves
+  "1lghunq": "balansmassa # kg", // balance mass # kg
+  "1evkzlq": "stage # kg", // stage # kg
 };

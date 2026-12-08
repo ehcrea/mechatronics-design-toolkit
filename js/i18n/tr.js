@@ -13,7 +13,6 @@ TK_I18N.tr = {
   "cms19o": "Bölüm", // Section
   "kzs3eg": "Bağlantıyı paylaş", // Share link
   "uwo24i": "Raporu yazdır", // Print report
-  "69s8gq": "Açıklamalar, grafikler ve tablolar İngilizcedir.", // Explanations, plots and tables are in English.
   "p4774m": "Bu bağlantıyı kopyalayın:", // Copy this link:
   "foo2qb": "Bağlantı kopyalandı", // Link copied
   "jka5fv": "Rapor", // Report
@@ -57,7 +56,6 @@ TK_I18N.tr = {
   "qygugk": "Kapasitif sensör 10 V / 100 µm, 18 bit", // Capacitive sensor 10 V / 100 µm, 18-bit
   "1hmqfa3": "f_c'de faz kaybı", // Phase lost at f_c
   "a6gevn": "Bütçe için azami f_c", // Max f_c for budget
-  "1n6ad8a": "f_s / f_c", // f_s / f_c
   "gxpjho": "Nyquist frekansı", // Nyquist frequency
   "cllq8o": "LSB (konum)", // LSB (position)
   "nangqy": "Nicemleme gürültüsü σ", // Quantisation noise σ
@@ -222,7 +220,6 @@ TK_I18N.tr = {
   "28es2n": "Yığın", // Stack
   "wqg6ai": "Kesit alanı", // Cross-section area
   "uidfjw": "Katman kalınlığı", // Layer thickness
-  "eswwq1": "d₃₃", // d₃₃
   "y5fal6": "Young modülü (E)", // Young's modulus (E)
   "xvtikr": "Bağıl geçirgenlik εᵣ", // Relative permittivity εᵣ
   "1q5zigr": "Yoğunluk", // Density
@@ -435,7 +432,6 @@ TK_I18N.tr = {
   "rzqk5f": "RMS kuvvet (çevrim)", // RMS force (cycle)
   "7s2jw9": "Ortalama motor ısısı", // Average motor heat
   "gh2dit": "Sarsıntı süresi t_j", // Jerk time t_j
-  "1x1i4xn": "t_a · t_v", // t_a · t_v
   "xj1q6s": "İki cisimli sistem ve özmodlar", // Two-body system and eigenmodes
   "1sdojrd": "Özmodlar", // Eigenmodes
   "tcpj8a": "Özfrekanslar, mod şekilleri, anti-rezonanslar ve dört karakteristik FRF tipi.", // Eigenfrequencies, mode shapes, anti-resonances and the four characteristic FRF types.
@@ -516,7 +512,7 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "11tt3an": "Sürüm 1.2 · E. Tozlu", // Version 1.2 · by E. Tozlu
+  "pzb6pw": "Sürüm 1.3 · E. Tozlu", // Version 1.3 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -530,4 +526,529 @@ TK_I18N.tr = {
   "1dvu333": "%# oturma süresi ≈", // # % settling ≈
   "mkg1lk": "İletkenlik @ #", // Transmissibility @ #
   "epochj": "Esneklik @ #", // Compliance @ #
+  "14khayg": "Referans yap", // Set as reference
+  "32z6tv": "Referansı temizle", // Clear reference
+  "1c7vrcq": "Referans", // Reference
+  "6cub1w": "Bu girdileri referans olarak sakla: grafikler ve sonuçlar değişikliklerinizin yanında onları gösterir", // Keep these inputs as a reference: plots and results then show it next to your changes
+  "14f44q1": "Noktalı eğriler ve „Referans” satırları referans tasarımı gösterir.", // Dotted curves and the “Reference” lines show the reference design.
+  "gykjr6": "Çizilen verileri CSV olarak indir", // Download the plotted data as CSV
+  "16derum": "Güçler toplanır, genlikler toplanmaz", // Power adds, amplitudes don't
+  "1wy92cg": "Bağımsız rastgele kaynaklarda varyanslar toplanır. Toplam standart sapma, toplanan güçlerin kareköküdür (RSS). Güç spektral yoğunluğu (PSD) hertz başına gücü verir. Düşük frekanstan yükseğe integral almak kümülatif güç spektrumunu (CPS) verir ve son değeri σ²'dir. CPS'teki basamaklar hatanın tam olarak nereden geldiğini gösterir.", // For independent random sources the variances add. The total standard deviation is the root
+  "gvvurp": "Kitap „kümülatif genlik spektrumu” (ASD'nin integrali) çizilmemesi konusunda uyarır. Bu geniş ve zayıf gürültüye fazla ağırlık verir ve son değeri RMS değildir.", // The book warns not to plot a "cumulative amplitude spectrum" (the integral of the ASD). It
+  "1h188e4": "Bu bütçe nasıl kullanılır", // How to use this budget
+  "q2f1d6": "Her kaynağı <em>ilgi noktasında</em> göründüğü gibi girin. „(PID)” türleri şekillendirmeyi PID tasarımcısındaki döngüyle sizin yerinize yapar: sensör gürültüsü T'den, zemin veya ayar noktası bozucuları S'den, kuvvet gürültüsü (yükselteç, kablolar, hava akışı) ise süreç duyarlılığı G·S'den geçer.", // Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do th
+  "1i7sxbm": "Katkıya göre sıralayın ve en büyüğünü ele alın. %10'luk bir katkıyı yarıya indirmek toplamı neredeyse değiştirmez.", // Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the
+  "1yq99m5": "Tonlar CPS'te dikey bir basamak oluşturur. Tek bir ton tüm bütçeyi tüketebilir.", // Tones add a vertical step to the CPS. One tone can use up the whole budget.
+  "1t16g6e": "Kitap: 8.1.1–8.1.7 (hata istatistiği, normal dağılım, kaynakların birleştirilmesi, PSD ve kümülatif güç, gürültü kaynakları).", // Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumul
+  "1krddy7": "Hata kaynakları", // Error sources
+  "1as0bqd": "Toplam varyansa katkı", // Contribution to total variance
+  "r5qyuw": "Kaynak", // Source
+  "vwifbe": "Spektrum", // Spectrum
+  "i4lhtp": "Seviye", // Level
+  "iq9t52": "Biçim", // Shape
+  "lbatlv": "Beyaz, #. dereceden alçak geçiren", // White, #st-order LP
+  "1q4pi26": "Beyaz × T (kapalı döngü)", // White × T (closed loop)
+  "2rfs9h": "#/f gürültüsü", // #/f noise
+  "1bem14e": "Ton (sinüs)", // Tone (sinusoid)
+  "1tahfj8": "Bant sınırlı düz", // Band-limited flat
+  "xd63b4": "Sensör gürültüsü × |T| (PID)", // Sensor noise × |T| (PID)
+  "fco5v6": "Konum bozucusu × |S| (PID)", // Displacement dist. × |S| (PID)
+  "olnj0q": "Kuvvet gürültüsü × |G·S| (PID)", // Force noise × |G·S| (PID)
+  "wtge7t": "ASD [m/√Hz]", // ASD [m/√Hz]
+  "yqjhuv": "kullanılmıyor", // not used
+  "7yq7w6": "RMS [m]", // RMS [m]
+  "i25y42": "f_alt–f_üst ör. ##", // f_low–f_high e.g. ##
+  "1mhf9am": "ASD [N/√Hz]", // ASD [N/√Hz]
+  "joww7e": "ASD @# [m/√Hz]", // ASD @# [m/√Hz]
+  "4qjpby": "beyaza geçiş [Hz]", // corner to white [Hz]
+  "ex7mih": "frekans [Hz]", // frequency [Hz]
+  "6s185z": "PID ile şekillenen kaynaklar <a href=\"#pid\">PID tasarımcısındaki</a> mevcut döngüyü kullanır: kütle süreci, m = # g, f<sub>c</sub> = #, α = #. Döngüyü orada değiştirin, bu bütçe onu izler.", // PID-shaped sources use the current <a href="#pid">PID designer</a> loop: mass plant, m = #
+  "osxrft": "gereksinim # · aşıldı", // requirement # · exceeds
+  "gtjajh": "gereksinim ÷ #σ", // requirement ÷ #σ
+  "83a6q5": "varyansın %#'i", // # % of variance
+  "1qh6aer": "Yükselteç/eyleyici kuvvet gürültüsü", // Amplifier/actuator force noise
+  "10d4e1q": "Kaynak başına güç spektral yoğunluğu", // Power spectral density per source
+  "iscrvd": "Frekans [Hz]", // Frequency [Hz]
+  "6i86aw": "PSD [m²/Hz]", // PSD [m²/Hz]
+  "jcafuz": "Sensör gürültüsü (interferometre)", // Sensor noise (interferometer)
+  "1kxyii": "Zemin titreşiminden kalan", // Floor vibration residual
+  "1gq0zb7": "Elektronik #/f kayması", // Electronics #/f drift
+  "gyaj7c": "Soğutma suyu pompası tonu", // Cooling-water pump tone
+  "aqnopu": "Kümülatif güç spektrumu", // Cumulative power spectrum
+  "1qhtj2e": "Kümülatif varyans [m²]", // Cumulative variance [m²]
+  "1c3cot": "toplam", // total
+  "myfn8w": "(gereksinim/#)²", // (req/#)²
+  "7ajrw7": "Gecikme fazdır", // Delay is phase
+  "1ci66f4": "Sıfırıncı dereceden tutucu ortalamada yarım örnek gecikme gibi davranır. Buna bir örneklik hesaplama süresini ve dönüştürücü gecikmesini ekleyin; toplam gecikme T<sub>d</sub>, f frekansında 360·f·T<sub>d</sub> derece faz kaybettirir. Bu faz doğrudan geçiş frekansındaki paydan düşer. Geçiş frekansının 20–40 katı örnekleme frekansı yaygın bir kuraldır.", // A zero-order hold behaves on average like half a sample of delay. Add a sample of computat
+  "qidsmh": "Tasarım ipuçları", // Design hints
+  "1aa51n2": "Örneklemeden önce filtreleyin. Örtüşme önleyici filtre f<sub>s</sub>/2 üstündeki her şeyi bastırmalıdır ve kendisi de geçiş frekansında faz gecikmesi ekler.", // Filter before sampling. An anti-alias filter must suppress everything above f<sub>s</sub>/
+  "gdc1m9": "Sigma-delta ADC'ler çok bit verir ama gecikmeleri uzundur (sayısal filtreleme). Geri besleme için kısa gecikmeli ardışık yaklaşımlı (SAR) dönüştürücüler genellikle daha iyidir.", // Sigma-delta ADCs give many bits but have long latency (digital filtering). For feedback, s
+  "33jkmy": "Nicemleme gürültüsü f<sub>s</sub>/2'ye kadar beyazdır. Aşırı örnekleme ve ortalama alma, gecikme pahasına çözünürlük kazandırır.", // Quantisation noise is white up to f<sub>s</sub>/2. Oversampling and averaging buy resoluti
+  "els6hx": "Kitap: 4.5.1–4.5.7 (Z düzlemi, örnekleme, filtreler), 8.4.2 (Nyquist–Shannon, örtüşme önleme), 8.4.3 (ADC'ler ve gecikme), 9.7 kural 7 „zamanlama esastır”.", // Book: 4.5.1–4.5.7 (Z-domain, sampling, filters), 8.4.2 (Nyquist–Shannon, anti-aliasing), 8
+  "1rc9szu": "toplam gecikme # = # örnek", // total delay # = # samples
+  "r2fckz": "bütçe #°", // #° budget
+  "v5r4rx": "adım başına #", // # per step
+  "1gwsbj5": "ASD #/√Hz", // ASD #/√Hz
+  "43xn9x": "katlandı!", // aliased!
+  "1aqxl2n": "Gecikmeden kaynaklanan faz gecikmesi", // Phase lag from delay
+  "e5q8lu": "Faz [°]", // Phase [°]
+  "j2ma1i": "toplam gecikme", // total delay
+  "17evpmw": "yalnızca tutucu", // ZOH only
+  "g0n05k": "bütçe", // budget
+  "lvzyix": "Örtüşme: görünen ve gerçek frekans", // Aliasing: apparent vs true frequency
+  "j9ih45": "Giriş frekansı [Hz]", // Input frequency [Hz]
+  "1bhrlxy": "Görünen [Hz]", // Apparent [Hz]
+  "1f8i3r1": "f_giriş", // f_in
+  "ld4ukc": "görünen", // apparent
+  "1xpk8mv": "test sinyali", // test signal
+  "1xhbk7r": "Nyquist altında", // below Nyquist
+  "1dolh3f": "Akıdan kuvvete, kuvvetten ısıya", // From flux to force to heat
+  "p67wt1": "Manyetik alandaki bir akıma etkiyen kuvvet F = Bℓ·I'dır. Aynı Bℓ zıt EMK sabitidir, çünkü hareket eden bir bobin jeneratör gibi çalışır. Bobindeki ısı I²R'dir. İkisi birlikte, bobinin nasıl sarıldığına bağlı olmayan bir başarım sayısı olan <b>dikliği</b> (S) verir. Daha ince telle ve daha çok sarımla yeniden sarmak gerilimi ve akımı değiştirir ama S'yi değiştirmez.", // The force on a current in a magnetic field is F = Bℓ·I. The same Bℓ is the back-EMF consta
+  "1dsow7a": "Düşük empedanslı bir yükselteç (gerilim kaynağı) zıt EMK'nın akım akıtmasına izin verir. Bu, hoparlörde iyi ama hassas bir tablada kötü olan bir sönüm verir, çünkü zemin titreşimini eyleyici üzerinden iletir. Bu yüzden hassas sistemler akım kaynağı yükselteçleri (yüksek R<sub>s</sub>) kullanır ve τ<sub>e</sub> = L/R'yi küçük tutar.", // A low-impedance (voltage) amplifier lets back-EMF currents flow. That adds damping, which 
+  "8w8cmn": "bobin akımı düzlem dışına · alan aşağı · kuvvet yana", // coil current out of page · field down · force sideways
+  "nlh6d5": "S'yi yörünge modülündeki RMS kuvvete ve tablanın kaldırabileceği ısıya göre seçin: S ≥ F²<sub>rms</sub>/P<sub>maks</sub>.", // Choose S from the trajectory module's RMS force and the heat the stage can take: S ≥ F²<su
+  "1sa39u4": "Kısa bobinler (bobin boşluktan kısa) strok boyunca Bℓ'yi sabit tutar. Uzun bobinler mıknatıs başına daha çok kuvvet verir ama taşan kısım için yer gerektirir.", // Under-hung coils (coil shorter than the gap) keep Bℓ constant over the stroke. Over-hung c
+  "jevjak": "Gerilim payını kontrol edin: en kötü noktada V<sub>s</sub> &gt; IR + Bℓ·v + L·dI/dt.", // Check the voltage headroom: V<sub>s</sub> &gt; IR + Bℓ·v + L·dI/dt at the worst point.
+  "17p8x4p": "Kitap: 5.2.1 (Lorentz kuvveti), 5.2.2 (jeneratör), 5.2.6 (başarım sayıları), 5.4.1 (öz endüktans, sarsıntı sınırı, elektromanyetik sönüm).", // Book: 5.2.1 (Lorentz force), 5.2.2 (generator), 5.2.6 (figures of merit), 5.4.1 (self-indu
+  "4a1f7k": "IR + Bℓv, pay #", // IR + Bℓv, headroom #
+  "gphbm1": "köşe #", // corner #
+  "1g6kbac": "zaman sab. m/c = #", // time const. m/c = #
+  "omgj85": "sarsıntı #/s³", // jerk #/s³
+  "vbiksb": "V_s/R·Bℓ (kısa süreli)", // V_s/R·Bℓ (short term)
+  "11u7iu5": "Volt başına kuvvet F/V (kilitli bobin)", // Force per volt F/V (blocked coil)
+  "1ozyk2d": "Isı ve kuvvet", // Heat vs force
+  "1qntxv8": "Kuvvet [N]", // Force [N]
+  "x8xmcr": "Güç [W]", // Power [W]
+  "y8zoce": "P_maks", // P_max
+  "1uyk0pa": "çalışma noktası", // operating point
+  "crb36n": "Model ne söylüyor", // What the model says
+  "9ukrji": "Bir yaya ve sönümleyiciye bağlı kütle ikinci dereceden bir sistemdir. Doğal frekansın altında yanıtı yay belirler (uyum 1/k'dır). Üstünde yanıtı kütle belirler (uyum 1/(mω²) ile düşer, −2 eğimi veya „kütle çizgisi”). Doğal frekansta yanıt kalite faktörü Q ile tepe yapar. Bu tepeyi yalnızca sönüm sınırlar.", // A mass on a spring with a damper is a second-order system. Below the natural frequency the
+  "1e7zr1d": "Geçirgenlik", // Transmissibility
+  "vi5gm5": "„Duvar” (bir zemin veya makine gövdesi) hareket ettiğinde yay ve sönümleyici bu hareketi kütleye iletir. Yalıtım ancak √2·f₀ üstünde başlar. Bu noktanın üstünde sönümleyici <em>zarar verir</em>, çünkü −2 yerine −1 eğimli bir düşüş verir. Bu yüzden hassas yalıtıcılar düşük direngenlik ve az sönüm kullanır, gerektiğinde de aktif sönüm (skyhook) uygular.", // When the "wall" (a floor or machine frame) moves, the spring and damper pass that motion o
+  "mrx4m9": "Statik hassasiyeti kütle değil direngenlik belirler: 10⁶ N/m'lik bir destek üzerindeki 1 N'luk bir bozucu 1 µm verir.", // Stiffness, not mass, sets static precision: a 1 N disturbance on a 10⁶ N/m support gives 1
+  "1yytd8w": "Metallerde malzeme sönümü ζ ≈ 0,001–0,01'dir, bu yüzden esnek mafsallar 50–500 Q ile rezonansa girer.", // Material damping in metals is ζ ≈ 0.001–0.01, so flexures resonate with Q of 50–500.
+  "ynsc2m": "%2'ye oturma yaklaşık 4/(ζω₀) sürer. Hafif sönümlü modlar yavaş oturur.", // Settling to 2 % takes about 4/(ζω₀). Lightly damped modes settle slowly.
+  "koels1": "Kritik sönüm (ζ = 1) aşımsız en hızlı yanıttır. ζ ≈ 0,7 en düz genliği verir.", // Critical damping (ζ = 1) is the fastest response without overshoot. ζ ≈ 0.7 gives the flat
+  "10qja12": "Kitap: 3.2.1–3.2.4 (dinamik uyum, sönüm, Q faktörü, geçirgenlik).", // Book: 3.2.1–3.2.4 (dynamic compliance, damping, Q-factor, transmissibility).
+  "187p1k": "sönüm c = #·s/m", // damping c = #·s/m
+  "16xhvg": "statiğe göre × #", // × # vs static
+  "j4iqi7": "yay #/k", // spring #/k
+  "1jd3l61": "kütle çizgisi", // mass line
+  "1kqqpv7": "Uyum X/F", // Compliance X/F
+  "ty7bzb": "Geçirgenlik X/X_zemin", // Transmissibility X/X_floor
+  "1uj9u8t": "F₀ = # için basamak yanıtı", // Step response to F₀ = #
+  "1o46ljx": "Zaman [s]", // Time [s]
+  "9mmmnh": "Yer değiştirme [m]", // Displacement [m]
+  "14juluq": "s düzleminde kutuplar", // Poles in the s-plane
+  "taaeu1": "Re(s) [rad/s]", // Re(s) [rad/s]
+  "ypmdi4": "Im(s) [rad/s]", // Im(s) [rad/s]
+  "ix62v0": "aşırı sönümlü", // overdamped
+  "15w888f": "Bir opamp GBW/G üstünde ideal değildir", // An op-amp is not ideal above GBW/G
+  "wgk365": "Geri beslemeyle kapalı döngü kazancını dirençler belirler, ama yalnızca açık döngü kazancının tükendiği frekansa kadar: f<sub>-3dB</sub> ≈ GBW/G<sub>gürültü</sub>. Bunun altında da katman faz gecikmesi ekler. Geçiş frekansının „çok üstündeki” bir filtre orada yine de faz kaybettirir. Bu gecikme döngüde ek bir gecikme gibi davranır.", // With feedback the closed-loop gain is set by resistors, but only up to the frequency where
+  "kxfppw": "Kitaptan opamp tasarım kuralları: negatif geri beslemeyle girişler eşit gerilimdedir ve içlerine akım akmaz.", // Book design rules for op-amps: with negative feedback the inputs are at equal voltage, and
+  "srh7w4": "Bir hareket döngüsündeki örtüşme önleyici filtre için Bessel tercih edin. En doğrusal faza sahiptir, dolayısıyla yaklaşık 1/(Qω₀)'lık saf bir gecikme gibi davranır.", // For an anti-alias filter in a motion loop, prefer Bessel. It has the most linear phase, so
+  "1qdrviw": "Düşük direnç değerleri ısıl gürültüyü ve akım gürültüsünü düşük tutar. Çok düşük değerler opamp çıkışını yükler ve bozulmayı artırır.", // Low resistor values keep thermal and current noise down. Very low values load the op-amp o
+  "g17kee": "Bir fotodiyot yükseltecinde diyot kapasitansı ve R<sub>f</sub> geri besleme döngüsünde bir kutup oluşturur. C<sub>f</sub> olmadan katman çınlar veya salınır.", // In a photodiode amplifier, the diode capacitance and R<sub>f</sub> form a pole inside the 
+  "oxprfo": "Kitap: 6.2.3–6.2.4 (geri beslemeli opamp, tasarım kuralları, evirmeyen ve transempedans yükselteçleri), 6.2.7 (yüksek dereceli filtreler), 6.2.8 (gerçek opampların sınırları), 8.1.7.2 (elektronik gürültü).", // Book: 6.2.3–6.2.4 (op-amp with feedback, design rules, non-inverting and transimpedance am
+  "zxi983": "Sallen-Key eleman değerleri", // Sallen-Key component values
+  "1hsxdr0": "Transempedans yükselteci", // Transimpedance amplifier
+  "xz5j5p": "filtre #° + yükselteç #° @ #", // filter #° + amplifier #° at #
+  "f6pl9d": "GBW / G", // GBW / G
+  "68vh4x": "dönüş hızıyla sınırlı", // slew-rate limited
+  "1plt578": "# üzerinde #/√Hz", // #/√Hz over #
+  "sqdpea": "gecikme olarak f_c'de ≈ #°", // ≈ #° at f_c as delay
+  "5eupgh": "sinyal bant genişliği #", // signal bandwidth #
+  "5yizvo": "Kazanç ve frekans", // Amplifier gain vs frequency
+  "1gt1o1p": "Kazanç [V/V]", // Gain [V/V]
+  "zockrk": "açık döngü (tek kutup)", // open loop (single pole)
+  "1gc667u": "kapalı döngü G = #", // closed loop G = #
+  "1rpzqpj": "GBW/G", // GBW/G
+  "11y44iv": "döngü f_c", // loop f_c
+  "1bumcs1": "Butterworth", // Butterworth
+  "h0yf5z": "Bessel", // Bessel
+  "1w29n2x": "Chebyshev # dB", // Chebyshev # dB
+  "1d3vovd": "Alçak geçiren filtre yanıtları", // Low-pass filter responses
+  "i3gxwe": "giriş", // in
+  "1bh3dy7": "çıkış", // out
+  "5rr0mp": "R (ikisi)", // R (both)
+  "izf7v1": "C₁ (geri besleme)", // C₁ (feedback)
+  "13lndkf": "C₂ (toprağa)", // C₂ (to ground)
+  "12bxua6": "Gereken opamp GBW'si (≳ #·Q·f₀)", // Op-amp GBW needed (≳ #·Q·f₀)
+  "hhm4vw": "En yakın E#/E# değerlerini seçin. C#G/NP# kondansatörler kullanın, çünkü seramik X#R'nin kapasitansı gerilimle kayar.", // Pick the nearest E#/E# values. Use C#G/NP# capacitors, because ceramic X#R capacitance dri
+  "13mxzwf": "Transempedans", // Transimpedance
+  "1c1monk": "Geri besleme kondansatörü C<sub>f</sub>", // Feedback capacitor C<sub>f</sub>
+  "106npz7": "Sinyal bant genişliği #/(#πR<sub>f</sub>C<sub>f</sub>)", // Signal bandwidth #/(#πR<sub>f</sub>C<sub>f</sub>)
+  "1j1ddny": "Dengelenmemiş çınlama", // Uncompensated ringing at
+  "1vq2ual": "R<sub>f</sub> ısıl gürültüsü (çıkış)", // R<sub>f</sub> thermal noise (output)
+  "smcxkq": "Eşdeğer giriş akımı gürültüsü", // Equivalent input current noise
+  "1p7ao5b": "Daha yüksek R<sub>f</sub> daha çok kazanç ve daha az akım gürültüsü (∝ #/√R<sub>f</sub>) verir, ama bant genişliği azalır (∝ #/√R<sub>f</sub>). Yüksek frekansta gürültüye e<sub>n</sub>·C<sub>d</sub> terimi hâkim olur.", // Higher R<sub>f</sub> gives more gain and less current noise (∝ #/√R<sub>f</sub>), but less
+  "mm2o92": "Evcilleştirilmiş PID için α kuralı", // The α-rule for a tamed PID
+  "1n9224z": "Asılma frekansının üstünde bir konumlama tablası −180° fazlı saf bir kütle gibi görünür. Bir PID denetleyici, alçak geçirenle „evcilleştirilmiş” bir türev alıcıyla geçiş frekansı civarında faz ilerlemesi ekler, yalnızca düşük frekanslarda çalışan bir integratörle birlikte. Kitap bu köşe frekanslarını birbirinden α ≈ 3 katsayısıyla ayırır:", // Above its suspension frequency a positioning stage looks like a pure mass with −180° phase
+  "93mezq": "α = 3 ile geçiş frekansındaki faz ilerlemesi, integratör ve gecikme kayıplarından önce yaklaşık 53°'dir. Daha büyük α, düşük frekans kazancı pahasına pay kazandırır. Daha küçük α tersini yapar. T<sub>d</sub> gecikmesi 360·f<sub>c</sub>·T<sub>d</sub> derece kaybettirir.", // With α = 3 the phase lead at crossover is about 53° before integrator and delay losses. Ra
+  "16uhcgz": "Kitaptaki tasarım adımları (4.4.8), özetle", // Book design steps (4.4.8), condensed
+  "1mn5dt0": "<b>P:</b> bozucu frekanslarındaki izin verilen duyarlılıktan en düşük döngü kazancını çıkarın. Bu ilk geçiş frekansını f<sub>c,1</sub> verir.", // <b>P:</b> derive the minimum loop gain from the allowed sensitivity at the disturbance fre
+  "1alblmp": "<b>D:</b> f<sub>d</sub> ≈ 0,6·f<sub>c,1</sub>'de türev almaya başlayın ve f<sub>t</sub> = 10·f<sub>d</sub>'de durun. Geçiş frekansı f<sub>c,2</sub> ≈ 3·f<sub>d</sub>'ye kayar.", // <b>D:</b> start differentiating at f<sub>d</sub> ≈ 0.6·f<sub>c,1</sub> and stop at f<sub>t
+  "y6chnm": "<b>I:</b> f<sub>i</sub> ≈ f<sub>d</sub>/3 ≈ 0,1·f<sub>c,2</sub> altında integral alın.", // <b>I:</b> integrate below f<sub>i</sub> ≈ f<sub>d</sub>/3 ≈ 0.1·f<sub>c,2</sub>.
+  "ap7sw2": "<b>Optimize edin:</b> tüm döngüyü gereksinimlere göre sola veya sağa kaydırın. Ardından α, çentik ve alçak geçirenlerle şekillendirin.", // <b>Optimise:</b> shift the whole loop left or right against the requirements. Then loop-sh
+  "gs23em": "Sonuçları okumak", // Reading the results
+  "1jmvoi0": "35–50° faz payı, 6 dB üstünde kazanç payı ve 6 dB altında tepe duyarlılığı |S|<sub>maks</sub> (modül payı 0,5 üstünde) hedefleyin.", // Aim for a phase margin of 35–50°, a gain margin above 6 dB, and a peak sensitivity |S|<sub
+  "10tjx44": "Su yatağı etkisi: S'yi düşük frekansta bastırmak onu geçiş frekansı civarında yükseltir.", // The waterbed effect: suppressing S at low frequency raises it near crossover.
+  "1h7xs9q": "Koşullu kararlılık: integratör ve kütleyle üç integratör vardır. Yaklaşık 10 katlık bir kazanç düşüşü de döngüyü kararsız yapar.", // Conditional stability: with integrator and a mass there are three integrators. A gain drop
+  "kkij6x": "Çok mod: modal toplam", // Many modes: the modal sum
+  "1flidi1": "Gerçek bir tablanın birden fazla rezonansı vardır. Bölüm 3.3, eyleyicideki yanıtı katı cisim artı her doğal mod için bir kütle-yay terimi olarak yazar; her birinin etkin modal kütlesi M<sub>eff</sub>'dir. Modal süreç oluşturucu tam olarak bu toplamı kullanır, böylece bir FE modelinden veya modal testten modları girebilirsiniz.", // A real stage has more than one resonance. Section 3.3 writes its response at the actuator 
+  "1if6kln": "Katı cisimle aynı fazda bir mod (pozitif M<sub>eff</sub>) bir anti-rezonanstan sonra rezonans verir: denetlemesi kolaydır. Ters fazda bir mod (negatif M<sub>eff</sub>) öncesinde anti-rezonans olmadan rezonans ve 360°'lik faz düşüşü verir: geçiş frekansını bunun epey altında tutun.", // A mode in phase with the rigid body (positive M<sub>eff</sub>) gives a resonance after an 
+  "1qw48fj": "s'den z'ye", // From s to z
+  "1td7f2k": "Tustin (çift doğrusal) dönüşümü s'yi K(z−1)/(z+1)'e eşler. f<sub>c</sub>'de ön bükme ile ayrık denetleyici geçiş frekansında sürekli olanla tam olarak örtüşür. f<sub>s</sub>'yi en az 10× f<sub>c</sub> (tercihen 20–40×) tutun ve döngü gecikmesine yarım örnek (tutucu) artı hesaplama süresi ekleyin.", // The Tustin (bilinear) transform maps s → K(z−1)/(z+1). With prewarping at f<sub>c</sub> th
+  "da5ltq": "Uygulama için filtre ikinci dereceden kesitlere bölünür. Kutupları z = 1'e yakın tek bir yüksek dereceli polinom, katsayılar yuvarlandığında doğruluğu hızla kaybeder; biquad zinciri kaybetmez. Sabit nokta seçeneği her katsayıyı seçilen kelime uzunluğuna yuvarlar, bunun yanıta etkisini gösterir ve integratör kutbunu tam olarak z = 1'de tutar.", // For the implementation, the filter is split into second-order sections. One high-order pol
+  "78jstw": "Kitap: 4.5 (Z düzlemi, Tustin), 4.3.1 (duyarlılık fonksiyonları), 4.3.2 (kararlılık payları), 4.4.2 (yay yataklı kütle), 4.4.7 (döngü şekillendirme, α, çentikler), 4.4.8 (tasarım adımları).", // Book: 4.5 (Z-domain, Tustin), 4.3.1 (sensitivity functions), 4.3.2 (stability margins), 4.
+  "1wa9fvs": "Modal süreç oluşturucu", // Modal plant builder
+  "1ywyr0b": "Süreç katı cisim (hareketli kütle m, asılma k, yukarıdaki ζ) artı her doğal mod için bir satırdır: <code>f [Hz], ζ, M_eff [kg]</code>. M<sub>eff</sub> eyleyici ve sensördeki etkin modal kütledir (bölüm 3.3, denk. 3.97). Küçük bir M<sub>eff</sub> güçlü bir mod demektir. Negatif bir M<sub>eff</sub> modu katı cisimle ters faza koyar, eş konumlu olmayan bir sensördeki gibi. En fazla 8 mod.", // The plant is the rigid body (moving mass m, suspension k, ζ above) plus one row per eigenm
+  "12r543u": "Ölçülen frekans yanıtı", // Measured frequency response
+  "gubrbw": "Her frekans için bir satır yapıştırın: <code>f [Hz], genlik, faz [derece]</code>; virgül, sekme veya boşlukla ayrılmış. Eyleyici girişinden sensör çıkışına süreci m/N cinsinden (veya kendi tutarlı birimlerinizle) kullanın. # ile başlayan satırlar yok sayılır. Veriler bu tarayıcıda kalır.", // Paste one row per frequency: <code>f [Hz], magnitude, phase [deg]</code>, separated by com
+  "1jx5bvi": "Genlik dB cinsinden", // Magnitude in dB
+  "1haenuq": "Genlik doğrusal", // Magnitude linear
+  "6jkp31": "Denetleyici katsayıları", // Controller coefficients
+  "1uom25b": "Sayısal uygulama (Tustin)", // Digital implementation (Tustin)
+  "64ciqk": "faz payı #° · |S|maks # dB", // phase margin #° · |S|max # dB
+  "quoqe": "Kararlı", // Stable
+  "qa2rw6": "seri biçim", // series form
+  "ezgnkb": "koşullu kararlı · #", // conditionally stable · #
+  "jky36t": "Açık döngü L = C·G, denetleyici C ve süreç G", // Open loop L = C·G, controller C and plant G
+  "1ez9ov1": "Duyarlılık S ve tümleyen duyarlılık T", // Sensitivity S and complementary sensitivity T
+  "1xbvid5": "Genlik [dB]", // Magnitude [dB]
+  "fp8k6i": "# civarında L'nin Nyquist'i", // Nyquist of L near #
+  "7eg2dg": "|S| = # dB çemberi", // |S| = # dB circle
+  "mfmazt": "birim çember", // unit circle
+  "5etmp1": "Ayar noktasına basamak yanıtı (aşım %#)", // Reference step response (overshoot # %)
+  "og2xid": "konum y", // position y
+  "9fp8lh": "Bozucu kuvvetten konuma: açık döngü ve kapalı döngü", // Force disturbance to position: open loop vs. closed loop
+  "dhmuty": "Uyum [m/N]", // Compliance [m/N]
+  "qeeik3": "G (denetimsiz)", // G (no control)
+  "ea748": "G·S (servo)", // G·S (servo)
+  "c75rso": "Büyüklük", // Quantity
+  "1m2g8kq": "Değer", // Value
+  "1az3v8k": "Anlamı", // Meaning
+  "1azdhu1": "k<sub>p</sub> (seri)", // k<sub>p</sub> (series)
+  "10a8wy4": "Yukarıdaki seri biçimin kazancı", // Gain of the series form above
+  "159nv33": "k<sub>p</sub> (paralel)", // k<sub>p</sub> (parallel)
+  "dhow9y": "k<sub>p</sub>(# + ω<sub>i</sub>/ω<sub>d</sub>)", // k<sub>p</sub>(# + ω<sub>i</sub>/ω<sub>d</sub>)
+  "o1rczz": "k<sub>d</sub>", // k<sub>d</sub>
+  "1ja290n": "k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>", // k<sub>p</sub>/ω<sub>d</sub> = k<sub>p</sub>·τ<sub>d</sub>
+  "f2adv8": "k<sub>i</sub>", // k<sub>i</sub>
+  "1u6pxwh": "k<sub>p</sub>·ω<sub>i</sub>", // k<sub>p</sub>·ω<sub>i</sub>
+  "xlp8hq": "Türev alıcı ve evcilleştirme zaman sabitleri", // Differentiator and taming time constants
+  "1gbztah": "Kapalı döngü kutupları", // Closed-loop poles
+  "1eqh9t0": "En büyük normalize reel kısım # (negatif = kararlı). Gecikme #. dereceden Padé olarak modellenmiştir.", // Max normalised real part # (negative = stable). The delay is modelled as a #nd-order Padé.
+  "h8dk0j": "Tepe kuvvet, birim basamak", // Peak force, unit step
+  "3vijaj": "Metre basamak başına denetleyici çıkışı. Büyük hareketler için ileri besleme kullanın.", // Controller output per metre of step. Use feedforward for large moves.
+  "17io2do": "Denetleyici derecesi #. f<sub>c</sub>'de ayrık filtre süreklisinden #e# dB ve #e#° sapar. Gerçek döngüde sıfırıncı dereceden tutucu f<sub>c</sub>'de yaklaşık #° ek gecikme ekler (yarım örnek); bunu yukarıdaki döngü gecikmesine dahil edin.", // Controller order #. At f<sub>c</sub> the discrete filter differs from the continuous one b
+  "10lp5xd": "sürekli C(s)", // continuous C(s)
+  "1dlb790": "ayrık C(z)", // discrete C(z)
+  "2c1xdu": "Denetleyici: # ile sürekli ve Tustin", // Controller: continuous vs. Tustin at #
+  "1bd79t9": "b<sub>i</sub> (pay)", // b<sub>i</sub> (numerator)
+  "1d5k9td": "a<sub>i</sub> (payda)", // a<sub>i</sub> (denominator)
+  "1on40b8": "Doğrudan biçim: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥#</sub> a<sub>i</sub>·u[n−i]. z = #'e yakın kutuplar bu katsayıları yuvarlamaya duyarlı yapar, bu yüzden dışa aktarım doğrudan biçimi seçmediğiniz sürece ikinci dereceden kesitler kullanır.", // Direct form: u[n] = Σ b<sub>i</sub>·e[n−i] − Σ<sub>i≥#</sub> a<sub>i</sub>·u[n−i]. Poles n
+  "1hd2qof": "İkinci dereceden kesitler (bu sırayla çalıştırın)", // Second-order sections (run in this order)
+  "y4psuv": "Kutup yarıçapı", // Pole radius
+  "e7m88k": "Buraya kadar tepe kazanç", // Peak gain so far
+  "18m3j5e": "# (integratör)", // # (integrator)
+  "1kocah5": "# toplam kazanç, son kesitten sonra uygulanır", // # overall gain, applied after the last section
+  "1my4vqv": "Kutuplar en yakın sıfırlarıyla eşleştirilir ve kutupları z = #'e en yakın kesitler en sona gelir; bu düşük yuvarlama gürültüsü için olağan yöntemdir. „Buraya kadar tepe kazanç”, f<sub>c</sub>/# ile f<sub>s</sub>/# arasında girişten o kesitin çıkışına kadar en büyük kazançtır: her katmanın ihtiyaç duyduğu payı gösterir.", // Poles are paired with their nearest zeros and the sections with poles closest to z = # run
+  "114l631": "KARARSIZ", // UNSTABLE
+  "49jnvl": "# dB'den # geçiş", // # crossings of # dB
+  "c0cnn1": "en kötü durum, @ #", // worst case, @ #
+  "13pudlw": "Ayar noktasına basamak yanıtı (aşım %#e+#)", // Reference step response (overshoot #e+# %)
+  "1wuj8pg": "aşağıya bir FRF yapıştırın", // paste an FRF below
+  "y1y3f2": "Veri yok", // No data
+  "e2q44o": "koşullu kararlı değil", // not conditionally stable
+  "1c6lasb": "yok", // none
+  "17xi1wo": "Denetleyici derecesi #. f<sub>c</sub>'de ayrık filtre süreklisinden # dB ve #° sapar. Gerçek döngüde sıfırıncı dereceden tutucu f<sub>c</sub>'de yaklaşık #° ek gecikme ekler (yarım örnek); bunu yukarıdaki döngü gecikmesine dahil edin.", // Controller order #. At f<sub>c</sub> the discrete filter differs from the continuous one b
+  "tqotr2": "#-bit katsayılar", // #-bit coefficients
+  "1wjuh3": "Q biçimi", // Q format
+  "on9hgv": "Q# (integratör)", // Q# (integrator)
+  "j6sbv4": "# (Q#) toplam kazanç, son kesitten sonra uygulanır", // # (Q#) overall gain, applied after the last section
+  "hofvbx": "<b>#-bit katsayılar:</b> f<sub>c</sub>'de yanıt #e# dB ve #e#° değişir. En büyük sapma #e# dB, # konumunda (f<sub>c</sub>/# ile f<sub>s</sub>/# arası). Nicemlenmiş tüm kutuplar birim çemberin içinde kalır; integratör kutbu tam olarak z = #'de kalır.", // <b>#-bit coefficients:</b> at f<sub>c</sub> the response changes by #e# dB and #e#°. Large
+  "196megi": "# (# × #^#) toplam kazanç, son kesitten sonra uygulanır", // # (# × #^#) overall gain, applied after the last section
+  "cm61mt": "<b>#-bit katsayılar:</b> f<sub>c</sub>'de yanıt # dB ve #° değişir. En büyük sapma # dB, # konumunda (f<sub>c</sub>/# ile f<sub>s</sub>/# arası). Nicemlenmiş tüm kutuplar birim çemberin içinde kalır; integratör kutbu tam olarak z = #'de kalır.", // <b>#-bit coefficients:</b> at f<sub>c</sub> the response changes by # dB and #°. Largest d
+  "vnmzgk": "Gerilimle denetlenen bir yay", // A voltage-controlled spring
+  "1qafjqx": "Her seramik katman d₃₃·V kadar genişler. n katmanı üst üste koymak stroku çarpar, direngenlik ise dolu bir çubuğunki gibi kalır. Dış bir yaya karşı yığın, direngenliklerin oranında strok kaybeder. Yük çizgisi serbest stroktan (kuvvet yok) bloklama kuvvetine (hareket yok) uzanır.", // Each ceramic layer expands by d₃₃·V. Stacking n layers multiplies the stroke, while the st
+  "tohe2m": "Histerezis (%10–15) ve sünme, açık döngü gerilim denetimini hassasiyetsiz yapar. Yük (şarj) denetimi histerezisi yaklaşık 5 kat azaltır. Konum sensörüyle denetim onu ortadan kaldırır.", // Hysteresis (10–15 %) and creep make open-loop voltage control inaccurate. Charge control c
+  "1lpfq0v": "Seramik çekmede zayıftır. Yığına ön yük verin ve kesme ile eğilmeyi esnek kılavuzlarla uzak tutun.", // Ceramic is weak in tension. Preload the stack and keep shear and bending off it with flexu
+  "1o0prp6": "Mekanik yükseltme (kollar, esnek mafsallar) direngenliği kol oranının karesiyle strok karşılığında takas eder.", // Mechanical amplification (levers, flexure hinges) trades stiffness for stroke by the lever
+  "rnxd0v": "Kullanılabilir kapalı döngü bant genişliği f₀'ın bir kesridir. Akım sınırı, tam stroktaki frekansı çoğu zaman çok daha aşağıda sınırlar.", // Usable bandwidth in closed loop is a fraction of f₀. The current limit often caps full-str
+  "1im02ra": "Kitap: 5.5.1–5.5.5 (piezoelektrik, dönüştürücü modelleri, doğrusal olmama, mekanik ve elektriksel yönler), 4.4.5 (piezonun PID denetimi).", // Book: 5.5.1–5.5.5 (piezoelectricity, transducer models, non-linearity, mechanical and elec
+  "wcrwyb": "serbest strok # · %#", // free stroke # · # %
+  "1cz3la9": "birim uzama # ‰", // strain # ‰
+  "1g1ol5t": "yük # µC", // charge # µC
+  "gwoq7q": "yığın kütlesi # g", // stack mass # g
+  "17gpa6n": "Yük çizgisi: kuvvet ve strok", // Load line: force vs stroke
+  "1032bh6": "Strok [m]", // Stroke [m]
+  "1kng244": "V_maks'ta piezo", // piezo at V_max
+  "an6x98": "yük yayı k_L", // load spring k_L
+  "1i19oqu": "V_maks/#'de piezo", // piezo at V_max/#
+  "pvci8t": "Frekansa göre en büyük sinüs strok (tepeden tepeye)", // Max sinusoidal stroke (peak-to-peak) vs frequency
+  "p6867f": "Strok tepeden tepeye [m]", // Stroke p-p [m]
+  "19hc2gf": "akımla sınırlı strok", // current-limited stroke
+  "1g00k3h": "akım sınırı", // current limit
+  "u1jp9l": "yük # mC", // charge # mC
+  "i86qqb": "Plakada yerel ısı kaynağı", // Local heat source on a plate
+  "9ra9pf": "Plakada ısı", // Heat on a plate
+  "18tsyp8": "Yerel bir ısı kaynağı çevresinde 2B sıcaklık alanı, iki nokta arası kayma, havaya ısı kaybı ve bir yüz ısıtıldığında zamana bağlı eğilme.", // 2-D temperature field around a local heat source, drift between two points, heat lost to t
+  "1v7htwu": "Bir taban plakasındaki motor, sensör kafası veya yükselteç sıcak bir nokta oluşturur. Plaka orada en çok genişler, böylece plakadaki iki nokta arasındaki mesafe konumlarına bağlı bir miktar kayar. Tek yüzün ısıtılması plakayı ayrıca eğer; önce güçlü, ısı içeri işledikçe daha az. Kaynağı ve ölçüm noktalarını yerleştirin, neyin ne kadar hızlı hareket ettiğini görün.", // A motor, a sensor head or an amplifier on a base plate makes a warm spot. The plate grows 
+  "1702v8j": "Plaka", // Plate
+  "re1651": "Uzunluk x", // Length x
+  "ub5wik": "Genişlik y", // Width y
+  "1l8hu45": "Kalınlık", // Thickness
+  "1q4a202": "Havaya ısı transferi h (her yüz)", // Heat transfer to air h (each face)
+  "14xbc6a": "kenarlar çerçeve tarafından ortam sıcaklığında tutulur", // edges are held at ambient by the frame
+  "xgdpyw": "Kaynaktan gelen ısı", // Heat of the source
+  "ereddv": "Yerel ısı kaynağı", // Local heat source
+  "15awhob": "Kaynak konumu x", // Source position x
+  "150wvzc": "Kaynak konumu y", // Source position y
+  "1ph1sp5": "Kaynak boyutu (kare)", // Source size (square)
+  "sy1ofx": "Referans noktası A, x", // Reference point A, x
+  "1n6em0i": "Ölçüm noktaları", // Measurement points
+  "so22qy": "Referans noktası A, y", // Reference point A, y
+  "1uqcvt5": "Sensör noktası B, x", // Sensor point B, x
+  "1ugda46": "Sensör noktası B, y", // Sensor point B, y
+  "qoilfl": "Tek yüze giren ısı akısı", // Heat flux into one face
+  "1ga9uum": "ışınım, bir lamba veya ısıtıcı ped", // radiation, a lamp or a heater mat
+  "rxe4wy": "Tek yüzü ısıtma (eğilme)", // Heating one face (bending)
+  "vki4me": "Diğer yüz", // Other face
+  "mggxkn": "Yalıtılmış (plaka ısınır)", // Insulated (the plate warms up)
+  "1sg2s0m": "Ortam sıcaklığında tutulan (soğutulmuş plaka)", // Held at ambient (cooled plate)
+  "1pc8t51": "x boyunca destek", // Support along x
+  "ioz0xv": "Bir ucundan ankastre (konsol)", // Clamped at one end (cantilever)
+  "1wlrj7g": "Alüminyum taban plakası, köşeye yakın 5 W motor", // Aluminium base plate, 5 W motor near a corner
+  "19ip9bt": "Aynı plaka paslanmaz çelikten", // Same plate in stainless steel
+  "mb2un5": "Granit masa, ortada 2 W sensör kafası", // Granite table, 2 W sensor head in the middle
+  "1nfnthg": "SiSiC tutucu, 0,5 W sıcak nokta, üstten 20 W/m²", // SiSiC chuck, 0.5 W hot spot, 20 W/m² on top
+  "1aqgmyj": "Isı nereye gider", // Where the heat goes
+  "13v2t3r": "Yerel bir kaynağın ısısı plaka içinde, çerçevenin ortam sıcaklığında tuttuğu kenarlara doğru yayılır ve iki yüzden havaya çıkar. Sıcaklık kaynakta tepe yapar ve plakadaki iletim ile havaya kayıp arasındaki oranın belirlediği bir mesafede düşer. İyi iletkenden kalın bir plaka ısıyı uzağa yayar ve tepeyi düşük tutar. Kötü iletkenden ince bir plaka sıcak, yerel bir nokta alır.", // The heat of a local source spreads through the plate to the edges, which the frame keeps a
+  "255jxh": "İki nokta arası kayma", // Drift between two points
+  "1u45cc8": "Serbestçe genleşebilen bir parça, iki nokta arasındaki çizgi boyunca integre edilmiş sıcaklığın α katı kadar uzar. Kaynağa yakın iki nokta, soğuk taraftaki aynı mesafedeki iki noktadan çok daha fazla birbirine göre kayar. Referans ve sensörü aradaki çizgi ısıdan uzak kalacak şekilde yerleştirin, veya yalnızca toplamları önemliyse ikisini simetrik olarak iki yana koyun.", // A part that is free to expand grows by α times the temperature integrated along the line b
+  "1l2mfeo": "Tek yüz ısıtıldığında eğilme", // Bending when one face is heated
+  "yhw0gv": "Bir yüze giren ısı o yüzü diğerinden daha sıcak yapar; o yüz daha çok genişler ve plaka eğilir. Diğer yüz soğutuluyorsa sürekli bir sıcaklık farkı kalır ve plaka eğik kalır. Diğer yüz yalıtılmışsa plaka bütün olarak ısınmaya devam eder, ama eğrilik soğutulmuş değerin yarısına oturur. Her iki durumda da eğrilik kalınlığa bağlı değildir, yalnızca ısı akısına ve α/λ'ya bağlıdır.", // Heat entering one face makes that face warmer than the other, so it expands more and the p
+  "1rmyhri": "Isıyı ölçüm çerçevesine ulaşmadan yayın: motorun altındaki bakır veya alüminyum bir ısı yayıcı tepe sıcaklığı ve yerel kaymayı düşürür.", // Spread the heat before it reaches the metrology frame: a copper or aluminium heat spreader
+  "fjqf6": "Plakadaki ısıl kayma yerel bir etkidir. Isı kaynaklarını referans ile sensör arasındaki çizgiden uzak tutun.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
+  "1w9smj2": "Tek yüz ısıtmasından gelen eğilme, ısı yükünden gelen kayma gibi α/λ ile ölçeklenir. Aynı ısı akısında SiSiC ve alüminyum paslanmaz çelik veya granitten daha az eğilir.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
+  "lumi60": "Zaman sabiti plaka boyutunun karesiyle büyür: büyük granit masaların ısı yükü değişiminden sonra kararlı hâle gelmesi saatler sürer.", // The time constant grows with the square of the plate size: large granite tables take hours
+  "j8miot": "Model: homojen bir plaka, kenarlar ortam sıcaklığında, iki yüzde aynı ısı transfer katsayısı, düzlem içi alan için kalınlık boyunca düzgün sıcaklık. İki nokta arası kayma, çizgi boyunca serbest genleşmeyi varsayar (kısıt gerilmesi yok). Eğilme, düzgün bir ısı akısıyla kalınlık boyunca 1B bir model kullanır ve plakayı x boyunca bir kiriş olarak ele alır. Karmaşık biçimler ve bağlantılar için sonlu elemanlar modeli kullanın.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
+  "d62492": "Kitap: 8.1.7 (ısıl bozucular), 9.5.1.1 (wafer tarayıcılarda ısıl etkiler). Çözümler: standart ısı iletim kuramı (çift Fourier serisi; zamana bağlı 1B iletim).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
+  "1y74yso": "Plakada sıcaklık artışı (kararlı durum)", // Temperature rise in the plate (steady state)
+  "1yacoy8": "A ile B arası kayma", // Drift between A and B
+  "1ueirou": "kararlı durum · # aralık · ortalama artış #", // steady state · # apart · mean rise #
+  "czqvfd": "En yüksek sıcaklık artışı", // Peak temperature rise
+  "1md11bo": "kaynakta", // at the source
+  "d6at2": "A ve B'de sıcaklık", // Temperature at A and B
+  "qqokis": "Plaka zaman sabiti", // Plate time constant
+  "10a14uj": "plakanın en yavaş modu", // slowest mode of the plate
+  "1wpxr1r": "Havaya ısı kaybı", // Heat lost to the air
+  "bkaxd5": "kalanı kenarlara akar", // the rest flows to the edges
+  "18h616d": "Ortada sehim", // Bow at mid-span
+  "wwp6ry": "tek yüz ısıtılmış · eğrilik #e# #/m", // heating one face · curvature #e# #/m
+  "hqavi9": "Eğilme zaman sabiti", // Bending time constant
+  "1mvg0y5": "kalınlık boyunca · plaka saatte # ısınır", // through the thickness · the plate warms # per hour
+  "xktxnc": "# açıldıktan sonra A–B kayması", // Drift A–B after switching on #
+  "184ehim": "Zaman [dak]", // Time [min]
+  "3ffj9m": "kararlı durum", // steady state
+  "1jhvg3w": "Tek yüze #/m² başladıktan sonra eğilme", // Bending after #/m² starts on one face
+  "35l6pm": "Ortada sehim [m]", // Bow at mid-span [m]
+  "1rrppfr": "diğer yüz yalıtılmış", // other face insulated
+  "1df2o7a": "diğer yüz soğutulmuş", // other face cooled
+  "1o6fyge": "Zaman [sa]", // Time [h]
+  "1tdihz": "kalınlık boyunca", // through the thickness
+  "1t5gi7i": "Uç sehimi [m]", // Deflection at the end [m]
+  "1aycqdi": "Sinyali değil anahtarlamayı filtreleyin", // Filter the switching, not the signal
+  "1bzsbj": "Köprü, ortalaması komutu izleyen bir kare dalga üretir. LC filtresi düşük frekanslı ortalamayı geçirir ve anahtarlama frekansını yaklaşık (f₀/f<sub>sw</sub>)² oranında zayıflatır. Filtrenin sönümü yükünden gelir. Bir ses bobini düşük frekansta dirençsel, ama f₀ civarında neredeyse tamamen endüktif davranır. Bu yüzden filtre neredeyse sönümsüz kalır. Çıkışa paralel bir seri RC (Zobel), DC'de güç harcamadan yaklaşık 1 kHz üstünde ona dirençsel bir yük verir.", // The bridge produces a square wave whose average follows the command. The LC filter passes 
+  "6ptp6t": "Hassas sürücüler tercihen akım denetimi (yüksek çıkış empedansı) kullanır. O zaman zıt EMK sönümü, Lorentz modülünde anlatıldığı gibi, zemin titreşimini tablaya iletemez.", // Precision drives prefer current control (a high output impedance). Then back-EMF damping c
+  "j6iv93": "f₀'ı akım döngüsü bant genişliğinin yaklaşık 10 katı üstünde ve f<sub>sw</sub>'yi f₀'ın en az 10 katı üstünde tutun.", // Keep f₀ about 10× above the current-loop bandwidth and f<sub>sw</sub> at least 10× above f
+  "2s4o1j": "Zobel direnci dalgalanma gerilimini görür. f<sub>sw</sub>'deki gücünü kontrol edin.", // The Zobel resistor sees the ripple voltage. Check its power at f<sub>sw</sub>.
+  "13w1s99": "Piezoda yük kapasitiftir ve C'ye eklenir. Yine de bir sönüm ağı gerekir, bazen de seri bir bobin.", // For a piezo the load is capacitive and adds to C. It still needs a damping network, and so
+  "3qe4nt": "Rezonanslı katmanlar (bölüm 6.3.3) sıfır voltta anahtarlar. Bu, anahtarlama kayıplarının ve EMI'nin çoğunu ortadan kaldırır.", // Resonant-mode stages (Section 6.3.3) switch at zero voltage. That removes most switching l
+  "lwd5s1": "Kitap: 6.3.1 (eyleyici sürücü gereksinimleri), 6.3.2 (anahtarlamalı yükselteçler, enerji akışı, H köprüsü, çıkış filtresi), 6.3.3 (rezonanslı yükselteçler).", // Book: 6.3.1 (actuator drive requirements), 6.3.2 (switched-mode amplifiers, energy flow, H
+  "1pxsbrp": "Kayıpların dağılımı", // Loss breakdown
+  "19xvero": "# · sönüm ağıyla", // at # · with damping network
+  "1c7qfzq": "tepe yük akımının %#'i", // # % of peak load current
+  "1vwk9x0": "tepeden tepeye, yakl.", // p-p, approx.
+  "hv00ns": "yük #", // load #
+  "12dby2k": "gereken ≥ # + L·dI/dt + EMK", // need ≥ # + L·dI/dt + EMF
+  "1tof6qj": "Zobel ile", // with Zobel
+  "hqqig3": "olmadan", // without
+  "12ouycg": "Çıkış filtresi V_çıkış / V_köprü", // Output filter V_out / V_bridge
+  "1e6ifpw": "Filtrenin gördüğü yük empedansı", // Load impedance seen by the filter
+  "nzrrc4": "yalnızca eyleyici", // actuator only
+  "1uzxt47": "√(L/C): kritik yük", // √(L/C): critical load
+  "7rwfgs": "Kayıplar sert anahtarlama için tahminlerdir. Kapı sürme, diyot ters toparlanması ve bobin çekirdek kayıpları dahil değildir.", // Losses are estimates for hard switching. Gate-drive, diode reverse-recovery and inductor c
+  "1nwh46o": "# · sönüm ağı olmadan", // at # · without damping network
+  "t1yohj": "Bu değerler nereden geliyor", // Where these come from
+  "1fxq4wb": "Havanın kırılma indisi duyarlılıkları, 20 °C, 101,3 kPa ve %50 bağıl nem civarındaki olağan Edlén yaklaşımlarıdır.", // Air-index sensitivities are the usual Edlén approximations near 20 °C, 101.3 kPa and 50 %R
+  "vlfh8u": "cetvel ekseni", // scale axis
+  "1tow7e0": "ilgi noktası", // point of interest
+  "1pusmo1": "Abbe ilkesi: cetveli ilgi noktasıyla aynı hizaya koyun. Aksi hâlde kılavuzun her µrad'lık yalpası d·µrad'a mal olur.", // The Abbe principle: put the scale in line with the point of interest. Otherwise every µrad
+  "11epbvv": "Birçok üst düzey tabla iş parçası düzleminde interferometrelerle ölçer ve kalanı düzeltmek için dönme ölçümü ekler.", // Many high-end stages measure in the plane of the work with interferometers, and add rotati
+  "jeji4w": "Havanın kırılma indisi uzun interferometre yollarında büyük bir hata kaynağıdır. Ölü yolu kısaltın, havayı şartlandırın veya vakum kullanın.", // Air refractive index is a major error source for long interferometer paths. Shorten dead p
+  "pvz38n": "Kitap: 8.7.3.1 (Abbe hatası), 8.5.2 (kapasitif sensörler), 8.7.2 (lazer interferometreler ve belirsizlik), 8.1.7.2 (elektronik gürültü), 7.4.4 (NA ve alan derinliği).", // Book: 8.7.3.1 (Abbe error), 8.5.2 (capacitive sensors), 8.7.2 (laser interferometers and u
+  "1daoyau": "Hata = d·tan θ", // Error = d·tan θ
+  "gimbuy": "µrad eğim başına", // Per µrad of tilt
+  "agb2by": "d ofsetini küçültün veya dönmeyi ölçüp düzeltin.", // Reduce the offset d or measure the rotation and correct for it.
+  "1de6zrk": "Kosinüs hatası", // Cosine error
+  "1gf13zf": "Hata = L(# − cos φ)", // Error = L(# − cos φ)
+  "17qd4ql": "Göreli", // Relative
+  "hu95ay": "Açıda ikinci derecedendir, bu yüzden #'e hizalamak çoğu zaman yeterlidir.", // Second order in angle, so alignment to # is often enough.
+  "19vks6v": "# için ΔT", // ΔT for #
+  "4pjtu": "Duyarlılık dC/dd", // Sensitivity dC/dd
+  "1sn6mfl": "nm başına", // Per nm
+  "1vpbnrk": "Femtofarad düzeyinde değişimler: koruma halkaları ve kısa ekranlı kablolar kullanın.", // Femtofarad-level changes: use guard rings and short shielded cables.
+  "1cj3d7z": "Çözünürlük", // Resolution
+  "1kjfows": "Havanın Δn'i", // Δn of air
+  "9cgv90": "Hava yolundaki hata", // Air path error
+  "1o339zv": "Çizgi periyodu", // Fringe period
+  "cgjakb": "RMS gerilim", // RMS voltage
+  "1khe3mw": "Akım gürültüsü", // Current noise
+  "nn2rwr": "Rayleigh sınırı", // Rayleigh limit
+  "oxb58w": "Alan derinliği ±", // Depth of focus ±
+  "mxrniw": "f sayısı ≈ #/(#NA)", // f-number ≈ #/(#NA)
+  "1l01i5d": "Boşluktaki enerji demiri çeker", // Energy in the gap pulls the iron in
+  "8ndrtk": "Demirin relüktansı çok daha düşük olduğundan manyetik enerjinin neredeyse tamamı hava boşluğundadır. Kuvvet, bu enerjinin boşluk uzunluğuyla değişimidir. Boşluk kapandıkça relüktans düşer ve aynı akımda akı artar. Yani boşluk kapandıkça kuvvet artar: negatif bir direngenlik.", // Almost all magnetic energy sits in the air gap, because iron has a much lower reluctance. 
+  "15xeyzh": "Kalıcı mıknatısla doğrusallaştırma", // Linearising with a permanent magnet
+  "qpk07f": "Çift taraflı bir eyleyicide kalıcı mıknatıs iki boşluğa da bir öngerilim akısı B₀ sağlar, bobin ise bir tarafa +B<sub>c</sub>, diğerine −B<sub>c</sub> ekler. Karesel terimler birbirini götürür ve kuvvet akımda doğrusal olur. Öngerilim yine de kararlı kılınması gereken negatif bir direngenlik verir.", // In a double-sided actuator a permanent magnet supplies a bias flux B₀ to both gaps, and th
+  "11jthn9": "Demir doygunluğundan ve histerezisten uzak kalmak için boşluktaki B'yi yaklaşık 1,2–1,5 T altında tutun.", // Keep the gap B below about 1.2–1.5 T to stay clear of iron saturation and hysteresis.
+  "1wanbkz": "Denetleyici k<sub>neg</sub> üstünde pozitif bir direngenlik sağlamalıdır. Bu yüzden manyetik yatağın P denetiminin en düşük bir kazancı vardır (bölüm 4.4.6).", // The controller must provide positive stiffness above k<sub>neg</sub>. That is why P-contro
+  "yhepgj": "Yüksek frekanstaki girdap akımlarını sınırlamak için laminasyon yapın veya ferrit ya da SMC çekirdek kullanın.", // Laminate or use ferrite or SMC cores to cut eddy currents at high frequency.
+  "1dn49sy": "Daha iyi tekrarlanabilirlik için akım yerine akıyı (Hall sensörü veya ölçüm bobiniyle) denetleyin. Bu aktif doğrusallaştırmadır, bölüm 5.3.5.", // For better repeatability, control flux (with a Hall sensor or sense coil) instead of curre
+  "1pqrr81": "Kitap: 5.1.1 (Hopkinson yasası), 5.3.2–5.3.5 (relüktans kuvveti, hibrit eyleyici, manyetik yataklar, doğrusallaştırma).", // Book: 5.1.1 (Hopkinson's law), 5.3.2–5.3.5 (reluctance force, hybrid actuator, magnetic be
+  "1siiuk8": "boşlukta B = # mT", // B = # mT in gap
+  "1p4fpa9": "bu akımda", // at this current
+  "1ti1xkn": "doğrusal: #/A", // linear: #/A
+  "191kkqi": "Kuvvet ve akım", // Force vs current
+  "8bofyt": "Akım [A]", // Current [A]
+  "haqwv1": "relüktans F ∝ I²", // reluctance F ∝ I²
+  "4lkhyi": "hibrit, doğrusal", // hybrid, linear
+  "1w5lbih": "doygunluk", // saturation
+  "1u43pwn": "Sabit akımda kuvvet ve boşluk", // Force vs gap at fixed current
+  "1ft16ls": "Boşluk [m]", // Gap [m]
+  "1kaylab": "nominal", // nominal
+  "1954f8": "B₀ > # ayarlayın", // set B₀ > #
+  "6vgnen": "Isının bir çerçeveyi hareket ettirdiği iki yol", // Two ways heat moves a frame
+  "61hnpo": "Bir motor bobini, sensör kafası veya elektronik gibi bir <b>ısı yükü</b>, parçanın içinden soğutulduğu yere akar. Kararlı durumda sıcaklık yol boyunca doğrusal artar ve parça, bu sıcaklık profilinin altındaki alanın α katı kadar uzar. Bu uzama α/λ'ya bağlıdır, dolayısıyla orta α'lı iyi bir iletken, küçük α'lı kötü bir iletkeni geçebilir. Bir <b>ortam değişimi</b> tüm parçayı ısıtır. Parça α·L·ΔT kadar uzar, taşınım zaman sabitiyle yumuşatılmış olarak: durgun havadaki kalın, ağır parçalar odayı yalnızca yavaşça izler.", // A <b>heat load</b>, such as a motor coil, a sensor head or electronics, flows through the 
+  "9a52jn": "T(x): kararlı durumda doğrusal", // T(x): linear in steady state
+  "1scwzbv": "referans, T = T₀", // reference, T = T₀
+  "gapne5": "sensör / ısı kaynağı", // sensor / heat source
+  "abxdti": "Isı kaynaklarını ölçüm döngüsünün dışında tutun veya ısıyı girdiği yerde uzaklaştırın (su soğutma, Peltier), böylece yukarıdaki formüldeki P yalnızca kalan kısım olur.", // Keep heat sources out of the metrology loop, or remove the heat where it enters (water coo
+  "1f9d53t": "Isı yükünden gelen kararlı durum kayması α/λ ile ölçeklenir. Tablodaki sütunu karşılaştırın: alüminyum ve SiSiC, α'larına rağmen çoğu zaman paslanmaz çelikten iyidir.", // Steady drift from a heat load scales with α/λ. Compare the column in the table: aluminium 
+  "184bkxo": "Odadaki yavaş değişimler için ağır, iyi yalıtılmış bir çerçeve bir alçak geçiren filtredir. Hızlı değişimlerde yalnızca küçük α yardımcı olur.", // For slow room changes a heavy, well-insulated frame is a low-pass filter. For fast changes
+  "1x8y2l9": "Kalınlık boyunca bir sıcaklık farkı parçayı eğer: bir taraf diğerinden fazla uzar. 20 mm'lik çelik bir kiriş boyunca birkaç on milikelvin, 300 mm'lik bir konsolu mikroradyanlarca eğer; Abbe ofseti bunu konum hatasına çevirir. Simetrik ısı yolları bunu önler.", // A temperature difference across the thickness bends a part: one side grows more than the o
+  "1wvqtw4": "Sensörü ısıl merkeze (bölüm 8.5.2), sıcaklık değiştiğinde hareket etmeyen noktaya yerleştirin. α₁L₁ = α₂L₂ olan ikinci bir malzemeden geri dönen bir parça onu oraya taşır.", // Place the sensor at the thermal centre (Section 8.5.2), the point that does not move when 
+  "ex5q08": "300 mm'lik bir silisyum wafer boyunca bir derece, kenarı yaklaşık 400 nm kaydırır (bölüm 9.5.1.1). Bu yüzden wafer'lar çok sayıda küçük çıkıntı üzerine sıkıştırılır.", // One degree over a 300 mm silicon wafer moves its edge by about 400 nm (Section 9.5.1.1). T
+  "kcm2n": "Model: homojen bir çubuk, bir uç sabit sıcaklıkta, ısı diğer uçtan girer; yanlardan ya hiç ısı kaybı yok (en kötü durum) ya da havaya taşınım (kanatçık modeli). Eğilme, kalınlık boyunca doğrusal bir sıcaklık profili ve serbest, yüksüz bir kiriş varsayar. Hava sıcaklığına yanıt, toplu bir taşınım zaman sabiti kullanır (λ, h çarpı kalınlığa göre büyükse geçerli). Malzeme verileri oda sıcaklığındaki tipik değerlerdir: tedarikçinizin veri sayfasını kontrol edin.", // Model: a uniform bar, one end at a fixed temperature, heat entering the other end; along t
+  "husxe7": "Kitap: 8.1.7 (bozucuların ısıl nedenleri), 8.5.2 (kapasitif sensörlerin ısıl merkezi), 9.5.1.1 (wafer tarayıcılarda ısıl etkiler). Isı denkleminin çözümü: standart ısı iletim kuramı.", // Book: 8.1.7 (thermal root cause of disturbances), 8.5.2 (thermal centre of capacitive sens
+  "afizp5": "Bu geometri ve yük için malzeme karşılaştırması", // Material comparison for this geometry and load
+  "1lqqwh5": "kararlı durum · parça boyunca #", // steady state · # across the part
+  "iwlvzc": "α·L·ΔT, # ppm/K", // α·L·ΔT, # ppm/K
+  "1hqre0h": "ısı akışının en yavaş modu", // slowest mode of the heat flow
+  "12p5yb7": "açıldıktan sonra dakikada #", // # per minute after switch-on
+  "ks6bi9": "genlik, her # dakikada #", // amplitude, # every # min
+  "anun7": "eğrilik #e# #/m · eğim #", // curvature #e# #/m · tilt #
+  "1e9tfmg": "ısıl merkezi sensöre getirir (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
+  "1vs7gk6": "# açıldıktan sonra kayma", // Drift after switching on #
+  "1n6s6n": "±# hava dalgalanmasından kayma", // Drift from ±# air swings
+  "1eketzi": "Periyot [dak]", // Period [min]
+  "b4p03v": "Genlik δL [m]", // δL amplitude [m]
+  "16o4lqc": "periyot", // period
+  "13ypk7k": "sizin döngünüz", // your cycle
+  "eq57d1": "α [ppm/K]", // α [ppm/K]
+  "1snbhdr": "α/λ [nm·m/W]", // α/λ [nm·m/W]
+  "72f6pq": "Kayma, ısı yükü", // Drift, heat load
+  "4fc5on": "τ iletim", // τ conduction
+  "ht3n0e": "Düzgün K başına kayma", // Drift per K uniform
+  "1sl2m1s": "Her malzeme için aynı uzunluk, kesit ve ısı yükü. ★ = ısı yükünden en az kayma.", // Same length, cross-section and heat load for every material. ★ = least drift from the heat
+  "82o9kk": "kararlı durum · parça boyunca #e+#", // steady state · #e+# across the part
+  "704w16": "kararlı durum · parça boyunca # · yan kayıplarla", // steady state · # across the part · with side losses
+  "1euuw0r": "pratik olmayacak kadar uzun: daha büyük α'lı bir malzeme seçin", // impractically long: choose a material with a larger α
+  "1auvs2k": "Sarsıntı neden sınırlanır", // Why limit jerk
+  "17s6ndi": "İvmede bir basamak, kuvvette bir basamak demektir. Bu basamak makinenin ve çerçevenin her modunu uyarır. Sarsıntı sınırlaması kuvveti rampaya çevirir, böylece rezonans frekanslarına daha az enerji ulaşır. Hareket biraz uzar, oturma ise çok kısalır.", // A step in acceleration means a step in force. That step excites every mode of the machine 
+  "3ordqa": "Kısa bir strokta profil hız sınırına (hatta ivme sınırına) hiç ulaşmaz. Araç bu durumda mesafe tutana kadar tepe hızı ikiye bölme yöntemiyle düşürür.", // When the stroke is short, the profile never reaches the velocity limit (or even the accele
+  "136xorq": "İleri besleme servo hatasını kütle tahmininin doğruluğu kadar küçültür: %1'lik bir kütle hatası kuvvetin %1'ini geri beslemeye bırakır.", // Feedforward cuts the servo error by the accuracy of the mass estimate: a 1 % mass error le
+  "1tgiej2": "Sarsıntıyı, sarsıntı süresi t<sub>j</sub> baskın modun yaklaşık 1/f₀'ından uzun olacak şekilde seçin. Böylece f₀'a az enerji gider.", // Choose the jerk so the jerk time t<sub>j</sub> is longer than about 1/f₀ of the dominant m
+  "1y92d9b": "Isı F²<sub>rms</sub> ile gider. Daha kısa bekleme süreleri veya daha yüksek ivmeler motor ısınmasını hızla artırır.", // Heat goes with F²<sub>rms</sub>. Shorter dwell times or higher accelerations raise motor h
+  "1fuh4nl": "Girdi şekillendirme ve uyarlamalı (öğrenen) ileri besleme bunu daha da iyileştirir (bölüm 4.2.2–4.2.3).", // Input shaping and adaptive (learning) feedforward refine this further (Section 4.2.2–4.2.3
+  "1caqjc6": "Kitap: 4.1.2 (ileri beslemeye genel bakış), 4.2.1 (model tabanlı İB), 4.2.4 (yörünge profili oluşturma), 5.2.6 (diklik).", // Book: 4.1.2 (feedforward overview), 4.2.1 (model-based FF), 4.2.4 (trajectory profile gene
+  "xy7916": "bekleme dahil döngü #", // cycle incl. dwell #
+  "hj80cm": "sınıra ulaşıldı", // limit reached
+  "1c36irz": "tepe #", // peak #
+  "1quewx6": "Konum", // Position
+  "tkd2ga": "son", // end
+  "1fof39u": "Hız", // Velocity
+  "14tec5i": "İleri besleme kuvveti m·a", // Feedforward force m·a
+  "1heugnz": "Sarsıntı", // Jerk
+  "1yi1ahz": "sınıra ulaşılmadı", // limit not reached
+  "1s693mm": "Tek bakışta modal ayrıştırma", // Modal decomposition in one picture
+  "df16gj": "Hafif sönümlü her yapı doğal modların toplamı olarak yazılabilir. Her mod kendi koordinatında bir kütle-yay sistemidir. Serbest bir cisim artı bir iç mod için kuvvetten sensöre yanıt", // Every lightly damped structure can be written as a sum of eigenmodes. Each mode is a mass–
+  "1o8hyug": "α, modun sensörde katı cisim hareketine göre ne kadar güçlü göründüğünü karşılaştırır. Pozitif α, eyleyici ve sensör noktalarının o modda aynı fazda hareket ettiği (eş konumlu) anlamına gelir. Negatif α, birbirlerine karşı hareket ettikleri anlamına gelir. α'nın işareti ve büyüklüğü bölüm 3.4.2'deki dört karakteristik yanıt türünü verir.", // α compares how strongly the mode shows up at the sensor with the rigid-body motion. Positi
+  "1m2zofh": "Tür", // Type
+  "ryxthk": "Sıra", // Sequence
+  "15tuga": "α &gt; 0", // α &gt; 0
+  "1mb9168": "sıfır çifti, sonra kutup çifti", // zero pair, then pole pair
+  "1guslbz": "−1 &lt; α &lt; 0", // −1 &lt; α &lt; 0
+  "fnz93s": "kutup çifti, sonra sıfır çifti", // pole pair, then zero pair
+  "1wduxwv": "kutup çifti, sonra −4 eğimi", // pole pair, then −4 slope
+  "1c0gbyc": "α &lt; −1", // α &lt; −1
+  "kfp5f1": "kutup çifti, sonra minimum fazlı olmayan sıfırlar", // pole pair, then non-minimum-phase zeros
+  "1scx49j": "İki kütleli sistemin denklemleri", // Two-body equations
+  "8xchig": "İttiğiniz yerde ölçün (eş konum). Anti-rezonans o zaman her zaman rezonanstan önce gelir, böylece faz −180°'nin üstünde kalır.", // Measure where you push (collocate). The anti-resonance always comes before the resonance, 
+  "bosowi": "İlgi noktası uzaktaki kütleyse (eş konumlu olmayan sensör), geçiş frekansını yaklaşık f₀/3 ile f₀/5 altında tutun veya iç moda sönüm ekleyin.", // If the point of interest is the far mass (a non-collocated sensor), keep crossover below a
+  "19t6tub": "f₀'ı yükseltmek için bağlantıyı rijitleştirin veya yükü hafifletin. f₀, μ indirgenmiş kütle olmak üzere √(k/μ) ile ölçeklenir.", // Stiffen the link or lighten the payload to raise f₀. f₀ scales with √(k/μ), where μ is the
+  "5j2uqg": "Kitap: 3.2.5 (dördüncü dereceden sistem), 3.3 (modal ayrıştırma), 3.4.2 (FRF türleri I–IV).", // Book: 3.2.5 (fourth-order system), 3.3 (modal decomposition), 3.4.2 (FRF Types I–IV).
+  "70gk9s": "Mod şekilleri", // Mode shapes
+  "d1tpga": "FRF türü gezgini", // FRF type explorer
+  "1wdvkbs": "serbest yüzen", // free-floating
+  "avkw1g": "kuvvet ve sensör m₁'de", // force and sensor on m₁
+  "6efc62": "Tür I", // Type I
+  "1e2miqz": "sensör m₂'de", // sensor on m₂
+  "znfrhc": "Tür III", // Type III
+  "1wpisrt": "x₁/F eş konumlu", // x₁/F collocated
+  "1wh09a4": "x₂/F eş konumlu değil", // x₂/F non-collocated
+  "1gmzqm8": "katı cisim", // rigid body
+  "1ol6xh8": "Kuvvetten konuma", // Force to position
+  "15kocs5": "Mod # (katı cisim) · #", // Mode # (rigid body) · #
+  "9vezwb": "Mod # · #", // Mode # · #
+  "rnewvd": "Tür II", // Type II
+  "1oi2gr8": "x_s/F_a (m = # kg)", // x_s/F_a (m = # kg)
+  "1tgd7jf": "Nyquist (ölçekli)", // Nyquist (scaled)
+  "11uz1wk": "tür III benzeri", // Type III-like
+  "11eq4dg": "Skyhook: zemine bağlantısız sönüm", // Skyhook: damping without a connection to the floor
+  "1p6jvdi": "Zemin ile çerçeve arasındaki pasif bir sönümleyici 1 Hz'lik rezonansı sönümler. Üstünde aynı sönümleyici zemin hızını çerçeveye iletir ve düşüş −2 yerine −1 olur. Skyhook sönümü çerçevenin mutlak hızını ölçer (jeofon veya integre edilmiş ivmeölçerle) ve bir Lorentz eyleyiciyle buna karşı kuvvet uygular. Çerçeve, havada sabit bir noktaya asılıymış gibi sönümlenir ve yüksek frekanstaki düşüş −2 kalır.", // A passive damper between floor and frame damps the 1 Hz resonance. Above it, the same damp
+  "hwif7d": "Yükün bir iç modu (çerçevesindeki mercek) yalıtıcının bastırmadığı bir rezonans ekler. Onu yüksek ve iyi sönümlü tutun.", // An internal mode of the payload (the lens on its frame) adds a resonance that the isolator
+  "10wcoj4": "Statik çökme g/ω₀²'dir (1 Hz'de 25 cm). Seviye denetimli hava yayları çökme olmadan düşük direngenlik verir.", // Static sag is g/ω₀² (25 cm at 1 Hz). Air mounts with level control give low stiffness with
+  "1egke5x": "Daha ağır bir denge kütlesi daha az yer değiştirme demektir, ama daha çok alan ve hava yatağı yüzeyi gerektirir. Kitaptaki örnekte 80 kg'lık bir tabla yaklaşık 500 kg denge kütlesi gerektirir.", // A heavier balance mass means less travel, but needs more space and air-bearing area. In th
+  "12on57w": "Motor stroku (1 + m<sub>s</sub>/m<sub>b</sub>) ile büyür, zıt EMK gerilimi de öyle.", // The motor stroke grows by (1 + m<sub>s</sub>/m<sub>b</sub>), and so does the back-EMF volt
+  "1qyybqq": "Kuvvetleri ağırlık merkezinden uygulayın. Her ofset tepki kuvvetlerini çerçeveyi sallayan momentlere çevirir.", // Apply forces through the centre of mass. Any offset turns reaction forces into torques tha
+  "12iils0": "Titreşim kriterleri (VC), üçte bir oktav bandı başına RMS hızlardır. Eğriler 8 ile 80 Hz arasında düzdür ve 8 Hz altında sabit ivmeye sahiptir. Araç bu biçimi gereksinime uygular. Zemin düz bir hız seviyesi olarak modellenmiştir; bu bir fab zemini (VC-C veya VC-D) için gerçekçidir.", // Vibration criteria (VC) are RMS velocities per one-third-octave band. The curves are flat 
+  "hmj69r": "Kitap: 9.2.1 (denge kütleleri), 9.2.2 (titreşim yalıtımı, skyhook sönümü), 9.2.2.1 (hassas parçaların kendi dinamiği), 3.2.4 (geçirgenlik).", // Book: 9.2.1 (balance masses), 9.2.2 (vibration isolation, skyhook damping), 9.2.2.1 (eigen
+  "aeslyq": "Tek bakışta denge kütlesi", // Balance mass in one picture
+  "5dq3uz": "# @ #, izin verilen #", // # at #, allowed #
+  "1kax3i8": "RMS, #–#", // RMS, #–#
+  "1ogcnmv": "motor stroku #", // motor stroke #
+  "1vst58z": "denge kütlesi olmadan çerçeveye", // to the frame without a balance mass
+  "lp60vl": "denge kütlesiyle @ #", // with balance mass at #
+  "1w7lcw7": "Geçirgenlik zemin → yük", // Transmissibility floor → payload
+  "fvw9sn": "|x / x_zemin|", // |x / x_floor|
+  "nvg46d": "yük, skyhook", // payload, skyhook
+  "1qdrv38": "çerçeve, skyhook", // frame, skyhook
+  "10n0380": "yük, aynı sönüm pasif", // payload, same damping passive
+  "16v016o": "iç", // internal
+  "9sqkxw": "Üçte bir oktav hızı: zemin ve yük", // One-third-octave velocity: floor vs payload
+  "oa3coh": "Bant merkezi [Hz]", // Band centre [Hz]
+  "1quqg19": "RMS hız [m/s]", // RMS velocity [m/s]
+  "1faxtzx": "zemin", // floor
+  "e610o5": "yük", // payload
+  "1lr09bc": "gereksinim", // requirement
+  "unwua4": "Çerçeveye ulaşan tepki kuvveti", // Reaction force reaching the frame
+  "44w4ry": "F_çerçeve / F_eyleyici", // F_frame / F_actuator
+  "ipf7ze": "stator çerçevede", // stator on frame
+  "1skekyf": "denge kütlesiyle", // with balance mass
+  "19strtx": "hareket eder", // moves
+  "1lghunq": "denge kütlesi # kg", // balance mass # kg
+  "1evkzlq": "tabla # kg", // stage # kg
 };

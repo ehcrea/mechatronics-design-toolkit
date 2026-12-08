@@ -84,11 +84,11 @@
         vlines: [{ x: v.fb, label: 'f_b' }, { x: v.fm, label: 'moves' }],
       });
       const ls = Math.max(18, Math.min(120, 130 * Math.sqrt(v.ms / v.mb))), lb = 130;
-      el.querySelector('#vb-bm').innerHTML = `<line x1="10" y1="150" x2="410" y2="150" class="s-ink"/>
+      el.querySelector('#vb-bm').innerHTML = TK.tHTML(`<line x1="10" y1="150" x2="410" y2="150" class="s-ink"/>
         <rect x="40" y="95" width="340" height="50" rx="6" class="f-body"/><text x="210" y="126" text-anchor="middle">balance mass ${TK.esc(TK.si(v.mb, 'kg'))}</text>
         <rect x="${210 - ls / 2}" y="${90 - ls * 0.45}" width="${ls}" height="${ls * 0.45}" rx="5" class="f-body" style="fill:var(--acc);fill-opacity:.25"/><text x="210" y="${84 - ls * 0.45}" text-anchor="middle">stage ${TK.esc(TK.si(v.ms, 'kg'))}</text>
         <line x1="${210 + ls / 2 + 6}" y1="${90 - ls * 0.22}" x2="${300}" y2="${90 - ls * 0.22}" class="s-acc"/><path d="M300 ${90 - ls * 0.22} l-10 -6 v12z" class="f-acc"/><text x="306" y="${94 - ls * 0.22}">F</text>
-        <line x1="150" y1="120" x2="${150 - Math.max(12, 90 * v.ms / v.mb)}" y2="120" class="s-acc"/><path d="M${150 - Math.max(12, 90 * v.ms / v.mb)} 120 l10 -6 v12z" class="f-acc"/><text x="${140 - Math.max(12, 90 * v.ms / v.mb)}" y="112" text-anchor="end">F</text>`;
+        <line x1="150" y1="120" x2="${150 - Math.max(12, 90 * v.ms / v.mb)}" y2="120" class="s-acc"/><path d="M${150 - Math.max(12, 90 * v.ms / v.mb)} 120 l10 -6 v12z" class="f-acc"/><text x="${140 - Math.max(12, 90 * v.ms / v.mb)}" y="112" text-anchor="end">F</text>`, true);
       el.querySelector('#vb-bmn').textContent = `The actuator pushes the stage and the balance mass apart with equal and opposite forces. Momentum stays inside the machine. The balance mass moves ${TK.num(v.mb / v.ms, 3)}× less than the stage: ${TK.si(xbm, 'm')} for a ${TK.si(v.st, 'm')} stroke.`;
     },
   });

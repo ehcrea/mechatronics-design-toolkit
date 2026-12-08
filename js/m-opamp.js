@@ -70,7 +70,7 @@
         series: Object.keys(QS).map((k, i) => ({ r: TK.freqResp((w) => Hlp(w, QS[k]), ff), name: QN[k], color: k === v.type ? 'var(--s2)' : TK.palette[[0, 2, 3][i]], width: k === v.type ? 2.4 : 1.3 })),
         vlines: [{ x: v.flp, label: 'f_0' }, { x: v.fcl, label: 'loop f_c' }], yr: [-60, 6], phr: [-185, 5],
       });
-      el.querySelector('#oa-sk').innerHTML = `<line x1="20" y1="100" x2="60" y2="100" class="s-ink"/><text x="14" y="92">in</text>
+      el.querySelector('#oa-sk').innerHTML = TK.tHTML(`<line x1="20" y1="100" x2="60" y2="100" class="s-ink"/><text x="14" y="92">in</text>
         <rect x="60" y="92" width="50" height="16" class="f-body"/><text x="85" y="84" text-anchor="middle">R</text>
         <line x1="110" y1="100" x2="150" y2="100" class="s-ink"/><rect x="150" y="92" width="50" height="16" class="f-body"/><text x="175" y="84" text-anchor="middle">R</text>
         <line x1="200" y1="100" x2="250" y2="100" class="s-ink"/>
@@ -78,19 +78,19 @@
         <line x1="225" y1="100" x2="225" y2="128" class="s-ink"/><line x1="213" y1="128" x2="237" y2="128" class="s-ink"/><line x1="213" y1="136" x2="237" y2="136" class="s-ink"/><line x1="225" y1="136" x2="225" y2="156" class="s-ink"/><line x1="215" y1="156" x2="235" y2="156" class="s-ink"/><text x="225" y="170" text-anchor="middle" class="mt" style="font-size:10px">⏚</text><text x="246" y="136">C₂</text>
         <path d="M250 80 L250 140 L310 110 Z" class="f-body"/><text x="255" y="104" style="font-size:12px">+</text><text x="255" y="126" style="font-size:12px">−</text>
         <line x1="310" y1="110" x2="400" y2="110" class="s-acc"/><text x="380" y="102">out</text><line x1="350" y1="40" x2="350" y2="110" class="s-ink"/>
-        <path d="M250 122 H242 V162 H350 V110" class="s-ink" fill="none"/>`;
-      el.querySelector('#oa-skt').innerHTML = `<table class="t"><tbody>
+        <path d="M250 122 H242 V162 H350 V110" class="s-ink" fill="none"/>`, true);
+      el.querySelector('#oa-skt').innerHTML = TK.tHTML(`<table class="t"><tbody>
         <tr><td>R (both)</td><td class="n">${TK.si(R, 'Ω')}</td></tr><tr><td>C₁ (feedback)</td><td class="n">${TK.si(C1, 'F')}</td></tr><tr><td>C₂ (to ground)</td><td class="n">${TK.si(C2, 'F')}</td></tr>
         <tr><td>Q, f₀</td><td class="n">${TK.num(Q, 3)}, ${TK.si(v.flp, 'Hz')}</td></tr><tr><td>Op-amp GBW needed (≳ 100·Q·f₀)</td><td class="n" ${100 * Q * v.flp > v.gbw ? 'style="color:var(--warn)"' : ''}>${TK.si(100 * Q * v.flp, 'Hz')}</td></tr></tbody></table>
-        <p class="note">Pick the nearest E24/E96 values. Use C0G/NP0 capacitors, because ceramic X7R capacitance drifts with voltage.</p>`;
-      el.querySelector('#oa-tia').innerHTML = `<table class="t"><tbody>
+        <p class="note">Pick the nearest E24/E96 values. Use C0G/NP0 capacitors, because ceramic X7R capacitance drifts with voltage.</p>`, true);
+      el.querySelector('#oa-tia').innerHTML = TK.tHTML(`<table class="t"><tbody>
         <tr><td>Transimpedance</td><td class="n">${TK.si(Rt, 'V/A')}</td></tr>
         <tr><td>Feedback capacitor C<sub>f</sub></td><td class="n">${TK.si(Cf, 'F')}</td></tr>
         <tr><td>Signal bandwidth 1/(2πR<sub>f</sub>C<sub>f</sub>)</td><td class="n">${TK.si(fsig, 'Hz')}</td></tr>
         <tr><td>Uncompensated ringing at</td><td class="n">${TK.si(fnat, 'Hz')}</td></tr>
         <tr><td>R<sub>f</sub> thermal noise (output)</td><td class="n">${TK.si(Math.sqrt(4 * kB * T * Rt), 'V/√Hz')}</td></tr>
         <tr><td>Equivalent input current noise</td><td class="n">${TK.si(Math.sqrt(4 * kB * T / Rt + inn * inn), 'A/√Hz')}</td></tr></tbody></table>
-        <p class="note">Higher R<sub>f</sub> gives more gain and less current noise (∝ 1/√R<sub>f</sub>), but less bandwidth (∝ 1/√R<sub>f</sub>). At high frequency the e<sub>n</sub>·C<sub>d</sub> term dominates the noise.</p>`;
+        <p class="note">Higher R<sub>f</sub> gives more gain and less current noise (∝ 1/√R<sub>f</sub>), but less bandwidth (∝ 1/√R<sub>f</sub>). At high frequency the e<sub>n</sub>·C<sub>d</sub> term dominates the noise.</p>`, true);
     },
   });
 }

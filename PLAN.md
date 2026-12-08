@@ -74,11 +74,21 @@ Verified: 390 nm for 1 K over a 300 mm silicon wafer (book ≈ 400 nm); modal su
 | Thermal bending and side losses | thermal module | fin model for heat loss to the air (drift, time constant), bending from ΔT across the thickness, cantilever or simply supported |
 | Translations | js/i18n/ | interface in DE/NL/TR/ES (shell, About, module names, inputs, presets, readouts); explanations, plots and tables stay in English with a note |
 
-### Phase 5 (ideas)
-- Translate the explanation sections and plot labels.
-- Compare two designs side by side (e.g. before/after a share link).
-- 2-D thermal model (plate with a local heat source), transient bending.
-- Export the error budget and Bode data as CSV.
+### Phase 5 (done, 2026-12-08)
+| Item | Where | Notes |
+|---|---|---|
+| Full translations | js/i18n/ | explanations, plot titles, axes, legends and tables in DE/NL/TR/ES (1049 strings per language); dynamic text is matched as a template with numbers as placeholders |
+| Compare designs | every module | "Set as reference" stores the current inputs; plots show the reference as dotted curves and readouts get a "Reference" line |
+| CSV export | every plot | a CSV button under each plot (Bode, error budget, steps, …) |
+| Heat on a plate | new module (8.1.7, 9.5.1.1) | 2-D double-sine series for a local heat source with edges at ambient and convection on both faces, drift between two points, transient bending through the thickness |
+
+Verified: plate field against finite differences; transient bending against a 1-D finite-difference solution.
+
+### Phase 6 (ideas)
+- Plate with mounting points or a heat spreader (non-uniform thickness or conductivity).
+- Compare more than two designs, or a reference loaded from a design file.
+- Monte Carlo tolerance analysis on the PID margins and the error budget.
+- Combined report across modules (error budget fed by the thermal, plate and isolation results).
 
 ### Architecture
 ```

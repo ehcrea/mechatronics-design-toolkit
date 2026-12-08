@@ -51,9 +51,12 @@ function load(initial) {
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
   const TK = ctx.TK;
   let captured = [];
-  TK.plot = () => {};
-  TK.bode = () => {};
-  TK.readouts = (host, list) => { captured = list; };
+  // plots are not drawn and readouts are captured; texts still go through the translation (collection mode),
+  // and a reference run (TK._cap) uses the real functions, which only record
+  const { plot, bode, readouts } = TK;
+  TK.plot = (host, cfg) => (TK._cap ? plot(host, cfg) : void TK.tPlot(cfg));
+  TK.bode = (host, cfg) => (TK._cap ? bode(host, cfg) : void cfg.series.forEach((x) => x.name && TK.td(x.name)), cfg.title && TK.td(cfg.title));
+  TK.readouts = (host, list) => { if (TK._cap) return readouts(host, list); list.forEach(TK.tRO); captured = list; };
   TK.tex = () => {};
 
   /* default values of a module, then a preset (by index or name), then overrides */

@@ -70,7 +70,7 @@
         vlines: [{ x: f0, label: 'f₀' }],
       });
       const tot = Pc + Ps + Pz;
-      el.querySelector('#pw-loss').innerHTML = [['Conduction (R_ds,on)', Pc], ['Switching transitions', Ps], ['Zobel resistor (ripple)', Pz]].map(([n, p]) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center;margin:6px 0"><div><div style="font-size:14px">${n}</div><div style="height:10px;border-radius:5px;background:var(--panel2)"><div style="height:100%;border-radius:5px;width:${tot ? ((100 * p) / tot).toFixed(1) : 0}%;background:var(--acc)"></div></div></div><b style="font:500 15px var(--mono);text-align:right">${TK.si(p, 'W')}</b></div>`).join('') + `<p class="note" style="margin:6px 0 0">Losses are estimates for hard switching. Gate-drive, diode reverse-recovery and inductor core losses are not included.</p>`;
+      el.querySelector('#pw-loss').innerHTML = TK.tHTML([['Conduction (R_ds,on)', Pc], ['Switching transitions', Ps], ['Zobel resistor (ripple)', Pz]].map(([n, p]) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center;margin:6px 0"><div><div style="font-size:14px">${n}</div><div style="height:10px;border-radius:5px;background:var(--panel2)"><div style="height:100%;border-radius:5px;width:${tot ? ((100 * p) / tot).toFixed(1) : 0}%;background:var(--acc)"></div></div></div><b style="font:500 15px var(--mono);text-align:right">${TK.si(p, 'W')}</b></div>`).join('') + `<p class="note" style="margin:6px 0 0">Losses are estimates for hard switching. Gate-drive, diode reverse-recovery and inductor core losses are not included.</p>`, true);
     },
   });
 }

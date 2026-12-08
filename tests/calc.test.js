@@ -432,3 +432,71 @@ test('Translations: modules render with translated labels when a language is cho
   assert.equal(tr.TK.t('not a known string'), 'not a known string', 'unknown text falls back to English');
   assert.equal(load({ 'ehcrea.lang': 'en' }).TK.t('Share link'), 'Share link');
 });
+
+/* ---------------- Phase 5: plate with a local heat source, bending, CSV, reference ---------------- */
+test('Plate: 2-D series against finite differences (steady temperature and drift A–B)', () => {
+  const M = TK.thermalMat('al'), a = 0.4, b = 0.3, t = 0.02, hc = 5, P = 5, x0 = 0.1, y0 = 0.1, s = 0.04;
+  const F = TK.plateField(M, { a, b, t, h: hc, P, x0, y0, s });
+  const nx = 80, ny = 60, dx = a / nx, dy = b / ny; // cell-centred grid, edges at 0
+  const q = (x, y) => (Math.abs(x - x0) < s / 2 && Math.abs(y - y0) < s / 2 ? P / (s * s) : 0);
+  let T = Array.from({ length: ny }, () => new Float64Array(nx));
+  const k = M.lam * t, cx = k / (dx * dx), cy = k / (dy * dy);
+  for (let it = 0; it < 4000; it++) {
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const W = i ? T[j][i - 1] : -T[j][i], E = i < nx - 1 ? T[j][i + 1] : -T[j][i], S = j ? T[j - 1][i] : -T[j][i], N = j < ny - 1 ? T[j + 1][i] : -T[j][i];
+      const g = (cx * (W + E) + cy * (S + N) + q((i + 0.5) * dx, (j + 0.5) * dy)) / (2 * cx + 2 * cy + 2 * hc);
+      T[j][i] += 1.8 * (g - T[j][i]);
+    }
+  }
+  // drift A–B: points on the row y = 0.15 (between cells 29 and 30), from x = 0.2 to 0.35
+  const row = (x) => (T[29][Math.floor(x / dx)] + T[30][Math.floor(x / dx)]) / 2;
+  let fd = 0; for (let i = Math.round(0.2 / dx); i < Math.round(0.35 / dx); i++) fd += row((i + 0.5) * dx) * dx;
+  const LI = F.lineInt([0.2, 0.15], [0.35, 0.15]);
+  let ser = 0; for (let m = 0; m < 60; m++) for (let n = 0; n < 60; n++) ser += F.A[m][n] * LI.I[m][n];
+  near(ser, fd, 0.02, '∫T ds along A–B');
+  near(F.T(x0, y0), T[Math.floor(y0 / dy)][Math.floor(x0 / dx)] * 0.5 + T[Math.floor(y0 / dy) - 1][Math.floor(x0 / dx) - 1] * 0.5, 0.03, 'peak temperature');
+  // heat balance: the face losses equal 2h ∫∫T dA
+  let sumT = 0; T.forEach((r) => r.forEach((x) => (sumT += x * dx * dy)));
+  near(F.intT, sumT, 0.02, '∫∫T dA');
+  const { ro } = h.run('plate', 'Aluminium base plate');
+  near(parse(ro['Drift between A and B']), M.alpha * ser, 0.01, 'module readout');
+});
+
+test('Plate: bending from heating one face, series against 1-D finite differences, κ → αq/λ (cooled) or αq/(2λ) (insulated)', () => {
+  const M = TK.thermalMat('ss'), q = 200, t = 0.01;
+  near(TK.plateBend(M, q, t, 'sink', 1e9), (M.alpha * q) / M.lam, 1e-6, 'cooled: steady curvature');
+  near(TK.plateBend(M, q, t, 'ins', 1e9), (M.alpha * q) / (2 * M.lam), 1e-6, 'insulated: quasi-steady curvature');
+  for (const back of ['sink', 'ins']) {
+    within(Math.abs(TK.plateBend(M, q, t, back, 0)), 0, 1e-3 * Math.abs(TK.plateBend(M, q, t, back, 1e9)), `${back}: zero curvature at the start`);
+    const n = 100, dz = t / n, dt = (0.4 * dz * dz) / M.a, tEnd = (0.3 * t * t) / M.a;
+    let T = new Float64Array(n + 1), time = 0;
+    while (time < tEnd) {
+      const N = T.slice();
+      for (let i = 1; i < n; i++) N[i] = T[i] + (M.a * dt * (T[i + 1] - 2 * T[i] + T[i - 1])) / (dz * dz);
+      N[n] = T[n] + M.a * dt * ((2 * (T[n - 1] - T[n])) / (dz * dz) + (2 * q) / (M.lam * dz));
+      N[0] = back === 'sink' ? 0 : T[0] + (M.a * dt * 2 * (T[1] - T[0])) / (dz * dz);
+      T = N; time += dt;
+    }
+    let I = 0; for (let i = 0; i <= n; i++) I += (i === 0 || i === n ? 0.5 : 1) * T[i] * (i * dz - t / 2) * dz;
+    near(TK.plateBend(M, q, t, back, time), ((12 * M.alpha) / t ** 3) * I, 0.01, `${back}: curvature during the transient`);
+  }
+});
+
+test('CSV export of plotted data: one x column for shared x, long format otherwise', () => {
+  const x = [1, 2, 3];
+  assert.equal(TK.plotCSV({ xlabel: 'Frequency [Hz]', series: [{ x, y: [1, 2, 3], name: 'L' }, { x, y: [4, 5, NaN], name: 'S, closed' }] }),
+    'Frequency [Hz],L,"S, closed"\n1,1,4\n2,2,5\n3,3,\n');
+  assert.equal(TK.plotCSV({ xname: 't', ylabel: 'y', series: [{ x: [0, 1], y: [0.1, 0.2] }, { x: [5], y: [1 / 3], name: 'b' }] }),
+    'series,t,y\ny,0,0.1\ny,1,0.2\nb,5,0.33333333\n');
+});
+
+test('Reference design: a second run with pinned inputs feeds plots and readouts', () => {
+  const m = TK.byId.msd, cur = h.run('msd').ro['Natural frequency f₀']; // stores the default inputs
+  TK.refSet('msd', { ...TK.moduleValues('msd'), k: 4 * TK.moduleValues('msd').k });
+  const cap = TK.refRun(m, h.ctx.document.createElement('div'));
+  TK.refSet('msd', null);
+  assert.ok(cap && Object.keys(cap.ro).includes('Natural frequency f₀'), 'reference readouts captured');
+  const f = (s) => parse(s);
+  near(f(cap.ro['Natural frequency f₀']), 2 * f(cur), 1e-3, 'four times the stiffness doubles f₀');
+  assert.equal(TK.refGet('msd'), null);
+});

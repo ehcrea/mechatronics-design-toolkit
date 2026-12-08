@@ -181,12 +181,17 @@ table.t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .head-tools .btn{min-height:38px;padding:6px 12px}
 .tools select.lang{width:auto;min-height:36px;height:36px;padding:0 6px;font:500 13px system-ui,sans-serif}
 .en-note{margin:6px 0 0}
+.plot .csv{position:absolute;top:2px;right:2px;font:11px var(--mono);padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mute);cursor:pointer;opacity:.5;z-index:2}
+.plot:hover .csv,.plot .csv:focus-visible{opacity:1}
+.ro small.refv{display:block;color:var(--faint);font-style:italic}
+.head-tools .btn.on{background:var(--acc-soft);border-color:var(--acc)}
+.ref-note{margin:6px 0 0}
 .print-only{display:none}
 /* printed report: light colours, no navigation or input panel, inputs listed as a table */
 @media print{
   :root,:root[data-theme]{color-scheme:light!important}
   body{background:#fff;font-size:12px}
-  .rail,.site-footer,.about,.head-tools,.inputs,.foot,.en-note,#pid-copy,.btn{display:none!important}
+  .rail,.site-footer,.about,.head-tools,.inputs,.foot,.en-note,#pid-copy,.btn,.plot .csv{display:none!important}
   .print-only{display:block}
   .band{padding:10px 0}
   .work .wrap{display:block}

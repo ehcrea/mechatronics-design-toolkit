@@ -2,7 +2,7 @@
 
 **Live page:** https://ehcrea.github.io/mechatronics-design-toolkit/
 
-Free, browser-based design calculators and visual explainers for **high-precision motion systems**. Each module pairs a live calculator (inputs, readouts, Bode, Nyquist and time plots) with the physics behind it: a schematic, the key equations and the design rules. Everything runs in the browser, with no server and no build step. Inputs and results stay on your device; **Save design / Open design** store the inputs of all modules in one JSON file. **Share link** copies a link that opens a module with your inputs, and **Print report** gives a one-module report (or PDF) with the inputs, results, plots and a link back. The interface is available in English, German, Dutch, Turkish and Spanish (explanations, plots and tables stay in English). It also works **offline** and can be installed as an app (Chrome/Edge: Install; Safari on a Mac: File › Add to Dock; iPhone/iPad: Share › Add to Home Screen).
+Free, browser-based design calculators and visual explainers for **high-precision motion systems**. Each module pairs a live calculator (inputs, readouts, Bode, Nyquist and time plots) with the physics behind it: a schematic, the key equations and the design rules. Everything runs in the browser, with no server and no build step. Inputs and results stay on your device; **Save design / Open design** store the inputs of all modules in one JSON file. **Share link** copies a link that opens a module with your inputs, and **Print report** gives a one-module report (or PDF) with the inputs, results, plots and a link back. **Set as reference** keeps the current design so you can compare changes against it (dotted curves, "Reference" lines), and every plot has a **CSV** button for its data. The whole site, explanations and plots included, is available in English, German, Dutch, Turkish and Spanish. It also works **offline** and can be installed as an app (Chrome/Edge: Install; Safari on a Mac: File › Add to Dock; iPhone/iPad: Share › Add to Home Screen).
 
 The models follow *The Design of High Performance Mechatronics*, 3rd revised edition (R. Munnig Schmidt, G. Schitter, A. Rankers, J. van Eijk; IOS Press / Delft University Press, 2020). Section numbers in the tool refer to that book. Figures are redrawn and the text is paraphrased; the book itself is not part of this repository. This project is not affiliated with or endorsed by the authors or the publisher.
 
@@ -22,6 +22,7 @@ The models follow *The Design of High Performance Mechatronics*, 3rd revised edi
 | Switched-mode power amplifier | 6.3 | LC output filter with R–L load, Zobel damping, ripple, losses, efficiency |
 | Dynamic error budget | 8.1 | PSD and cumulative power spectrum, RSS budget, sources shaped live by the PID loop |
 | Thermal drift | 8.1.7, 8.5.2, 9.5.1.1 | drift from a heat load (1-D heat equation) and from air-temperature swings, conduction and convection time constants, material comparison (α/λ), thermal-centre compensation, heat loss along the sides (fin model), bending from a temperature difference across the thickness (κ = αΔT/t) |
+| Heat on a plate | 8.1.7, 9.5.1.1 | 2-D temperature field around a local heat source (heat map), drift between two chosen points, heat lost to the air, plate time constant, transient bending when one face is heated (other face insulated or cooled) |
 | Sampling, delay & ADC | 4.5, 8.4 | delay phase loss, max bandwidth, quantisation noise, aliasing |
 | Precision quick-calcs | 3.1, 7, 8 | Abbe and cosine error, capacitive sensor, interferometer, thermal expansion, Johnson noise, Rayleigh/DOF |
 
@@ -42,7 +43,9 @@ Examples of what is checked:
 - Isolation, Section 9.2: 248 mm static sag for a 1 Hz suspension (book: "a quarter of a metre"); 48 mm balance-mass travel; skyhook −39 dB vs passive −24 dB at 10 Hz.
 - Thermal, Section 9.5.1.1: 1 K over a 300 mm silicon wafer moves its edge ≈ 390 nm (book: approximately 400 nm). The heat-equation series agrees with an independent finite-difference solution.
 - Thermal side losses: the fin-model series agrees with a finite-difference solution; bending matches κL²/2 (cantilever) and κL²/8 (bow at mid-span).
-- Share links reproduce a module's inputs; every interface string is translated in each language with the same HTML tags.
+- Heat on a plate: the 2-D double-sine series agrees with a finite-difference solution; transient bending agrees with a 1-D finite-difference solution through the thickness and settles at κ = αq/λ (cooled face) or αq/(2λ) (insulated face).
+- Share links reproduce a module's inputs; every interface string, explanation and plot label is translated in each language with the same HTML tags and placeholders.
+- CSV export writes one column per series (or series,x,y when the x values differ); a reference design shows up as dotted curves and "Reference" lines (four times k doubles f₀).
 - Error budget: white force noise on a mass gives σ ∝ f<sub>c</sub><sup>−3/2</sup> and sensor noise σ ∝ √f<sub>c</sub> through the PID loop.
 - Every module runs with its defaults and every preset without non-finite results; design files round-trip and invalid values are rejected.
 

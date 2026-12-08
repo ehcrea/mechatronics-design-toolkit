@@ -14,12 +14,18 @@ const path = require('path');
 const { load, ROOT } = require('../tests/harness.js');
 
 const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the inputs of every module as one JSON file', 'Save design', 'Load a design file saved earlier', 'Open design',
-  'Overview', 'Section', 'Share link', 'Print report', 'Explanations, plots and tables are in English.', 'Copy this link:', 'Link copied', 'Report', 'Inputs', 'Open these inputs again:', 'Close', 'Language', 'Re-entrant length in {}'];
+  'Overview', 'Section', 'Share link', 'Print report', 'Copy this link:', 'Link copied', 'Report', 'Inputs', 'Open these inputs again:', 'Close', 'Language', 'Re-entrant length in {}',
+  'Set as reference', 'Clear reference', 'Reference', 'Keep these inputs as a reference: plots and results then show it next to your changes',
+  'Dotted curves and the “Reference” lines show the reference design.', 'Download the plotted data as CSV'];
 
+/* Runs every module (defaults, every preset, every option of every select) in collection mode: each string the
+   page would look up is recorded, values in dynamic texts replaced by # (TK.tpl). */
 function strings() {
   const h = load();
+  const { TK } = h;
   const out = new Set(UI);
-  for (const m of h.TK.modules) {
+  TK._collect = out;
+  for (const m of TK.modules) {
     [m.title, m.short, m.blurb, m.lede, m.area].forEach((x) => x && out.add(x));
     for (const d of m.inputs) {
       out.add(d.label);
@@ -28,9 +34,13 @@ function strings() {
       if (d.options) d.options.forEach((o) => out.add(o[1]));
     }
     (m.presets || []).forEach((p) => out.add(p.name));
-    // readout labels from every preset; a label with a value in it is kept as a template (TK.tpl)
-    for (const p of [null, ...(m.presets || []).map((_, i) => i)]) for (const r of h.run(m.id, p).list) if (!/^Re-entrant/.test(r.label)) out.add(/\d/.test(r.label) ? h.TK.tpl(r.label) : r.label);
+    TK.tHTML(m.explain || '');
+    TK.tHTML(m.layout || '');
+    const runs = [[null], ...(m.presets || []).map((_, i) => [i])];
+    for (const d of m.inputs) if (d.options) for (const o of d.options) runs.push([null, { [d.id]: o[0] }]);
+    for (const [p, over] of runs) h.run(m.id, p, over);
   }
+  TK._collect = null;
   // page text marked data-i18n (inner HTML, whitespace collapsed, as index.html looks it up)
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const re = /<([a-z0-9]+)\b[^>]*\sdata-i18n(?:\s[^>]*)?>/g;
@@ -39,7 +49,13 @@ function strings() {
     const end = html.indexOf(`</${m[1]}>`, re.lastIndex);
     out.add(html.slice(re.lastIndex, end).trim().replace(/\s+/g, ' '));
   }
-  return [...out].filter((x) => x && /[A-Za-z]/.test(x.replace(/<[^>]+>/g, '')));
+  // a template that only stands for a fixed name with a number in it ("Invar #" for "Invar 36") is not needed
+  for (const x of [...out]) if (!x.includes('#')) { const tp = TK.tpl(x); if (tp !== x) out.delete(tp); }
+  // number-and-unit strings ("# dB", "#/√Hz") and bare symbols ("II", "Re") have nothing to translate
+  const UNIT = /^(?:dB|fF|nF|pF|mH|mJ|mT|ppb|ppm|min|fm|fA|Hz|kHz|MHz|nm|µm|mm|mK|rad|kg|g|s|m|K|V|A|W|N|Ω)$/;
+  const words = (x) => (x.replace(/<[^>]+>/g, ' ').match(/[A-Za-z]+/g) || []);
+  return [...out].filter((x) => typeof x === 'string' && /[A-Za-z]{2}/.test(x.replace(/<[^>]+>/g, ''))
+    && !(x.includes('#') && words(x).every((w) => UNIT.test(w))) && !/^\s*(?:[IVX]+|Im|Re)\s*$/.test(x));
 }
 
 module.exports = { strings };

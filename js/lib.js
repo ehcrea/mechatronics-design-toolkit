@@ -15,9 +15,27 @@
   /* key = FNV-1a hash of the English text, base 36 (see tools/i18n-strings.js) */
   TK.key = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
   /* labels with a value in them ("Transmissibility @ 50.0 Hz") are looked up as a template ("Transmissibility @ #") */
-  const NUM = /[-−]?\d+(?:\.\d+)?(?:\s[TGMkmµunp]?(?:Hz|m\/N|m|s|V|W|N|A|K))?/g;
+  const NUM = /[-−]?\d+(?:\.\d+)?(?:\s[TGMkmµunp]?(?:Hz|m\/N|m\/s|m|s|V|W|N|A|K|rad|Ω)(?![A-Za-z²³]))?/g;
   TK.tpl = (s) => s.replace(NUM, '#');
-  TK.t = (s) => {
+  /* collection mode (tools/i18n-strings.js): every string looked up is recorded; dynamic ones (TK.td) as templates */
+  TK._collect = null;
+  TK.t = (s) => { if (TK._collect && typeof s === 'string') TK._collect.add(s); return look(s); };
+  TK.td = (s) => { if (TK._collect && typeof s === 'string') TK._collect.add(/\d/.test(s) ? TK.tpl(s) : s); return look(s); };
+  /* HTML: each leaf block (a heading, paragraph, list item, table cell or SVG text with no block inside)
+     is translated as a whole, its inline tags and data-tex math included */
+  const BLOCK = 'h1|h2|h3|h4|p|li|td|th|figcaption|caption|text|summary|option|small';
+  const LEAF = new RegExp(`(<(${BLOCK})\\b[^>]*>)([\\s\\S]*?)(</\\2>)`, 'g');
+  const HASBLOCK = new RegExp(`<(?:${BLOCK}|div|ul|ol|table|tr|svg)\\b`);
+  TK.tHTML = (html, dyn) => (typeof html !== 'string' ? html : dyn && !HASBLOCK.test(html) ? tWhole(html) : html.replace(LEAF, (all, open, tag, inner, close) => {
+    if (HASBLOCK.test(inner)) return open + TK.tHTML(inner, dyn) + close;
+    const k = inner.trim().replace(/\s+/g, ' ');
+    if (!/[A-Za-z]{2}/.test(k.replace(/<[^>]*>/g, ''))) return all;
+    const x = (dyn ? TK.td : TK.t)(k);
+    return x === k ? all : open + x + close;
+  }));
+  // dynamic HTML with no block element in it (a note, a bar label) is translated as one string
+  const tWhole = (html) => { const k = html.trim().replace(/\s+/g, ' '); if (!/[A-Za-z]{2}/.test(k.replace(/<[^>]*>/g, ''))) return html; const x = TK.td(k); return x === k ? html : x; };
+  function look(s) {
     const d = (window.TK_I18N || {})[TK.lang];
     if (!d || typeof s !== 'string') return s;
     const x = d[TK.key(s)];
@@ -387,12 +405,48 @@
   TK.palette = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)'];
 
   /* cfg: {xlog, ylog, xlabel, ylabel, series:[{x,y,name,color,dash,width}], xr:[a,b], yr:[a,b], vlines:[{x,label}], hlines:[{y,label}], points:[{x,y,label}], height} */
+  /* plot texts through the translation (labels with values as templates) */
+  TK.tPlot = (cfg) => {
+    const tl = (a) => (a || []).map((o) => (o.label ? { ...o, label: TK.td(o.label) } : o));
+    return { ...cfg, title: cfg.title && TK.td(cfg.title), xlabel: cfg.xlabel && TK.td(cfg.xlabel), ylabel: cfg.ylabel && TK.td(cfg.ylabel), xname: cfg.xname && TK.td(cfg.xname),
+      series: cfg.series.map((x) => (x.name ? { ...x, name: TK.td(x.name) } : x)), vlines: tl(cfg.vlines), hlines: tl(cfg.hlines), points: tl(cfg.points) };
+  };
+  /* plotted data as CSV: one x column when all series share x, else one row per point */
+  TK.plotCSV = (cfg) => {
+    const S = cfg.series.filter((x) => x.x && x.x.length);
+    const q = (x) => (/[",\n]/.test(x) ? `"${String(x).replace(/"/g, '""')}"` : String(x));
+    const f = (v) => (isFinite(v) ? String(+(+v).toPrecision(8)) : '');
+    const xh = cfg.xlabel || cfg.xname || 'x', names = S.map((x, i) => x.name || cfg.ylabel || `y${i + 1}`);
+    if (!S.length) return xh + '\n';
+    const same = S.every((x) => x.x.length === S[0].x.length && x.x.every((v, i) => v === S[0].x[i]));
+    const rows = same ? [[xh, ...names].map(q).join(','), ...S[0].x.map((x, i) => [x, ...S.map((y) => y.y[i])].map(f).join(','))]
+      : [['series', xh, cfg.ylabel || 'y'].map(q).join(','), ...S.flatMap((x, k) => x.x.map((v, i) => [q(names[k]), f(v), f(x.y[i])].join(',')))];
+    return rows.join('\n') + '\n';
+  };
+  TK.download = (name, text, type) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
   TK.plot = (host, cfg) => {
+    if (!host) return;
+    cfg = TK.tPlot(cfg);
+    if (TK._cap) { TK._cap.plots[host.id] = cfg; return; } // reference run: keep the curves only
+    const R = TK._ref && TK._ref.plots[host.id];
+    // the reference curves are added only when both runs use the same axes and units
+    if (R && R.xlabel === cfg.xlabel && R.ylabel === cfg.ylabel && !!R.xlog === !!cfg.xlog && !!R.ylog === !!cfg.ylog)
+      cfg = { ...cfg, legend: true, series: [...cfg.series, ...R.series.filter((x) => !x.noTip).map((x, i) => ({ ...x, name: `${TK.t('Reference')}${x.name ? ' · ' + x.name : ''}`, color: x.color || TK.palette[i % 6], dash: '2 4', width: 1.6, fill: undefined }))] };
     host.classList.add('plot');
     let svg = host.querySelector('svg');
     if (!svg) {
       svg = document.createElementNS(NS, 'svg'); host.appendChild(svg);
       const tip = document.createElement('div'); tip.className = 'tip'; host.appendChild(tip);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'csv'; b.textContent = 'CSV'; b.title = TK.t('Download the plotted data as CSV');
+      b.addEventListener('click', () => TK.download(`${host.id || 'plot'}.csv`, TK.plotCSV(host._cfg), 'text/csv'));
+      host.appendChild(b);
     }
     host._cfg = cfg;
     if (!host._ro) {
@@ -518,6 +572,24 @@
       series: cfg.series.map((s) => ({ ...s, name: s.name, x: s.r.f, y: s.r.ph })), vlines: cfg.vlines, hlines: cfg.phlines, noLegend: true,
     });
   };
+
+  /* ---------- material data for the thermal modules ---------- */
+  /* [id, name, α 1/K, λ W/(m·K), ρ kg/m³, c J/(kg·K)]: typical room-temperature values */
+  TK.thermalMaterials = [
+    ['al', 'Aluminium 6061', 23.6e-6, 167, 2700, 896],
+    ['steel', 'Steel (C45)', 11.5e-6, 50, 7850, 460],
+    ['ss', 'Stainless steel 304', 16e-6, 16.2, 8000, 500],
+    ['invar', 'Invar 36', 1.3e-6, 10.4, 8050, 515],
+    ['ti', 'Titanium Ti-6Al-4V', 8.6e-6, 6.7, 4430, 526],
+    ['cu', 'Copper', 16.5e-6, 390, 8960, 385],
+    ['granite', 'Granite', 7e-6, 2.8, 2650, 790],
+    ['alox', 'Alumina Al₂O₃ 99.5 %', 7.5e-6, 30, 3900, 880],
+    ['sic', 'SiSiC ceramic', 2.6e-6, 150, 3100, 680],
+    ['si', 'Silicon', 2.6e-6, 148, 2330, 705],
+    ['fs', 'Fused silica', 0.55e-6, 1.38, 2200, 740],
+    ['zerodur', 'Zerodur (class 0)', 0.02e-6, 1.46, 2530, 800],
+  ];
+  TK.thermalMat = (id) => { const m = TK.thermalMaterials.find((x) => x[0] === id) || TK.thermalMaterials[0]; return { id: m[0], name: m[1], alpha: m[2], lam: m[3], rho: m[4], c: m[5], a: m[3] / (m[4] * m[5]) }; };
 
   /* ---------- module registration & UI ---------- */
   TK.register = (m) => { TK.modules.push(m); TK.byId[m.id] = m; };
@@ -669,8 +741,24 @@
   };
 
   /* readouts: [{label, value(string), sub, big, warn}] */
+  TK.tRO = (r) => ({ ...r, label: r.noT ? r.label : TK.td(r.label), sub: r.sub && TK.td(r.sub), value: typeof r.value === 'string' && /[A-Za-z]{2}/.test(r.value.replace(/<[^>]*>/g, '')) ? TK.td(r.value) : r.value });
   TK.readouts = (host, list) => {
-    host.innerHTML = list.map((r) => `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${TK.t(r.label)}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}</div>`).join('');
+    if (TK._cap) { list.forEach((r) => (TK._cap.ro[r.label] = TK.tRO(r).value)); return; }
+    const R = TK._ref && TK._ref.ro;
+    host.innerHTML = list.map((r0) => { const r = TK.tRO(r0), rv = R && R[r0.label];
+      return `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${r.label}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}${rv != null ? `<small class="refv">${TK.t('Reference')}: ${rv}</small>` : ''}</div>`; }).join('');
+  };
+  /* reference design: the module runs a second time on a detached copy with the pinned inputs;
+     plots then show its curves dashed and readouts its values (TK._ref) */
+  TK.refGet = (id) => { const r = store.get('ref:' + id); return r && typeof r === 'object' ? r : null; };
+  TK.refSet = (id, v) => { try { if (v) store.set('ref:' + id, v); else localStorage.removeItem('mtk:ref:' + id); } catch (e) { /* ignore */ } };
+  TK.refRun = (m, ghost) => {
+    const ref = TK.refGet(m.id);
+    if (!ref || !ghost) return null;
+    const cap = { plots: {}, ro: {} };
+    TK._cap = cap;
+    try { m.update({ ...Object.fromEntries(m.inputs.map((d) => [d.id, d.value])), ...ref }, ghost); } catch (e) { console.error(e); } finally { TK._cap = null; }
+    return cap;
   };
 
   TK.tex = (root) => {

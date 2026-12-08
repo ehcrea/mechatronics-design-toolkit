@@ -36,14 +36,14 @@
   };
   const renderTable = () => {
     const host = elRef.querySelector('#deb-table');
-    host.innerHTML = `<table class="t"><thead><tr><th>On</th><th>Source</th><th>Spectrum</th><th>Level</th><th>Shape</th><th></th></tr></thead><tbody>${rows.map((r, i) => `<tr data-i="${i}">
+    host.innerHTML = TK.tHTML(`<table class="t"><thead><tr><th>On</th><th>Source</th><th>Spectrum</th><th>Level</th><th>Shape</th><th></th></tr></thead><tbody>${rows.map((r, i) => `<tr data-i="${i}">
       <td><input type="checkbox" data-f="on" ${r.on ? 'checked' : ''} aria-label="Include source"></td>
       <td><input type="text" data-f="name" value="${TK.esc(r.name)}" aria-label="Source name" style="width:100%;min-width:140px"></td>
       <td><select data-f="type" aria-label="Spectrum type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${k === r.type ? 'selected' : ''}>${t.name}</option>`).join('')}</select></td>
       <td><input type="number" step="any" data-f="p1" value="${TK.esc(r.p1)}" aria-label="${TYPES[r.type].p1}" title="${TYPES[r.type].p1}" style="min-width:110px"><small class="note">${TYPES[r.type].p1}</small></td>
       <td><input type="text" data-f="p2" value="${TK.esc(r.p2)}" aria-label="${TYPES[r.type].p2}" title="${TYPES[r.type].p2}" style="min-width:90px"><small class="note">${TYPES[r.type].p2}</small></td>
       <td><button class="btn" data-del aria-label="Remove source">✕</button></td></tr>`).join('')}</tbody></table>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>Add source</button><button class="btn" data-def>Restore example budget</button></div>`;
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>Add source</button><button class="btn" data-def>Restore example budget</button></div>`, true);
   };
   const save = () => { TK.store.set('deb-rows', rows); if (last) upd(last, elRef); };
   let upd;
@@ -85,7 +85,7 @@
       const pidNote = el.querySelector('#deb-pid');
       if (usesPid && loop) {
         const pv = loop.v, pl = { mass: 'mass', coll: 'two-body collocated', noncoll: 'two-body non-collocated', measured: 'measured FRF' }[pv.plant];
-        pidNote.innerHTML = `PID-shaped sources use the current <a href="#pid">PID designer</a> loop: ${TK.esc(pl)} plant${pv.plant === 'measured' ? '' : `, m = ${TK.esc(TK.si(pv.m, 'kg'))}`}, f<sub>c</sub> = ${TK.esc(TK.si(pv.fc, 'Hz'))}, α = ${TK.esc(TK.num(pv.alpha, 3))}${pv.td ? `, delay ${TK.esc(TK.si(pv.td, 's'))}` : ''}. Change the loop there and this budget follows.`;
+        pidNote.innerHTML = TK.tHTML(`PID-shaped sources use the current <a href="#pid">PID designer</a> loop: ${TK.esc(pl)} plant${pv.plant === 'measured' ? '' : `, m = ${TK.esc(TK.si(pv.m, 'kg'))}`}, f<sub>c</sub> = ${TK.esc(TK.si(pv.fc, 'Hz'))}, α = ${TK.esc(TK.num(pv.alpha, 3))}${pv.td ? `, delay ${TK.esc(TK.si(pv.td, 's'))}` : ''}. Change the loop there and this budget follows.`, true);
         pidNote.hidden = false;
       } else pidNote.hidden = true;
       const res = act.map((r, i) => {
@@ -113,7 +113,7 @@
         series: [{ x: f, y: total, name: 'total', width: 2.6 }, ...res.map((q) => ({ x: f, y: q.cps, name: q.r.name, color: q.color, width: 1.4 }))],
         hlines: [{ y: (v.req / 3) ** 2, label: '(req/3)²' }], legend: true,
       });
-      el.querySelector('#deb-bars').innerHTML = [...res].sort((a, b) => b.var - a.var).map((q) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:center;margin:6px 0"><div><div style="font-size:14px">${TK.esc(q.r.name)} <span class="note">σ = ${TK.si(Math.sqrt(q.var), 'm')}</span></div><div style="height:10px;border-radius:5px;background:var(--panel2)"><div style="height:100%;border-radius:5px;width:${((100 * q.var) / vt).toFixed(1)}%;background:${q.color}"></div></div></div><b style="font:500 15px var(--mono);text-align:right">${TK.num((100 * q.var) / vt, 3)} %</b></div>`).join('') || '<p class="note">No active sources. Add one above.</p>';
+      el.querySelector('#deb-bars').innerHTML = TK.tHTML([...res].sort((a, b) => b.var - a.var).map((q) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:center;margin:6px 0"><div><div style="font-size:14px">${TK.esc(q.r.name)} <span class="note">σ = ${TK.si(Math.sqrt(q.var), 'm')}</span></div><div style="height:10px;border-radius:5px;background:var(--panel2)"><div style="height:100%;border-radius:5px;width:${((100 * q.var) / vt).toFixed(1)}%;background:${q.color}"></div></div></div><b style="font:500 15px var(--mono);text-align:right">${TK.num((100 * q.var) / vt, 3)} %</b></div>`).join('') || '<p class="note">No active sources. Add one above.</p>', true);
     }),
   });
 }

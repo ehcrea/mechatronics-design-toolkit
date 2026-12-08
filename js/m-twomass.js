@@ -121,7 +121,7 @@
           o += `<rect x="${x2}" y="${y - 20}" width="56" height="40" rx="6" class="f-body" style="fill:var(--acc);fill-opacity:.18"/><text x="${x2 + 28}" y="${y + 5}" text-anchor="middle">m₂</text>`;
           o += `<line x1="${145}" y1="${y + 32}" x2="${145 + d1 * 1.6}" y2="${y + 32}" class="s-acc"/><line x1="${308}" y1="${y + 30}" x2="${308 + d2 * 1.6}" y2="${y + 30}" class="s-acc"/>`;
         });
-        svg.innerHTML = o;
+        svg.innerHTML = TK.tHTML(o, true);
       };
       if (anim) cancelAnimationFrame(anim);
       if (reduce) frame(Math.PI / 2 / 2.6);

@@ -151,7 +151,7 @@ TK_I18N.de = {
   "1yc56r": "Gruppenlaufzeit des Filters", // Filter group delay
   "p2nmd4": "TIA-Rückkopplungs-C_f", // TIA feedback C_f
   "vzplpo": "PID-Entwurf durch Loop-Shaping", // PID loop-shaping designer
-  "iyjhj3": "PID-Entwurf", // PID designer
+  "iyjhj3": "PID-Designer", // PID designer
   "w35n8g": "Einen gezähmten PID mit der α-Regel an einem Modell oder einem gemessenen Frequenzgang einstellen. Reserven, S, T, Nyquist, Sprungantwort und digitalen C-Code ansehen.", // Tune a tamed PID with the α-rule on a model or a measured FRF. See margins, S, T, Nyquist,
   "q3mc0m": "Wählen Sie die gewünschte Durchtrittsfrequenz. Das Werkzeug platziert D-Anteil, Zähmung und Integrator mit der α-Regel des Buches und skaliert die Verstärkung auf eins bei der Durchtrittsfrequenz. Dann zeigt es, was der Regelkreis tatsächlich erreicht, einschließlich Verzögerung und Resonanzen, und macht daraus ein digitales Filter.", // Pick the crossover frequency you want. The tool places the D-action, taming and integrator
   "s6awzi": "Bewegungsregelung", // Motion control
@@ -512,7 +512,7 @@ TK_I18N.de = {
   "vbjc34": "Vereinfachte, lineare Modelle mit konzentrierten Parametern für den Konzeptentwurf und Plausibilitätsprüfungen. Prüfen Sie endgültige Entwürfe mit detaillierten Modellen und Messungen. Abschnittsnummern beziehen sich auf die 3. überarbeitete Auflage (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Weitere Ingenieurwerkzeuge", // More engineering tools
   "dpmjo6": "MIT-Lizenz", // MIT License
-  "pzb6pw": "Version 1.3 · von E. Tozlu", // Version 1.3 · by E. Tozlu
+  "15cxpvp": "Version 1.4 · von E. Tozlu", // Version 1.4 · by E. Tozlu
   "1b6d3z8": "Eine kostenlose, browserbasierte Sammlung von Rechnern und visuellen Erklärungen für Ingenieure, Konstrukteure und Studierende, die an hochpräzisen Bewegungssystemen arbeiten: Masse-Feder-Dynamik und Eigenmoden, Schwingungsisolation, PID-Loop-Shaping mit Export als digitaler C-Code, Trajektorien und Vorsteuerung, Lorentz-, Reluktanz- und Piezoaktoren, OPV-Filter, Schaltverstärker, dynamische Fehlerbudgets, thermische Drift, Abtastung und Präzisions-Schnellrechner. Alle Berechnungen laufen in Ihrem Browser, und jedes Modul zeigt seine Gleichungen. Entwürfe lassen sich in einer Datei speichern und daraus öffnen. Jedes Modul hat einen Link zum Teilen und einen druckbaren Bericht, und die Oberfläche gibt es auf Englisch, Deutsch, Niederländisch, Türkisch und Spanisch.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Die Modelle folgen der öffentlichen Literatur zum mechatronischen Entwurf, vor allem <i>The Design of High Performance Mechatronics</i>, 3. überarbeitete Auflage, von R. Munnig Schmidt, G. Schitter, A. Rankers und J. van Eijk (IOS Press / Delft University Press, 2020). Abschnittsnummern beziehen sich auf dieses Buch. Abbildungen sind neu gezeichnet und der Text ist sinngemäß wiedergegeben. Keine Verbindung zu den Autoren oder dem Verlag und nicht von ihnen unterstützt.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge auf <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> und <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -526,8 +526,6 @@ TK_I18N.de = {
   "1dvu333": "# %-Einschwingzeit ≈", // # % settling ≈
   "mkg1lk": "Transmissibilität @ #", // Transmissibility @ #
   "epochj": "Nachgiebigkeit @ #", // Compliance @ #
-  "14khayg": "Als Referenz setzen", // Set as reference
-  "32z6tv": "Referenz löschen", // Clear reference
   "1c7vrcq": "Referenz", // Reference
   "6cub1w": "Diese Eingaben als Referenz behalten: Diagramme und Ergebnisse zeigen sie dann neben Ihren Änderungen", // Keep these inputs as a reference: plots and results then show it next to your changes
   "14f44q1": "Gepunktete Kurven und die Zeilen „Referenz“ zeigen den Referenzentwurf.", // Dotted curves and the “Reference” lines show the reference design.
@@ -800,7 +798,6 @@ TK_I18N.de = {
   "ub5wik": "Breite y", // Width y
   "1l8hu45": "Dicke", // Thickness
   "1q4a202": "Wärmeübergang an Luft h (je Seite)", // Heat transfer to air h (each face)
-  "14xbc6a": "die Ränder hält der Rahmen auf Umgebungstemperatur", // edges are held at ambient by the frame
   "xgdpyw": "Wärme der Quelle", // Heat of the source
   "ereddv": "Lokale Wärmequelle", // Local heat source
   "15awhob": "Lage der Quelle x", // Source position x
@@ -833,7 +830,6 @@ TK_I18N.de = {
   "fjqf6": "Thermische Drift in einer Platte ist ein lokaler Effekt. Halten Sie Wärmequellen von der Linie zwischen Bezugspunkt und Sensor fern.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
   "1w9smj2": "Die Biegung durch Erwärmung einer Seite skaliert mit α/λ, wie die Drift durch eine Wärmelast. SiSiC und Aluminium biegen sich beim gleichen Wärmestrom weniger als Edelstahl oder Granit.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
   "lumi60": "Die Zeitkonstante wächst mit dem Quadrat der Plattengröße: Große Granittische brauchen nach einer Änderung der Wärmelast Stunden, um sich einzupendeln.", // The time constant grows with the square of the plate size: large granite tables take hours
-  "j8miot": "Modell: eine homogene Platte, Ränder auf Umgebungstemperatur, gleicher Wärmeübergangskoeffizient auf beiden Seiten, Temperatur über die Dicke gleichmäßig für das Feld in der Ebene. Die Drift zwischen zwei Punkten setzt freie Ausdehnung entlang der Linie voraus (keine Zwangsspannungen). Die Biegung nutzt ein 1-D-Modell über die Dicke mit gleichmäßigem Wärmestrom und behandelt die Platte als Balken entlang x. Für komplexe Formen und Lagerungen ein Finite-Elemente-Modell verwenden.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
   "d62492": "Buch: 8.1.7 (thermische Störungen), 9.5.1.1 (thermische Effekte in Wafer-Scannern). Lösungen: klassische Wärmeleitungstheorie (doppelte Fourierreihe; instationäre 1-D-Wärmeleitung).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
   "1y74yso": "Temperaturanstieg in der Platte (stationär)", // Temperature rise in the plate (steady state)
   "1yacoy8": "Drift zwischen A und B", // Drift between A and B
@@ -1051,4 +1047,115 @@ TK_I18N.de = {
   "19strtx": "bewegt sich", // moves
   "1lghunq": "Ausgleichsmasse # kg", // balance mass # kg
   "1evkzlq": "Tisch # kg", // stage # kg
+  "1n8cxuc": "Vergleichen", // Compare
+  "clqlz2": "Aktuellen Entwurf als Referenz hinzufügen", // Add the current design as a reference
+  "mh796d": "Referenz aus einer Entwurfsdatei hinzufügen…", // Add a reference from a design file…
+  "w4nn9": "Referenzen löschen", // Clear the references
+  "1ndknwo": "Bis zu drei Referenzen. Eine vierte ersetzt die älteste.", // Up to three references. Adding a fourth replaces the oldest.
+  "eumzzr": "Referenz #", // Reference #
+  "twej0x": "Dies ist keine Datei des Mechatronics Design Toolkit.", // This is not a Mechatronics Design Toolkit file.
+  "10yndjw": "Diese Datei enthält keine Eingaben für dieses Modul.", // This file has no inputs for this module.
+  "1524bs3": "Die Datei konnte nicht geöffnet werden.", // Could not open this file.
+  "iswzke": "Wählen Sie mindestens ein Modul.", // Choose at least one module.
+  "23kvel": "Ränder", // Edges
+  "mw5eey": "Vom Rahmen auf Umgebungstemperatur gehalten", // Held at ambient by the frame
+  "50ndxy": "Frei (Wärme geht über Luft und Auflagen ab)", // Free (heat leaves through the air and the mounts)
+  "5khwqt": "Wärmespreizer unter der Quelle", // Heat spreader under the source
+  "2te1de": "Wärmespreizer und Auflagen", // Heat spreader and mounts
+  "deku7v": "Keiner", // None
+  "1pimbfq": "Aluminium", // Aluminium
+  "1xle4k8": "Größe des Spreizers (quadratisch)", // Spreader size (square)
+  "1xk8der": "Dicke des Spreizers", // Spreader thickness
+  "bgbvv9": "Auflagepunkte", // Mounting points
+  "1oehes8": "4, nahe den Ecken", // 4, near the corners
+  "n5fdf5": "3, kinematisch (zwei Ecken und die Mitte der gegenüberliegenden Seite)", // 3, kinematic (two corners and the middle of the far side)
+  "15ni1j0": "Abstand der Auflagen vom Rand", // Mount inset from the edges
+  "uxhvcf": "Wärmeleitwert je Auflage", // Conductance of each mount
+  "bo9cgz": "Schraube und Kontakt zu einem Rahmen auf Umgebungstemperatur", // bolt and contact to a frame at ambient
+  "ims8in": "Edelstahlplatte, 5-W-Motor auf einem Kupferspreizer", // Stainless plate, 5 W motor on a copper spreader
+  "rmaft3": "Aluminiumplatte auf 3 kinematischen Auflagen, freie Ränder", // Aluminium plate on 3 kinematic mounts, free edges
+  "wmxs47": "Spreizer, Auflagen und freie Ränder", // Spreaders, mounts and free edges
+  "1ybxa1a": "Ein Wärmespreizer ist eine dünne Kupfer- oder Aluminiumplatte, die unter die Quelle geklebt wird. Er erhöht die Leitfähigkeit dort, wo der Wärmestrom am größten ist, sodass der heiße Fleck breiter und flacher wird. Eine Platte auf wenigen Auflagepunkten mit freien Rändern verliert ihre Wärme nur über die Auflagen und die Luft. Ihre Temperatur steigt viel stärker, und die Wärme fließt zu den Auflagen, sodass die Drift von deren Lage abhängt. Diese Fälle werden numerisch auf einem Gitter gelöst; ohne sie verwendet das Werkzeug die exakte Reihe.", // A heat spreader is a thin plate of copper or aluminium bonded under the source. It adds co
+  "1slrmyg": "Modell: eine homogene Platte, Ränder auf Umgebungstemperatur oder frei, auf beiden Seiten derselbe Wärmeübergangskoeffizient, ein Spreizer mit idealem Kontakt, Auflagen als punktförmige Senken auf Umgebungstemperatur, Temperatur über die Dicke gleichmäßig für das Feld in der Ebene. Die Drift zwischen zwei Punkten setzt freie Ausdehnung entlang der Linie voraus (keine Zwangsspannungen). Die Biegung nutzt ein 1-D-Modell über die Dicke mit gleichmäßigem Wärmestrom und behandelt die Platte als Balken entlang x. Für komplexe Formen und Befestigungen ein Finite-Elemente-Modell verwenden.", // Model: a uniform plate, edges at ambient temperature or free, the same heat transfer coeff
+  "3q814e": "der Rest fließt in die Auflagen", // the rest flows into the mounts
+  "17pjhf1": "# % in die Auflagen, der Rest zu den Rändern", // # % into the mounts, the rest to the edges
+  "18mrogp": "Toleranzanalyse des PID-Regelkreises", // Tolerance analysis of the PID loop
+  "155o7dt": "Toleranzen", // Tolerances
+  "1cf6wee": "Monte Carlo auf dem Regelkreis aus dem PID-Designer: Masse, Steifigkeit, Dämpfung, Resonanzen, Totzeit und Verstärkung variieren und sehen, wie oft die Reserven halten.", // Monte Carlo on the loop from the PID designer: vary mass, stiffness, damping, resonances, 
+  "1y5qctg": "Der Regler wird auf Nennwerte abgestimmt, aber die echte Maschine weicht ab: Die Nutzlast ändert sich, Federn und Resonanzen streuen von Teil zu Teil, und die Verstärkungen von Aktor und Sensor driften. Diese Seite behält den Regler aus dem PID-Designer bei und zieht viele Strecken innerhalb Ihrer Toleranzen. Sie zeigt, wie oft der Kreis stabil bleibt und die Reserven einhält, welcher Parameter am meisten zählt und wie der schlechteste Fall aussieht.", // The controller is tuned on nominal values, but the real machine differs: the payload chang
+  "147dt66": "Anzahl der Stichproben", // Number of samples
+  "18rwzao": "Stichproben", // Sampling
+  "am9g7f": "Verteilung", // Distribution
+  "fhrlws": "Normal, Toleranz = 3σ", // Normal, tolerance = 3σ
+  "1ck7pcy": "Gleichverteilt innerhalb ± Toleranz", // Uniform within ± tolerance
+  "1idsm7z": "Zufallsstartwert", // Random seed
+  "1istq11": "ändern, um andere Stichproben zu ziehen", // change it to draw a different set of samples
+  "1530d66": "Massen (m, m₂)", // Masses (m, m₂)
+  "10fzh8e": "Steifigkeiten (k, k₁₂)", // Stiffnesses (k, k₁₂)
+  "uwdenv": "Dämpfungsgrade", // Damping ratios
+  "1mk37rd": "Modenfrequenzen (modale Summe)", // Mode frequencies (modal sum)
+  "11ibuul": "Kreisverstärkung (Aktor, Verstärker, Sensor)", // Loop gain (actuator, amplifier, sensor)
+  "1y1n25y": "Minimale Phasenreserve", // Minimum phase margin
+  "lon3a9": "Anforderungen", // Requirements
+  "1xjef9": "Maximale |S|-Spitze", // Maximum |S| peak
+  "192s8pn": "Typische Fertigungsstreuung (normal, 3σ)", // Typical production spread (normal, 3σ)
+  "tsd611": "Nutzlast von leer bis voll (Masse ± 40 %)", // Payload from empty to full (mass ± 40 %)
+  "19s2ein": "Ungünstigste Ecken (gleichverteilt, breit)", // Worst-case corners (uniform, wide)
+  "u4px4u": "Robustheit ist die Reserve, die bleibt, wenn sich die Strecke ändert", // Robustness is margin you keep when the plant changes
+  "1hnn4ax": "Ein auf Nennwerte ausgelegter Kreis erfüllt seine Reserven nur für genau diese eine Strecke. Eine schwerere Nutzlast senkt die Durchtrittsfrequenz, eine geringere Aktorverstärkung ebenso, und eine steifere oder weichere Feder schiebt eine Resonanz in den Durchtrittsbereich hinein oder heraus. Phasenreserve und die Spitze der Empfindlichkeit |S| sagen, wie viel Änderung der Kreis verträgt, aber nicht, wie wahrscheinlich eine bestimmte Änderung ist. Eine Monte-Carlo-Rechnung beantwortet das: Sie zieht viele Strecken innerhalb der Toleranzen, hält den Regler fest und zählt, wie viele die Anforderungen erfüllen.", // A loop designed on nominal values meets its margins only for that one plant. A heavier pay
+  "mq1iub": "Die Perzentilwerte sagen, was die meisten Maschinen sehen werden: Das 5. Perzentil der Phasenreserve ist der Wert, den 95 % der Stichproben übertreffen. Die Tabelle schätzt die Wirkung jeder Toleranz mit einer Ausgleichsgeraden durch alle Stichproben: die Änderung der Phasenreserve und der |S|-Spitze vom unteren zum oberen Ende dieser Toleranz. Setzen Sie bei den größten Einträgen an, zum Beispiel indem Sie die Nutzlastmasse messen oder die Aktorverstärkung kalibrieren.", // The percentile values say what most machines will see: the 5th percentile of the phase mar
+  "14gzg0s": "Auf einer Massenlinie verschiebt eine Verstärkungsänderung von x % die Durchtrittsfrequenz um etwa x/2 %. Mit der α-Regel ist die Phasenanhebung breit, daher ändern sich die Reserven langsam: Ein gut gezähmter PID verträgt große Streuungen von Masse und Verstärkung.", // On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule t
+  "1o1liob": "Eine Resonanz nahe der Durchtrittsfrequenz ist die übliche Ursache für Ausfälle. Halten Sie die Durchtrittsfrequenz mindestens einen Faktor 3–5 unter einer nicht kollokierten Mode, oder unterdrücken Sie sie mit einem breiteren Notch, wenn ihre Frequenz streut.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
+  "3v7gks": "Totzeit kostet Phase im Verhältnis zur Durchtrittsfrequenz: Bei Bandbreiten im Kilohertzbereich zählen wenige Mikrosekunden.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
+  "5twsth": "Bei einem gemessenen Frequenzgang können nur Verstärkung und Totzeit variiert werden: Den Rest legt die Messung selbst fest.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
+  "12l3cou": "Der Regler ist der aus dem PID-Designer, skaliert auf seine nominale Durchtrittsfrequenz. Jeder Parameter variiert unabhängig. Die Stabilität folgt bei Modellstrecken aus den Polen des geschlossenen Kreises (Totzeit als Padé 2. Ordnung) und bei einem gemessenen Frequenzgang aus den Reserven. Die Wirkungsschätzungen sind linear und vernachlässigen Wechselwirkungen.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
+  "1d37lme": "Buch: 4.3.1–4.3.2 (Empfindlichkeit, Stabilitätsreserven und Robustheit), 4.4 (PID-Auslegung für Masse und federnd gelagerte Strecken), 3.3 (modale Summe).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
+  "djm6rn": "Welche Toleranz zählt", // Which tolerance matters
+  "7e50jn": "# unsichere Parameter", // # uncertain parameters
+  "ovccwz": "Regler und Strecke stammen aus dem <a href=\"#pid\">PID-Designer</a>: Ändern Sie dort den Kreis, und diese Analyse folgt.", // Controller and plant come from the <a href="#pid">PID designer</a>: change the loop there 
+  "106iq7v": "Dämpfung ζ", // Damping ζ
+  "1h1fnei": "Kreisverstärkung", // Loop gain
+  "1o1mkd3": "Anforderungen erfüllt", // Meet the requirements
+  "1r84e31": "Phasenreserve ≥ #° und |S|-Spitze ≤ # dB · # Stichproben", // phase margin ≥ #° and |S| peak ≤ # dB · # samples
+  "1a6bofq": "Phasenreserve, #. Perzentil", // Phase margin, #th percentile
+  "4gl7la": "nominal #° · niedrigste #°", // nominal #° · lowest #°
+  "1iz2qjb": "|S|-Spitze, #. Perzentil", // |S| peak, #th percentile
+  "cnkriu": "nominal # dB · höchste # dB", // nominal # dB · highest # dB
+  "1oqyntg": "Amplitudenreserve, #. Perzentil", // Gain margin, #th percentile
+  "k4po3p": "nominal ∞", // nominal ∞
+  "4ixbmv": "Durchtrittsfrequenz, #–# %", // Crossover, #–# %
+  "y827wu": "nominal #", // nominal #
+  "eg44va": "Schlechteste Stichprobe", // Worst sample
+  "1dk6ibg": "Offener Kreis |L| für # Stichproben", // Open loop |L| for # samples
+  "18rfd0c": "Empfindlichkeit |S| für dieselben Stichproben", // Sensitivity |S| for the same samples
+  "lo81k8": "Phasenreserve über die Stichproben", // Phase margin over the samples
+  "k1j9kk": "Phasenreserve [°]", // Phase margin [°]
+  "1cgsln9": "Anteil der Stichproben [%]", // Share of samples [%]
+  "pkhcxo": "Stichproben", // samples
+  "14xdpfb": "Minimum", // minimum
+  "6qkf5c": "Parameter", // Parameter
+  "1llx3uw": "Toleranz", // Tolerance
+  "s1vm8q": "Phasenreserve, unten → oben", // Phase margin, low → high
+  "sd86qf": "|S|-Spitze, unten → oben", // |S| peak, low → high
+  "khy4tv": "Lineare Anpassung über die stabilen Stichproben, sortiert nach der Wirkung auf die Phasenreserve.", // Linear fit over the stable samples, sorted by the effect on the phase margin.
+  "8iz9i0": "nominal # dB", // nominal # dB
+  "1ne253r": "Nominaler Kreis", // Nominal loop
+  "1n4e8kb": "zuerst den Kreis im PID-Designer korrigieren", // fix the loop in the PID designer first
+  "4kqc4b": "nominal #° · niedrigste —", // nominal #° · lowest —
+  "19ulty1": "nominal # dB · höchste —", // nominal # dB · highest —
+  "8alz55": "Frequenz von Mode #", // Mode # frequency
+  "1wtcbdo": "<span>Der <a href=\"#pid\">PID-Designer</a> hat noch keinen gemessenen Frequenzgang: Fügen Sie dort einen ein oder laden Sie das Beispiel.</span>", // <span>The <a href="#pid">PID designer</a> has no measured FRF yet: paste one there or load
+  "o8v3bj": "einen Frequenzgang im PID-Designer einfügen", // paste an FRF in the PID designer
+  "novj9f": "Geschlossener Kreis (aus den Reserven des Frequenzgangs)", // Closed loop (from FRF margins)
+  "uzlunv": "Geschlossener Kreis |T| (kein Zeitmodell für Messdaten)", // Closed-loop |T| (no time model for measured data)
+  "1tlmzje": "Nachgiebigkeit [Einheiten der Strecke]", // Compliance [plant units]
+  "wnbc3s": "Stabilität", // Stability
+  "yzqw8a": "Reserven in Ordnung", // margins OK
+  "1po2as3": "Aus dem gemessenen Frequenzgang über die Reserven. Setzt voraus, dass der offene Kreis selbst stabil ist.", // From the measured FRF via margins. Assumes the open loop itself is stable.
+  "1cizito": "Gesamtbericht", // Combined report
+  "13n0icz": "Wählen Sie die Module für den Bericht. Jedes läuft mit seinen aktuellen Eingaben und wird mit Eingaben, Ergebnissen und Diagrammen nacheinander gedruckt. Module mit eigenen Eingaben sind zu Beginn ausgewählt.", // Choose the modules to include. Each one runs with its current inputs and is printed with i
+  "1m7skbo": "Erläuterungen einschließen", // Include the explanations
+  "to8z8y": "Alle auswählen", // Select all
+  "mobjyh": "Keine auswählen", // Select none
+  "auazde": "Bericht erstellen", // Build the report
 };

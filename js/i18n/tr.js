@@ -512,7 +512,7 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "pzb6pw": "Sürüm 1.3 · E. Tozlu", // Version 1.3 · by E. Tozlu
+  "15cxpvp": "Sürüm 1.4 · E. Tozlu", // Version 1.4 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -526,8 +526,6 @@ TK_I18N.tr = {
   "1dvu333": "%# oturma süresi ≈", // # % settling ≈
   "mkg1lk": "İletkenlik @ #", // Transmissibility @ #
   "epochj": "Esneklik @ #", // Compliance @ #
-  "14khayg": "Referans yap", // Set as reference
-  "32z6tv": "Referansı temizle", // Clear reference
   "1c7vrcq": "Referans", // Reference
   "6cub1w": "Bu girdileri referans olarak sakla: grafikler ve sonuçlar değişikliklerinizin yanında onları gösterir", // Keep these inputs as a reference: plots and results then show it next to your changes
   "14f44q1": "Noktalı eğriler ve „Referans” satırları referans tasarımı gösterir.", // Dotted curves and the “Reference” lines show the reference design.
@@ -800,7 +798,6 @@ TK_I18N.tr = {
   "ub5wik": "Genişlik y", // Width y
   "1l8hu45": "Kalınlık", // Thickness
   "1q4a202": "Havaya ısı transferi h (her yüz)", // Heat transfer to air h (each face)
-  "14xbc6a": "kenarlar çerçeve tarafından ortam sıcaklığında tutulur", // edges are held at ambient by the frame
   "xgdpyw": "Kaynaktan gelen ısı", // Heat of the source
   "ereddv": "Yerel ısı kaynağı", // Local heat source
   "15awhob": "Kaynak konumu x", // Source position x
@@ -833,7 +830,6 @@ TK_I18N.tr = {
   "fjqf6": "Plakadaki ısıl kayma yerel bir etkidir. Isı kaynaklarını referans ile sensör arasındaki çizgiden uzak tutun.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
   "1w9smj2": "Tek yüz ısıtmasından gelen eğilme, ısı yükünden gelen kayma gibi α/λ ile ölçeklenir. Aynı ısı akısında SiSiC ve alüminyum paslanmaz çelik veya granitten daha az eğilir.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
   "lumi60": "Zaman sabiti plaka boyutunun karesiyle büyür: büyük granit masaların ısı yükü değişiminden sonra kararlı hâle gelmesi saatler sürer.", // The time constant grows with the square of the plate size: large granite tables take hours
-  "j8miot": "Model: homojen bir plaka, kenarlar ortam sıcaklığında, iki yüzde aynı ısı transfer katsayısı, düzlem içi alan için kalınlık boyunca düzgün sıcaklık. İki nokta arası kayma, çizgi boyunca serbest genleşmeyi varsayar (kısıt gerilmesi yok). Eğilme, düzgün bir ısı akısıyla kalınlık boyunca 1B bir model kullanır ve plakayı x boyunca bir kiriş olarak ele alır. Karmaşık biçimler ve bağlantılar için sonlu elemanlar modeli kullanın.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
   "d62492": "Kitap: 8.1.7 (ısıl bozucular), 9.5.1.1 (wafer tarayıcılarda ısıl etkiler). Çözümler: standart ısı iletim kuramı (çift Fourier serisi; zamana bağlı 1B iletim).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
   "1y74yso": "Plakada sıcaklık artışı (kararlı durum)", // Temperature rise in the plate (steady state)
   "1yacoy8": "A ile B arası kayma", // Drift between A and B
@@ -1051,4 +1047,115 @@ TK_I18N.tr = {
   "19strtx": "hareket eder", // moves
   "1lghunq": "denge kütlesi # kg", // balance mass # kg
   "1evkzlq": "tabla # kg", // stage # kg
+  "1n8cxuc": "Karşılaştır", // Compare
+  "clqlz2": "Mevcut tasarımı referans olarak ekle", // Add the current design as a reference
+  "mh796d": "Bir tasarım dosyasından referans ekle…", // Add a reference from a design file…
+  "w4nn9": "Referansları temizle", // Clear the references
+  "1ndknwo": "En fazla üç referans. Dördüncüsü en eskisinin yerine geçer.", // Up to three references. Adding a fourth replaces the oldest.
+  "eumzzr": "Referans #", // Reference #
+  "twej0x": "Bu bir Mechatronics Design Toolkit dosyası değil.", // This is not a Mechatronics Design Toolkit file.
+  "10yndjw": "Bu dosyada bu modül için girdi yok.", // This file has no inputs for this module.
+  "1524bs3": "Dosya açılamadı.", // Could not open this file.
+  "iswzke": "En az bir modül seçin.", // Choose at least one module.
+  "23kvel": "Kenarlar", // Edges
+  "mw5eey": "Çerçeve tarafından ortam sıcaklığında tutulur", // Held at ambient by the frame
+  "50ndxy": "Serbest (ısı havadan ve bağlantılardan çıkar)", // Free (heat leaves through the air and the mounts)
+  "5khwqt": "Kaynağın altında ısı yayıcı", // Heat spreader under the source
+  "2te1de": "Isı yayıcı ve bağlantılar", // Heat spreader and mounts
+  "deku7v": "Yok", // None
+  "1pimbfq": "Alüminyum", // Aluminium
+  "1xle4k8": "Yayıcı boyutu (kare)", // Spreader size (square)
+  "1xk8der": "Yayıcı kalınlığı", // Spreader thickness
+  "bgbvv9": "Bağlantı noktaları", // Mounting points
+  "1oehes8": "4, köşelere yakın", // 4, near the corners
+  "n5fdf5": "3, kinematik (iki köşe ve karşı kenarın ortası)", // 3, kinematic (two corners and the middle of the far side)
+  "15ni1j0": "Bağlantıların kenarlardan uzaklığı", // Mount inset from the edges
+  "uxhvcf": "Bağlantı başına ısıl iletkenlik", // Conductance of each mount
+  "bo9cgz": "ortam sıcaklığındaki bir çerçeveye cıvata ve temas", // bolt and contact to a frame at ambient
+  "ims8in": "Paslanmaz plaka, bakır yayıcı üzerinde 5 W motor", // Stainless plate, 5 W motor on a copper spreader
+  "rmaft3": "3 kinematik bağlantı üzerinde alüminyum plaka, serbest kenarlar", // Aluminium plate on 3 kinematic mounts, free edges
+  "wmxs47": "Yayıcılar, bağlantılar ve serbest kenarlar", // Spreaders, mounts and free edges
+  "1ybxa1a": "Isı yayıcı, kaynağın altına yapıştırılmış ince bir bakır veya alüminyum plakadır. Isı akısının en yüksek olduğu yere iletkenlik ekler, böylece sıcak nokta genişler ve alçalır. Serbest kenarlı ve birkaç bağlantı noktası üzerindeki bir plaka ısısını yalnızca bağlantılardan ve havadan kaybeder. Sıcaklığı çok daha fazla yükselir ve ısı bağlantılara doğru akar, bu yüzden kayma bağlantıların nerede olduğuna bağlıdır. Bu durumlar bir ızgara üzerinde sayısal olarak çözülür; bunlar olmadan araç tam seriyi kullanır.", // A heat spreader is a thin plate of copper or aluminium bonded under the source. It adds co
+  "1slrmyg": "Model: homojen bir plaka, kenarlar ortam sıcaklığında veya serbest, iki yüzde aynı ısı transfer katsayısı, tam temaslı bir yayıcı, ortam sıcaklığına noktasal ısı çıkışı olarak bağlantılar, düzlem içi alan için kalınlık boyunca düzgün sıcaklık. İki nokta arası kayma, çizgi boyunca serbest genleşmeyi varsayar (kısıt gerilmesi yok). Eğilme, düzgün bir ısı akısıyla kalınlık boyunca 1B bir model kullanır ve plakayı x boyunca bir kiriş olarak ele alır. Karmaşık biçimler ve bağlantılar için sonlu elemanlar modeli kullanın.", // Model: a uniform plate, edges at ambient temperature or free, the same heat transfer coeff
+  "3q814e": "kalanı bağlantılara akar", // the rest flows into the mounts
+  "17pjhf1": "%# bağlantılara, kalanı kenarlara", // # % into the mounts, the rest to the edges
+  "18mrogp": "PID döngüsünün tolerans analizi", // Tolerance analysis of the PID loop
+  "155o7dt": "Toleranslar", // Tolerances
+  "1cf6wee": "PID tasarımcısındaki döngü üzerinde Monte Carlo: kütle, direngenlik, sönüm, rezonanslar, gecikme ve kazancı değiştirin ve payların ne sıklıkla tuttuğunu görün.", // Monte Carlo on the loop from the PID designer: vary mass, stiffness, damping, resonances, 
+  "1y5qctg": "Denetleyici nominal değerlere göre ayarlanır, ama gerçek makine farklıdır: yük değişir, yaylar ve rezonanslar parçadan parçaya değişir, eyleyici ve sensör kazançları kayar. Bu sayfa PID tasarımcısındaki denetleyiciyi korur ve toleranslarınız içinde çok sayıda süreç çeker. Döngünün ne sıklıkla kararlı kaldığını ve payları karşıladığını, hangi parametrenin en çok önemli olduğunu ve en kötü durumun neye benzediğini gösterir.", // The controller is tuned on nominal values, but the real machine differs: the payload chang
+  "147dt66": "Örnek sayısı", // Number of samples
+  "18rwzao": "Örnekleme", // Sampling
+  "am9g7f": "Dağılım", // Distribution
+  "fhrlws": "Normal, tolerans = 3σ", // Normal, tolerance = 3σ
+  "1ck7pcy": "± tolerans içinde düzgün", // Uniform within ± tolerance
+  "1idsm7z": "Rastgele tohum", // Random seed
+  "1istq11": "farklı bir örnek kümesi çekmek için değiştirin", // change it to draw a different set of samples
+  "1530d66": "Kütleler (m, m₂)", // Masses (m, m₂)
+  "10fzh8e": "Direngenlikler (k, k₁₂)", // Stiffnesses (k, k₁₂)
+  "uwdenv": "Sönüm oranları", // Damping ratios
+  "1mk37rd": "Mod frekansları (modal toplam)", // Mode frequencies (modal sum)
+  "11ibuul": "Döngü kazancı (eyleyici, yükselteç, sensör)", // Loop gain (actuator, amplifier, sensor)
+  "1y1n25y": "En düşük faz payı", // Minimum phase margin
+  "lon3a9": "Gereksinimler", // Requirements
+  "1xjef9": "En yüksek |S| tepesi", // Maximum |S| peak
+  "192s8pn": "Tipik üretim yayılımı (normal, 3σ)", // Typical production spread (normal, 3σ)
+  "tsd611": "Boştan doluya yük (kütle ± %40)", // Payload from empty to full (mass ± 40 %)
+  "19s2ein": "En kötü köşeler (düzgün, geniş)", // Worst-case corners (uniform, wide)
+  "u4px4u": "Gürbüzlük, süreç değiştiğinde koruduğunuz paydır", // Robustness is margin you keep when the plant changes
+  "1hnn4ax": "Nominal değerlerle tasarlanmış bir döngü paylarını yalnızca o tek süreç için karşılar. Daha ağır bir yük geçiş frekansını düşürür, daha düşük bir eyleyici kazancı da öyle; daha sert veya daha yumuşak bir yay bir rezonansı geçiş bölgesine sokar veya çıkarır. Faz payı ve duyarlılık |S| tepesi, döngünün ne kadar değişime dayanabileceğini söyler, ama belirli bir değişimin ne kadar olası olduğunu söylemez. Bir Monte Carlo çalışması bunu yanıtlar: toleranslar içinde çok sayıda süreç çeker, denetleyiciyi sabit tutar ve kaçının gereksinimleri karşıladığını sayar.", // A loop designed on nominal values meets its margins only for that one plant. A heavier pay
+  "mq1iub": "Yüzdelik değerler çoğu makinenin ne göreceğini söyler: faz payının 5. yüzdeliği, örneklerin %95'inin aştığı değerdir. Tablo her toleransın etkisini tüm örneklerden geçen bir doğruyla tahmin eder: o toleransın alt ucundan üst ucuna faz payındaki ve |S| tepesindeki değişim. Çabayı en büyük kalemlere harcayın, örneğin yük kütlesini ölçerek veya eyleyici kazancını kalibre ederek.", // The percentile values say what most machines will see: the 5th percentile of the phase mar
+  "14gzg0s": "Kütle çizgisinde %x'lik bir kazanç değişimi geçiş frekansını yaklaşık %x/2 kaydırır. α kuralıyla faz ilerlemesi geniştir, bu yüzden paylar yavaş değişir: iyi evcilleştirilmiş bir PID büyük kütle ve kazanç yayılımlarına dayanır.", // On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule t
+  "1o1liob": "Geçiş frekansına yakın bir rezonans, arızaların olağan nedenidir. Geçiş frekansını eş konumlu olmayan bir modun en az 3–5 katı altında tutun veya frekansı değişiyorsa onu daha geniş bir çentikle bastırın.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
+  "3v7gks": "Gecikme, geçiş frekansıyla orantılı faz kaybettirir: kilohertz bant genişliklerinde birkaç mikrosaniye önemlidir.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
+  "5twsth": "Ölçülmüş bir FRF'de yalnızca kazanç ve gecikme değiştirilebilir: gerisini ölçümün kendisi belirler.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
+  "12l3cou": "Denetleyici, nominal geçiş frekansına ölçeklenmiş olarak PID tasarımcısındaki denetleyicidir. Her parametre bağımsız olarak değişir. Kararlılık, model süreçlerde kapalı döngü kutuplarından (gecikme 2. dereceden Padé olarak), ölçülmüş bir FRF'de paylardan gelir. Etki tahminleri doğrusaldır ve etkileşimleri yok sayar.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
+  "1d37lme": "Kitap: 4.3.1–4.3.2 (duyarlılık, kararlılık payları ve gürbüzlük), 4.4 (kütle ve yay yataklı süreçler için PID tasarımı), 3.3 (modal toplam).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
+  "djm6rn": "Hangi tolerans önemli", // Which tolerance matters
+  "7e50jn": "# belirsiz parametre", // # uncertain parameters
+  "ovccwz": "Denetleyici ve süreç <a href=\"#pid\">PID tasarımcısından</a> gelir: döngüyü orada değiştirin, bu analiz onu izler.", // Controller and plant come from the <a href="#pid">PID designer</a>: change the loop there 
+  "106iq7v": "Sönüm ζ", // Damping ζ
+  "1h1fnei": "Döngü kazancı", // Loop gain
+  "1o1mkd3": "Gereksinimleri karşılayan", // Meet the requirements
+  "1r84e31": "faz payı ≥ #° ve |S| tepesi ≤ # dB · # örnek", // phase margin ≥ #° and |S| peak ≤ # dB · # samples
+  "1a6bofq": "Faz payı, #. yüzdelik", // Phase margin, #th percentile
+  "4gl7la": "nominal #° · en düşük #°", // nominal #° · lowest #°
+  "1iz2qjb": "|S| tepesi, #. yüzdelik", // |S| peak, #th percentile
+  "cnkriu": "nominal # dB · en yüksek # dB", // nominal # dB · highest # dB
+  "1oqyntg": "Kazanç payı, #. yüzdelik", // Gain margin, #th percentile
+  "k4po3p": "nominal ∞", // nominal ∞
+  "4ixbmv": "Geçiş frekansı, %#–#", // Crossover, #–# %
+  "y827wu": "nominal #", // nominal #
+  "eg44va": "En kötü örnek", // Worst sample
+  "1dk6ibg": "# örnek için açık döngü |L|", // Open loop |L| for # samples
+  "18rfd0c": "Aynı örnekler için duyarlılık |S|", // Sensitivity |S| for the same samples
+  "lo81k8": "Örnekler üzerinde faz payı", // Phase margin over the samples
+  "k1j9kk": "Faz payı [°]", // Phase margin [°]
+  "1cgsln9": "Örneklerin payı [%]", // Share of samples [%]
+  "pkhcxo": "örnekler", // samples
+  "14xdpfb": "en düşük", // minimum
+  "6qkf5c": "Parametre", // Parameter
+  "1llx3uw": "Tolerans", // Tolerance
+  "s1vm8q": "Faz payı, alt → üst", // Phase margin, low → high
+  "sd86qf": "|S| tepesi, alt → üst", // |S| peak, low → high
+  "khy4tv": "Kararlı örnekler üzerinde doğrusal uydurma, faz payına etkisine göre sıralı.", // Linear fit over the stable samples, sorted by the effect on the phase margin.
+  "8iz9i0": "nominal # dB", // nominal # dB
+  "1ne253r": "Nominal döngü", // Nominal loop
+  "1n4e8kb": "önce döngüyü PID tasarımcısında düzeltin", // fix the loop in the PID designer first
+  "4kqc4b": "nominal #° · en düşük —", // nominal #° · lowest —
+  "19ulty1": "nominal # dB · en yüksek —", // nominal # dB · highest —
+  "8alz55": "Mod # frekansı", // Mode # frequency
+  "1wtcbdo": "<span><a href=\"#pid\">PID tasarımcısında</a> henüz ölçülmüş bir FRF yok: oraya bir tane yapıştırın veya örneği yükleyin.</span>", // <span>The <a href="#pid">PID designer</a> has no measured FRF yet: paste one there or load
+  "o8v3bj": "PID tasarımcısına bir FRF yapıştırın", // paste an FRF in the PID designer
+  "novj9f": "Kapalı döngü (FRF paylarından)", // Closed loop (from FRF margins)
+  "uzlunv": "Kapalı döngü |T| (ölçüm verisi için zaman modeli yok)", // Closed-loop |T| (no time model for measured data)
+  "1tlmzje": "Uyum [süreç birimleri]", // Compliance [plant units]
+  "wnbc3s": "Kararlılık", // Stability
+  "yzqw8a": "paylar uygun", // margins OK
+  "1po2as3": "Ölçülmüş FRF'den paylar yoluyla. Açık döngünün kendisinin kararlı olduğunu varsayar.", // From the measured FRF via margins. Assumes the open loop itself is stable.
+  "1cizito": "Birleşik rapor", // Combined report
+  "13n0icz": "Dahil edilecek modülleri seçin. Her biri mevcut girdileriyle çalışır ve girdileri, sonuçları ve grafikleriyle art arda yazdırılır. Kendi girdileriniz olan modüller başlangıçta seçilidir.", // Choose the modules to include. Each one runs with its current inputs and is printed with i
+  "1m7skbo": "Açıklamaları dahil et", // Include the explanations
+  "to8z8y": "Tümünü seç", // Select all
+  "mobjyh": "Hiçbirini seçme", // Select none
+  "auazde": "Raporu oluştur", // Build the report
 };

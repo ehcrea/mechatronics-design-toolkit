@@ -512,7 +512,7 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "pzb6pw": "Versie 1.3 · door E. Tozlu", // Version 1.3 · by E. Tozlu
+  "15cxpvp": "Versie 1.4 · door E. Tozlu", // Version 1.4 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -526,8 +526,6 @@ TK_I18N.nl = {
   "1dvu333": "# %-insteltijd ≈", // # % settling ≈
   "mkg1lk": "Transmissibiliteit @ #", // Transmissibility @ #
   "epochj": "Compliantie @ #", // Compliance @ #
-  "14khayg": "Als referentie instellen", // Set as reference
-  "32z6tv": "Referentie wissen", // Clear reference
   "1c7vrcq": "Referentie", // Reference
   "6cub1w": "Deze invoer als referentie bewaren: grafieken en resultaten tonen die dan naast je wijzigingen", // Keep these inputs as a reference: plots and results then show it next to your changes
   "14f44q1": "Gestippelde curves en de regels „Referentie” tonen het referentieontwerp.", // Dotted curves and the “Reference” lines show the reference design.
@@ -800,7 +798,6 @@ TK_I18N.nl = {
   "ub5wik": "Breedte y", // Width y
   "1l8hu45": "Dikte", // Thickness
   "1q4a202": "Warmteoverdracht naar lucht h (elke zijde)", // Heat transfer to air h (each face)
-  "14xbc6a": "de randen worden door het frame op omgevingstemperatuur gehouden", // edges are held at ambient by the frame
   "xgdpyw": "Warmte van de bron", // Heat of the source
   "ereddv": "Lokale warmtebron", // Local heat source
   "15awhob": "Positie van de bron x", // Source position x
@@ -833,7 +830,6 @@ TK_I18N.nl = {
   "fjqf6": "Thermische drift in een plaat is een lokaal effect. Houd warmtebronnen uit de buurt van de lijn tussen referentie en sensor.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
   "1w9smj2": "Buiging door verwarming van één zijde schaalt met α/λ, net als de drift door een warmtelast. SiSiC en aluminium buigen minder dan roestvast staal of graniet bij dezelfde warmtestroom.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
   "lumi60": "De tijdconstante groeit met het kwadraat van de plaatgrootte: grote granieten tafels hebben uren nodig om te stabiliseren na een verandering in warmtelast.", // The time constant grows with the square of the plate size: large granite tables take hours
-  "j8miot": "Model: een homogene plaat, randen op omgevingstemperatuur, dezelfde warmteoverdrachtscoëfficiënt aan beide zijden, temperatuur uniform over de dikte voor het veld in het vlak. De drift tussen twee punten veronderstelt vrije uitzetting langs de lijn (geen dwangspanningen). Buiging gebruikt een 1D-model over de dikte met een uniforme warmtestroom en behandelt de plaat als een balk langs x. Gebruik een eindige-elementenmodel voor complexe vormen en bevestigingen.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
   "d62492": "Boek: 8.1.7 (thermische verstoringen), 9.5.1.1 (thermische effecten in waferscanners). Oplossingen: standaard warmtegeleidingstheorie (dubbele fourierreeks; tijdsafhankelijke 1D-geleiding).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
   "1y74yso": "Temperatuurstijging in de plaat (stationair)", // Temperature rise in the plate (steady state)
   "1yacoy8": "Drift tussen A en B", // Drift between A and B
@@ -1051,4 +1047,115 @@ TK_I18N.nl = {
   "19strtx": "beweegt", // moves
   "1lghunq": "balansmassa # kg", // balance mass # kg
   "1evkzlq": "stage # kg", // stage # kg
+  "1n8cxuc": "Vergelijken", // Compare
+  "clqlz2": "Huidig ontwerp als referentie toevoegen", // Add the current design as a reference
+  "mh796d": "Referentie uit een ontwerpbestand toevoegen…", // Add a reference from a design file…
+  "w4nn9": "Referenties wissen", // Clear the references
+  "1ndknwo": "Maximaal drie referenties. Een vierde vervangt de oudste.", // Up to three references. Adding a fourth replaces the oldest.
+  "eumzzr": "Referentie #", // Reference #
+  "twej0x": "Dit is geen bestand van de Mechatronics Design Toolkit.", // This is not a Mechatronics Design Toolkit file.
+  "10yndjw": "Dit bestand bevat geen invoer voor deze module.", // This file has no inputs for this module.
+  "1524bs3": "Het bestand kon niet worden geopend.", // Could not open this file.
+  "iswzke": "Kies minstens één module.", // Choose at least one module.
+  "23kvel": "Randen", // Edges
+  "mw5eey": "Door het frame op omgevingstemperatuur gehouden", // Held at ambient by the frame
+  "50ndxy": "Vrij (warmte verdwijnt via de lucht en de steunpunten)", // Free (heat leaves through the air and the mounts)
+  "5khwqt": "Warmtespreider onder de bron", // Heat spreader under the source
+  "2te1de": "Warmtespreider en steunpunten", // Heat spreader and mounts
+  "deku7v": "Geen", // None
+  "1pimbfq": "Aluminium", // Aluminium
+  "1xle4k8": "Grootte van de spreider (vierkant)", // Spreader size (square)
+  "1xk8der": "Dikte van de spreider", // Spreader thickness
+  "bgbvv9": "Steunpunten", // Mounting points
+  "1oehes8": "4, nabij de hoeken", // 4, near the corners
+  "n5fdf5": "3, kinematisch (twee hoeken en het midden van de overkant)", // 3, kinematic (two corners and the middle of the far side)
+  "15ni1j0": "Afstand van de steunpunten tot de rand", // Mount inset from the edges
+  "uxhvcf": "Warmtegeleiding per steunpunt", // Conductance of each mount
+  "bo9cgz": "bout en contact naar een frame op omgevingstemperatuur", // bolt and contact to a frame at ambient
+  "ims8in": "RVS-plaat, motor van 5 W op een koperen spreider", // Stainless plate, 5 W motor on a copper spreader
+  "rmaft3": "Aluminium plaat op 3 kinematische steunpunten, vrije randen", // Aluminium plate on 3 kinematic mounts, free edges
+  "wmxs47": "Spreiders, steunpunten en vrije randen", // Spreaders, mounts and free edges
+  "1ybxa1a": "Een warmtespreider is een dunne koperen of aluminium plaat die onder de bron is gelijmd. Hij voegt geleiding toe waar de warmtestroom het grootst is, zodat de hete plek breder en lager wordt. Een plaat op enkele steunpunten met vrije randen verliest haar warmte alleen via de steunpunten en de lucht. Haar temperatuur stijgt veel meer en de warmte stroomt naar de steunpunten, zodat de drift afhangt van waar die zitten. Deze gevallen worden numeriek op een rooster opgelost; zonder ze gebruikt het gereedschap de exacte reeks.", // A heat spreader is a thin plate of copper or aluminium bonded under the source. It adds co
+  "1slrmyg": "Model: een homogene plaat, randen op omgevingstemperatuur of vrij, dezelfde warmteoverdrachtscoëfficiënt aan beide zijden, een spreider met perfect contact, steunpunten als puntvormige afvoer naar omgevingstemperatuur, temperatuur uniform over de dikte voor het veld in het vlak. De drift tussen twee punten veronderstelt vrije uitzetting langs de lijn (geen dwangspanningen). Buiging gebruikt een 1D-model over de dikte met een uniforme warmtestroom en behandelt de plaat als een balk langs x. Gebruik een eindige-elementenmodel voor complexe vormen en bevestigingen.", // Model: a uniform plate, edges at ambient temperature or free, the same heat transfer coeff
+  "3q814e": "de rest stroomt naar de steunpunten", // the rest flows into the mounts
+  "17pjhf1": "# % naar de steunpunten, de rest naar de randen", // # % into the mounts, the rest to the edges
+  "18mrogp": "Tolerantieanalyse van de PID-lus", // Tolerance analysis of the PID loop
+  "155o7dt": "Toleranties", // Tolerances
+  "1cf6wee": "Monte Carlo op de lus uit de PID-ontwerper: varieer massa, stijfheid, demping, resonanties, vertraging en versterking en zie hoe vaak de marges standhouden.", // Monte Carlo on the loop from the PID designer: vary mass, stiffness, damping, resonances, 
+  "1y5qctg": "De regelaar wordt afgesteld op nominale waarden, maar de echte machine wijkt af: de lading verandert, veren en resonanties verschillen per exemplaar en de versterking van actuator en sensor verloopt. Deze pagina houdt de regelaar uit de PID-ontwerper vast en trekt veel processen binnen je toleranties. Ze laat zien hoe vaak de lus stabiel blijft en de marges haalt, welke parameter het meest telt en hoe het slechtste geval eruitziet.", // The controller is tuned on nominal values, but the real machine differs: the payload chang
+  "147dt66": "Aantal steekproeven", // Number of samples
+  "18rwzao": "Steekproeven", // Sampling
+  "am9g7f": "Verdeling", // Distribution
+  "fhrlws": "Normaal, tolerantie = 3σ", // Normal, tolerance = 3σ
+  "1ck7pcy": "Uniform binnen ± tolerantie", // Uniform within ± tolerance
+  "1idsm7z": "Startwaarde toevalsgenerator", // Random seed
+  "1istq11": "wijzig om een andere set steekproeven te trekken", // change it to draw a different set of samples
+  "1530d66": "Massa's (m, m₂)", // Masses (m, m₂)
+  "10fzh8e": "Stijfheden (k, k₁₂)", // Stiffnesses (k, k₁₂)
+  "uwdenv": "Dempingsverhoudingen", // Damping ratios
+  "1mk37rd": "Modefrequenties (modale som)", // Mode frequencies (modal sum)
+  "11ibuul": "Lusversterking (actuator, versterker, sensor)", // Loop gain (actuator, amplifier, sensor)
+  "1y1n25y": "Minimale fasemarge", // Minimum phase margin
+  "lon3a9": "Eisen", // Requirements
+  "1xjef9": "Maximale |S|-piek", // Maximum |S| peak
+  "192s8pn": "Typische productiespreiding (normaal, 3σ)", // Typical production spread (normal, 3σ)
+  "tsd611": "Lading van leeg tot vol (massa ± 40 %)", // Payload from empty to full (mass ± 40 %)
+  "19s2ein": "Slechtste hoeken (uniform, breed)", // Worst-case corners (uniform, wide)
+  "u4px4u": "Robuustheid is de marge die je houdt als het proces verandert", // Robustness is margin you keep when the plant changes
+  "1hnn4ax": "Een lus die op nominale waarden is ontworpen, haalt haar marges alleen voor dat ene proces. Een zwaardere lading verlaagt de kruisfrequentie, een lagere actuatorversterking ook, en een stijvere of slappere veer schuift een resonantie het kruisgebied in of uit. De fasemarge en de piek van de gevoeligheid |S| zeggen hoeveel verandering de lus aankan, maar niet hoe waarschijnlijk een bepaalde verandering is. Een Monte-Carloberekening beantwoordt dat: ze trekt veel processen binnen de toleranties, houdt de regelaar vast en telt hoeveel aan de eisen voldoen.", // A loop designed on nominal values meets its margins only for that one plant. A heavier pay
+  "mq1iub": "De percentielwaarden zeggen wat de meeste machines zullen zien: het 5e percentiel van de fasemarge is de waarde die 95 % van de steekproeven overschrijdt. De tabel schat het effect van elke tolerantie met een rechte lijn door alle steekproeven: de verandering van fasemarge en |S|-piek van de onderkant naar de bovenkant van die tolerantie. Besteed moeite aan de grootste posten, bijvoorbeeld door de ladingsmassa te meten of de actuatorversterking te kalibreren.", // The percentile values say what most machines will see: the 5th percentile of the phase mar
+  "14gzg0s": "Op een massalijn verschuift een versterkingsverandering van x % de kruisfrequentie ongeveer x/2 %. Met de α-regel is de fasevoorijling breed, dus de marges veranderen langzaam: een goed getemde PID verdraagt grote spreiding in massa en versterking.", // On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule t
+  "1o1liob": "Een resonantie bij de kruisfrequentie is de gebruikelijke oorzaak van falen. Houd de kruisfrequentie minstens een factor 3–5 onder een niet-gecoloceerde mode, of onderdruk die met een bredere notch als haar frequentie varieert.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
+  "3v7gks": "Vertraging kost fase in verhouding tot de kruisfrequentie: bij bandbreedtes in het kilohertzgebied tellen een paar microseconden.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
+  "5twsth": "Bij een gemeten FRF kunnen alleen de versterking en de vertraging variëren: de meting zelf legt de rest vast.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
+  "12l3cou": "De regelaar is die uit de PID-ontwerper, geschaald op zijn nominale kruisfrequentie. Elke parameter varieert onafhankelijk. Stabiliteit volgt voor modelprocessen uit de polen van de gesloten lus (vertraging als Padé van de 2e orde) en voor een gemeten FRF uit de marges. De effectschattingen zijn lineair en negeren interacties.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
+  "1d37lme": "Boek: 4.3.1–4.3.2 (gevoeligheid, stabiliteitsmarges en robuustheid), 4.4 (PID-ontwerp voor massa- en veergelagerde processen), 3.3 (modale som).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
+  "djm6rn": "Welke tolerantie telt", // Which tolerance matters
+  "7e50jn": "# onzekere parameters", // # uncertain parameters
+  "ovccwz": "Regelaar en proces komen uit de <a href=\"#pid\">PID-ontwerper</a>: wijzig daar de lus en deze analyse volgt.", // Controller and plant come from the <a href="#pid">PID designer</a>: change the loop there 
+  "106iq7v": "Demping ζ", // Damping ζ
+  "1h1fnei": "Lusversterking", // Loop gain
+  "1o1mkd3": "Voldoet aan de eisen", // Meet the requirements
+  "1r84e31": "fasemarge ≥ #° en |S|-piek ≤ # dB · # steekproeven", // phase margin ≥ #° and |S| peak ≤ # dB · # samples
+  "1a6bofq": "Fasemarge, #e percentiel", // Phase margin, #th percentile
+  "4gl7la": "nominaal #° · laagste #°", // nominal #° · lowest #°
+  "1iz2qjb": "|S|-piek, #e percentiel", // |S| peak, #th percentile
+  "cnkriu": "nominaal # dB · hoogste # dB", // nominal # dB · highest # dB
+  "1oqyntg": "Versterkingsmarge, #e percentiel", // Gain margin, #th percentile
+  "k4po3p": "nominaal ∞", // nominal ∞
+  "4ixbmv": "Kruisfrequentie, #–# %", // Crossover, #–# %
+  "y827wu": "nominaal #", // nominal #
+  "eg44va": "Slechtste steekproef", // Worst sample
+  "1dk6ibg": "Open lus |L| voor # steekproeven", // Open loop |L| for # samples
+  "18rfd0c": "Gevoeligheid |S| voor dezelfde steekproeven", // Sensitivity |S| for the same samples
+  "lo81k8": "Fasemarge over de steekproeven", // Phase margin over the samples
+  "k1j9kk": "Fasemarge [°]", // Phase margin [°]
+  "1cgsln9": "Aandeel steekproeven [%]", // Share of samples [%]
+  "pkhcxo": "steekproeven", // samples
+  "14xdpfb": "minimum", // minimum
+  "6qkf5c": "Parameter", // Parameter
+  "1llx3uw": "Tolerantie", // Tolerance
+  "s1vm8q": "Fasemarge, laag → hoog", // Phase margin, low → high
+  "sd86qf": "|S|-piek, laag → hoog", // |S| peak, low → high
+  "khy4tv": "Lineaire fit over de stabiele steekproeven, gesorteerd op het effect op de fasemarge.", // Linear fit over the stable samples, sorted by the effect on the phase margin.
+  "8iz9i0": "nominaal # dB", // nominal # dB
+  "1ne253r": "Nominale lus", // Nominal loop
+  "1n4e8kb": "herstel eerst de lus in de PID-ontwerper", // fix the loop in the PID designer first
+  "4kqc4b": "nominaal #° · laagste —", // nominal #° · lowest —
+  "19ulty1": "nominaal # dB · hoogste —", // nominal # dB · highest —
+  "8alz55": "Frequentie van mode #", // Mode # frequency
+  "1wtcbdo": "<span>De <a href=\"#pid\">PID-ontwerper</a> heeft nog geen gemeten FRF: plak er daar een of laad het voorbeeld.</span>", // <span>The <a href="#pid">PID designer</a> has no measured FRF yet: paste one there or load
+  "o8v3bj": "plak een FRF in de PID-ontwerper", // paste an FRF in the PID designer
+  "novj9f": "Gesloten lus (uit de FRF-marges)", // Closed loop (from FRF margins)
+  "uzlunv": "Gesloten lus |T| (geen tijdmodel voor meetgegevens)", // Closed-loop |T| (no time model for measured data)
+  "1tlmzje": "Compliantie [eenheden van het proces]", // Compliance [plant units]
+  "wnbc3s": "Stabiliteit", // Stability
+  "yzqw8a": "marges in orde", // margins OK
+  "1po2as3": "Uit de gemeten FRF via de marges. Veronderstelt dat de open lus zelf stabiel is.", // From the measured FRF via margins. Assumes the open loop itself is stable.
+  "1cizito": "Gecombineerd rapport", // Combined report
+  "13n0icz": "Kies de modules die je wilt opnemen. Elke module draait met haar huidige invoer en wordt met invoer, resultaten en grafieken na elkaar afgedrukt. Modules met eigen invoer zijn bij het begin geselecteerd.", // Choose the modules to include. Each one runs with its current inputs and is printed with i
+  "1m7skbo": "Uitleg opnemen", // Include the explanations
+  "to8z8y": "Alles selecteren", // Select all
+  "mobjyh": "Niets selecteren", // Select none
+  "auazde": "Rapport opbouwen", // Build the report
 };

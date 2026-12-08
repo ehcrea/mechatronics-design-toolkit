@@ -490,13 +490,77 @@ test('CSV export of plotted data: one x column for shared x, long format otherwi
     'series,t,y\ny,0,0.1\ny,1,0.2\nb,5,0.33333333\n');
 });
 
-test('Reference design: a second run with pinned inputs feeds plots and readouts', () => {
+test('Reference designs: up to three extra runs with pinned inputs feed plots and readouts', () => {
   const m = TK.byId.msd, cur = h.run('msd').ro['Natural frequency f₀']; // stores the default inputs
-  TK.refSet('msd', { ...TK.moduleValues('msd'), k: 4 * TK.moduleValues('msd').k });
-  const cap = TK.refRun(m, h.ctx.document.createElement('div'));
-  TK.refSet('msd', null);
-  assert.ok(cap && Object.keys(cap.ro).includes('Natural frequency f₀'), 'reference readouts captured');
+  const v = TK.moduleValues('msd');
+  TK.refSet('msd', [{ ...v, k: 4 * v.k }]);
+  TK.refAdd('msd', { ...v, k: 9 * v.k });
+  const caps = TK.refRun(m, h.ctx.document.createElement('div'));
   const f = (s) => parse(s);
-  near(f(cap.ro['Natural frequency f₀']), 2 * f(cur), 1e-3, 'four times the stiffness doubles f₀');
-  assert.equal(TK.refGet('msd'), null);
+  assert.equal(caps.length, 2);
+  near(f(caps[0].ro['Natural frequency f₀']), 2 * f(cur), 1e-3, 'four times the stiffness doubles f₀');
+  near(f(caps[1].ro['Natural frequency f₀']), 3 * f(cur), 1e-3, 'nine times the stiffness triples f₀');
+  for (let i = 0; i < 3; i++) TK.refAdd('msd', { ...v, k: (i + 2) * v.k });
+  assert.equal(TK.refGet('msd').length, 3, 'at most three references; the oldest goes');
+  assert.equal(TK.refGet('msd')[2].k, 4 * v.k);
+  // a reference from a design file: only this module's inputs, checked
+  TK.refSet('msd', null);
+  const file = { format: 'mechatronics-design-toolkit', version: 1, data: { msd: { m: 2, k: 'bad' }, pid: { fc: 50 } } };
+  const r = TK.refFromDesign('msd', file);
+  assert.equal(JSON.stringify(r.skipped), '["msd.k"]');
+  assert.equal(TK.refGet('msd')[0].m, 2);
+  assert.equal(TK.refGet('msd')[0].k, TK.byId.msd.inputs.find((d) => d.id === 'k').value, 'invalid values fall back to the defaults');
+  assert.throws(() => TK.refFromDesign('traj', file), /no inputs/);
+  TK.refSet('msd', null);
+  assert.equal(TK.refGet('msd').length, 0);
+});
+
+test('Plate grid model: matches the series without extras; spreader, mounts and free edges keep the heat balance', () => {
+  const M = TK.thermalMat('al'), g = { a: 0.4, b: 0.3, t: 0.02, h: 5, P: 5, x0: 0.1, y0: 0.1, s: 0.04 };
+  const F = TK.plateField(M, g), D = TK.plateFD(M, g, { nx: 80 });
+  const A = [0.2, 0.15], B = [0.35, 0.15], LI = F.lineInt(A, B);
+  let ds = 0; for (let m = 0; m < 60; m++) for (let n = 0; n < 60; n++) ds += F.A[m][n] * LI.I[m][n];
+  near(D.lineInt(A, B), ds, 5e-3, 'drift integral');
+  near(D.at(...A), F.T(...A), 5e-3, 'temperature at A');
+  near(D.tau1, F.tau1, 5e-3, 'slowest time constant');
+  near(D.air, 2 * g.h * F.intT, 5e-3, 'heat to the air');
+  // transient: BDF2 against the modal sum at one time constant
+  const t1 = F.tau1, tt = Array.from({ length: 81 }, (_, i) => (t1 * i) / 80);
+  const tr = D.transient(tt, (T) => D.lineIntOf(T, A, B));
+  let d1 = 0; for (let m = 0; m < 60; m++) for (let n = 0; n < 60; n++) d1 += F.A[m][n] * LI.I[m][n] * (1 - Math.exp(-t1 / F.tau[m][n]));
+  near(tr[80], d1, 1e-2, 'drift after one time constant');
+  // free edges and three mounts: all heat leaves through the air and the mounts
+  const Df = TK.plateFD(M, g, { nx: 64, edges: 'free', mounts: [[0.03, 0.03], [0.03, 0.27], [0.37, 0.15]], G: 0.2 });
+  near(Df.air + Df.mounts, g.P, 1e-6, 'heat balance, free plate');
+  // a copper spreader lowers the peak on a stainless plate
+  const Ms = TK.thermalMat('ss'), plain = TK.plateFD(Ms, g, { nx: 64 }), spread = TK.plateFD(Ms, g, { nx: 64, spreader: { M: TK.thermalMat('cu'), size: 0.12, t: 0.003 } });
+  assert.ok(spread.Tmax < 0.6 * plain.Tmax, `spreader lowers the peak (${spread.Tmax} vs ${plain.Tmax})`);
+});
+
+test('Tolerance analysis: gain spread moves the crossover by √gain; mass and gain act alike; zero tolerance gives the nominal loop', () => {
+  h.run('pid', 1); // free 5 kg stage, 200 Hz, 100 µs delay
+  const base = { n: 200, dist: 'u', seed: 3, tm: 0, tk: 0, tz: 0, tf: 0, tdl: 0, tg: 0, pmMin: 30, msMax: 8 };
+  const z = TK.robustRun({ ...base, tg: 0 });
+  assert.equal(z.ps.length, 0);
+  z.samples.forEach((s) => near(s.pm, z.nom.pm, 1e-9, 'no tolerance, nominal margin'));
+  const g = TK.robustRun({ ...base, tg: 20 });
+  const gi = g.ps.findIndex((p) => p.id === 'g');
+  g.samples.forEach((s) => { const k = 1 + s.e[gi] * 0.2; assert.ok(s.fc / g.nom.fc > Math.sqrt(k) * 0.9 && s.fc / g.nom.fc < Math.sqrt(k) * 1.1, 'crossover ∝ √gain on a mass line'); });
+  // on a free mass, mass × (1 + e) is the same plant as gain / (1 + e)
+  const m = TK.robustRun({ ...base, tm: 20 });
+  const mi = m.ps.findIndex((p) => p.id === 'm');
+  const s0 = m.samples[0], e = s0.e[mi] * 0.2;
+  const v = { ...TK.pidValues() }, d0 = TK.pidDesign(v);
+  const vm = { ...v, m: v.m * (1 + e) };
+  const f = TK.logspace(v.fc / 1000, v.fc * 200, 500);
+  const L1 = TK.freqResp((w) => TK.C.mul(TK.evalTF(d0.Cs, w), TK.pidDesign(vm).Gfun(w)), f), L2 = TK.freqResp((w) => TK.C.mul([1 / (1 + e), 0], TK.C.mul(TK.evalTF(d0.Cs, w), d0.Gfun(w))), f);
+  near(TK.margins(L1, v.fc).pm, TK.margins(L2, v.fc).pm, 1e-6, 'mass change equals inverse gain change');
+  near(TK.margins(L1, v.fc).pm, s0.pm, 1e-9, 'sample margin');
+  // effects: more gain raises the |S| peak, more mass lowers it by about as much (the α-rule puts the phase
+  // margin at its maximum at the nominal crossover, so its linear effect is small either way)
+  assert.ok(m.effMs[mi] < 0 && g.effMs[gi] > 0, 'signs of the effects on |S|');
+  near(-m.effMs[mi], g.effMs[gi], 0.25, 'mass and gain effects are mirror images');
+  assert.ok(Math.abs(g.effPm[gi]) < 1, 'phase margin is flat around the nominal crossover');
+  // the module runs on every PID preset (an unstable nominal loop is reported, not hidden)
+  TK.byId.pid.presets.forEach((p, i) => { h.run('pid', i); const r = h.run('robust'); assert.ok(Object.keys(r.ro).length >= 1); });
 });

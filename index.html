@@ -24,7 +24,7 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Toolkit home">
       <img class="logo" src="icons/favicon.svg" width="30" height="30" alt="">
-      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.3</small></span>
+      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.4</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
@@ -37,6 +37,16 @@
   </div>
 </header>
 <main id="main">
+  <section id="view-report" class="view" hidden>
+    <div class="band head"><div class="wrap"><div class="head-row"><div><p class="ch"><b data-i18n>Report</b></p><h1 data-i18n>Combined report</h1></div>
+      <div class="head-tools"><button class="btn" id="rep-print" data-i18n>Print report</button></div></div>
+      <p class="lede" data-i18n>Choose the modules to include. Each one runs with its current inputs and is printed with its inputs, results and plots, one after the other. Modules with inputs of your own are selected at the start.</p>
+      <div class="rep-pick"><div id="rep-list"></div>
+        <label class="rep-opt"><input type="checkbox" id="rep-explain"> <span data-i18n>Include the explanations</span></label>
+        <div class="rep-btns"><button class="btn" id="rep-all" data-i18n>Select all</button><button class="btn" id="rep-none" data-i18n>Select none</button><button class="btn on" id="rep-build" data-i18n>Build the report</button></div></div>
+      <div class="print-only" id="rep-meta"></div></div></div>
+    <div class="band" style="padding-top:0"><div class="wrap" id="rep-out"></div></div>
+  </section>
   <section id="view-home" class="view">
     <div class="band"><div class="wrap hero">
       <div>
@@ -48,7 +58,7 @@
     </div></div>
     <div class="band" style="padding-top:0"><div class="wrap">
       <div class="tiles" id="tiles"></div>
-      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button></div>
+      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button><a class="btn" href="#report" data-i18n>Combined report</a></div>
     </div></div>
     <div class="band"><div class="wrap">
       <h2 style="font-weight:500;font-size:26px;margin:0 0 6px" data-i18n>Main design rules for precision</h2>
@@ -71,7 +81,7 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close" data-i18n-title>✕</button></form>
-  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.3 · by E. Tozlu</p></div></div>
+  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.4 · by E. Tozlu</p></div></div>
   <p data-i18n>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file. Every module has a share link and a printable report, and the interface is available in English, German, Dutch, Turkish and Spanish.</p>
   <p data-i18n>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
   <p data-i18n>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
@@ -90,6 +100,7 @@
 <script src="js/m-twomass.js"></script>
 <script src="js/m-vib.js"></script>
 <script src="js/m-pid.js"></script>
+<script src="js/m-robust.js"></script>
 <script src="js/m-traj.js"></script>
 <script src="js/m-lorentz.js"></script>
 <script src="js/m-reluct.js"></script>
@@ -112,7 +123,7 @@
   // static interface text marked data-i18n: the English inner HTML is the key
   document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.innerHTML.trim().replace(/\s+/g, ' '); const v = t(k); if (v !== k) el.innerHTML = v; });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.title); el.setAttribute('aria-label', t(el.getAttribute('aria-label') || el.title)); });
-  nav.innerHTML = `<a href="#home">${t('Overview')}</a>` + mods.map(m => `<a href="#${m.id}">${TK.esc(t(m.short || m.title))}</a>`).join('');
+  nav.innerHTML = `<a href="#home">${t('Overview')}</a>` + mods.map(m => `<a href="#${m.id}">${TK.esc(t(m.short || m.title))}</a>`).join('') + `<a href="#report">${t('Report')}</a>`;
   document.getElementById('tiles').innerHTML = mods.map(m => `<a class="tile" href="#${m.id}"><b>${TK.esc(t(m.title))}</b><span>${TK.esc(t(m.blurb))}</span><em>${TK.esc(t(m.area))} · ${t('Section')} ${TK.esc(m.chapter)}</em></a>`).join('');
   // language menu (same key as the other ehcrea tools)
   const langSel = document.getElementById('lang');
@@ -124,7 +135,8 @@
     sec.className = 'view'; sec.id = 'view-' + m.id;
     sec.innerHTML = `
       <div class="band head"><div class="wrap"><div class="head-row"><div><p class="ch"><b>${TK.esc(t(m.area))}</b> · ${t('Section')} ${TK.esc(m.chapter)}</p><h1>${TK.esc(t(m.title))}</h1></div>
-        <div class="head-tools"><button class="btn" data-ref title="${TK.esc(t('Keep these inputs as a reference: plots and results then show it next to your changes'))}">${t('Set as reference')}</button><button class="btn" data-share>${t('Share link')}</button><button class="btn" data-print>${t('Print report')}</button></div></div>
+        <div class="head-tools"><details class="refmenu"><summary class="btn" title="${TK.esc(t('Keep these inputs as a reference: plots and results then show it next to your changes'))}">${t('Compare')} <span class="badge" hidden></span></summary>
+          <div class="menu"><button type="button" data-ref-add>${t('Add the current design as a reference')}</button><button type="button" data-ref-file>${t('Add a reference from a design file…')}</button><button type="button" data-ref-clear>${t('Clear the references')}</button><p>${t('Up to three references. Adding a fourth replaces the oldest.')}</p></div></details><button class="btn" data-share>${t('Share link')}</button><button class="btn" data-print>${t('Print report')}</button></div></div>
         <p class="lede">${t(m.lede)}</p><p class="note ref-note" hidden>${t('Dotted curves and the “Reference” lines show the reference design.')}</p>
         <div class="print-only print-meta"></div></div></div>
       <div class="band work" style="padding-top:0"><div class="wrap"><aside class="inputs" aria-label="Inputs"></aside><div class="out"><div class="readouts"></div>${TK.tHTML(m.layout || '')}</div></div></div>
@@ -144,20 +156,54 @@
     let ghost = null, last = null;
     const makeGhost = () => { ghost = document.createElement('div'); ghost.innerHTML = '<div class="readouts"></div>' + (m.layout || ''); if (m.init) try { m.init(ghost); } catch (e) { console.error(e); } };
     const run = (v) => { last = v; TK._ref = TK.refRun(m, ghost); try { m.update(v, sec); } catch (e) { console.error(e); } finally { TK._ref = null; } };
-    const refBtn = sec.querySelector('[data-ref]'), refNote = sec.querySelector('.ref-note');
-    const refUI = () => { const on = !!TK.refGet(m.id); refBtn.textContent = on ? t('Clear reference') : t('Set as reference'); refBtn.classList.toggle('on', on); refNote.hidden = !on; };
-    refBtn.addEventListener('click', () => {
-      if (TK.refGet(m.id)) { TK.refSet(m.id, null); ghost = null; } else { TK.refSet(m.id, TK.moduleValues(m.id)); makeGhost(); }
-      refUI(); run(last);
+    const menu = sec.querySelector('.refmenu'), badge = menu.querySelector('.badge'), refNote = sec.querySelector('.ref-note');
+    const refUI = () => { const n = TK.refGet(m.id).length; badge.textContent = n; badge.hidden = !n; menu.querySelector('summary').classList.toggle('on', n > 0); menu.querySelector('[data-ref-clear]').disabled = !n; refNote.hidden = !n; };
+    const refChanged = () => { if (TK.refGet(m.id).length) { if (!ghost) makeGhost(); } else ghost = null; menu.open = false; refUI(); run(last); };
+    menu.querySelector('[data-ref-add]').addEventListener('click', () => { TK.refAdd(m.id, TK.moduleValues(m.id)); refChanged(); });
+    menu.querySelector('[data-ref-clear]').addEventListener('click', () => { TK.refSet(m.id, null); refChanged(); });
+    menu.querySelector('[data-ref-file]').addEventListener('click', () => {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json';
+      inp.addEventListener('change', async () => {
+        const f = inp.files && inp.files[0]; if (!f) return;
+        try { TK.refFromDesign(m.id, JSON.parse(await f.text())); refChanged(); } catch (e) { alert(`${t('Could not open this file.')} ${e.message}`); }
+      });
+      inp.click();
     });
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     const vals = TK.inputs(sec.querySelector('.inputs'), m, run);
     if (m.init) m.init(sec);
-    if (TK.refGet(m.id)) makeGhost();
+    if (TK.refGet(m.id).length) makeGhost();
     refUI();
     run(vals);
     TK.tex(sec);
     mounted[m.id] = sec;
   }
+  // combined report: every chosen module rendered with its current inputs
+  const repList = document.getElementById('rep-list'), repOut = document.getElementById('rep-out');
+  const repFill = () => {
+    const keep = new Set([...repList.querySelectorAll('input:checked')].map(i => i.value));
+    const first = !repList.children.length;
+    repList.innerHTML = mods.map(m => `<label><input type="checkbox" value="${m.id}"${(first ? TK.store.get(m.id) : keep.has(m.id)) ? ' checked' : ''}> ${TK.esc(t(m.title))}</label>`).join('');
+  };
+  const repBuild = () => {
+    const ids = [...repList.querySelectorAll('input:checked')].map(i => i.value), withEx = document.getElementById('rep-explain').checked;
+    repOut.innerHTML = ids.length ? '' : `<p class="note">${t('Choose at least one module.')}</p>`;
+    for (const id of ids) {
+      const m = TK.byId[id], box = document.createElement('article');
+      box.className = 'rep-mod';
+      box.innerHTML = `<p class="ch"><b>${TK.esc(t(m.area))}</b> · ${t('Section')} ${TK.esc(m.chapter)}</p><h2>${TK.esc(t(m.title))}</h2>
+        <div class="rep-cols"><div><h3>${t('Inputs')}</h3>${TK.inputsSummary(id)}</div><div class="out"><div class="readouts"></div>${TK.tHTML(m.layout || '')}</div></div>${withEx ? `<div class="explain rep-ex">${TK.tHTML(m.explain || '')}</div>` : ''}`;
+      repOut.appendChild(box);
+      try { if (m.init) m.init(box); m.update(TK.moduleValues(id), box); } catch (e) { console.error(e); }
+      box.querySelectorAll('input,textarea,select,button:not(.csv)').forEach(x => { if (!x.closest('.inputs')) x.disabled = true; });
+    }
+    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.4 · tools.ehcrea.com</p>`;
+    TK.tex(repOut);
+  };
+  document.getElementById('rep-all').addEventListener('click', () => repList.querySelectorAll('input').forEach(i => (i.checked = true)));
+  document.getElementById('rep-none').addEventListener('click', () => repList.querySelectorAll('input').forEach(i => (i.checked = false)));
+  document.getElementById('rep-build').addEventListener('click', repBuild);
+  document.getElementById('rep-print').addEventListener('click', () => { repBuild(); setTimeout(() => window.print(), 50); });
   function route() {
     // a share link (#module?s=…) sets that module's inputs, then the address goes back to #module
     if (/\?s=/.test(location.hash)) {
@@ -172,8 +218,9 @@
     const m = TK.byId[id];
     document.querySelectorAll('.view').forEach(v => v.hidden = true);
     if (m) { if (!mounted[id]) mount(m); mounted[id].hidden = false; }
+    else if (id === 'report') { document.getElementById('view-report').hidden = false; repFill(); if (!repOut.children.length) repBuild(); }
     else document.getElementById('view-home').hidden = false;
-    nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (m ? id : 'home')));
+    nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (m || id === 'report' ? id : 'home')));
     const cur = nav.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     window.scrollTo(0, 0);
   }
@@ -194,7 +241,7 @@
     const id = (location.hash || '').slice(1).split('?')[0];
     if (!mounted[id]) return;
     const link = location.origin + location.pathname + TK.shareHash(id);
-    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.3 · tools.ehcrea.com</p>
+    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.4 · tools.ehcrea.com</p>
       <h3>${t('Inputs')}</h3>${TK.inputsSummary(id)}<p class="note">${t('Open these inputs again:')} <a href="${TK.esc(link)}">${TK.esc(link.length > 90 ? link.slice(0, 90) + '…' : link)}</a></p>`;
   });
   route();

@@ -512,7 +512,7 @@ TK_I18N.es = {
   "vbjc34": "Modelos simplificados, lineales y de parámetros concentrados, pensados para el diseño conceptual y comprobaciones de coherencia. Verifique los diseños finales con modelos detallados y mediciones. Los números de sección se refieren a la 3.ª edición revisada (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Más herramientas de ingeniería", // More engineering tools
   "dpmjo6": "Licencia MIT", // MIT License
-  "pzb6pw": "Versión 1.3 · por E. Tozlu", // Version 1.3 · by E. Tozlu
+  "15cxpvp": "Versión 1.4 · por E. Tozlu", // Version 1.4 · by E. Tozlu
   "1b6d3z8": "Un conjunto gratuito de calculadoras y explicaciones visuales en el navegador para ingenieros, diseñadores y estudiantes que trabajan en sistemas de movimiento de alta precisión: dinámica masa-muelle y modos propios, aislamiento de vibraciones, conformación del lazo PID con exportación a código C digital, trayectorias y prealimentación, actuadores Lorentz, de reluctancia y piezoeléctricos, filtros con amplificador operacional, amplificadores conmutados, presupuestos dinámicos de error, deriva térmica, muestreo y cálculos rápidos de precisión. Todos los cálculos se ejecutan en su navegador y cada módulo muestra sus ecuaciones. Los diseños se pueden guardar en un archivo y abrir desde él. Cada módulo tiene un enlace para compartir y un informe imprimible, y la interfaz está disponible en inglés, alemán, neerlandés, turco y español.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Los modelos siguen la literatura pública sobre diseño mecatrónico, principalmente <i>The Design of High Performance Mechatronics</i>, 3.ª edición revisada, de R. Munnig Schmidt, G. Schitter, A. Rankers y J. van Eijk (IOS Press / Delft University Press, 2020). Los números de sección se refieren a ese libro. Las figuras están redibujadas y el texto parafraseado. Sin afiliación ni respaldo de los autores o la editorial.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Hecho por E. Tozlu. Más herramientas de ingeniería en <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> y <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -526,8 +526,6 @@ TK_I18N.es = {
   "1dvu333": "Establecimiento al # % ≈", // # % settling ≈
   "mkg1lk": "Transmisibilidad @ #", // Transmissibility @ #
   "epochj": "Flexibilidad @ #", // Compliance @ #
-  "14khayg": "Fijar como referencia", // Set as reference
-  "32z6tv": "Quitar referencia", // Clear reference
   "1c7vrcq": "Referencia", // Reference
   "6cub1w": "Guardar estas entradas como referencia: los gráficos y resultados la mostrarán junto a tus cambios", // Keep these inputs as a reference: plots and results then show it next to your changes
   "14f44q1": "Las curvas punteadas y las líneas «Referencia» muestran el diseño de referencia.", // Dotted curves and the “Reference” lines show the reference design.
@@ -800,7 +798,6 @@ TK_I18N.es = {
   "ub5wik": "Anchura y", // Width y
   "1l8hu45": "Espesor", // Thickness
   "1q4a202": "Transferencia de calor al aire h (cada cara)", // Heat transfer to air h (each face)
-  "14xbc6a": "el bastidor mantiene los bordes a temperatura ambiente", // edges are held at ambient by the frame
   "xgdpyw": "Calor de la fuente", // Heat of the source
   "ereddv": "Fuente de calor local", // Local heat source
   "15awhob": "Posición de la fuente x", // Source position x
@@ -833,7 +830,6 @@ TK_I18N.es = {
   "fjqf6": "La deriva térmica en una placa es un efecto local. Mantén las fuentes de calor lejos de la línea entre referencia y sensor.", // Thermal drift in a plate is a local effect. Keep heat sources away from the line between t
   "1w9smj2": "La flexión por calentar una cara escala con α/λ, igual que la deriva por una carga térmica. El SiSiC y el aluminio se curvan menos que el acero inoxidable o el granito con el mismo flujo de calor.", // Bending from heating one face scales with α/λ, as the drift from a heat load does. SiSiC a
   "lumi60": "La constante de tiempo crece con el cuadrado del tamaño de la placa: las mesas grandes de granito tardan horas en estabilizarse tras un cambio de carga térmica.", // The time constant grows with the square of the plate size: large granite tables take hours
-  "j8miot": "Modelo: una placa homogénea, bordes a temperatura ambiente, el mismo coeficiente de transferencia en ambas caras, temperatura uniforme en el espesor para el campo en el plano. La deriva entre dos puntos supone dilatación libre a lo largo de la línea (sin tensiones de restricción). La flexión usa un modelo 1D a través del espesor con un flujo de calor uniforme y trata la placa como una viga a lo largo de x. Usa un modelo de elementos finitos para formas y fijaciones complejas.", // Model: a uniform plate, edges at ambient temperature, the same heat transfer coefficient o
   "d62492": "Libro: 8.1.7 (perturbaciones térmicas), 9.5.1.1 (efectos térmicos en escáneres de obleas). Soluciones: teoría clásica de conducción del calor (serie doble de Fourier; conducción 1D transitoria).", // Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions
   "1y74yso": "Aumento de temperatura en la placa (estacionario)", // Temperature rise in the plate (steady state)
   "1yacoy8": "Deriva entre A y B", // Drift between A and B
@@ -1051,4 +1047,115 @@ TK_I18N.es = {
   "19strtx": "se mueve", // moves
   "1lghunq": "masa de equilibrado # kg", // balance mass # kg
   "1evkzlq": "plataforma # kg", // stage # kg
+  "1n8cxuc": "Comparar", // Compare
+  "clqlz2": "Añadir el diseño actual como referencia", // Add the current design as a reference
+  "mh796d": "Añadir una referencia desde un archivo de diseño…", // Add a reference from a design file…
+  "w4nn9": "Quitar las referencias", // Clear the references
+  "1ndknwo": "Hasta tres referencias. Una cuarta sustituye a la más antigua.", // Up to three references. Adding a fourth replaces the oldest.
+  "eumzzr": "Referencia #", // Reference #
+  "twej0x": "Este no es un archivo del Mechatronics Design Toolkit.", // This is not a Mechatronics Design Toolkit file.
+  "10yndjw": "Este archivo no tiene entradas para este módulo.", // This file has no inputs for this module.
+  "1524bs3": "No se pudo abrir el archivo.", // Could not open this file.
+  "iswzke": "Elige al menos un módulo.", // Choose at least one module.
+  "23kvel": "Bordes", // Edges
+  "mw5eey": "Mantenidos a temperatura ambiente por el bastidor", // Held at ambient by the frame
+  "50ndxy": "Libres (el calor sale por el aire y los apoyos)", // Free (heat leaves through the air and the mounts)
+  "5khwqt": "Difusor de calor bajo la fuente", // Heat spreader under the source
+  "2te1de": "Difusor de calor y apoyos", // Heat spreader and mounts
+  "deku7v": "Ninguno", // None
+  "1pimbfq": "Aluminio", // Aluminium
+  "1xle4k8": "Tamaño del difusor (cuadrado)", // Spreader size (square)
+  "1xk8der": "Espesor del difusor", // Spreader thickness
+  "bgbvv9": "Puntos de apoyo", // Mounting points
+  "1oehes8": "4, cerca de las esquinas", // 4, near the corners
+  "n5fdf5": "3, cinemáticos (dos esquinas y el centro del lado opuesto)", // 3, kinematic (two corners and the middle of the far side)
+  "15ni1j0": "Distancia de los apoyos a los bordes", // Mount inset from the edges
+  "uxhvcf": "Conductancia de cada apoyo", // Conductance of each mount
+  "bo9cgz": "tornillo y contacto con un bastidor a temperatura ambiente", // bolt and contact to a frame at ambient
+  "ims8in": "Placa inoxidable, motor de 5 W sobre un difusor de cobre", // Stainless plate, 5 W motor on a copper spreader
+  "rmaft3": "Placa de aluminio sobre 3 apoyos cinemáticos, bordes libres", // Aluminium plate on 3 kinematic mounts, free edges
+  "wmxs47": "Difusores, apoyos y bordes libres", // Spreaders, mounts and free edges
+  "1ybxa1a": "Un difusor de calor es una placa fina de cobre o aluminio pegada bajo la fuente. Añade conductancia donde el flujo de calor es mayor, de modo que el punto caliente se hace más ancho y más bajo. Una placa sobre unos pocos apoyos con los bordes libres pierde su calor solo por los apoyos y el aire. Su temperatura sube mucho más y el calor fluye hacia los apoyos, así que la deriva depende de dónde estén. Estos casos se resuelven numéricamente en una malla; sin ellos la herramienta usa la serie exacta.", // A heat spreader is a thin plate of copper or aluminium bonded under the source. It adds co
+  "1slrmyg": "Modelo: una placa homogénea, bordes a temperatura ambiente o libres, el mismo coeficiente de transferencia en ambas caras, un difusor con contacto perfecto, apoyos como sumideros puntuales a temperatura ambiente, temperatura uniforme en el espesor para el campo en el plano. La deriva entre dos puntos supone dilatación libre a lo largo de la línea (sin tensiones de restricción). La flexión usa un modelo 1D a través del espesor con un flujo de calor uniforme y trata la placa como una viga a lo largo de x. Usa un modelo de elementos finitos para formas y fijaciones complejas.", // Model: a uniform plate, edges at ambient temperature or free, the same heat transfer coeff
+  "3q814e": "el resto fluye a los apoyos", // the rest flows into the mounts
+  "17pjhf1": "# % a los apoyos, el resto a los bordes", // # % into the mounts, the rest to the edges
+  "18mrogp": "Análisis de tolerancias del lazo PID", // Tolerance analysis of the PID loop
+  "155o7dt": "Tolerancias", // Tolerances
+  "1cf6wee": "Monte Carlo sobre el lazo del diseñador PID: varía masa, rigidez, amortiguamiento, resonancias, retardo y ganancia, y mira con qué frecuencia se mantienen los márgenes.", // Monte Carlo on the loop from the PID designer: vary mass, stiffness, damping, resonances, 
+  "1y5qctg": "El controlador se ajusta con valores nominales, pero la máquina real es distinta: la carga cambia, muelles y resonancias varían de una pieza a otra y las ganancias del actuador y del sensor derivan. Esta página mantiene el controlador del diseñador PID y genera muchos procesos dentro de tus tolerancias. Muestra con qué frecuencia el lazo sigue estable y cumple los márgenes, qué parámetro importa más y cómo es el peor caso.", // The controller is tuned on nominal values, but the real machine differs: the payload chang
+  "147dt66": "Número de muestras", // Number of samples
+  "18rwzao": "Muestreo", // Sampling
+  "am9g7f": "Distribución", // Distribution
+  "fhrlws": "Normal, tolerancia = 3σ", // Normal, tolerance = 3σ
+  "1ck7pcy": "Uniforme dentro de ± tolerancia", // Uniform within ± tolerance
+  "1idsm7z": "Semilla aleatoria", // Random seed
+  "1istq11": "cámbiala para generar otro conjunto de muestras", // change it to draw a different set of samples
+  "1530d66": "Masas (m, m₂)", // Masses (m, m₂)
+  "10fzh8e": "Rigideces (k, k₁₂)", // Stiffnesses (k, k₁₂)
+  "uwdenv": "Factores de amortiguamiento", // Damping ratios
+  "1mk37rd": "Frecuencias de los modos (suma modal)", // Mode frequencies (modal sum)
+  "11ibuul": "Ganancia del lazo (actuador, amplificador, sensor)", // Loop gain (actuator, amplifier, sensor)
+  "1y1n25y": "Margen de fase mínimo", // Minimum phase margin
+  "lon3a9": "Requisitos", // Requirements
+  "1xjef9": "Pico máximo de |S|", // Maximum |S| peak
+  "192s8pn": "Dispersión típica de fabricación (normal, 3σ)", // Typical production spread (normal, 3σ)
+  "tsd611": "Carga de vacía a llena (masa ± 40 %)", // Payload from empty to full (mass ± 40 %)
+  "19s2ein": "Esquinas del peor caso (uniforme, amplia)", // Worst-case corners (uniform, wide)
+  "u4px4u": "La robustez es el margen que conservas cuando cambia el proceso", // Robustness is margin you keep when the plant changes
+  "1hnn4ax": "Un lazo diseñado con valores nominales cumple sus márgenes solo para ese proceso concreto. Una carga más pesada baja la frecuencia de cruce, una ganancia de actuador menor también, y un muelle más rígido o más blando mete o saca una resonancia de la zona de cruce. El margen de fase y el pico de la sensibilidad |S| dicen cuánto cambio aguanta el lazo, pero no lo probable que es un cambio dado. Un cálculo de Monte Carlo responde a eso: genera muchos procesos dentro de las tolerancias, mantiene fijo el controlador y cuenta cuántos cumplen los requisitos.", // A loop designed on nominal values meets its margins only for that one plant. A heavier pay
+  "mq1iub": "Los percentiles dicen lo que verá la mayoría de las máquinas: el percentil 5 del margen de fase es el valor que supera el 95 % de las muestras. La tabla estima el efecto de cada tolerancia con una recta ajustada a todas las muestras: el cambio del margen de fase y del pico de |S| desde el extremo bajo al alto de esa tolerancia. Dedica el esfuerzo a las entradas mayores, por ejemplo midiendo la masa de la carga o calibrando la ganancia del actuador.", // The percentile values say what most machines will see: the 5th percentile of the phase mar
+  "14gzg0s": "En una línea de masa, un cambio de ganancia del x % desplaza el cruce aproximadamente un x/2 %. Con la regla α el avance de fase es ancho, así que los márgenes cambian despacio: un PID bien domado tolera grandes dispersiones de masa y ganancia.", // On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule t
+  "1o1liob": "Una resonancia cerca del cruce es la causa habitual de los fallos. Mantén el cruce al menos un factor 3–5 por debajo de un modo no colocado, o suprímelo con un notch más ancho cuando su frecuencia varíe.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
+  "3v7gks": "El retardo cuesta fase en proporción a la frecuencia de cruce: a anchos de banda de kilohercios importan unos pocos microsegundos.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
+  "5twsth": "Con una FRF medida solo pueden variar la ganancia y el retardo: la propia medida fija el resto.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
+  "12l3cou": "El controlador es el del diseñador PID, escalado a su cruce nominal. Cada parámetro varía de forma independiente. La estabilidad se obtiene de los polos en lazo cerrado (retardo como Padé de 2.º orden) para procesos modelados, y de los márgenes para una FRF medida. Las estimaciones de efecto son lineales e ignoran las interacciones.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
+  "1d37lme": "Libro: 4.3.1–4.3.2 (sensibilidad, márgenes de estabilidad y robustez), 4.4 (diseño PID para masas y procesos sobre muelles), 3.3 (suma modal).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
+  "djm6rn": "Qué tolerancia importa", // Which tolerance matters
+  "7e50jn": "# parámetros inciertos", // # uncertain parameters
+  "ovccwz": "El controlador y el proceso vienen del <a href=\"#pid\">diseñador PID</a>: cambia allí el lazo y este análisis lo sigue.", // Controller and plant come from the <a href="#pid">PID designer</a>: change the loop there 
+  "106iq7v": "Amortiguamiento ζ", // Damping ζ
+  "1h1fnei": "Ganancia del lazo", // Loop gain
+  "1o1mkd3": "Cumplen los requisitos", // Meet the requirements
+  "1r84e31": "margen de fase ≥ #° y pico de |S| ≤ # dB · # muestras", // phase margin ≥ #° and |S| peak ≤ # dB · # samples
+  "1a6bofq": "Margen de fase, percentil #", // Phase margin, #th percentile
+  "4gl7la": "nominal #° · mínimo #°", // nominal #° · lowest #°
+  "1iz2qjb": "Pico de |S|, percentil #", // |S| peak, #th percentile
+  "cnkriu": "nominal # dB · máximo # dB", // nominal # dB · highest # dB
+  "1oqyntg": "Margen de ganancia, percentil #", // Gain margin, #th percentile
+  "k4po3p": "nominal ∞", // nominal ∞
+  "4ixbmv": "Cruce, #–# %", // Crossover, #–# %
+  "y827wu": "nominal #", // nominal #
+  "eg44va": "Peor muestra", // Worst sample
+  "1dk6ibg": "Lazo abierto |L| para # muestras", // Open loop |L| for # samples
+  "18rfd0c": "Sensibilidad |S| para las mismas muestras", // Sensitivity |S| for the same samples
+  "lo81k8": "Margen de fase en las muestras", // Phase margin over the samples
+  "k1j9kk": "Margen de fase [°]", // Phase margin [°]
+  "1cgsln9": "Proporción de muestras [%]", // Share of samples [%]
+  "pkhcxo": "muestras", // samples
+  "14xdpfb": "mínimo", // minimum
+  "6qkf5c": "Parámetro", // Parameter
+  "1llx3uw": "Tolerancia", // Tolerance
+  "s1vm8q": "Margen de fase, bajo → alto", // Phase margin, low → high
+  "sd86qf": "Pico de |S|, bajo → alto", // |S| peak, low → high
+  "khy4tv": "Ajuste lineal sobre las muestras estables, ordenado por el efecto en el margen de fase.", // Linear fit over the stable samples, sorted by the effect on the phase margin.
+  "8iz9i0": "nominal # dB", // nominal # dB
+  "1ne253r": "Lazo nominal", // Nominal loop
+  "1n4e8kb": "corrige primero el lazo en el diseñador PID", // fix the loop in the PID designer first
+  "4kqc4b": "nominal #° · mínimo —", // nominal #° · lowest —
+  "19ulty1": "nominal # dB · máximo —", // nominal # dB · highest —
+  "8alz55": "Frecuencia del modo #", // Mode # frequency
+  "1wtcbdo": "<span>El <a href=\"#pid\">diseñador PID</a> aún no tiene una FRF medida: pega una allí o carga el ejemplo.</span>", // <span>The <a href="#pid">PID designer</a> has no measured FRF yet: paste one there or load
+  "o8v3bj": "pega una FRF en el diseñador PID", // paste an FRF in the PID designer
+  "novj9f": "Lazo cerrado (según los márgenes de la FRF)", // Closed loop (from FRF margins)
+  "uzlunv": "Lazo cerrado |T| (sin modelo temporal para datos medidos)", // Closed-loop |T| (no time model for measured data)
+  "1tlmzje": "Flexibilidad [unidades del proceso]", // Compliance [plant units]
+  "wnbc3s": "Estabilidad", // Stability
+  "yzqw8a": "márgenes correctos", // margins OK
+  "1po2as3": "A partir de la FRF medida mediante los márgenes. Supone que el lazo abierto es estable.", // From the measured FRF via margins. Assumes the open loop itself is stable.
+  "1cizito": "Informe combinado", // Combined report
+  "13n0icz": "Elige los módulos que quieres incluir. Cada uno se ejecuta con sus entradas actuales y se imprime con sus entradas, resultados y gráficos, uno tras otro. Al principio se seleccionan los módulos con entradas propias.", // Choose the modules to include. Each one runs with its current inputs and is printed with i
+  "1m7skbo": "Incluir las explicaciones", // Include the explanations
+  "to8z8y": "Seleccionar todo", // Select all
+  "mobjyh": "No seleccionar nada", // Select none
+  "auazde": "Generar el informe", // Build the report
 };

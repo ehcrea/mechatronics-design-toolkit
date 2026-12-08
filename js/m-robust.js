@@ -1,0 +1,158 @@
+/* Module: tolerance analysis of the PID loop (Monte Carlo): the controller stays as designed, the plant varies */
+{
+  const { TAU, C, P } = TK;
+  /* small seeded generator, so that a share link gives the same samples */
+  const rng = (seed) => { let a = seed >>> 0 || 1; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const pct = (arr, p) => { if (!arr.length) return NaN; const s = [...arr].sort((x, y) => x - y), i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return lo === hi || !isFinite(s[hi]) ? s[lo] : s[lo] + (s[hi] - s[lo]) * (i - lo); };
+  const fmtP = (x) => (x > 0 ? '+' : '') + TK.num(x, 2) + ' %';
+
+  /* one loop evaluation: margins, |S| peak and stability for a plant design d and controller Cs times gain g */
+  const evalLoop = (v, d, Cs, g, f) => {
+    const Lfun = (w) => C.mul([g, 0], C.mul(TK.evalTF(Cs, w), d.Gfun(w)));
+    const r = TK.freqResp(Lfun, f), mg = TK.margins(r, v.fc);
+    let stable;
+    if (d.Gtf) {
+      let Ln = P.mul(Cs.num.map((x) => x * g), d.Gtf.num), Ld = P.mul(Cs.den, d.Gtf.den);
+      if (v.td > 0) { const pd = TK.pade2(v.td); Ln = P.mul(Ln, pd.num); Ld = P.mul(Ld, pd.den); }
+      stable = P.roots(P.add(Ld, Ln), TAU * v.fc).every((x) => x[0] < -1e-9 * C.abs(x));
+    } else stable = mg.pm !== null && mg.pm > 0 && (!mg.gm || mg.gm > 1);
+    return { r, stable, pm: mg.pm, gm: mg.gm ? 20 * Math.log10(mg.gm) : Infinity, ms: 20 * Math.log10(mg.ms), fc: mg.fc };
+  };
+
+  /* the uncertain parameters that matter for the plant model in use */
+  const params = (v0, u) => {
+    const list = [];
+    const add = (id, name, tol, apply) => { if (tol > 0) list.push({ id, name, tol, apply }); };
+    const meas = v0.plant === 'measured';
+    if (!meas) {
+      add('m', 'Mass m', u.tm / 100, (v, e) => (v.m *= 1 + e));
+      if (v0.k > 0) add('k', 'Stiffness k', u.tk / 100, (v, e) => (v.k *= 1 + e));
+      if (v0.k > 0) add('z', 'Damping ζ', u.tz / 100, (v, e) => (v.z *= 1 + e));
+      if (v0.plant === 'coll' || v0.plant === 'noncoll') {
+        add('m2', 'Second mass m₂', u.tm / 100, (v, e) => (v.m2 *= 1 + e));
+        add('k12', 'Coupling stiffness k₁₂', u.tk / 100, (v, e) => (v.k12 *= 1 + e));
+        add('z12', 'Coupling damping ζ₁₂', u.tz / 100, (v, e) => (v.z12 *= 1 + e));
+      }
+      if (v0.plant === 'modes') (v0._modes || []).forEach((row, i) => add('f' + i, `Mode ${i + 1} frequency`, u.tf / 100, (v, e) => { v._modes = v._modes.map((r, j) => (j === i ? [r[0] * (1 + e), r[1], r[2]] : r)); }));
+    }
+    add('td', 'Loop delay', u.tdl * 1e-6, (v, e) => (v.td = Math.max(0, v.td + e)));
+    add('g', 'Loop gain', u.tg / 100, (v, e, s) => (s.g *= 1 + e));
+    return list;
+  };
+
+  TK.robustRun = (u, pid) => {
+    const v0 = { ...(pid || TK.pidValues()) };
+    const d0 = TK.pidDesign(v0);
+    if (v0.plant === 'modes') v0._modes = d0.rows;
+    if (v0.plant === 'measured') v0._frf = d0.rows;
+    const meas = v0.plant === 'measured';
+    const fLo = meas ? Math.max(d0.rows[0][0], v0.fc / 1000) : Math.max(0.01, v0.fc / 1000), fHi = meas ? Math.min(d0.rows[d0.rows.length - 1][0], v0.fc * 200) : v0.fc * 200;
+    const f = TK.logspace(fLo, fHi, 500);
+    const nom = evalLoop(v0, d0, d0.Cs, 1, f);
+    const ps = params(v0, u), rnd = rng(u.seed);
+    const draw = () => { if (u.dist === 'u') return 2 * rnd() - 1; let x = 0; while (!x) x = rnd(); return (Math.sqrt(-2 * Math.log(x)) * Math.cos(TAU * rnd())) / 3; };
+    const samples = [];
+    for (let n = 0; n < u.n; n++) {
+      const v = { ...v0, _modes: v0._modes && v0._modes.map((r) => [...r]) }, st = { g: 1 }, e = ps.map(() => draw());
+      ps.forEach((p, i) => p.apply(v, e[i] * p.tol, st));
+      let res;
+      try { res = evalLoop(v, TK.pidDesign(v), d0.Cs, st.g, f); } catch (err) { res = { stable: false, pm: null, gm: 0, ms: Infinity, fc: null }; }
+      samples.push({ e, ...res });
+    }
+    // linear effect of each parameter over ± its tolerance (least squares on all parameters at once is overkill: one-at-a-time regression)
+    const eff = (key) => ps.map((p, i) => {
+      const pts = samples.filter((s) => s.stable && isFinite(s[key]) && s[key] !== null);
+      if (pts.length < 3) return NaN;
+      const mx = pts.reduce((a, s) => a + s.e[i], 0) / pts.length, my = pts.reduce((a, s) => a + s[key], 0) / pts.length;
+      let sxy = 0, sxx = 0; pts.forEach((s) => { sxy += (s.e[i] - mx) * (s[key] - my); sxx += (s.e[i] - mx) ** 2; });
+      return sxx ? (2 * sxy) / sxx : 0; // change from −tol to +tol
+    });
+    return { v0, d0, f, nom, ps, samples, effPm: eff('pm'), effMs: eff('ms') };
+  };
+
+  TK.register({
+    id: 'robust', short: 'Tolerances', title: 'Tolerance analysis of the PID loop', area: 'Motion control', chapter: '4.3–4.4',
+    blurb: 'Monte Carlo on the loop from the PID designer: vary mass, stiffness, damping, resonances, delay and gain, and see how often the margins hold.',
+    lede: 'The controller is tuned on nominal values, but the real machine differs: the payload changes, springs and resonances vary from part to part, and the actuator and sensor gains drift. This page keeps the controller from the PID designer and draws many plants within your tolerances. It shows how often the loop stays stable and meets the margins, which parameter matters most, and what the worst case looks like.',
+    inputs: [
+      { id: 'n', label: 'Number of samples', unit: '', value: 300, min: 20, max: 2000, log: true, group: 'Sampling' },
+      { id: 'dist', label: 'Distribution', type: 'select', value: 'n', options: [['n', 'Normal, tolerance = 3σ'], ['u', 'Uniform within ± tolerance']] },
+      { id: 'seed', label: 'Random seed', unit: '', value: 1, min: 1, max: 9999, help: 'change it to draw a different set of samples' },
+      { id: 'tm', label: 'Masses (m, m₂)', unit: '± %', value: 10, min: 0, max: 80, group: 'Tolerances' },
+      { id: 'tk', label: 'Stiffnesses (k, k₁₂)', unit: '± %', value: 20, min: 0, max: 80 },
+      { id: 'tz', label: 'Damping ratios', unit: '± %', value: 30, min: 0, max: 90 },
+      { id: 'tf', label: 'Mode frequencies (modal sum)', unit: '± %', value: 5, min: 0, max: 50 },
+      { id: 'tdl', label: 'Loop delay', unit: '± µs', value: 10, min: 0, max: 1000 },
+      { id: 'tg', label: 'Loop gain (actuator, amplifier, sensor)', unit: '± %', value: 10, min: 0, max: 80 },
+      { id: 'pmMin', label: 'Minimum phase margin', unit: '°', value: 30, min: 0, max: 80, group: 'Requirements' },
+      { id: 'msMax', label: 'Maximum |S| peak', unit: 'dB', value: 8, min: 1, max: 20 },
+    ],
+    presets: [
+      { name: 'Typical production spread (normal, 3σ)', values: { n: 300, dist: 'n', tm: 10, tk: 20, tz: 30, tf: 5, tdl: 10, tg: 10 } },
+      { name: 'Payload from empty to full (mass ± 40 %)', values: { n: 300, dist: 'u', tm: 40, tk: 5, tz: 10, tf: 3, tdl: 0, tg: 5 } },
+      { name: 'Worst-case corners (uniform, wide)', values: { n: 600, dist: 'u', tm: 20, tk: 30, tz: 50, tf: 10, tdl: 30, tg: 20 } },
+    ],
+    layout: `<p class="note" id="rb-src"></p>
+      <div class="grid2"><div class="card"><div class="fig" id="rb-L"></div></div><div class="card"><div class="fig" id="rb-S"></div></div></div>
+      <div class="grid2"><div class="card"><div class="fig" id="rb-hist"></div></div><div class="card"><h3>Which tolerance matters</h3><div id="rb-sens"></div></div></div>`,
+    explain: `<div><h2>Robustness is margin you keep when the plant changes</h2>
+      <p>A loop designed on nominal values meets its margins only for that one plant. A heavier payload lowers the crossover frequency, a lower actuator gain does the same, and a stiffer or softer spring moves a resonance into or out of the crossover region. The phase margin and the peak of the sensitivity |S| tell how much change the loop can take, but not how likely a given change is. A Monte Carlo run answers that: it draws many plants within the tolerances, keeps the controller fixed, and counts how many meet the requirements.</p>
+      <div class="eq"><div data-tex="p_i = p_{i,0}\\,(1+\\varepsilon_i),\\qquad L_k(j\\omega)=g_k\\,C(j\\omega)\\,G_k(j\\omega),\\qquad \\text{yield}=\\frac{\\#\\{\\text{stable},\\ \\varphi_m\\ge\\varphi_{min},\\ |S|_{max}\\le S_{max}\\}}{N}"></div></div>
+      <h3>Reading the results</h3>
+      <p>The percentile values say what most machines will see: the 5th percentile of the phase margin is the value that 95 % of the samples exceed. The table estimates each tolerance's effect by a straight-line fit through all samples: the change in phase margin and in |S| peak from the low end to the high end of that tolerance. Spend effort on the largest entries, for example by measuring the payload mass or by calibrating the actuator gain.</p></div>
+      <div><h3>Design hints</h3><ul>
+        <li>On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule the phase lead is wide, so the margins change slowly: a well-tamed PID tolerates large mass and gain spreads.</li>
+        <li>A resonance near the crossover is the usual cause of failures. Keep the crossover at least a factor 3–5 below a non-collocated mode, or notch it with a wider notch when its frequency varies.</li>
+        <li>Delay costs phase in proportion to the crossover frequency: a few microseconds matter at kilohertz bandwidths.</li>
+        <li>With a measured FRF, only the gain and the delay can be varied: the measurement itself fixes the rest.</li></ul>
+        <p class="note">The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently. Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.</p>
+        <p class="ref-tag">Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass and spring-supported plants), 3.3 (modal sum).</p></div>`,
+    update(u, el) {
+      const pv = TK.pidValues();
+      if (pv.plant === 'measured') { const rows = TK.pidDesign(pv).rows; if (!rows || rows.length < 5) {
+        el.querySelector('#rb-src').innerHTML = TK.tHTML('<span>The <a href="#pid">PID designer</a> has no measured FRF yet: paste one there or load the example.</span>', true);
+        TK.readouts(el.querySelector('.readouts'), [{ label: 'Measured plant', value: 'No data', big: true, sub: 'paste an FRF in the PID designer', warn: true }]);
+        return;
+      } }
+      const R = TK.robustRun(u, pv);
+      const { v0, nom, samples, ps } = R, N = samples.length;
+      const stable = samples.filter((s) => s.stable), ok = stable.filter((s) => s.pm !== null && s.pm >= u.pmMin && s.ms <= u.msMax);
+      const pms = stable.map((s) => s.pm).filter((x) => x !== null), mss = stable.map((s) => s.ms), gms = stable.map((s) => s.gm).filter((x) => !isNaN(x)), fcs = stable.map((s) => s.fc).filter((x) => x);
+      const worst = stable.length ? stable.reduce((a, s) => ((s.pm ?? -1e9) < (a.pm ?? -1e9) ? s : a)) : null;
+      const plantName = TK.t((TK.byId.pid.inputs[0].options.find((o) => o[0] === v0.plant) || [, v0.plant])[1]);
+      el.querySelector('#rb-src').innerHTML = `<b>${TK.esc(plantName)}</b> · f<sub>c</sub> = ${TK.si(v0.fc, 'Hz')} · ${TK.td(`${ps.length} uncertain parameters`)}. ${TK.t('Controller and plant come from the <a href="#pid">PID designer</a>: change the loop there and this analysis follows.')}`;
+      const deg = (x) => (isFinite(x) ? TK.num(x, 3) + '°' : '—'), dB = (x) => (x === Infinity ? '∞' : isFinite(x) ? TK.num(x, 3) + ' dB' : '—');
+      TK.readouts(el.querySelector('.readouts'), [
+        ...(nom.stable ? [] : [{ label: 'Nominal loop', value: 'UNSTABLE', big: true, sub: 'fix the loop in the PID designer first', warn: true }]),
+        { label: 'Meet the requirements', value: TK.num((100 * ok.length) / N, 3) + ' %', big: true, sub: `phase margin ≥ ${TK.num(u.pmMin, 3)}° and |S| peak ≤ ${TK.num(u.msMax, 3)} dB · ${N} samples`, warn: ok.length < N, ok: ok.length === N },
+        { label: 'Stable', value: TK.num((100 * stable.length) / N, 3) + ' %', warn: stable.length < N },
+        { label: 'Phase margin, 5th percentile', value: deg(pct(pms, 0.05)), sub: `nominal ${deg(nom.pm ?? NaN)} · lowest ${deg(pms.length ? Math.min(...pms) : NaN)}` },
+        { label: '|S| peak, 95th percentile', value: dB(pct(mss, 0.95)), sub: `nominal ${dB(nom.ms)} · highest ${dB(mss.length ? Math.max(...mss) : NaN)}` },
+        { label: 'Gain margin, 5th percentile', value: dB(pct(gms, 0.05)), sub: `nominal ${dB(nom.gm)}` },
+        { label: 'Crossover, 5–95 %', wide: true, value: fcs.length ? `${TK.si(pct(fcs, 0.05), 'Hz')} – ${TK.si(pct(fcs, 0.95), 'Hz')}` : '—', sub: `nominal ${nom.fc ? TK.si(nom.fc, 'Hz') : '—'}` },
+        { label: 'Worst sample', value: worst ? deg(worst.pm ?? NaN) : '—', wide: true, rawSub: true, sub: worst ? ps.map((p, i) => `${TK.td(p.name)} ${p.id === 'td' ? (worst.e[i] * p.tol >= 0 ? '+' : '−') + TK.si(Math.abs(worst.e[i] * p.tol), 's') : fmtP(100 * worst.e[i] * p.tol)}`).join(' · ') : '' },
+      ]);
+      // curves: up to 60 samples, unstable ones in the warning colour
+      const show = samples.slice(0, 60), f = R.f;
+      const cv = (s, key) => (key === 'L' ? s.r.mag : s.r.H.map((h) => 1 / C.abs(C.add([1, 0], h))));
+      const curves = (key) => [
+        ...show.filter((s) => s.r).map((s) => ({ x: f, y: cv(s, key), color: s.stable ? 'var(--s1)' : 'var(--warn)', width: 0.8, opacity: 0.35, noTip: true })),
+        { x: f, y: cv(nom, key), name: 'nominal', color: 'var(--ink)', width: 2 },
+      ];
+      TK.plot(el.querySelector('#rb-L'), { title: `Open loop |L| for ${show.length} samples`, xlog: true, ylog: true, xlabel: 'Frequency [Hz]', ylabel: '|L|', xname: 'f', xfmt: (x) => TK.si(x, 'Hz'), series: curves('L'), hlines: [{ y: 1, label: '0 dB' }], legend: true });
+      TK.plot(el.querySelector('#rb-S'), { title: 'Sensitivity |S| for the same samples', xlog: true, ylog: true, xlabel: 'Frequency [Hz]', ylabel: '|S|', xname: 'f', xfmt: (x) => TK.si(x, 'Hz'), series: curves('S'), hlines: [{ y: 10 ** (u.msMax / 20), label: `${TK.num(u.msMax, 3)} dB` }], legend: true });
+      // histogram of the phase margin
+      if (pms.length) {
+        let lo = Math.min(...pms), hi = Math.max(...pms); const pad = Math.max(0.25, (hi - lo) * 0.05); lo -= pad; hi += pad; const nb = Math.min(30, Math.max(8, Math.round(Math.sqrt(pms.length) * 1.5))), w = (hi - lo) / nb;
+        const cnt = Array(nb).fill(0); pms.forEach((p) => cnt[Math.min(nb - 1, Math.floor((p - lo) / w))]++);
+        const hx = [], hy = []; cnt.forEach((c, i) => { hx.push(lo + i * w, lo + i * w, lo + (i + 1) * w, lo + (i + 1) * w); hy.push(0, (100 * c) / N, (100 * c) / N, 0); });
+        TK.plot(el.querySelector('#rb-hist'), { title: 'Phase margin over the samples', xlabel: 'Phase margin [°]', ylabel: 'Share of samples [%]', xname: 'φm', xfmt: (x) => TK.num(x, 3) + '°', yfmt: (y) => TK.num(y, 3) + ' %',
+          series: [{ x: hx, y: hy, name: 'samples', fill: 'color-mix(in srgb, var(--s1) 25%, transparent)' }], vlines: [{ x: u.pmMin, label: 'minimum' }, ...(nom.pm !== null ? [{ x: nom.pm, label: 'nominal' }] : [])] });
+      }
+      // effect table
+      const rows = ps.map((p, i) => ({ p, a: R.effPm[i], b: R.effMs[i] })).sort((x, y) => Math.abs(y.a || 0) - Math.abs(x.a || 0));
+      const tolTxt = (p) => (p.id === 'td' ? '± ' + TK.si(p.tol, 's') : '± ' + TK.num(p.tol * 100, 3) + ' %');
+      el.querySelector('#rb-sens').innerHTML = TK.tHTML(`<table class="t"><thead><tr><th>Parameter</th><th>Tolerance</th><th>Phase margin, low → high</th><th>|S| peak, low → high</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${TK.esc(TK.td(r.p.name))}</td><td class="n">${tolTxt(r.p)}</td><td class="n">${isFinite(r.a) ? (r.a >= 0 ? '+' : '−') + TK.num(Math.abs(r.a), 2) + '°' : '—'}</td><td class="n">${isFinite(r.b) ? (r.b >= 0 ? '+' : '−') + TK.num(Math.abs(r.b), 2) + ' dB' : '—'}</td></tr>`).join('')}</tbody></table><p class="note">Linear fit over the stable samples, sorted by the effect on the phase margin.</p>`, true);
+    },
+  });
+}

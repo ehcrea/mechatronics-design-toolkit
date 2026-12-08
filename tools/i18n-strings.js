@@ -15,7 +15,9 @@ const { load, ROOT } = require('../tests/harness.js');
 
 const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the inputs of every module as one JSON file', 'Save design', 'Load a design file saved earlier', 'Open design',
   'Overview', 'Section', 'Share link', 'Print report', 'Copy this link:', 'Link copied', 'Report', 'Inputs', 'Open these inputs again:', 'Close', 'Language', 'Re-entrant length in {}',
-  'Set as reference', 'Clear reference', 'Reference', 'Keep these inputs as a reference: plots and results then show it next to your changes',
+  'Compare', 'Add the current design as a reference', 'Add a reference from a design file…', 'Clear the references', 'Up to three references. Adding a fourth replaces the oldest.',
+  'Reference', 'Reference #', 'Keep these inputs as a reference: plots and results then show it next to your changes',
+  'This is not a Mechatronics Design Toolkit file.', 'This file has no inputs for this module.', 'Could not open this file.', 'Choose at least one module.',
   'Dotted curves and the “Reference” lines show the reference design.', 'Download the plotted data as CSV'];
 
 /* Runs every module (defaults, every preset, every option of every select) in collection mode: each string the
@@ -40,6 +42,10 @@ function strings() {
     for (const d of m.inputs) if (d.options) for (const o of d.options) runs.push([null, { [d.id]: o[0] }]);
     for (const [p, over] of runs) h.run(m.id, p, over);
   }
+  // the tolerance analysis reads the PID designer's loop: run it on every PID preset, with and without a measured FRF
+  TK.byId.pid.presets.forEach((_, i) => { h.run('pid', i); h.run('robust'); });
+  TK.store.set('pid-frf', { text: TK.pidExampleFRF(), dB: '1' });
+  TK.byId.pid.presets.forEach((p, i) => { if (p.values.plant === 'measured') { h.run('pid', i); h.run('robust'); } });
   TK._collect = null;
   // page text marked data-i18n (inner HTML, whitespace collapsed, as index.html looks it up)
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

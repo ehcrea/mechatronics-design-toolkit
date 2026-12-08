@@ -430,14 +430,21 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  let uidN = 0;
+  TK.uid = (p) => `${p}-${++uidN}`;
+  const REFDASH = ['2 4', '8 4', '1 3'];
+  TK.refName = (k, n) => (n > 1 ? TK.td(`Reference ${k + 1}`) : TK.t('Reference'));
   TK.plot = (host, cfg) => {
     if (!host) return;
     cfg = TK.tPlot(cfg);
     if (TK._cap) { TK._cap.plots[host.id] = cfg; return; } // reference run: keep the curves only
-    const R = TK._ref && TK._ref.plots[host.id];
-    // the reference curves are added only when both runs use the same axes and units
-    if (R && R.xlabel === cfg.xlabel && R.ylabel === cfg.ylabel && !!R.xlog === !!cfg.xlog && !!R.ylog === !!cfg.ylog)
-      cfg = { ...cfg, legend: true, series: [...cfg.series, ...R.series.filter((x) => !x.noTip).map((x, i) => ({ ...x, name: `${TK.t('Reference')}${x.name ? ' · ' + x.name : ''}`, color: x.color || TK.palette[i % 6], dash: '2 4', width: 1.6, fill: undefined }))] };
+    // reference curves (TK._ref: one capture per reference) are added only when both runs use the same axes and units
+    (TK._ref || []).forEach((cap, k, all) => {
+      const R = cap.plots[host.id];
+      if (!R || R.xlabel !== cfg.xlabel || R.ylabel !== cfg.ylabel || !!R.xlog !== !!cfg.xlog || !!R.ylog !== !!cfg.ylog) return;
+      const nm = TK.refName(k, all.length);
+      cfg = { ...cfg, legend: true, series: [...cfg.series, ...R.series.filter((x) => !x.noTip).map((x, i) => ({ ...x, name: `${nm}${x.name ? ' · ' + x.name : ''}`, color: x.color || TK.palette[i % 6], dash: REFDASH[k % 3], width: 1.6, fill: undefined }))] };
+    });
     host.classList.add('plot');
     let svg = host.querySelector('svg');
     if (!svg) {
@@ -499,7 +506,8 @@
     xt.forEach((v) => { const x = tx(v); o += `<line class="g" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}"/><text class="tk" x="${x}" y="${m.t + ih + 15}" text-anchor="middle">${fmtTick(v, cfg.xlog)}</text>`; });
     yt.forEach((v) => { const y = ty(v); o += `<line class="g" x1="${m.l}" x2="${m.l + iw}" y1="${y}" y2="${y}"/><text class="tk" x="${m.l - 6}" y="${y + 4}" text-anchor="end">${fmtTick(v, cfg.ylog)}</text>`; });
     o += `<rect class="frame" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/>`;
-    o += `<clipPath id="cp-${host.id}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath><g clip-path="url(#cp-${host.id})">`;
+    const cp = host._cp || (host._cp = TK.uid('cp')); // unique: the same module can be on the page twice (combined report)
+    o += `<clipPath id="${cp}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath><g clip-path="url(#${cp})">`;
     (cfg.bands || []).forEach((b) => { o += `<rect class="band-fill" x="${tx(b.x0)}" y="${m.t}" width="${Math.max(0, tx(b.x1) - tx(b.x0))}" height="${ih}" style="fill:${b.color || 'var(--acc)'}"/>`; });
     (cfg.hlines || []).forEach((h) => { const y = ty(h.y); o += `<line class="ref" x1="${m.l}" x2="${m.l + iw}" y1="${y}" y2="${y}"/>`; });
     (cfg.vlines || []).forEach((v) => { const x = tx(v.x); o += `<line class="ref" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}"/>`; });
@@ -511,7 +519,7 @@
         let py = ty(yv); py = Math.max(-1e4, Math.min(1e4, py));
         d += (pen ? 'L' : 'M') + tx(xv).toFixed(1) + ' ' + py.toFixed(1); pen = true;
       }
-      o += `<path d="${d}" fill="${s.fill ? s.fill : 'none'}" stroke="${s.color || TK.palette[i % 6]}" stroke-width="${s.width || 2}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} stroke-linejoin="round"/>`;
+      o += `<path d="${d}" fill="${s.fill ? s.fill : 'none'}" stroke="${s.color || TK.palette[i % 6]}" stroke-width="${s.width || 2}"${s.opacity ? ` stroke-opacity="${s.opacity}"` : ''} ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} stroke-linejoin="round"/>`;
     });
     (cfg.points || []).forEach((p) => { o += `<circle class="pt" cx="${tx(p.x)}" cy="${ty(p.y)}" r="4.5"/>`; });
     o += '</g>';
@@ -610,21 +618,15 @@
   };
   /* checks a design file and stores what is valid; returns { applied: [...], skipped: [...] } */
   TK.designApply = (obj) => {
-    if (!obj || obj.format !== DESIGN || typeof obj.data !== 'object' || !obj.data) throw new Error('This is not a Mechatronics Design Toolkit file.');
+    if (!obj || obj.format !== DESIGN || typeof obj.data !== 'object' || !obj.data) throw new Error(TK.t('This is not a Mechatronics Design Toolkit file.'));
     const applied = [], skipped = [];
     for (const [k, val] of Object.entries(obj.data)) {
       const m = TK.byId[k];
       if (m) {
-        if (!val || typeof val !== 'object' || Array.isArray(val)) { skipped.push(k); continue; }
-        const clean = {};
-        for (const d of m.inputs) {
-          const x = val[d.id];
-          if (x === undefined) continue;
-          if (d.type === 'select') { if (d.options.some((o) => o[0] === x)) clean[d.id] = x; else skipped.push(`${k}.${d.id}`); }
-          else if (typeof x === 'number' && isFinite(x)) clean[d.id] = x;
-          else skipped.push(`${k}.${d.id}`);
-        }
-        store.set(k, { ...(store.get(k) || {}), ...clean }); applied.push(k);
+        const r = TK.cleanInputs(m, val);
+        skipped.push(...r.skipped);
+        if (!r.clean) continue;
+        store.set(k, { ...(store.get(k) || {}), ...r.clean }); applied.push(k);
       } else if (EXTRA[k]) {
         const ok = EXTRA[k] === 'array' ? Array.isArray(val) : val && typeof val === 'object' && !Array.isArray(val);
         if (ok) { store.set(k, val); applied.push(k); } else skipped.push(k);
@@ -741,25 +743,53 @@
   };
 
   /* readouts: [{label, value(string), sub, big, warn}] */
-  TK.tRO = (r) => ({ ...r, label: r.noT ? r.label : TK.td(r.label), sub: r.sub && TK.td(r.sub), value: typeof r.value === 'string' && /[A-Za-z]{2}/.test(r.value.replace(/<[^>]*>/g, '')) ? TK.td(r.value) : r.value });
+  TK.tRO = (r) => ({ ...r, label: r.noT ? r.label : TK.td(r.label), sub: r.sub && (r.rawSub ? r.sub : TK.td(r.sub)), value: typeof r.value === 'string' && /[A-Za-z]{2}/.test(r.value.replace(/<[^>]*>/g, '')) ? TK.td(r.value) : r.value });
   TK.readouts = (host, list) => {
     if (TK._cap) { list.forEach((r) => (TK._cap.ro[r.label] = TK.tRO(r).value)); return; }
-    const R = TK._ref && TK._ref.ro;
-    host.innerHTML = list.map((r0) => { const r = TK.tRO(r0), rv = R && R[r0.label];
-      return `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${r.label}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}${rv != null ? `<small class="refv">${TK.t('Reference')}: ${rv}</small>` : ''}</div>`; }).join('');
+    const R = TK._ref || [];
+    host.innerHTML = list.map((r0) => { const r = TK.tRO(r0);
+      const refs = R.map((cap, k) => { const rv = cap.ro[r0.label]; return rv != null ? `<small class="refv r${k}">${TK.refName(k, R.length)}: ${rv}</small>` : ''; }).join('');
+      return `<div class="ro${r.big ? ' big' : ''}${r.wide ? ' wide' : ''}${r.warn ? ' warn' : ''}${r.ok ? ' ok' : ''}"><span>${r.label}</span><b>${r.value}</b>${r.sub ? `<small>${r.sub}</small>` : ''}${refs}</div>`; }).join('');
   };
-  /* reference design: the module runs a second time on a detached copy with the pinned inputs;
-     plots then show its curves dashed and readouts its values (TK._ref) */
-  TK.refGet = (id) => { const r = store.get('ref:' + id); return r && typeof r === 'object' ? r : null; };
-  TK.refSet = (id, v) => { try { if (v) store.set('ref:' + id, v); else localStorage.removeItem('mtk:ref:' + id); } catch (e) { /* ignore */ } };
+  /* reference designs (up to 3): the module runs again on a detached copy for each stored set of inputs;
+     plots then show their curves dashed and readouts their values (TK._ref = [capture, …]) */
+  TK.REFMAX = 3;
+  TK.refGet = (id) => { const r = store.get('ref:' + id); return Array.isArray(r) ? r.filter((x) => x && typeof x === 'object') : r && typeof r === 'object' ? [r] : []; };
+  TK.refSet = (id, list) => { try { if (list && list.length) store.set('ref:' + id, list.slice(-TK.REFMAX)); else localStorage.removeItem('mtk:ref:' + id); } catch (e) { /* ignore */ } };
+  TK.refAdd = (id, v) => TK.refSet(id, [...TK.refGet(id), v]);
   TK.refRun = (m, ghost) => {
-    const ref = TK.refGet(m.id);
-    if (!ref || !ghost) return null;
-    const cap = { plots: {}, ro: {} };
-    TK._cap = cap;
-    try { m.update({ ...Object.fromEntries(m.inputs.map((d) => [d.id, d.value])), ...ref }, ghost); } catch (e) { console.error(e); } finally { TK._cap = null; }
-    return cap;
+    const refs = TK.refGet(m.id);
+    if (!refs.length || !ghost) return null;
+    const def = Object.fromEntries(m.inputs.map((d) => [d.id, d.value]));
+    return refs.map((ref) => {
+      const cap = { plots: {}, ro: {} };
+      TK._cap = cap;
+      try { m.update({ ...def, ...ref }, ghost); } catch (e) { console.error(e); } finally { TK._cap = null; }
+      return cap;
+    });
   };
+  /* a module's inputs from a design file or share data, checked like designApply */
+  TK.cleanInputs = (m, val) => {
+    const clean = {}, skipped = [];
+    if (!val || typeof val !== 'object' || Array.isArray(val)) return { clean: null, skipped: [m.id] };
+    for (const d of m.inputs) {
+      const x = val[d.id];
+      if (x === undefined) continue;
+      if (d.type === 'select') { if (d.options.some((o) => o[0] === x)) clean[d.id] = x; else skipped.push(`${m.id}.${d.id}`); }
+      else if (typeof x === 'number' && isFinite(x)) clean[d.id] = x;
+      else skipped.push(`${m.id}.${d.id}`);
+    }
+    return { clean, skipped };
+  };
+  /* reference from a design file: the module's inputs in that file */
+  TK.refFromDesign = (id, obj) => {
+    if (!obj || obj.format !== DESIGN || typeof obj.data !== 'object' || !obj.data) throw new Error(TK.t('This is not a Mechatronics Design Toolkit file.'));
+    const r = TK.cleanInputs(TK.byId[id], obj.data[id]);
+    if (!r.clean) throw new Error(TK.t('This file has no inputs for this module.'));
+    TK.refAdd(id, { ...TK.moduleDefaults(id), ...r.clean });
+    return r;
+  };
+  TK.moduleDefaults = (id) => Object.fromEntries(TK.byId[id].inputs.map((d) => [d.id, d.value]));
 
   TK.tex = (root) => {
     if (!window.katex) return;

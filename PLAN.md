@@ -84,11 +84,21 @@ Verified: 390 nm for 1 K over a 300 mm silicon wafer (book ≈ 400 nm); modal su
 
 Verified: plate field against finite differences; transient bending against a 1-D finite-difference solution.
 
-### Phase 6 (ideas)
-- Plate with mounting points or a heat spreader (non-uniform thickness or conductivity).
-- Compare more than two designs, or a reference loaded from a design file.
-- Monte Carlo tolerance analysis on the PID margins and the error budget.
-- Combined report across modules (error budget fed by the thermal, plate and isolation results).
+### Phase 6 (done, 2026-12-08)
+| Item | Where | Notes |
+|---|---|---|
+| Heat spreader, mounts, free edges | Heat on a plate | finite-volume grid (harmonic-mean conductances, Jacobi-preconditioned CG), slowest mode by inverse iteration, transient by BDF2; the exact series stays the default |
+| Several references | every module | "Compare" menu: up to three references (dash patterns differ), from the current inputs or from a design file |
+| Tolerance analysis | new module (4.3–4.4) | Monte Carlo on the PID designer's loop with a seeded generator; closed-loop poles for model plants, margins for a measured FRF; linear effect per tolerance |
+| Combined report | #report | choose modules, optional explanations, one printable document |
+
+Verified: grid model against the series (0.5 %) and the heat balance; crossover ∝ √gain; mass and inverse gain give the same loop.
+
+### Phase 7 (ideas)
+- Feed the thermal and plate drift into the error budget as slow (quasi-static) sources.
+- Tolerance analysis for the notch and for the digital implementation (coefficient word length).
+- Plate with holes or several heat sources.
+- A short guided tour for first-time users.
 
 ### Architecture
 ```

@@ -22,14 +22,14 @@
     let Gtf = null, Gfun, rows = null;
     if (plant === 'measured') {
       const st = frfState();
-      rows = TK.parseFRF(st.text, st.dB === '1');
+      rows = v._frf || TK.parseFRF(st.text, st.dB === '1');
       const g = TK.frfInterp(rows);
       Gfun = (w) => C.mul(g(w), C.expj(-w * td));
     } else {
       const c = k > 0 ? 2 * z * Math.sqrt(k * (plant === 'mass' || plant === 'modes' ? m : m + m2)) : 0;
       if (plant === 'mass') Gtf = TK.tf([1], [m, c, k]);
       else if (plant === 'modes') {
-        rows = TK.parseModes(modeState().text);
+        rows = v._modes || TK.parseModes(modeState().text);
         Gtf = sumTF([[[1], [m, c, k]], ...rows.map(([fm, zm, Me]) => { const w = TAU * fm; return [[1], [Me, 2 * zm * w * Me, w * w * Me]]; })]);
       }
       else {

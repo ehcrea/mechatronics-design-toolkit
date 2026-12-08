@@ -188,10 +188,33 @@ table.t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .ref-note{margin:6px 0 0}
 .print-only{display:none}
 /* printed report: light colours, no navigation or input panel, inputs listed as a table */
+/* compare menu */
+.refmenu{position:relative}
+.refmenu summary{list-style:none;cursor:pointer}
+.refmenu summary::-webkit-details-marker{display:none}
+.refmenu .badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--accent,#1f5ea8);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.refmenu .badge[hidden]{display:none}
+.refmenu .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:270px;padding:6px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:2px}
+.refmenu .menu button{all:unset;cursor:pointer;padding:7px 10px;border-radius:6px;font-size:14px}
+.refmenu .menu button:hover,.refmenu .menu button:focus-visible{background:var(--line)}
+.refmenu .menu button:disabled{opacity:.45;cursor:default;background:none}
+.refmenu .menu p{margin:4px 10px 2px;font-size:12px;color:var(--mute)}
+.ro small.refv.r1{opacity:.85}.ro small.refv.r2{opacity:.75}
+/* combined report */
+.rep-pick{margin-top:14px}
+#rep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px;margin-bottom:10px}
+#rep-list label,.rep-opt{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.rep-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rep-mod{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.rep-mod h2{margin:2px 0 12px;font-weight:500}
+.rep-cols{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:start}
+.rep-cols .t td{padding:3px 8px}
+.rep-ex{margin-top:14px;padding:12px 0 0;border-top:1px dashed var(--line)}
+@media (max-width:800px){.rep-cols{grid-template-columns:1fr}}
 @media print{
   :root,:root[data-theme]{color-scheme:light!important}
   body{background:#fff;font-size:12px}
-  .rail,.site-footer,.about,.head-tools,.inputs,.foot,.en-note,#pid-copy,.btn,.plot .csv{display:none!important}
+  .rail,.site-footer,.about,.head-tools,.refmenu,.inputs,.foot,.en-note,#pid-copy,.btn,.plot .csv{display:none!important}
   .print-only{display:block}
   .band{padding:10px 0}
   .work .wrap{display:block}
@@ -199,5 +222,10 @@ table.t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
   .head h1{font-size:26px}
   .print-meta .t td{padding:2px 8px}
   .explain{break-before:page}
+  #view-report .rep-pick,#view-report .head-tools{display:none!important}
+  .rep-mod{break-before:page;border:0;margin:0;padding:0}
+  .rep-mod:first-child{break-before:auto}
+  .rep-cols{display:block}
+  .rep-ex{break-before:auto}
   pre{white-space:pre-wrap;max-height:none!important}
 }

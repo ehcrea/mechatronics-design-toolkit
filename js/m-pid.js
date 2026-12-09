@@ -8,6 +8,47 @@
 1500, 0.01, -25
 2800, 0.02, 5`;
   const modeState = () => TK.store.get('pid-modes') || { text: EX_MODES };
+  /* animation: a unit reference step at t = 0, then at t_s a step force d = k_p/2 on the plant input; position, controller
+     force and disturbance from one closed-loop simulation (its first half is the step response plot). Each half plays in 8 s. */
+  const HALF = 8;
+  const loopAnim = (host, sim, tS, dF) => {
+    const n = sim.t.length, tLast = sim.t[n - 1];
+    const at = (arr, tt) => { if (tt >= tLast) return arr[n - 1]; const x = (tt / tLast) * (n - 1), i = Math.floor(x); return arr[i] + (arr[Math.min(n - 1, i + 1)] - arr[i]) * (x - i); };
+    // each half in slow motion just after its event: real time grows exponentially with the animation time
+    const WA = 4, tOf = (t) => { const h = t >= HALF ? 1 : 0, q = Math.min(1, (t - h * HALF) / HALF); return tS * (h + Math.expm1(WA * q) / Math.expm1(WA)); };
+    const half = (k) => sim.u.filter((_, i) => (sim.t[i] >= tS) === (k === 1)).map(Math.abs);
+    const u1 = Math.max(1e-30, ...half(0)), u2 = Math.max(dF, ...half(1));
+    const yv = sim.y.filter(isFinite), ylo = Math.max(-1, Math.min(-0.1, ...yv)), yhi = Math.min(3, Math.max(1.3, ...yv));
+    const px = (y) => 100 + Math.max(-0.3, Math.min(1.6, y)) * 260;
+    const GX0 = 40, GX1 = 620, GY0 = 128, GY1 = 232;
+    const gx = (tt) => GX0 + (tt / (2 * tS)) * (GX1 - GX0), gy = (y) => GY1 - ((Math.max(ylo, Math.min(yhi, y)) - ylo) / (yhi - ylo)) * (GY1 - GY0);
+    const arrow = (x, y, len, col) => { if (Math.abs(len) < 1) return ''; x += len > 0 ? 34 : -34; const e = x + len; return `<line x1="${x.toFixed(1)}" x2="${e.toFixed(1)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2.5"/><path d="M${e.toFixed(1)} ${y} l${len > 0 ? -9 : 9} -5 v10z" fill="${col}"/>`; };
+    TK.anim(host, {
+      id: 'pid',
+      dur: 2 * HALF, hold: 1.5,
+      label: (t) => { const tt = tOf(t); return TK.td(`t = ${TK.si(tt, 's')} · position ${TK.num(at(sim.y, tt), 3)} × the step`) + ' · ' + TK.t(tt < tS ? 'reference step' : 'a constant force pushes the mass'); },
+      draw(t, stage) {
+        const tt = tOf(t), y = at(sim.y, tt), u = at(sim.u, tt), x = px(y), dist = tt >= tS;
+        const sc = (dist ? 70 / u2 : 70 / u1);
+        let o = `<line x1="30" x2="630" y1="84" y2="84" class="s-ink"/>${Array.from({ length: 20 }, (_, i) => `<line x1="${36 + i * 30}" y1="84" x2="${28 + i * 30}" y2="94" class="hatch"/>`).join('')}
+          <line x1="${px(0)}" x2="${px(0)}" y1="26" y2="84" stroke="var(--line2)" stroke-dasharray="3 3"/><text x="${px(0)}" y="20" text-anchor="middle" class="mt">0</text>
+          <line x1="${px(1)}" x2="${px(1)}" y1="26" y2="84" stroke="var(--s3)" stroke-dasharray="5 4"/><text x="${px(1)}" y="20" text-anchor="middle" class="mt">${TK.t('setpoint')}</text>
+          <rect x="${(x - 32).toFixed(1)}" y="44" width="64" height="40" rx="6" class="f-body"/><text x="${x.toFixed(1)}" y="69" text-anchor="middle">m</text>
+          ${arrow(x, 56, sc * u, 'var(--s3)')}${dist ? arrow(x, 74, sc * dF, 'var(--warn)') : ''}
+          <text x="630" y="20" text-anchor="end" style="fill:var(--s3)" data-fit="220">${TK.t('controller force')}</text>${dist ? `<text x="630" y="38" data-fit="220" text-anchor="end" style="fill:var(--warn)">${TK.t('disturbance force')}</text>` : ''}`;
+        // position over time, drawn up to now
+        const pts = []; for (let i = 0; i < n && sim.t[i] <= tt; i += Math.max(1, Math.floor(n / 600))) pts.push(`${pts.length ? 'L' : 'M'}${gx(sim.t[i]).toFixed(1)} ${gy(sim.y[i]).toFixed(1)}`);
+        o += `<rect x="${GX0}" y="${GY0}" width="${GX1 - GX0}" height="${GY1 - GY0}" fill="none" stroke="var(--line)"/>
+          <line x1="${GX0}" x2="${GX1}" y1="${gy(1)}" y2="${gy(1)}" stroke="var(--s3)" stroke-dasharray="5 4" stroke-opacity=".7"/><line x1="${GX0}" x2="${GX1}" y1="${gy(0)}" y2="${gy(0)}" stroke="var(--line2)"/>
+          <line x1="${gx(tS)}" x2="${gx(tS)}" y1="${GY0}" y2="${GY1}" stroke="var(--warn)" stroke-dasharray="4 4"/><text x="${gx(tS) + 4}" y="${GY1 - 6}" class="mt">${TK.t('push')}</text>
+          <text x="${GX0 - 6}" y="${gy(1) + 4}" text-anchor="end" class="mt">1</text><text x="${GX0 - 6}" y="${gy(0) + 4}" text-anchor="end" class="mt">0</text>
+          <text x="${GX0}" y="${GY0 - 8}" data-fit="400">${TK.t('Position ÷ step size')}</text><text x="${GX1}" y="${GY1 + 16}" text-anchor="end" class="mt">${TK.esc(TK.si(2 * tS, 's'))}</text>
+          <path d="${pts.join('')}" fill="none" stroke="var(--s1)" stroke-width="2"/><circle cx="${gx(tt).toFixed(1)}" cy="${gy(y).toFixed(1)}" r="4.5" fill="var(--s1)"/>`;
+        stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of the controlled mass after a step and a force disturbance'))}">${o}</svg>`;
+      },
+    });
+    return sim;
+  };
   TK.parseModes = (text) => String(text || '').split(/\r?\n/).map((l) => l.replace(/#.*/, '').trim()).filter(Boolean)
     .map((l) => l.split(/[\s,;\t]+/).map(Number)).filter((r) => r.length >= 3 && r[0] > 0 && r[1] > 0 && r[2] !== 0 && r.every(isFinite)).slice(0, 8);
   /* sum of rational terms n_i/d_i as one transfer function */
@@ -208,6 +249,8 @@ int32_t pid_step(int32_t e)
         <div class="card"><div class="fig" id="pid-S"></div></div>
         <div class="card"><div class="fig" id="pid-nyq"></div></div>
       </div>
+      <div class="card" id="pid-animcard"><h3>The loop at work: a step, then a push</h3><div id="pid-anim"></div>
+        <p class="an-cap">The controlled mass first follows a step of the setpoint. Halfway, a constant force pushes it, half the size of k<sub>p</sub> times the step. Time runs slowest just after each event. The controller force (green) grows until it balances the push (red). With the integrator on, the position returns to the setpoint; without it, an offset stays.</p></div>
       <div class="grid2">
         <div class="card"><div class="fig" id="pid-step"></div></div>
         <div class="card"><div class="fig" id="pid-ps"></div></div>
@@ -271,6 +314,7 @@ int32_t pid_step(int32_t e)
       const meas = v.plant === 'measured';
       el.querySelector('#pid-frfcard').hidden = !meas;
       el.querySelector('#pid-modecard').hidden = v.plant !== 'modes';
+      el.querySelector('#pid-animcard').hidden = meas;
       const d = TK.pidDesign(v);
       const { Gtf, Gfun, Cs, kp, wc, wd, wt, wi, rows } = d;
       if (meas && (!rows || rows.length < 5)) {
@@ -342,7 +386,10 @@ int32_t pid_step(int32_t e)
         const polesMax = Math.max(...P.roots(Gtf.den, wc).map(C.abs), ...P.roots(Cs.den, wc).map(C.abs), wt, wc);
         const dt = Math.min(TAU / polesMax / 40, v.td > 0 ? v.td / 4 : Infinity);
         const tEnd = stable ? (v.integ === 'on' ? 3 / (wi / TAU) : 12 / v.fc) : 8 / v.fc;
-        sim = TK.simLoop(Cs, TK.tf(Gtf.num, Gtf.den), v.td, (t) => (t >= 0 ? 1 : 0), tEnd, dt);
+        const both = TK.simLoop(Cs, TK.tf(Gtf.num, Gtf.den), v.td, (t) => (t >= 0 ? 1 : 0), 2 * tEnd, dt, (t) => (t >= tEnd ? kp / 2 : 0));
+        const nS = both.t.findIndex((t) => t > tEnd);
+        sim = nS < 0 ? both : { t: both.t.slice(0, nS), y: both.y.slice(0, nS), u: both.u.slice(0, nS) };
+        loopAnim(el.querySelector('#pid-anim'), both, tEnd, kp / 2);
         const ovs = Math.max(...sim.y) - 1;
         TK.plot(el.querySelector('#pid-step'), {
           title: `Reference step response (overshoot ${TK.num(Math.max(0, ovs) * 100, 3)} %)`, xlabel: 'Time [s]', ylabel: 'y / r', xname: 't', xfmt: (x) => TK.si(x, 's'),

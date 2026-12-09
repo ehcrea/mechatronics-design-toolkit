@@ -70,6 +70,53 @@
     return { v0, d0, f, nom, ps, samples, effPm: eff('pm'), effMs: eff('ms') };
   };
 
+  /* animation: the samples arrive one by one; each sample's |S| flashes on the left, the phase-margin histogram fills on
+     the right (passing samples green, failing ones red, unstable ones in their own column) */
+  const mcAnim = (host, R, u) => {
+    const { samples, f, nom } = R, N = samples.length, dur = Math.max(6, Math.min(20, N / 30));
+    const pass = samples.map((s) => s.stable && s.pm !== null && s.pm >= u.pmMin && s.ms <= u.msMax);
+    const pms = samples.map((s) => (s.stable && s.pm !== null ? s.pm : null)), ok = pms.filter((x) => x !== null);
+    let lo = ok.length ? Math.min(...ok) : 0, hi = ok.length ? Math.max(...ok) : 90; const pad = Math.max(0.5, (hi - lo) * 0.05); lo -= pad; hi += pad;
+    const nb = Math.min(30, Math.max(8, Math.round(Math.sqrt(ok.length || 1) * 1.5))), bw = (hi - lo) / nb;
+    const bin = pms.map((p) => (p === null ? -1 : Math.min(nb - 1, Math.max(0, Math.floor((p - lo) / bw)))));
+    const nUn = samples.filter((s) => !s.stable).length;
+    const counts = (k) => { const c = Array.from({ length: nb }, () => [0, 0]); let un = 0; for (let i = 0; i < k; i++) { if (bin[i] < 0) un++; else c[bin[i]][pass[i] ? 0 : 1]++; } return { c, un }; };
+    const full = counts(N), cmax = Math.max(1, ...full.c.map((x) => x[0] + x[1]), full.un);
+    const step = Math.max(1, Math.floor(f.length / 120)), idx = []; for (let i = 0; i < f.length; i += step) idx.push(i);
+    const SX0 = 40, SX1 = 300, SY0 = 34, SY1 = 214, dBlo = -40, dBhi = Math.max(20, u.msMax + 6);
+    const sx = (fi) => SX0 + (Math.log(f[fi] / f[0]) / Math.log(f[f.length - 1] / f[0])) * (SX1 - SX0);
+    const sy = (h) => { const d = -20 * Math.log10(C.abs(C.add([1, 0], h))); return SY1 - ((Math.max(dBlo, Math.min(dBhi, d)) - dBlo) / (dBhi - dBlo)) * (SY1 - SY0); };
+    const sPath = (s) => (s.r ? idx.map((i, j) => `${j ? 'L' : 'M'}${sx(i).toFixed(1)} ${sy(s.r.H[i]).toFixed(1)}`).join('') : '');
+    const HX0 = 360, HX1 = nUn ? 600 : 640, HY0 = 34, HY1 = 214, hx = (p) => HX0 + ((p - lo) / (hi - lo)) * (HX1 - HX0), hh = (c) => (c / cmax) * (HY1 - HY0);
+    const kAt = (t) => Math.min(N, Math.floor((t / dur) * N + 1e-9));
+    TK.anim(host, {
+      id: 'robust',
+      dur, hold: 2,
+      label: (t) => { const k = Math.max(1, kAt(t)), m = pass.slice(0, k).filter(Boolean).length; return TK.td(`${k} of ${N} samples · ${TK.num((100 * m) / k, 3)} % meet the requirements`); },
+      draw(t, stage) {
+        const k = kAt(t), cur = samples[Math.max(0, k - 1)], { c, un } = counts(k);
+        let o = `<rect x="${SX0}" y="${SY0}" width="${SX1 - SX0}" height="${SY1 - SY0}" fill="none" stroke="var(--line)"/>
+          <line x1="${SX0}" x2="${SX1}" y1="${sy([10 ** (-u.msMax / 20) - 1, 0])}" y2="${sy([10 ** (-u.msMax / 20) - 1, 0])}" stroke="var(--warn)" stroke-dasharray="4 4"/>
+          <text x="${SX1 - 4}" y="${sy([10 ** (-u.msMax / 20) - 1, 0]) - 5}" text-anchor="end" class="mt">${TK.esc(TK.num(u.msMax, 3))} dB</text>
+          <line x1="${SX0}" x2="${SX1}" y1="${sy([0, 0])}" y2="${sy([0, 0])}" stroke="var(--line2)"/><text x="${SX0 - 4}" y="${sy([0, 0]) + 4}" text-anchor="end" class="mt">0</text>
+          <path d="${sPath(nom)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-opacity=".6"/>`;
+        for (let i = Math.max(0, k - 13); i < k - 1; i++) o += `<path d="${sPath(samples[i])}" fill="none" stroke="${pass[i] ? 'var(--s1)' : 'var(--warn)'}" stroke-width="1" stroke-opacity="${(0.12 + (0.3 * (i - k + 13)) / 12).toFixed(2)}"/>`;
+        if (k) o += `<path d="${sPath(cur)}" fill="none" stroke="${pass[k - 1] ? 'var(--s1)' : 'var(--warn)'}" stroke-width="2.4"/>`;
+        o += `<text x="${SX0}" y="${SY0 - 8}" data-fit="300">${TK.t('Sensitivity |S| of the newest sample')}</text><text x="${(SX0 + SX1) / 2}" y="${SY1 + 18}" text-anchor="middle" class="mt">${TK.t('frequency (log)')}</text>`;
+        // histogram
+        o += `<line x1="${HX0}" x2="${HX1}" y1="${HY1}" y2="${HY1}" class="s-ink"/>
+          ${u.pmMin >= lo && u.pmMin <= hi ? `<line x1="${hx(u.pmMin)}" x2="${hx(u.pmMin)}" y1="${HY0}" y2="${HY1}" stroke="var(--warn)" stroke-dasharray="4 4"/><text x="${hx(u.pmMin) + 3}" y="${HY0 + 10}" class="mt">${TK.t('minimum')}</text>`
+            : `<text x="${u.pmMin < lo ? HX0 : HX1}" y="${HY0 + 10}" text-anchor="${u.pmMin < lo ? 'start' : 'end'}" style="fill:var(--warn)" data-fit="270">${u.pmMin < lo ? '← ' : ''}${TK.t('minimum')} ${TK.esc(TK.num(u.pmMin, 3))}°${u.pmMin > hi ? ' →' : ''}</text>`}
+          ${c.map(([a, b], i) => { const x = hx(lo + i * bw) + 1, w = Math.max(1, (HX1 - HX0) / nb - 2); return `<rect x="${x.toFixed(1)}" y="${(HY1 - hh(a)).toFixed(1)}" width="${w.toFixed(1)}" height="${hh(a).toFixed(1)}" fill="var(--s3)" fill-opacity=".8"/><rect x="${x.toFixed(1)}" y="${(HY1 - hh(a) - hh(b)).toFixed(1)}" width="${w.toFixed(1)}" height="${hh(b).toFixed(1)}" fill="var(--warn)" fill-opacity=".8"/>`; }).join('')}
+          <text x="${HX0}" y="${HY0 - 8}" data-fit="290">${TK.t('Phase margin of the samples so far')}</text>
+          <text x="${HX0}" y="${HY1 + 16}" class="mt">${TK.esc(TK.num(lo, 3))}°</text><text x="${HX1}" y="${HY1 + 16}" text-anchor="end" class="mt">${TK.esc(TK.num(hi, 3))}°</text>`;
+        if (nUn) o += `<rect x="612" y="${(HY1 - hh(un)).toFixed(1)}" width="26" height="${hh(un).toFixed(1)}" fill="var(--warn)"/><text x="625" y="${HY1 + 16}" text-anchor="middle" class="mt">${TK.t('unstable')}</text>`;
+        if (k && bin[k - 1] >= 0) o += `<path d="M${hx(pms[k - 1]).toFixed(1)} ${HY1 + 2}l-5 9h10z" fill="var(--ink)"/>`;
+        o += `<text x="${HX0}" y="248" class="mt" data-fit="290"><tspan style="fill:var(--s3)">■</tspan> ${TK.t('meets the requirements')}  <tspan style="fill:var(--warn)">■</tspan> ${TK.t('fails')}</text>`;
+        stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of the Monte Carlo samples filling the histogram'))}">${o}</svg>`;
+      },
+    });
+  };
   TK.register({
     id: 'robust', short: 'Tolerances', title: 'Tolerance analysis of the PID loop', area: 'Motion control', chapter: '4.3–4.4',
     blurb: 'Monte Carlo on the loop from the PID designer: vary mass, stiffness, damping, resonances, delay and gain, and see how often the margins hold.',
@@ -93,6 +140,8 @@
       { name: 'Worst-case corners (uniform, wide)', values: { n: 600, dist: 'u', tm: 20, tk: 30, tz: 50, tf: 10, tdl: 30, tg: 20 } },
     ],
     layout: `<p class="note" id="rb-src"></p>
+      <div class="card"><h3>Drawing the samples</h3><div id="rb-anim"></div>
+        <p class="an-cap">Each sample is one plant drawn within your tolerances, with the same controller. Its sensitivity |S| is shown on the left and its phase margin drops into the histogram on the right. The share that meets the requirements settles as the samples add up: with few samples it still jumps around.</p></div>
       <div class="grid2"><div class="card"><div class="fig" id="rb-L"></div></div><div class="card"><div class="fig" id="rb-S"></div></div></div>
       <div class="grid2"><div class="card"><div class="fig" id="rb-hist"></div></div><div class="card"><h3>Which tolerance matters</h3><div id="rb-sens"></div></div></div>`,
     explain: `<div><h2>Robustness is margin you keep when the plant changes</h2>
@@ -132,6 +181,7 @@
         { label: 'Crossover, 5–95 %', wide: true, value: fcs.length ? `${TK.si(pct(fcs, 0.05), 'Hz')} – ${TK.si(pct(fcs, 0.95), 'Hz')}` : '—', sub: `nominal ${nom.fc ? TK.si(nom.fc, 'Hz') : '—'}` },
         { label: 'Worst sample', value: worst ? deg(worst.pm ?? NaN) : '—', wide: true, rawSub: true, sub: worst ? ps.map((p, i) => `${TK.td(p.name)} ${p.id === 'td' ? (worst.e[i] * p.tol >= 0 ? '+' : '−') + TK.si(Math.abs(worst.e[i] * p.tol), 's') : fmtP(100 * worst.e[i] * p.tol)}`).join(' · ') : '' },
       ]);
+      mcAnim(el.querySelector('#rb-anim'), R, u);
       // curves: up to 60 samples, unstable ones in the warning colour
       const show = samples.slice(0, 60), f = R.f;
       const cv = (s, key) => (key === 'L' ? s.r.mag : s.r.H.map((h) => 1 / C.abs(C.add([1, 0], h))));

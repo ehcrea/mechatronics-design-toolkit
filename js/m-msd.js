@@ -47,7 +47,7 @@
           <rect x="30" y="${yF}" width="160" height="22" fill="var(--panel2)" stroke="var(--s4)" stroke-width="2"/>
           ${Array.from({ length: 9 }, (_, i) => `<line x1="${38 + i * 18}" y1="${yF + 22}" x2="${30 + i * 18}" y2="${yF + 32}" class="hatch"/>`).join('')}
           <text x="72" y="${(yM + yF) / 2 + 4}" text-anchor="end" class="mt">k</text><text x="152" y="${(yM + yF) / 2 + 4}" class="mt">c</text>`;
-        if (clip) o += `<text x="20" y="22" class="mt" style="font-size:12px">${TK.t('Mass motion clipped: not to scale')}</text>`;
+        if (clip) o += `<text x="20" y="22" class="mt" style="font-size:12px" data-fit="440">${TK.t('Mass motion clipped: not to scale')}</text>`;
         // transmissibility with the current frequency
         const done = mode === 'sweep' ? curve.filter((c) => c.f <= f) : [];
         o += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="var(--line)"/>
@@ -57,7 +57,7 @@
           <path d="${path(curve)}" fill="none" stroke="var(--s2)" stroke-width="1.5" stroke-opacity="${mode === 'sweep' ? 0.3 : 1}"/>
           ${done.length > 1 ? `<path d="${path(done)}" fill="none" stroke="var(--s2)" stroke-width="2.5"/>` : ''}
           <circle cx="${cx(f)}" cy="${cy(r.a)}" r="5.5" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/>
-          <text x="${X0}" y="${Y0 - 8}">${TK.t('Transmissibility |T|')}</text><text x="${(X0 + X1) / 2}" y="${Y1 + 18}" text-anchor="middle" class="mt">${TK.t('frequency (log)')}</text>`;
+          <text x="${X0}" y="${Y0 - 8}" data-fit="180">${TK.t('Transmissibility |T|')}</text><text x="${(X0 + X1) / 2}" y="${Y1 + 18}" text-anchor="middle" class="mt">${TK.t('frequency (log)')}</text>`;
         stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of a mass on a spring and damper on a vibrating floor'))}">${o}</svg>`;
       },
     });

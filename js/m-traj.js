@@ -35,6 +35,43 @@
     }
     return out;
   };
+  /* animation: the carriage runs the move, the feedforward force m·a as an arrow, cursors on x, v, a and j.
+     The move plus dwell plays in 8 s whatever its real length. */
+  const PH = ['Jerk phase: the force ramps up', 'Constant acceleration', 'Jerk phase: the force ramps down', 'Constant velocity',
+    'Braking: the force ramps up', 'Constant deceleration', 'Braking: the force ramps down', 'Dwell: standing still'];
+  const DUR = 8;
+  const trajAnim = (host, tr, p, m, dw) => {
+    const Tc = tr.T + dw, n = p.t.length - 1;
+    const tOf = (t) => (t / DUR) * Tc;
+    const at = (arr, tt) => { const x = Math.min(n, (tt / Tc) * n), i = Math.floor(x); return arr[i] + (arr[Math.min(n, i + 1)] - arr[i]) * (x - i); };
+    const phase = (tt) => { let t0 = 0; for (let i = 0; i < 7; i++) { if (tr.seg[i][1] > 0 && tt < t0 + tr.seg[i][1]) return i; t0 += tr.seg[i][1]; } return 7; };
+    const s = p.x[n], RX0 = 40, RX1 = 560, rx = (x) => RX0 + (x / s) * (RX1 - RX0);
+    const rows = [['x', p.x, 'var(--s1)'], ['v', p.v, 'var(--s3)'], ['F', p.a, 'var(--s2)'], ['j', p.j, 'var(--s4)']];
+    const span = rows.map(([, a]) => { const lo = Math.min(0, ...a), hi = Math.max(0, ...a); return [lo, hi > lo ? hi : lo + 1]; });
+    const SX0 = 60, SX1 = 640, sx = (tt) => SX0 + (tt / Tc) * (SX1 - SX0), RH = 30;
+    const sy = (k, y) => 122 + k * (RH + 4) + RH - ((y - span[k][0]) / (span[k][1] - span[k][0])) * RH;
+    const step = Math.max(1, Math.floor(n / 300));
+    const lines = rows.map(([, a, col], k) => { let d = ''; for (let i = 0; i <= n; i += step) d += `${i ? 'L' : 'M'}${sx(p.t[i]).toFixed(1)} ${sy(k, a[i]).toFixed(1)}`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="1.6"/>`; }).join('');
+    const Fmax = m * Math.max(...p.a.map(Math.abs)) || 1, names = PH.map((x) => TK.t(x));
+    TK.anim(host, {
+      id: 'traj',
+      dur: DUR, hold: 1,
+      label: (t) => { const tt = tOf(t); return TK.td(`t = ${TK.si(tt, 's')} · v = ${TK.si(at(p.v, tt), 'm/s')} · F = ${TK.si(m * at(p.a, tt), 'N')}`) + ' · ' + names[phase(tt)]; },
+      draw(t, stage) {
+        const tt = tOf(t), x = rx(at(p.x, tt)), F = m * at(p.a, tt), L = (70 * F) / Fmax;
+        let o = `<line x1="${RX0 - 20}" x2="${RX1 + 50}" y1="84" y2="84" class="s-ink"/>${Array.from({ length: 21 }, (_, i) => `<line x1="${26 + i * 29}" y1="84" x2="${18 + i * 29}" y2="94" class="hatch"/>`).join('')}
+          <line x1="${RX0}" x2="${RX0}" y1="30" y2="84" stroke="var(--line2)" stroke-dasharray="3 3"/><line x1="${RX1}" x2="${RX1}" y1="30" y2="84" stroke="var(--line2)" stroke-dasharray="3 3"/>
+          <text x="${RX0}" y="24" text-anchor="middle" class="mt">0</text><text x="${RX1}" y="24" text-anchor="middle" class="mt">${TK.esc(TK.si(s, 'm'))}</text>
+          <rect x="${(x - 30).toFixed(1)}" y="46" width="60" height="38" rx="6" class="f-body"/><text x="${x.toFixed(1)}" y="70" text-anchor="middle">m</text>`;
+        if (Math.abs(L) > 1) { const x0 = x + (L > 0 ? 32 : -32), e = x0 + L; o += `<line x1="${x0.toFixed(1)}" x2="${e.toFixed(1)}" y1="58" y2="58" stroke="var(--s2)" stroke-width="3"/><path d="M${e.toFixed(1)} 58 l${L > 0 ? -9 : 9} -5 v10z" fill="var(--s2)"/>`; }
+        o += `<text x="640" y="40" text-anchor="end" style="fill:var(--s2)" data-fit="230">${TK.t('feedforward force m·a')}</text>`;
+        o += rows.map(([nm], k) => `<line x1="${SX0}" x2="${SX1}" y1="${sy(k, 0)}" y2="${sy(k, 0)}" stroke="var(--grid)"/><text x="${SX0 - 8}" y="${122 + k * (RH + 4) + RH / 2 + 4}" text-anchor="end" class="mt">${nm}</text>`).join('') + lines;
+        o += `<line x1="${sx(tt).toFixed(1)}" x2="${sx(tt).toFixed(1)}" y1="118" y2="${122 + 4 * (RH + 4)}" stroke="var(--ink)" stroke-width="1.2"/>`
+          + rows.map(([, a, col], k) => `<circle cx="${sx(tt).toFixed(1)}" cy="${sy(k, at(a, tt)).toFixed(1)}" r="4" fill="${col}"/>`).join('');
+        stage.innerHTML = `<svg viewBox="0 0 660 260" role="img" aria-label="${TK.esc(TK.t('Animation of the carriage following the setpoint'))}">${o}</svg>`;
+      },
+    });
+  };
   TK.register({
     id: 'traj', short: 'Trajectory', title: 'Trajectory and feedforward', area: 'Motion control', chapter: '4.2',
     blurb: 'Third-order (jerk-limited) setpoints: move time, peak and RMS force, motor heat.',
@@ -53,7 +90,9 @@
       { name: 'Long pick-and-place stroke', values: { s: 0.5, v: 2, a: 30, j: 600, m: 5, dw: 0.2, S: 400 } },
       { name: 'Short step, jerk-dominated', values: { s: 1e-3, v: 0.5, a: 20, j: 1000, m: 2, dw: 0.01 } },
     ],
-    layout: `<div class="grid2"><div class="card"><div class="fig short" id="tr-x"></div></div><div class="card"><div class="fig short" id="tr-v"></div></div></div>
+    layout: `<div class="card"><h3>The move in slow motion</h3><div id="tr-anim"></div>
+      <p class="an-cap">The whole move plus the dwell plays in 8 seconds. The force arrow is m·a, the feedforward force. Watch it ramp instead of jump: the jerk (bottom row) is the slope of the force, and limiting it is what keeps resonances quiet.</p></div>
+      <div class="grid2"><div class="card"><div class="fig short" id="tr-x"></div></div><div class="card"><div class="fig short" id="tr-v"></div></div></div>
       <div class="grid2"><div class="card"><div class="fig short" id="tr-a"></div></div><div class="card"><div class="fig short" id="tr-j"></div></div></div>`,
     explain: `<div><h2>Why limit jerk</h2><p>A step in acceleration means a step in force. That step excites every mode of the machine and frame. Limiting jerk turns the force into ramps, so less energy reaches the frequencies of the resonances. The move gets slightly longer and the settling gets much shorter.</p>
       <div class="eq"><div data-tex="F_{ff}(t)=m\\,a(t)\\;(+\\;c\\,v(t)+k\\,x(t)),\\qquad P_{avg}=\\frac{F_{rms}^2}{S},\\;\\; S=\\frac{(B\\ell)^2}{R}"></div>
@@ -83,6 +122,7 @@
       mk('#tr-v', p.v, 'Velocity', 'm/s', 'var(--s3)');
       mk('#tr-a', p.a.map((x) => x * v.m), 'Feedforward force m·a', 'N', 'var(--s2)');
       mk('#tr-j', p.j, 'Jerk', 'm/s³', 'var(--s4)');
+      trajAnim(el.querySelector('#tr-anim'), tr, p, v.m, v.dw);
     },
   });
 }

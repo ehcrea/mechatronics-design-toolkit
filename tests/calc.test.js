@@ -585,3 +585,39 @@ test('Animations: shake table at the readout transmissibility, sampling at the a
     near(parse(end.split('drift A–B ')[1]), parse(q.ro['Drift between A and B']), 0.03, 'warm-up ends at the steady drift');
   }
 });
+
+test('Animations: two-mass anti-resonance, PID step and push, trajectory phases, bridge ripple, coil voltage, Monte Carlo yield', () => {
+  const after = (lab, key) => parse(lab.split(key)[1].split(' · ')[0]);
+  // two-mass: along the sweep, m₁ moves least at the anti-resonance √(k₁₂/m₂), while m₂ swings
+  h.run('modes', null, { m1: 2, m2: 1, k12: 2e6, z12: 0.02, k1: 0 });
+  const M = TK._anims.modes, D = M.dur('sweep');
+  const pts = Array.from({ length: 601 }, (_, i) => { const lab = M.label((i / 600) * D, 'sweep'); return { f: parse(lab.split(' · ')[0]), a: parse(lab.split('moves ')[1]), b: parse(lab.split('and m₂ ')[1]) }; });
+  const lo = pts.reduce((x, y) => (y.a < x.a ? y : x));
+  near(lo.f, Math.sqrt(2e6 / 1) / TAU, 0.02, 'm₁ stands still at fₐ');
+  assert.ok(lo.a < 0.15 && lo.b > 1, 'm₁ almost still (damping leaves a little), m₂ swings');
+  // PID: with the integrator the push is rejected (back at the setpoint at the end); without it an offset stays
+  h.run('pid', 'Book 4.4.2'); const P = TK._anims.pid;
+  near(after(P.label(P.dur / 2 - 1e-6), 'position '), 1, 0.02, 'step settled before the push');
+  near(after(P.label(P.dur), 'position '), 1, 0.02, 'integrator removes the offset');
+  h.run('pid', 'Book 4.4.2', { integ: 'off' });
+  assert.ok(Math.abs(after(TK._anims.pid.label(TK._anims.pid.dur), 'position ') - 1) > 0.05, 'offset without the integrator');
+  // trajectory: cruise at the velocity limit halfway through the move, standing still in the dwell
+  const tq = h.run('traj', null, { s: 0.3, v: 1, a: 20, j: 1000, dw: 0.1 }), T = TK._anims.traj, Tc = parse(tq.sub['Move time'].split('dwell ')[1]);
+  const mid = T.label((parse(tq.ro['Move time']) / 2 / Tc) * T.dur);
+  assert.match(mid, /Constant velocity/); near(after(mid, 'v = '), 1, 1e-3, 'cruise velocity');
+  const end = T.label(T.dur); assert.match(end, /Dwell/); near(after(end, 'v = ') + 1, 1, 1e-6, 'stopped');
+  // bridge: the ripple at 50 % duty is the readout ripple
+  for (const topo of ['full', 'half']) {
+    const q = h.run('pwm', 0, { topo }), lab = TK._anims.pwm.label(6.2);
+    assert.match(lab, /duty 50\.0 %/);
+    near(after(lab, 'ripple '), parse(q.ro['Inductor ripple (p-p)']), 1e-3, 'ripple p-p at 50 % duty');
+  }
+  // coil: full force at a quarter cycle with zero velocity; full velocity (the input) half a quarter before
+  h.run('lorentz', null, { F: 50, vel: 0.5 }); const Lz = TK._anims.lorentz;
+  near(after(Lz.label(0.5), 'F = '), 50, 1e-3, 'peak force'); near(after(Lz.label(0.5), 'v = ') + 1, 1, 1e-6, 'v = 0 at peak force');
+  near(-after(Lz.label(0), 'v = '), 0.5, 1e-3, 'peak velocity is the input');
+  // Monte Carlo: after the last sample, the running yield is the readout
+  const rq = h.run('robust', 'Worst-case'), R = TK._anims.robust, rl = R.label(R.dur);
+  assert.match(rl, /^600 of 600 samples/);
+  near(after(rl, 'samples · ') + 1, parse(rq.ro['Meet the requirements']) + 1, 1e-6, 'yield');
+});

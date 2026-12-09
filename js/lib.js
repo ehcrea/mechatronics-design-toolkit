@@ -15,7 +15,7 @@
   /* key = FNV-1a hash of the English text, base 36 (see tools/i18n-strings.js) */
   TK.key = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
   /* labels with a value in them ("Transmissibility @ 50.0 Hz") are looked up as a template ("Transmissibility @ #") */
-  const NUM = /[-−]?\d+(?:\.\d+)?(?:\s[TGMkmµunp]?(?:Hz|m\/N|m\/s|m|s|V|W|N|A|K|rad|Ω)(?![A-Za-z²³]))?/g;
+  const NUM = /[-−]?\d+(?:\.\d+)?(?:e[-+]?\d+)?(?:\s[TGMkmµunpf]?(?:Hz|m\/N|m\/s|m|s|V|W|N|A|K|rad|Ω)(?![A-Za-z²³]))?/g;
   TK.tpl = (s) => s.replace(NUM, '#');
   /* collection mode (tools/i18n-strings.js): every string looked up is recorded; dynamic ones (TK.td) as templates */
   TK._collect = null;
@@ -342,8 +342,8 @@
     }
     return { t, y };
   };
-  /* closed-loop: r → e → Cc → (delay) → G → y, unity feedback. Returns y, u, e */
-  TK.simLoop = (Cc, G, delay, rFn, tEnd, dt) => {
+  /* closed-loop: r → e → Cc → (delay) → (+ d) → G → y, unity feedback. dFn is an optional force disturbance at the plant input. Returns y, u */
+  TK.simLoop = (Cc, G, delay, rFn, tEnd, dt, dFn) => {
     const mc = TK.ss(Cc), mg = TK.ss(G);
     const N = Math.min(250000, Math.ceil(tEnd / dt));
     const nd = Math.round(delay / dt), buf = new Array(nd + 1).fill(0);
@@ -358,7 +358,7 @@
       if (k % every === 0) { t.push(tk); y.push(yk); u.push(uk); }
       if (!isFinite(yk) || Math.abs(yk) > 1e12) break;
       ssStep(mc, e, dt);
-      ssStep(mg, nd ? ud : uk, dt);
+      ssStep(mg, (nd ? ud : uk) + (dFn ? dFn(tk) : 0), dt);
     }
     return { t, y, u };
   };
@@ -820,6 +820,11 @@
     function paint() {
       const D = dur(), t = Math.min(A.t, D);
       A.o.draw(t, A.stage, A.mode);
+      // a text marked data-fit="w" shrinks to w user units when it is wider (long translations, larger type on phones)
+      A.stage.querySelectorAll('text[data-fit]').forEach((x) => {
+        const w = +x.dataset.fit, l = x.getComputedTextLength ? x.getComputedTextLength() : 0;
+        if (l > w) x.style.fontSize = (parseFloat(getComputedStyle(x).fontSize) * w) / l + 'px';
+      });
       A.pos.value = Math.round((t / D) * 1000);
       A.lab.textContent = A.o.label ? A.o.label(t, A.mode) : '';
       const p = on();

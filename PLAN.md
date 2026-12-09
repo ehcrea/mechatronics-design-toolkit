@@ -102,8 +102,19 @@ Verified: grid model against the series (0.5 %) and the heat balance; crossover 
 | ✓ | Sampling & ADC: sine, samples, held output after the computation delay, alias and a phasor (wagon-wheel effect) |
 | ✓ | Heat on a plate: the field warming up over 5 τ on the steady-state colour scale, with the drift A–B as a share of its final value |
 
-### Phase 8 (ideas)
-- More animations if the pilot works: two-mass (anti-resonance), PID step and disturbance, trajectory cursors, PWM ripple and Lorentz force, Monte Carlo samples filling the histograms.
+### Phase 8: animations for the other modules (v1.6)
+| Done | What |
+|---|---|
+| ✓ | Two-body system: mode shapes, and a force sweep on m₁ (motion relative to the rigid body, with the FRF marker): m₁ stands almost still at the anti-resonance |
+| ✓ | PID designer: closed-loop simulation of a reference step, then a step force k<sub>p</sub>/2 at the plant input; controller and disturbance forces as arrows (model plants only) |
+| ✓ | Trajectory: carriage, feedforward force arrow, cursors on x, v, F and j, names of the seven phases |
+| ✓ | Power amplifier: H or half bridge switching with the duty cycle sweeping 10–90 %, bridge voltage with its average, inductor ripple current |
+| ✓ | Lorentz actuator: coil driving the free mass at the input force and velocity, voltage budget R·I + L·dI/dt + Bℓ·v against the supply |
+| ✓ | Tolerance analysis: samples one by one, \|S\| of the newest, phase-margin histogram split into pass and fail, running yield |
+| ✓ | `TK.simLoop` takes an optional force disturbance; the number pattern for translated templates also covers exponents and the femto prefix |
+
+### Phase 9 (ideas)
+- More animations: isolation (skyhook vs passive on a moving floor), reluctance actuator (negative stiffness), piezo (load line), the error budget's cumulative spectrum building up.
 - Feed the thermal and plate drift into the error budget as slow (quasi-static) sources.
 - Tolerance analysis for the notch and for the digital implementation (coefficient word length).
 - Plate with holes or several heat sources.

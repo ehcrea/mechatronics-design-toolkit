@@ -512,7 +512,7 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "9js9y2": "Versie 1.5 · door E. Tozlu", // Version 1.5 · by E. Tozlu
+  "1pojd2z": "Versie 1.6 · door E. Tozlu", // Version 1.6 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -842,7 +842,7 @@ TK_I18N.nl = {
   "1wpxr1r": "Warmteverlies naar de lucht", // Heat lost to the air
   "bkaxd5": "de rest stroomt naar de randen", // the rest flows to the edges
   "18h616d": "Doorbuiging in het midden", // Bow at mid-span
-  "wwp6ry": "één zijde verwarmd · kromming #e# #/m", // heating one face · curvature #e# #/m
+  "pvxdee": "één zijde verwarmd · kromming # #/m", // heating one face · curvature # #/m
   "hqavi9": "Tijdconstante van de buiging", // Bending time constant
   "1mvg0y5": "over de dikte · de plaat warmt # per uur op", // through the thickness · the plate warms # per hour
   "xktxnc": "Drift A–B na inschakelen van #", // Drift A–B after switching on #
@@ -945,7 +945,7 @@ TK_I18N.nl = {
   "1hqre0h": "traagste mode van de warmtestroom", // slowest mode of the heat flow
   "12p5yb7": "# per minuut na inschakelen", // # per minute after switch-on
   "ks6bi9": "amplitude, # elke # min", // amplitude, # every # min
-  "anun7": "kromming #e# #/m · kanteling #", // curvature #e# #/m · tilt #
+  "vcj8u3": "kromming # #/m · kanteling #", // curvature # #/m · tilt #
   "1e9tfmg": "legt het thermisch centrum bij de sensor (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
   "1vs7gk6": "Drift na inschakelen van #", // Drift after switching on #
   "1n6s6n": "Drift door ±# luchtschommelingen", // Drift from ±# air swings
@@ -1188,4 +1188,64 @@ TK_I18N.nl = {
   "1d4hvwt": "De kleuren gebruiken de schaal van de stationaire kaart hierboven. De balk toont de drift tussen A en B als deel van de eindwaarde: na één tijdconstante τ is ongeveer twee derde bereikt.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "Drift tussen A en B als deel van de eindwaarde", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · drift A–B #", // # τ · drift A–B #
+  "1jnzvht": "De spoel aan het werk", // The coil at work
+  "qo3jyz": "De spoel duwt de bewegende massa heen en weer met uw kracht F, bij de frequentie waarbij de pieksnelheid gelijk is aan uw snelheid. De versterker moet de resistieve spanningsval R·I, de inductieve spanning L·dI/dt en de tegen-EMK Bℓ·v leveren. Kracht en snelheid liggen hier 90° uit elkaar, dus de piekspanning is lager dan het slechtste geval IR + Bℓv in de resultaten, dat beide pieken op hetzelfde moment aanneemt.", // The coil pushes the moving mass back and forth with your force F, at the frequency where i
+  "18dcr0": "boven de voeding: de versterker raakt in verzadiging", // above the supply: the amplifier saturates
+  "17ummqw": "kracht F = Bℓ·I", // force F = Bℓ·I
+  "1e9cqjk": "snelheid v", // velocity v
+  "1mbijq7": "Veld omlaag, stroom uit (•) of in (×) het vlak", // Field down, current out of (•) or into (×) the page
+  "1oepawt": "Spanning die de versterker moet leveren", // Voltage the amplifier must supply
+  "1fuacnc": "Animatie van een bewegende spoel in een magneetspleet en het spanningsbudget", // Animation of a moving coil in a magnet gap and its voltage budget
+  "1w5hz17": "De regelkring aan het werk: een stap, dan een duw", // The loop at work: a step, then a push
+  "cthr29": "De geregelde massa volgt eerst een stap van het setpoint. Halverwege duwt een constante kracht ertegen, half zo groot als k<sub>p</sub> maal de stap. De tijd loopt het langzaamst vlak na elke gebeurtenis. De regelaarkracht (groen) groeit tot ze de duw (rood) in evenwicht houdt. Met de integrator keert de positie terug naar het setpoint; zonder blijft er een afwijking.", // The controlled mass first follows a step of the setpoint. Halfway, a constant force pushes
+  "17tryq3": "setpoint", // setpoint
+  "lhxgfy": "regelaarkracht", // controller force
+  "11kui8t": "duw", // push
+  "1wi0z3k": "Positie ÷ stapgrootte", // Position ÷ step size
+  "umui5": "Animatie van de geregelde massa na een stap en een storingskracht", // Animation of the controlled mass after a step and a force disturbance
+  "1ic6472": "t = # · positie # × de stap", // t = # · position # × the step
+  "d45frw": "setpointstap", // reference step
+  "16ck5ds": "storingskracht", // disturbance force
+  "jk2u9i": "een constante kracht duwt de massa", // a constant force pushes the mass
+  "1rxpn3n": "Schakelen in slow motion", // Switching in slow motion
+  "trlxqp": "De schakelaars wisselen één keer per periode. Het deel van de tijd aan de hoge kant (de duty cycle) bepaalt de gemiddelde spanning, en die laat het filter door. De spoelstroom stijgt en daalt rond de laststroom: de rimpel is het grootst bij 50 % duty cycle en wordt kleiner naar de uitersten.", // The switches change over once per period. The share of time on the high side (the duty cyc
+  "1rtoxrd": "last", // load
+  "1045dxm": "Brugspanning en haar gemiddelde", // Bridge voltage and its average
+  "f8iu40": "Rimpelstroom van de spoel (rond de laststroom)", // Inductor ripple current (around the load current)
+  "to9k0h": "één schakelperiode per seconde", // one switching period per second
+  "vh092s": "Animatie van de schakelende brug en de rimpelstroom", // Animation of the switching bridge and its ripple current
+  "1y0sexl": "duty cycle # % · gemiddeld # · rimpel # p-p", // duty # % · average # · ripple # p-p
+  "1lsdewt": "De steekproeven trekken", // Drawing the samples
+  "1fzmimf": "Elke steekproef is één proces, getrokken binnen uw toleranties, met dezelfde regelaar. Links staat de gevoeligheid |S| en de fasemarge valt rechts in het histogram. Het deel dat aan de eisen voldoet, stabiliseert naarmate er meer steekproeven bijkomen: bij weinig steekproeven springt het nog.", // Each sample is one plant drawn within your tolerances, with the same controller. Its sensi
+  "1nw4wl3": "Gevoeligheid |S| van de nieuwste steekproef", // Sensitivity |S| of the newest sample
+  "1xy128a": "Fasemarge van de steekproeven tot nu toe", // Phase margin of the samples so far
+  "1yyixmk": "voldoet aan de eisen", // meets the requirements
+  "1owfnei": "faalt", // fails
+  "16yl6iy": "Animatie van de Monte-Carlo-steekproeven die het histogram vullen", // Animation of the Monte Carlo samples filling the histogram
+  "8vul6m": "# van # steekproeven · # % voldoet aan de eisen", // # of # samples · # % meet the requirements
+  "1dv7jlx": "De beweging in slow motion", // The move in slow motion
+  "ibc1k6": "De hele beweging plus de wachttijd speelt zich af in 8 seconden. De krachtpijl is m·a, de feedforwardkracht. Let erop dat ze oploopt in plaats van springt: de jerk (onderste rij) is de helling van de kracht, en die begrenzen houdt resonanties rustig.", // The whole move plus the dwell plays in 8 seconds. The force arrow is m·a, the feedforward 
+  "aubhb4": "Jerkfase: de kracht loopt op", // Jerk phase: the force ramps up
+  "rzb7xn": "Constante versnelling", // Constant acceleration
+  "1drpe1h": "Jerkfase: de kracht loopt af", // Jerk phase: the force ramps down
+  "faataw": "Constante snelheid", // Constant velocity
+  "3m86pv": "Remmen: de kracht loopt op", // Braking: the force ramps up
+  "1rsjrtc": "Constante vertraging", // Constant deceleration
+  "1f3ndli": "Remmen: de kracht loopt af", // Braking: the force ramps down
+  "1j4t37j": "Wachten: stilstand", // Dwell: standing still
+  "3wop5y": "feedforwardkracht m·a", // feedforward force m·a
+  "1t2py59": "Animatie van de slede die het setpoint volgt", // Animation of the carriage following the setpoint
+  "rtmdff": "Eigenvormen en de antiresonantie", // Mode shapes and the anti-resonance
+  "qtwc6p": "Kies \"m₁ aandrijven met een verlopende kracht\" om m₁ aan te drijven van onder de antiresonantie fₐ tot boven de interne eigenmode f₀. Bij fₐ zwaait m₂ tegen m₁ in, zodat haar veer de kracht opheft: m₁ (de gecoloceerde sensor) staat bijna stil. Bij f₀ bewegen beide massa's sterk, in tegengestelde richting.", // Pick “Push m₁ with a sweeping force” to drive m₁ from below the anti-resonance fₐ to above
+  "1jvyfqp": "Mode 1 (star lichaam): de massa's bewegen samen", // Mode 1 (rigid body): the masses move together
+  "43vdk6": "Mode 2: de massa's bewegen tegen elkaar in", // Mode 2: the masses move against each other
+  "gtf0bm": "Animatie van twee massa's verbonden door een veer", // Animation of two masses joined by a spring
+  "zpdech": "Mode #: # · mode #: # (vertraagd)", // Mode #: # · mode #: # (slowed down)
+  "kt57u7": "m₁ aandrijven met een verlopende kracht", // Push m₁ with a sweeping force
+  "ka8a35": "kracht gestreept", // force dashed
+  "hnov3u": "Beweging ÷ beweging als star lichaam", // Motion ÷ rigid-body motion
+  "18w33zg": "# · m₁ beweegt # × en m₂ # × de beweging als star lichaam", // # · m₁ moves # × and m₂ # × the rigid-body motion
+  "nznspf": "Beweging bij de resonantie afgekapt: niet op schaal", // Motion clipped near the resonance: not to scale
+  "lause8": "Mode 1: de massa's bewegen samen op de ophanging", // Mode 1: the masses move together on the suspension
+  "ov9zbh": "instabiel", // unstable
 };

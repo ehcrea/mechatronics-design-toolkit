@@ -512,7 +512,7 @@ TK_I18N.de = {
   "vbjc34": "Vereinfachte, lineare Modelle mit konzentrierten Parametern für den Konzeptentwurf und Plausibilitätsprüfungen. Prüfen Sie endgültige Entwürfe mit detaillierten Modellen und Messungen. Abschnittsnummern beziehen sich auf die 3. überarbeitete Auflage (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Weitere Ingenieurwerkzeuge", // More engineering tools
   "dpmjo6": "MIT-Lizenz", // MIT License
-  "9js9y2": "Version 1.5 · von E. Tozlu", // Version 1.5 · by E. Tozlu
+  "1pojd2z": "Version 1.6 · von E. Tozlu", // Version 1.6 · by E. Tozlu
   "1b6d3z8": "Eine kostenlose, browserbasierte Sammlung von Rechnern und visuellen Erklärungen für Ingenieure, Konstrukteure und Studierende, die an hochpräzisen Bewegungssystemen arbeiten: Masse-Feder-Dynamik und Eigenmoden, Schwingungsisolation, PID-Loop-Shaping mit Export als digitaler C-Code, Trajektorien und Vorsteuerung, Lorentz-, Reluktanz- und Piezoaktoren, OPV-Filter, Schaltverstärker, dynamische Fehlerbudgets, thermische Drift, Abtastung und Präzisions-Schnellrechner. Alle Berechnungen laufen in Ihrem Browser, und jedes Modul zeigt seine Gleichungen. Entwürfe lassen sich in einer Datei speichern und daraus öffnen. Jedes Modul hat einen Link zum Teilen und einen druckbaren Bericht, und die Oberfläche gibt es auf Englisch, Deutsch, Niederländisch, Türkisch und Spanisch.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Die Modelle folgen der öffentlichen Literatur zum mechatronischen Entwurf, vor allem <i>The Design of High Performance Mechatronics</i>, 3. überarbeitete Auflage, von R. Munnig Schmidt, G. Schitter, A. Rankers und J. van Eijk (IOS Press / Delft University Press, 2020). Abschnittsnummern beziehen sich auf dieses Buch. Abbildungen sind neu gezeichnet und der Text ist sinngemäß wiedergegeben. Keine Verbindung zu den Autoren oder dem Verlag und nicht von ihnen unterstützt.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge auf <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> und <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -842,7 +842,7 @@ TK_I18N.de = {
   "1wpxr1r": "Wärmeabgabe an die Luft", // Heat lost to the air
   "bkaxd5": "der Rest fließt zu den Rändern", // the rest flows to the edges
   "18h616d": "Durchbiegung in der Mitte", // Bow at mid-span
-  "wwp6ry": "Erwärmung einer Seite · Krümmung #e# #/m", // heating one face · curvature #e# #/m
+  "pvxdee": "Erwärmung einer Seite · Krümmung # #/m", // heating one face · curvature # #/m
   "hqavi9": "Zeitkonstante der Biegung", // Bending time constant
   "1mvg0y5": "über die Dicke · die Platte erwärmt sich um # pro Stunde", // through the thickness · the plate warms # per hour
   "xktxnc": "Drift A–B nach Einschalten von #", // Drift A–B after switching on #
@@ -945,7 +945,7 @@ TK_I18N.de = {
   "1hqre0h": "langsamste Mode des Wärmeflusses", // slowest mode of the heat flow
   "12p5yb7": "# pro Minute nach dem Einschalten", // # per minute after switch-on
   "ks6bi9": "Amplitude, # alle # min", // amplitude, # every # min
-  "anun7": "Krümmung #e# #/m · Kippung #", // curvature #e# #/m · tilt #
+  "vcj8u3": "Krümmung # #/m · Kippung #", // curvature # #/m · tilt #
   "1e9tfmg": "legt das thermische Zentrum auf den Sensor (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
   "1vs7gk6": "Drift nach Einschalten von #", // Drift after switching on #
   "1n6s6n": "Drift durch ±# Luftschwankungen", // Drift from ±# air swings
@@ -1188,4 +1188,64 @@ TK_I18N.de = {
   "1d4hvwt": "Die Farben verwenden die Skala der stationären Karte oben. Der Balken zeigt die Drift zwischen A und B als Anteil ihres Endwerts: Nach einer Zeitkonstante τ hat sie etwa zwei Drittel erreicht.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "Drift zwischen A und B als Anteil ihres Endwerts", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · Drift A–B #", // # τ · drift A–B #
+  "1jnzvht": "Die Spule bei der Arbeit", // The coil at work
+  "qo3jyz": "Die Spule schiebt die bewegte Masse mit Ihrer Kraft F hin und her, bei der Frequenz, bei der ihre Spitzengeschwindigkeit Ihre Geschwindigkeit ist. Der Verstärker muss den ohmschen Spannungsabfall R·I, die induktive Spannung L·dI/dt und die Gegen-EMK Bℓ·v liefern. Kraft und Geschwindigkeit liegen hier 90° auseinander, daher ist die Spitzenspannung kleiner als der ungünstigste Fall IR + Bℓv in den Ergebnissen, der beide Spitzen im selben Moment annimmt.", // The coil pushes the moving mass back and forth with your force F, at the frequency where i
+  "18dcr0": "über der Versorgung: der Verstärker geht in die Sättigung", // above the supply: the amplifier saturates
+  "17ummqw": "Kraft F = Bℓ·I", // force F = Bℓ·I
+  "1e9cqjk": "Geschwindigkeit v", // velocity v
+  "1mbijq7": "Feld nach unten, Strom aus der Seite heraus (•) oder hinein (×)", // Field down, current out of (•) or into (×) the page
+  "1oepawt": "Spannung, die der Verstärker liefern muss", // Voltage the amplifier must supply
+  "1fuacnc": "Animation einer bewegten Spule in einem Magnetspalt und ihres Spannungsbudgets", // Animation of a moving coil in a magnet gap and its voltage budget
+  "1w5hz17": "Der Regelkreis bei der Arbeit: ein Sprung, dann ein Stoß", // The loop at work: a step, then a push
+  "cthr29": "Die geregelte Masse folgt zuerst einem Sprung des Sollwerts. Zur Hälfte drückt eine konstante Kraft auf sie, halb so groß wie k<sub>p</sub> mal der Sprung. Die Zeit läuft direkt nach jedem Ereignis am langsamsten. Die Reglerkraft (grün) wächst, bis sie dem Stoß (rot) das Gleichgewicht hält. Mit Integrator kehrt die Position zum Sollwert zurück; ohne ihn bleibt eine Abweichung.", // The controlled mass first follows a step of the setpoint. Halfway, a constant force pushes
+  "17tryq3": "Sollwert", // setpoint
+  "lhxgfy": "Reglerkraft", // controller force
+  "11kui8t": "Stoß", // push
+  "1wi0z3k": "Position ÷ Sprunghöhe", // Position ÷ step size
+  "umui5": "Animation der geregelten Masse nach einem Sprung und einer Störkraft", // Animation of the controlled mass after a step and a force disturbance
+  "1ic6472": "t = # · Position # × der Sprung", // t = # · position # × the step
+  "d45frw": "Sollwertsprung", // reference step
+  "16ck5ds": "Störkraft", // disturbance force
+  "jk2u9i": "eine konstante Kraft drückt auf die Masse", // a constant force pushes the mass
+  "1rxpn3n": "Schalten in Zeitlupe", // Switching in slow motion
+  "trlxqp": "Die Schalter wechseln einmal pro Periode. Der Anteil der Zeit auf der hohen Seite (das Tastverhältnis) bestimmt die mittlere Spannung, und die gibt das Filter weiter. Der Drosselstrom steigt und fällt um den Laststrom: Die Welligkeit ist bei 50 % Tastverhältnis am größten und wird zu den Enden hin kleiner.", // The switches change over once per period. The share of time on the high side (the duty cyc
+  "1rtoxrd": "Last", // load
+  "1045dxm": "Brückenspannung und ihr Mittelwert", // Bridge voltage and its average
+  "f8iu40": "Welligkeit des Drosselstroms (um den Laststrom)", // Inductor ripple current (around the load current)
+  "to9k0h": "eine Schaltperiode pro Sekunde", // one switching period per second
+  "vh092s": "Animation der schaltenden Brücke und ihres Welligkeitsstroms", // Animation of the switching bridge and its ripple current
+  "1y0sexl": "Tastverhältnis # % · Mittelwert # · Welligkeit # p-p", // duty # % · average # · ripple # p-p
+  "1lsdewt": "Ziehen der Stichproben", // Drawing the samples
+  "1fzmimf": "Jede Stichprobe ist eine Strecke, gezogen innerhalb Ihrer Toleranzen, mit demselben Regler. Links steht ihre Empfindlichkeit |S|, und ihre Phasenreserve fällt rechts in das Histogramm. Der Anteil, der die Anforderungen erfüllt, stabilisiert sich mit wachsender Zahl der Stichproben: Bei wenigen springt er noch.", // Each sample is one plant drawn within your tolerances, with the same controller. Its sensi
+  "1nw4wl3": "Empfindlichkeit |S| der neuesten Stichprobe", // Sensitivity |S| of the newest sample
+  "1xy128a": "Phasenreserve der bisherigen Stichproben", // Phase margin of the samples so far
+  "1yyixmk": "erfüllt die Anforderungen", // meets the requirements
+  "1owfnei": "verfehlt", // fails
+  "16yl6iy": "Animation der Monte-Carlo-Stichproben, die das Histogramm füllen", // Animation of the Monte Carlo samples filling the histogram
+  "8vul6m": "# von # Stichproben · # % erfüllen die Anforderungen", // # of # samples · # % meet the requirements
+  "1dv7jlx": "Die Bewegung in Zeitlupe", // The move in slow motion
+  "ibc1k6": "Die ganze Bewegung samt Verweilzeit läuft in 8 Sekunden ab. Der Kraftpfeil ist m·a, die Vorsteuerkraft. Achten Sie darauf, dass sie ansteigt statt springt: Der Ruck (unterste Zeile) ist die Steigung der Kraft, und seine Begrenzung hält die Resonanzen ruhig.", // The whole move plus the dwell plays in 8 seconds. The force arrow is m·a, the feedforward 
+  "aubhb4": "Ruckphase: die Kraft steigt an", // Jerk phase: the force ramps up
+  "rzb7xn": "Konstante Beschleunigung", // Constant acceleration
+  "1drpe1h": "Ruckphase: die Kraft fällt ab", // Jerk phase: the force ramps down
+  "faataw": "Konstante Geschwindigkeit", // Constant velocity
+  "3m86pv": "Bremsen: die Kraft steigt an", // Braking: the force ramps up
+  "1rsjrtc": "Konstante Verzögerung", // Constant deceleration
+  "1f3ndli": "Bremsen: die Kraft fällt ab", // Braking: the force ramps down
+  "1j4t37j": "Verweilen: Stillstand", // Dwell: standing still
+  "3wop5y": "Vorsteuerkraft m·a", // feedforward force m·a
+  "1t2py59": "Animation des Schlittens, der dem Sollwert folgt", // Animation of the carriage following the setpoint
+  "rtmdff": "Eigenformen und die Antiresonanz", // Mode shapes and the anti-resonance
+  "qtwc6p": "Wählen Sie „m₁ mit einer durchlaufenden Kraft anregen“, um m₁ von unterhalb der Antiresonanz fₐ bis oberhalb der inneren Eigenform f₀ anzutreiben. Bei fₐ schwingt m₂ gegen m₁, sodass ihre Feder die Kraft aufhebt: m₁ (der kollokierte Sensor) steht fast still. Bei f₀ bewegen sich beide Massen stark, in entgegengesetzte Richtungen.", // Pick “Push m₁ with a sweeping force” to drive m₁ from below the anti-resonance fₐ to above
+  "1jvyfqp": "Eigenform 1 (Starrkörper): die Massen bewegen sich gemeinsam", // Mode 1 (rigid body): the masses move together
+  "43vdk6": "Eigenform 2: die Massen bewegen sich gegeneinander", // Mode 2: the masses move against each other
+  "gtf0bm": "Animation zweier durch eine Feder verbundener Massen", // Animation of two masses joined by a spring
+  "zpdech": "Eigenform #: # · Eigenform #: # (verlangsamt)", // Mode #: # · mode #: # (slowed down)
+  "kt57u7": "m₁ mit einer durchlaufenden Kraft anregen", // Push m₁ with a sweeping force
+  "ka8a35": "Kraft gestrichelt", // force dashed
+  "hnov3u": "Bewegung ÷ Starrkörperbewegung", // Motion ÷ rigid-body motion
+  "18w33zg": "# · m₁ bewegt sich # × und m₂ # × so weit wie der Starrkörper", // # · m₁ moves # × and m₂ # × the rigid-body motion
+  "nznspf": "Bewegung nahe der Resonanz abgeschnitten: nicht maßstäblich", // Motion clipped near the resonance: not to scale
+  "lause8": "Eigenform 1: die Massen bewegen sich gemeinsam auf der Aufhängung", // Mode 1: the masses move together on the suspension
+  "ov9zbh": "instabil", // unstable
 };

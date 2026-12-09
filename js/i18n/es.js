@@ -512,7 +512,7 @@ TK_I18N.es = {
   "vbjc34": "Modelos simplificados, lineales y de parámetros concentrados, pensados para el diseño conceptual y comprobaciones de coherencia. Verifique los diseños finales con modelos detallados y mediciones. Los números de sección se refieren a la 3.ª edición revisada (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Más herramientas de ingeniería", // More engineering tools
   "dpmjo6": "Licencia MIT", // MIT License
-  "9js9y2": "Versión 1.5 · por E. Tozlu", // Version 1.5 · by E. Tozlu
+  "1pojd2z": "Versión 1.6 · por E. Tozlu", // Version 1.6 · by E. Tozlu
   "1b6d3z8": "Un conjunto gratuito de calculadoras y explicaciones visuales en el navegador para ingenieros, diseñadores y estudiantes que trabajan en sistemas de movimiento de alta precisión: dinámica masa-muelle y modos propios, aislamiento de vibraciones, conformación del lazo PID con exportación a código C digital, trayectorias y prealimentación, actuadores Lorentz, de reluctancia y piezoeléctricos, filtros con amplificador operacional, amplificadores conmutados, presupuestos dinámicos de error, deriva térmica, muestreo y cálculos rápidos de precisión. Todos los cálculos se ejecutan en su navegador y cada módulo muestra sus ecuaciones. Los diseños se pueden guardar en un archivo y abrir desde él. Cada módulo tiene un enlace para compartir y un informe imprimible, y la interfaz está disponible en inglés, alemán, neerlandés, turco y español.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Los modelos siguen la literatura pública sobre diseño mecatrónico, principalmente <i>The Design of High Performance Mechatronics</i>, 3.ª edición revisada, de R. Munnig Schmidt, G. Schitter, A. Rankers y J. van Eijk (IOS Press / Delft University Press, 2020). Los números de sección se refieren a ese libro. Las figuras están redibujadas y el texto parafraseado. Sin afiliación ni respaldo de los autores o la editorial.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Hecho por E. Tozlu. Más herramientas de ingeniería en <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> y <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -842,7 +842,7 @@ TK_I18N.es = {
   "1wpxr1r": "Calor perdido al aire", // Heat lost to the air
   "bkaxd5": "el resto fluye a los bordes", // the rest flows to the edges
   "18h616d": "Flecha en el centro", // Bow at mid-span
-  "wwp6ry": "una cara calentada · curvatura #e# #/m", // heating one face · curvature #e# #/m
+  "pvxdee": "una cara calentada · curvatura # #/m", // heating one face · curvature # #/m
   "hqavi9": "Constante de tiempo de flexión", // Bending time constant
   "1mvg0y5": "a través del espesor · la placa se calienta # por hora", // through the thickness · the plate warms # per hour
   "xktxnc": "Deriva A–B tras encender #", // Drift A–B after switching on #
@@ -945,7 +945,7 @@ TK_I18N.es = {
   "1hqre0h": "modo más lento del flujo de calor", // slowest mode of the heat flow
   "12p5yb7": "# por minuto tras encender", // # per minute after switch-on
   "ks6bi9": "amplitud, # cada # min", // amplitude, # every # min
-  "anun7": "curvatura #e# #/m · inclinación #", // curvature #e# #/m · tilt #
+  "vcj8u3": "curvatura # #/m · inclinación #", // curvature # #/m · tilt #
   "1e9tfmg": "sitúa el centro térmico en el sensor (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
   "1vs7gk6": "Deriva tras encender #", // Drift after switching on #
   "1n6s6n": "Deriva por oscilaciones de aire de ±#", // Drift from ±# air swings
@@ -1188,4 +1188,64 @@ TK_I18N.es = {
   "1d4hvwt": "Los colores usan la escala del mapa estacionario de arriba. La barra muestra la deriva entre A y B como fracción de su valor final: tras una constante de tiempo τ ha alcanzado unos dos tercios.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "Deriva entre A y B como fracción de su valor final", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · deriva A–B #", // # τ · drift A–B #
+  "1jnzvht": "La bobina en acción", // The coil at work
+  "qo3jyz": "La bobina empuja la masa móvil de un lado a otro con su fuerza F, a la frecuencia en la que su velocidad de pico es la velocidad indicada. El amplificador debe aportar la caída resistiva R·I, la tensión inductiva L·dI/dt y la fuerza contraelectromotriz Bℓ·v. Aquí la fuerza y la velocidad están desfasadas 90°, así que la tensión de pico es menor que el peor caso IR + Bℓv de los resultados, que supone ambos picos en el mismo instante.", // The coil pushes the moving mass back and forth with your force F, at the frequency where i
+  "18dcr0": "por encima de la alimentación: el amplificador se satura", // above the supply: the amplifier saturates
+  "17ummqw": "fuerza F = Bℓ·I", // force F = Bℓ·I
+  "1e9cqjk": "velocidad v", // velocity v
+  "1mbijq7": "Campo hacia abajo, corriente saliendo (•) o entrando (×) en la página", // Field down, current out of (•) or into (×) the page
+  "1oepawt": "Tensión que debe aportar el amplificador", // Voltage the amplifier must supply
+  "1fuacnc": "Animación de una bobina móvil en el entrehierro de un imán y su balance de tensiones", // Animation of a moving coil in a magnet gap and its voltage budget
+  "1w5hz17": "El lazo en acción: un escalón y luego un empujón", // The loop at work: a step, then a push
+  "cthr29": "La masa controlada sigue primero un escalón de la consigna. A mitad, una fuerza constante la empuja, de la mitad de k<sub>p</sub> por el escalón. El tiempo pasa más despacio justo después de cada evento. La fuerza del controlador (verde) crece hasta equilibrar el empujón (rojo). Con el integrador, la posición vuelve a la consigna; sin él, queda un desvío.", // The controlled mass first follows a step of the setpoint. Halfway, a constant force pushes
+  "17tryq3": "consigna", // setpoint
+  "lhxgfy": "fuerza del controlador", // controller force
+  "11kui8t": "empujón", // push
+  "1wi0z3k": "Posición ÷ tamaño del escalón", // Position ÷ step size
+  "umui5": "Animación de la masa controlada tras un escalón y una fuerza de perturbación", // Animation of the controlled mass after a step and a force disturbance
+  "1ic6472": "t = # · posición # × el escalón", // t = # · position # × the step
+  "d45frw": "escalón de consigna", // reference step
+  "16ck5ds": "fuerza de perturbación", // disturbance force
+  "jk2u9i": "una fuerza constante empuja la masa", // a constant force pushes the mass
+  "1rxpn3n": "Conmutación a cámara lenta", // Switching in slow motion
+  "trlxqp": "Los interruptores conmutan una vez por periodo. La fracción del tiempo en el lado alto (el ciclo de trabajo) fija la tensión media, que es lo que deja pasar el filtro. La corriente de la bobina sube y baja alrededor de la corriente de carga: el rizado es máximo con un ciclo de trabajo del 50 % y disminuye hacia los extremos.", // The switches change over once per period. The share of time on the high side (the duty cyc
+  "1rtoxrd": "carga", // load
+  "1045dxm": "Tensión del puente y su media", // Bridge voltage and its average
+  "f8iu40": "Corriente de rizado de la bobina (alrededor de la corriente de carga)", // Inductor ripple current (around the load current)
+  "to9k0h": "un periodo de conmutación por segundo", // one switching period per second
+  "vh092s": "Animación del puente conmutando y su corriente de rizado", // Animation of the switching bridge and its ripple current
+  "1y0sexl": "ciclo de trabajo # % · media # · rizado # p-p", // duty # % · average # · ripple # p-p
+  "1lsdewt": "Extracción de las muestras", // Drawing the samples
+  "1fzmimf": "Cada muestra es una planta extraída dentro de sus tolerancias, con el mismo controlador. Su sensibilidad |S| se muestra a la izquierda y su margen de fase cae en el histograma de la derecha. La fracción que cumple los requisitos se estabiliza a medida que se suman muestras: con pocas, aún salta.", // Each sample is one plant drawn within your tolerances, with the same controller. Its sensi
+  "1nw4wl3": "Sensibilidad |S| de la muestra más reciente", // Sensitivity |S| of the newest sample
+  "1xy128a": "Margen de fase de las muestras hasta ahora", // Phase margin of the samples so far
+  "1yyixmk": "cumple los requisitos", // meets the requirements
+  "1owfnei": "no cumple", // fails
+  "16yl6iy": "Animación de las muestras de Monte Carlo llenando el histograma", // Animation of the Monte Carlo samples filling the histogram
+  "8vul6m": "# de # muestras · # % cumplen los requisitos", // # of # samples · # % meet the requirements
+  "1dv7jlx": "El movimiento a cámara lenta", // The move in slow motion
+  "ibc1k6": "Todo el movimiento más la espera se reproduce en 8 segundos. La flecha de fuerza es m·a, la fuerza de prealimentación. Fíjese en que sube en rampa en lugar de saltar: el jerk (fila inferior) es la pendiente de la fuerza, y limitarlo mantiene tranquilas las resonancias.", // The whole move plus the dwell plays in 8 seconds. The force arrow is m·a, the feedforward 
+  "aubhb4": "Fase de jerk: la fuerza sube", // Jerk phase: the force ramps up
+  "rzb7xn": "Aceleración constante", // Constant acceleration
+  "1drpe1h": "Fase de jerk: la fuerza baja", // Jerk phase: the force ramps down
+  "faataw": "Velocidad constante", // Constant velocity
+  "3m86pv": "Frenado: la fuerza sube", // Braking: the force ramps up
+  "1rsjrtc": "Deceleración constante", // Constant deceleration
+  "1f3ndli": "Frenado: la fuerza baja", // Braking: the force ramps down
+  "1j4t37j": "Espera: parado", // Dwell: standing still
+  "3wop5y": "fuerza de prealimentación m·a", // feedforward force m·a
+  "1t2py59": "Animación del carro siguiendo la consigna", // Animation of the carriage following the setpoint
+  "rtmdff": "Formas modales y la antirresonancia", // Mode shapes and the anti-resonance
+  "qtwc6p": "Elija «Empujar m₁ con una fuerza de barrido» para excitar m₁ desde debajo de la antirresonancia fₐ hasta encima del modo interno f₀. En fₐ, m₂ oscila contra m₁ de modo que su muelle anula la fuerza: m₁ (el sensor colocado) casi no se mueve. En f₀ ambas masas se mueven mucho, en sentidos opuestos.", // Pick “Push m₁ with a sweeping force” to drive m₁ from below the anti-resonance fₐ to above
+  "1jvyfqp": "Modo 1 (sólido rígido): las masas se mueven juntas", // Mode 1 (rigid body): the masses move together
+  "43vdk6": "Modo 2: las masas se mueven una contra otra", // Mode 2: the masses move against each other
+  "gtf0bm": "Animación de dos masas unidas por un muelle", // Animation of two masses joined by a spring
+  "zpdech": "Modo #: # · modo #: # (ralentizado)", // Mode #: # · mode #: # (slowed down)
+  "kt57u7": "Empujar m₁ con una fuerza de barrido", // Push m₁ with a sweeping force
+  "ka8a35": "fuerza a trazos", // force dashed
+  "hnov3u": "Movimiento ÷ movimiento de sólido rígido", // Motion ÷ rigid-body motion
+  "18w33zg": "# · m₁ se mueve # × y m₂ # × el movimiento de sólido rígido", // # · m₁ moves # × and m₂ # × the rigid-body motion
+  "nznspf": "Movimiento recortado cerca de la resonancia: no a escala", // Motion clipped near the resonance: not to scale
+  "lause8": "Modo 1: las masas se mueven juntas sobre la suspensión", // Mode 1: the masses move together on the suspension
+  "ov9zbh": "inestable", // unstable
 };

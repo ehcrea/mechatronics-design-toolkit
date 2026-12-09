@@ -512,7 +512,7 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "9js9y2": "Sürüm 1.5 · E. Tozlu", // Version 1.5 · by E. Tozlu
+  "1pojd2z": "Sürüm 1.6 · E. Tozlu", // Version 1.6 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -842,7 +842,7 @@ TK_I18N.tr = {
   "1wpxr1r": "Havaya ısı kaybı", // Heat lost to the air
   "bkaxd5": "kalanı kenarlara akar", // the rest flows to the edges
   "18h616d": "Ortada sehim", // Bow at mid-span
-  "wwp6ry": "tek yüz ısıtılmış · eğrilik #e# #/m", // heating one face · curvature #e# #/m
+  "pvxdee": "tek yüz ısıtılmış · eğrilik # #/m", // heating one face · curvature # #/m
   "hqavi9": "Eğilme zaman sabiti", // Bending time constant
   "1mvg0y5": "kalınlık boyunca · plaka saatte # ısınır", // through the thickness · the plate warms # per hour
   "xktxnc": "# açıldıktan sonra A–B kayması", // Drift A–B after switching on #
@@ -945,7 +945,7 @@ TK_I18N.tr = {
   "1hqre0h": "ısı akışının en yavaş modu", // slowest mode of the heat flow
   "12p5yb7": "açıldıktan sonra dakikada #", // # per minute after switch-on
   "ks6bi9": "genlik, her # dakikada #", // amplitude, # every # min
-  "anun7": "eğrilik #e# #/m · eğim #", // curvature #e# #/m · tilt #
+  "vcj8u3": "eğrilik # #/m · eğim #", // curvature # #/m · tilt #
   "1e9tfmg": "ısıl merkezi sensöre getirir (α₁L₁ = α₂L₂)", // puts the thermal centre at the sensor (α₁L₁ = α₂L₂)
   "1vs7gk6": "# açıldıktan sonra kayma", // Drift after switching on #
   "1n6s6n": "±# hava dalgalanmasından kayma", // Drift from ±# air swings
@@ -1188,4 +1188,64 @@ TK_I18N.tr = {
   "1d4hvwt": "Renkler yukarıdaki kararlı durum haritasının ölçeğini kullanır. Çubuk, A ile B arasındaki kaymayı son değerinin oranı olarak gösterir: bir zaman sabiti τ sonra yaklaşık üçte ikisine ulaşır.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "A ile B arasındaki kayma, son değerinin oranı olarak", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · A–B kayması #", // # τ · drift A–B #
+  "1jnzvht": "Bobin çalışırken", // The coil at work
+  "qo3jyz": "Bobin, hareketli kütleyi sizin F kuvvetinizle, tepe hızının sizin hızınıza eşit olduğu frekansta ileri geri iter. Yükselteç dirençteki gerilim düşümünü R·I, endüktif gerilimi L·dI/dt ve zıt EMK'yı Bℓ·v sağlamalıdır. Burada kuvvet ile hız arasında 90° vardır, bu yüzden tepe gerilimi, sonuçlardaki iki tepenin aynı anda olduğunu varsayan en kötü durum IR + Bℓv'den düşüktür.", // The coil pushes the moving mass back and forth with your force F, at the frequency where i
+  "18dcr0": "beslemenin üstünde: yükselteç doyuma gider", // above the supply: the amplifier saturates
+  "17ummqw": "kuvvet F = Bℓ·I", // force F = Bℓ·I
+  "1e9cqjk": "hız v", // velocity v
+  "1mbijq7": "Alan aşağı, akım sayfadan dışarı (•) veya içeri (×)", // Field down, current out of (•) or into (×) the page
+  "1oepawt": "Yükseltecin sağlaması gereken gerilim", // Voltage the amplifier must supply
+  "1fuacnc": "Mıknatıs aralığında hareket eden bir bobinin ve gerilim bütçesinin animasyonu", // Animation of a moving coil in a magnet gap and its voltage budget
+  "1w5hz17": "Döngü çalışırken: bir basamak, sonra bir itme", // The loop at work: a step, then a push
+  "cthr29": "Kontrollü kütle önce ayar noktasının bir basamağını izler. Yarı yolda sabit bir kuvvet onu iter; büyüklüğü k<sub>p</sub> çarpı basamağın yarısıdır. Zaman her olaydan hemen sonra en yavaş akar. Kontrolcü kuvveti (yeşil), itmeyi (kırmızı) dengeleyene kadar büyür. İntegratör açıkken konum ayar noktasına döner; kapalıyken bir sapma kalır.", // The controlled mass first follows a step of the setpoint. Halfway, a constant force pushes
+  "17tryq3": "ayar noktası", // setpoint
+  "lhxgfy": "kontrolcü kuvveti", // controller force
+  "11kui8t": "itme", // push
+  "1wi0z3k": "Konum ÷ basamak boyu", // Position ÷ step size
+  "umui5": "Bir basamak ve bir bozucu kuvvetten sonra kontrollü kütlenin animasyonu", // Animation of the controlled mass after a step and a force disturbance
+  "1ic6472": "t = # · konum # × basamak", // t = # · position # × the step
+  "d45frw": "ayar noktası basamağı", // reference step
+  "16ck5ds": "bozucu kuvvet", // disturbance force
+  "jk2u9i": "sabit bir kuvvet kütleyi itiyor", // a constant force pushes the mass
+  "1rxpn3n": "Ağır çekimde anahtarlama", // Switching in slow motion
+  "trlxqp": "Anahtarlar her periyotta bir kez konum değiştirir. Yüksek tarafta geçen sürenin payı (görev oranı) ortalama gerilimi belirler; filtre de bunu geçirir. Bobin akımı yük akımının etrafında artar ve azalır: dalgalanma %50 görev oranında en büyüktür ve uçlara doğru küçülür.", // The switches change over once per period. The share of time on the high side (the duty cyc
+  "1rtoxrd": "yük", // load
+  "1045dxm": "Köprü gerilimi ve ortalaması", // Bridge voltage and its average
+  "f8iu40": "Bobin dalgalanma akımı (yük akımının etrafında)", // Inductor ripple current (around the load current)
+  "to9k0h": "saniyede bir anahtarlama periyodu", // one switching period per second
+  "vh092s": "Anahtarlanan köprünün ve dalgalanma akımının animasyonu", // Animation of the switching bridge and its ripple current
+  "1y0sexl": "görev oranı % # · ortalama # · dalgalanma # p-p", // duty # % · average # · ripple # p-p
+  "1lsdewt": "Örneklerin çekilmesi", // Drawing the samples
+  "1fzmimf": "Her örnek, toleranslarınız içinde çekilmiş, aynı kontrolcüye sahip bir sistemdir. Duyarlılığı |S| solda gösterilir, faz payı sağdaki histograma düşer. Gereksinimleri karşılayanların payı örnekler biriktikçe oturur: az örnekle hâlâ sıçrar.", // Each sample is one plant drawn within your tolerances, with the same controller. Its sensi
+  "1nw4wl3": "En yeni örneğin duyarlılığı |S|", // Sensitivity |S| of the newest sample
+  "1xy128a": "Şimdiye kadarki örneklerin faz payı", // Phase margin of the samples so far
+  "1yyixmk": "gereksinimleri karşılıyor", // meets the requirements
+  "1owfnei": "karşılamıyor", // fails
+  "16yl6iy": "Histogramı dolduran Monte Carlo örneklerinin animasyonu", // Animation of the Monte Carlo samples filling the histogram
+  "8vul6m": "# / # örnek · % # gereksinimleri karşılıyor", // # of # samples · # % meet the requirements
+  "1dv7jlx": "Ağır çekimde hareket", // The move in slow motion
+  "ibc1k6": "Bekleme dahil tüm hareket 8 saniyede oynar. Kuvvet oku m·a, yani ileri besleme kuvvetidir. Sıçramak yerine rampa ile değiştiğine dikkat edin: sarsıntı (en alt satır) kuvvetin eğimidir ve onu sınırlamak rezonansları sakin tutar.", // The whole move plus the dwell plays in 8 seconds. The force arrow is m·a, the feedforward 
+  "aubhb4": "Sarsıntı evresi: kuvvet artıyor", // Jerk phase: the force ramps up
+  "rzb7xn": "Sabit ivme", // Constant acceleration
+  "1drpe1h": "Sarsıntı evresi: kuvvet azalıyor", // Jerk phase: the force ramps down
+  "faataw": "Sabit hız", // Constant velocity
+  "3m86pv": "Frenleme: kuvvet artıyor", // Braking: the force ramps up
+  "1rsjrtc": "Sabit yavaşlama", // Constant deceleration
+  "1f3ndli": "Frenleme: kuvvet azalıyor", // Braking: the force ramps down
+  "1j4t37j": "Bekleme: duruyor", // Dwell: standing still
+  "3wop5y": "ileri besleme kuvveti m·a", // feedforward force m·a
+  "1t2py59": "Ayar noktasını izleyen arabanın animasyonu", // Animation of the carriage following the setpoint
+  "rtmdff": "Mod şekilleri ve anti-rezonans", // Mode shapes and the anti-resonance
+  "qtwc6p": "m₁'i anti-rezonans fₐ'nın altından iç mod f₀'ın üstüne kadar sürmek için \"m₁'i taranan bir kuvvetle it\" seçeneğini seçin. fₐ'da m₂, yayı kuvveti dengeleyecek şekilde m₁'e karşı salınır: m₁ (eş konumlu sensör) neredeyse durur. f₀'da iki kütle de zıt yönlerde çok hareket eder.", // Pick “Push m₁ with a sweeping force” to drive m₁ from below the anti-resonance fₐ to above
+  "1jvyfqp": "Mod 1 (rijit gövde): kütleler birlikte hareket eder", // Mode 1 (rigid body): the masses move together
+  "43vdk6": "Mod 2: kütleler birbirine karşı hareket eder", // Mode 2: the masses move against each other
+  "gtf0bm": "Bir yayla birleştirilmiş iki kütlenin animasyonu", // Animation of two masses joined by a spring
+  "zpdech": "Mod #: # · mod #: # (yavaşlatılmış)", // Mode #: # · mode #: # (slowed down)
+  "kt57u7": "m₁'i taranan bir kuvvetle it", // Push m₁ with a sweeping force
+  "ka8a35": "kuvvet kesikli", // force dashed
+  "hnov3u": "Hareket ÷ rijit gövde hareketi", // Motion ÷ rigid-body motion
+  "18w33zg": "# · m₁ rijit gövde hareketinin # ×, m₂ # × kadar hareket ediyor", // # · m₁ moves # × and m₂ # × the rigid-body motion
+  "nznspf": "Rezonans yakınında hareket kırpıldı: ölçekli değil", // Motion clipped near the resonance: not to scale
+  "lause8": "Mod 1: kütleler süspansiyon üzerinde birlikte hareket eder", // Mode 1: the masses move together on the suspension
+  "ov9zbh": "kararsız", // unstable
 };

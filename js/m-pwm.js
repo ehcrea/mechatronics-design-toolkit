@@ -2,6 +2,50 @@
 {
   const { TAU, C } = TK;
   const par = (a, b) => C.div(C.mul(a, b), C.add(a, b));
+  /* animation: one switching period per second; the duty cycle sweeps 10 % → 90 % → 10 % over 24 periods (constant
+     within a period). Bridge voltage and inductor ripple current (ideal: Vout = the period average). */
+  const NP = 24;
+  const bridgeAnim = (host, p) => {
+    const { full, Vb, L, fsw } = p;
+    const D = (k) => 0.5 - 0.4 * Math.cos((TAU * k) / NP);
+    const dI = (d) => (full ? 2 : 1) * Vb * d * (1 - d) / (L * fsw);
+    const Vhi = Vb, Vlo = full ? -Vb : 0, dMax = dI(0.5);
+    const st = (tt) => { const k = Math.floor(tt), ph = tt - k, d = D(k), on = ph < d, a = dI(d); return { d, on, i: on ? -a / 2 + (a * ph) / d : a / 2 - (a * (ph - d)) / (1 - d), v: on ? Vhi : Vlo }; };
+    const W0 = 290, W1 = 640, vy = (v) => 95 - ((v - Vlo) / (Vhi - Vlo)) * 60, iy = (i) => 190 - (i / (dMax / 2)) * 36;
+    const sw = (x1, y1, x2, y2, on, nm) => `<line x1="${x1}" y1="${y1}" x2="${on ? x2 : x2 + 12}" y2="${on ? y2 : y2 + 4}" stroke="${on ? 'var(--acc)' : 'var(--mute)'}" stroke-width="${on ? 3 : 2}"/><circle cx="${x1}" cy="${y1}" r="2.5" class="f-ink"/><circle cx="${x2}" cy="${y2}" r="2.5" class="f-ink"/><text x="${x1 - 10}" y="${(y1 + y2) / 2 + 4}" text-anchor="end" class="mt">${nm}</text>`;
+    const coil = (x0, x1, y) => { let d = `M${x0} ${y}`; const n = 4, w = (x1 - x0) / n; for (let i = 0; i < n; i++) d += `a${w / 2} ${w / 2} 0 0 1 ${w} 0`; return `<path d="${d}" fill="none" class="s-ink"/>`; };
+    TK.anim(host, {
+      id: 'pwm',
+      dur: NP, hold: 0,
+      label: (t) => { const q = st(t); return TK.td(`duty ${TK.num(q.d * 100, 3)} % · average ${TK.si(Vlo + (Vhi - Vlo) * q.d, 'V')} · ripple ${TK.si(dI(q.d), 'A')} p-p`); },
+      draw(t, stage) {
+        const q = st(t), on = q.on, A = 'var(--acc)';
+        // bridge: bus at y 30, ground at y 220, legs at x 70 (and 210 for the H bridge); load between the leg midpoints
+        let o = `<line x1="40" x2="${full ? 240 : 100}" y1="30" y2="30" class="s-ink"/><line x1="40" x2="${full ? 240 : 100}" y1="222" y2="222" class="s-ink"/>
+          <text x="40" y="20" class="mt">+${TK.esc(TK.si(Vb, 'V'))}</text><text x="40" y="240" class="mt">0 V</text>
+          ${sw(70, 30, 70, 78, on, 'S1')}<line x1="70" x2="70" y1="78" y2="174" class="s-ink"/>${sw(70, 174, 70, 222, !on, 'S2')}`;
+        if (full) o += `${sw(210, 30, 210, 78, !on, 'S3')}<line x1="210" x2="210" y1="78" y2="174" class="s-ink"/>${sw(210, 174, 210, 222, on, 'S4')}
+          <line x1="70" x2="96" y1="126" y2="126" class="s-ink"/>${coil(96, 136, 126)}<rect x="146" y="114" width="44" height="24" rx="4" class="f-body"/><line x1="136" x2="146" y1="126" y2="126" class="s-ink"/><line x1="190" x2="210" y1="126" y2="126" class="s-ink"/>
+          <text x="116" y="112" text-anchor="middle" class="mt">L</text><text x="168" y="154" text-anchor="middle" class="mt">${TK.t('load')}</text>
+          <path d="M${on ? '58 30V126' : '222 30V126'}" stroke="${A}" stroke-width="5" stroke-opacity=".25" fill="none"/><path d="M${on ? '222 126V222' : '58 126V222'}" stroke="${A}" stroke-width="5" stroke-opacity=".25" fill="none"/>`;
+        else o += `<line x1="70" x2="120" y1="126" y2="126" class="s-ink"/>${coil(120, 160, 126)}<rect x="170" y="114" width="44" height="24" rx="4" class="f-body"/><line x1="160" x2="170" y1="126" y2="126" class="s-ink"/><path d="M214 126H232V222H100" class="s-ink" fill="none"/>
+          <text x="140" y="112" text-anchor="middle" class="mt">L</text><text x="192" y="154" text-anchor="middle" class="mt">${TK.t('load')}</text>
+          <path d="M${on ? '58 30V126' : '58 126V222'}" stroke="${A}" stroke-width="5" stroke-opacity=".25" fill="none"/>`;
+        // traces: the last three periods, now at the right edge
+        const tr = (fn) => Array.from({ length: 241 }, (_, i) => { const tt = Math.max(0, t - 3 + (3 * i) / 240); return `${i ? 'L' : 'M'}${(W0 + ((W1 - W0) * i) / 240).toFixed(1)} ${fn(st(tt)).toFixed(1)}`; }).join('');
+        const avg = (tt) => { const k = Math.floor(Math.max(0, tt)); return Vlo + (Vhi - Vlo) * D(k); };
+        o += `<text x="${W0}" y="22" data-fit="360">${TK.t('Bridge voltage and its average')}</text>
+          <line x1="${W0}" x2="${W1}" y1="${vy(0)}" y2="${vy(0)}" stroke="var(--grid)"/>
+          <path d="${tr((x) => vy(x.v))}" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
+          <path d="${Array.from({ length: 241 }, (_, i) => { const tt = t - 3 + (3 * i) / 240; return `${i ? 'L' : 'M'}${(W0 + ((W1 - W0) * i) / 240).toFixed(1)} ${vy(avg(tt)).toFixed(1)}`; }).join('')}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="${W0}" y="138" data-fit="360">${TK.t('Inductor ripple current (around the load current)')}</text>
+          <line x1="${W0}" x2="${W1}" y1="${iy(0)}" y2="${iy(0)}" stroke="var(--grid)"/>
+          <path d="${tr((x) => iy(x.i))}" fill="none" stroke="var(--s3)" stroke-width="2"/><circle cx="${W1}" cy="${iy(q.i).toFixed(1)}" r="4.5" fill="var(--s3)"/>
+          <text x="${W1}" y="245" text-anchor="end" class="mt" data-fit="360">${TK.t('one switching period per second')}</text>`;
+        stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of the switching bridge and its ripple current'))}">${o}</svg>`;
+      },
+    });
+  };
   TK.register({
     id: 'pwm', short: 'Power amplifier', title: 'Switched-mode power amplifier', area: 'Electronics', chapter: '6.3',
     blurb: 'LC output filter with a real actuator load, damping (Zobel) network, ripple, MOSFET losses and efficiency.',
@@ -26,7 +70,9 @@
       { name: 'Same, without damping network', values: { Lf: 1000, Cf: 0.33, Ra: 5, La: 8, zob: 'off' } },
       { name: 'High-current linear motor drive', values: { Vb: 300, fsw: 40e3, Lf: 200, Cf: 4.7, Ra: 2, La: 5, Rz: 10, Cz: 22, Irms: 15, Rds: 10, tsw: 50 } },
     ],
-    layout: `<div class="grid2"><div class="card"><div class="bode" id="pw-h"></div></div><div class="card"><div class="fig" id="pw-z"></div></div></div>
+    layout: `<div class="card"><h3>Switching in slow motion</h3><div id="pw-anim"></div>
+      <p class="an-cap">The switches change over once per period. The share of time on the high side (the duty cycle) sets the average voltage, which is what the filter passes on. The inductor current rises and falls around the load current: the ripple is largest at 50 % duty and shrinks towards the ends.</p></div>
+      <div class="grid2"><div class="card"><div class="bode" id="pw-h"></div></div><div class="card"><div class="fig" id="pw-z"></div></div></div>
       <div class="card"><h3>Loss breakdown</h3><div id="pw-loss"></div></div>`,
     explain: `<div><h2>Filter the switching, not the signal</h2><p>The bridge produces a square wave whose average follows the command. The LC filter passes the low-frequency average and attenuates the switching frequency by roughly (f₀/f<sub>sw</sub>)². The filter's damping comes from its load. A voice coil looks resistive at low frequency but almost purely inductive near f₀. That leaves the filter nearly undamped. A series R–C (Zobel) across the output gives it a resistive load above about 1 kHz without dissipating power at DC.</p>
       <div class="eq"><div data-tex="f_0=\\frac{1}{2\\pi\\sqrt{LC}},\\qquad \\frac{V_{out}}{V_{bridge}}=\\frac{Z_C\\parallel Z_{load}}{j\\omega L+Z_C\\parallel Z_{load}},\\qquad Z_{load}=(R_a+j\\omega L_a)\\parallel\\Big(R_z+\\frac{1}{j\\omega C_z}\\Big)"></div>
@@ -69,6 +115,7 @@
           { x: f, y: f.map(() => Math.sqrt(L / Cf)), name: '√(L/C): critical load', color: 'var(--s4)', dash: '5 4', noTip: false }],
         vlines: [{ x: f0, label: 'f₀' }],
       });
+      bridgeAnim(el.querySelector('#pw-anim'), { full, Vb: v.Vb, L, fsw: v.fsw });
       const tot = Pc + Ps + Pz;
       el.querySelector('#pw-loss').innerHTML = TK.tHTML([['Conduction (R_ds,on)', Pc], ['Switching transitions', Ps], ['Zobel resistor (ripple)', Pz]].map(([n, p]) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center;margin:6px 0"><div><div style="font-size:14px">${n}</div><div style="height:10px;border-radius:5px;background:var(--panel2)"><div style="height:100%;border-radius:5px;width:${tot ? ((100 * p) / tot).toFixed(1) : 0}%;background:var(--acc)"></div></div></div><b style="font:500 15px var(--mono);text-align:right">${TK.si(p, 'W')}</b></div>`).join('') + `<p class="note" style="margin:6px 0 0">Losses are estimates for hard switching. Gate-drive, diode reverse-recovery and inductor core losses are not included.</p>`, true);
     },

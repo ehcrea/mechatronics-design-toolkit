@@ -643,13 +643,22 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   /* share link: #<module>?s=<base64url(JSON)> with all inputs of the module and the extra state it needs */
-  const SHARE_EXTRA = { pid: (v) => (v.plant === 'modes' ? ['pid-modes'] : v.plant === 'measured' ? ['pid-frf'] : []), deb: () => ['deb-rows'] };
+  const SHARE_EXTRA = {
+    pid: (v) => (v.plant === 'modes' ? ['pid-modes'] : v.plant === 'measured' ? ['pid-frf'] : []),
+    deb: () => { // the rows, and the inputs of the modules that the rows take their spectra or drift from
+      const on = (store.get('deb-rows') || []).filter((r) => r && r.on), out = ['deb-rows'];
+      if (on.some((r) => String(r.type).startsWith('pid'))) out.push('pid', ...SHARE_EXTRA.pid(TK.moduleValues('pid')));
+      if (on.some((r) => r.type === 'qs' && (r.p2 === 'thermal' || r.p2 === 'air'))) out.push('thermal');
+      if (on.some((r) => r.type === 'qs' && r.p2 === 'plate')) out.push('plate');
+      return out;
+    },
+  };
   const b64e = (str) => { const b = new TextEncoder().encode(str); let bin = ''; b.forEach((x) => (bin += String.fromCharCode(x))); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   const b64d = (str) => { const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); };
   TK.moduleValues = (id) => { const m = TK.byId[id]; return { ...Object.fromEntries(m.inputs.map((d) => [d.id, d.value])), ...(store.get(id) || {}) }; };
   TK.shareHash = (id) => {
     const v = TK.moduleValues(id), data = { [id]: v };
-    for (const k of (SHARE_EXTRA[id] || (() => []))(v)) { const x = store.get(k); if (x !== null && x !== undefined) data[k] = x; }
+    for (const k of (SHARE_EXTRA[id] || (() => []))(v)) { const x = TK.byId[k] ? TK.moduleValues(k) : store.get(k); if (x !== null && x !== undefined) data[k] = x; }
     return `#${id}?s=${b64e(JSON.stringify(data))}`;
   };
   /* applies the inputs carried by a share link; returns the module id or null */

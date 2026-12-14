@@ -648,3 +648,27 @@ test('Animations: skyhook vs passive isolation, reluctance pull-in at ⅔ of the
   near(after(end, 'σ = '), parse(dq.ro['Total σ (RMS)']), 2e-3, 'σ at the end');
   assert.match(end, /100 % of the total variance/);
 });
+
+test('Error budget: slow drift from the Thermal and Plate modules, over the window 1/f₀', () => {
+  const rowsOf = (p2, p1 = 1) => ({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'drift', type: 'qs', p1, p2 }]) });
+  const sig = (hh, over) => parse(hh.run('deb', null, over).ro['Total σ (RMS)']);
+  // heat load: in a 1 s window right after switch-on the rod drifts as a ramp at the initial rate, σ = rate·T/√12
+  const a = load(rowsOf('thermal')), rate = parse(a.run('thermal').ro['Initial drift rate']);
+  near(sig(a, { f0: 1 }), (rate * 1) / Math.sqrt(12), 0.02, 'ramp in a short window');
+  // longer windows see more of the drift, never more than the final value
+  const s1 = sig(a, { f0: 0.01 }), s2 = sig(a, { f0: 0.001 }), ss = parse(a.run('thermal').ro['Drift from the heat load']);
+  assert.ok(s2 > s1 && s2 < ss / 2, 'grows with the window, bounded by the final drift');
+  // the scale factor multiplies the drift
+  near(sig(load(rowsOf('thermal', 0.25)), { f0: 1 }), (0.25 * rate) / Math.sqrt(12), 0.02, 'scale to the point of interest');
+  // air swing with many periods in the window: σ = amplitude/√2
+  const b = load(rowsOf('air')), amp = parse(b.run('thermal', null, { per: 1 }).ro['Drift from air swing']);
+  near(sig(b, { f0: 1e-3 }), amp / Math.SQRT2, 0.02, 'periodic swing');
+  // plate: the drift between A and B grows with the window, below its steady value
+  const c = load(rowsOf('plate')), dP = parse(c.run('plate').ro['Drift between A and B']), p1 = sig(c, { f0: 0.01 }), p2 = sig(c, { f0: 0.001 });
+  assert.ok(p2 > p1 && p2 < dP, 'plate drift in the window');
+  // the module follows the thermal inputs, and a share link carries them along
+  const d = load(rowsOf('thermal')); d.run('thermal', null, { P: 2 }); const sA = sig(d, { f0: 1 });
+  d.run('thermal', null, { P: 4 }); near(sig(d, { f0: 1 }), 2 * sA, 0.01, 'twice the heat, twice the drift');
+  const link = d.TK.shareHash('deb'), e = load({}); e.TK.shareApply(link);
+  assert.equal(e.TK.store.get('thermal').P, 4, 'share link carries the thermal inputs');
+});

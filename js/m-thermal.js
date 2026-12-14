@@ -34,6 +34,7 @@
       amb: (P) => (M.alpha * L * v.dTa * 1e-3) / Math.sqrt(1 + ((TAU * ((M.rho * M.c * A) / (v.h * per))) / P) ** 2),
     };
   };
+  TK.thermalCalc = (v) => { const M = mat(v.mat); return { M, r: calc(M, v) }; }; // used by the error budget
   const fmtT = (s) => (s < 120 ? TK.si(s, 's') : s < 7200 ? TK.num(s / 60, 3) + ' min' : s < 172800 ? TK.num(s / 3600, 3) + ' h' : TK.num(s / 86400, 3) + ' d');
 
   TK.register({
@@ -122,6 +123,7 @@
       const rows = MAT.map((m) => mat(m[0])).map((m) => ({ m, r: calc(m, v) }));
       const best = Math.min(...rows.map((x) => x.r.ss || x.m.alpha));
       el.querySelector('#th-tab').innerHTML = TK.tHTML(`<table class="t"><thead><tr><th>Material</th><th>α [ppm/K]</th><th>λ [W/(m·K)]</th><th>α/λ [nm·m/W]</th><th>Drift, heat load</th><th>τ conduction</th><th>Drift per K uniform</th></tr></thead><tbody>${rows.map(({ m, r: q }) => `<tr${m.id === M.id ? ' style="font-weight:600"' : ''}><td>${TK.esc(m.name)}</td><td class="n">${TK.num(m.alpha * 1e6, 3)}</td><td class="n">${TK.num(m.lam, 3)}</td><td class="n">${TK.num((m.alpha / m.lam) * 1e9, 3)}</td><td class="n">${TK.si(q.ss, 'm')}${v.P > 0 && q.ss <= best * 1.0001 ? ' ★' : ''}</td><td class="n">${fmtT(q.tauK)}</td><td class="n">${TK.si(m.alpha * q.L, 'm')}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:6px 0 0">Same length, cross-section and heat load for every material. ★ = least drift from the heat load.</p>`, true);
+      window.dispatchEvent(new CustomEvent('thermal-changed'));
     },
   });
 }

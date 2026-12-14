@@ -1286,4 +1286,15 @@ TK_I18N.es = {
   "1ggu93l": "skyhook", // skyhook
   "ms7zld": "Animación de una máquina con amortiguación pasiva y otra con skyhook sobre el mismo suelo vibrante", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
   "1uyd27": "# · la carga útil se mueve # × el suelo con amortiguador pasivo, # × con skyhook", // # · payload moves # × the floor with a passive damper, # × with skyhook
+  "8y8r6": "La deriva térmica es lenta: la mayor parte está por debajo de la frecuencia más baja. El tipo «Deriva lenta» la toma del módulo Deriva térmica o Calor en una placa y solo conserva lo que cambia dentro de un periodo de la frecuencia más baja, la regla práctica del libro para el tiempo de observación. La media en esa ventana es un offset para la calibración. Bajar f₀ alarga la ventana y deja entrar más deriva; el factor de escala convierte la deriva al punto de interés, por ejemplo a través de un brazo de Abbe.", // Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type t
+  "e20r2g": "Deriva lenta (módulo Térmico o Placa)", // Slow drift (Thermal or Plate module)
+  "lv75or": "escala al punto de interés [×]", // scale to the point of interest [×]
+  "16b8siv": "Deriva térmica: carga térmica encendida", // Thermal drift: heat load switched on
+  "yryigj": "Deriva térmica: oscilación de la temperatura del aire", // Thermal drift: air temperature swing
+  "olh8fi": "Calor en una placa: fuente encendida", // Heat on a plate: source switched on
+  "lz85n8": "deriva de", // drift from
+  "69f8qw": "La deriva lenta se toma de los módulos <a href=\"#thermal\">Deriva térmica</a> y <a href=\"#plate\">Calor en una placa</a>, con sus entradas actuales. En una ventana de un periodo de la frecuencia más baja (#) la media es un offset que la calibración elimina; el presupuesto conserva la variación alrededor de ella.", // Slow drift is taken from the <a href="#thermal">Thermal drift</a> and <a href="#plate">Hea
+  "ybxg3c": "deriva final #, constante de tiempo #; cambia # en la ventana tras el encendido, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
+  "13yd2xi": "amplitud #, periodo #; cambia # en la ventana, σ = #", // amplitude #, period #; changes by # in the window, σ = #
+  "1y2q24o": "requisito # · cumple", // requirement # · meets
 };

@@ -189,6 +189,54 @@
     });
   };
 
+  /* the plate model for a set of inputs: temperature field, drift between A and B (steady and transient); also used by the
+     error budget, which reads the plate's stored inputs */
+  const model = (v) => {
+    const M = mat(v.mat), mm = 1e-3;
+    const a = v.a * mm, b = v.b * mm, t = v.t * mm;
+    const cl = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    const g = { a, b, t, h: v.h, P: v.P, x0: cl(v.x0 * mm, 0, a), y0: cl(v.y0 * mm, 0, b), s: v.s * mm };
+    const pA = [cl(v.xa * mm, 0, a), cl(v.ya * mm, 0, b)], pB = [cl(v.xb * mm, 0, a), cl(v.yb * mm, 0, b)];
+    const mi = Math.min(v.mi * mm, a / 2, b / 2);
+    const mounts = v.mnt === '4' ? [[mi, mi], [a - mi, mi], [mi, b - mi], [a - mi, b - mi]] : v.mnt === '3' ? [[mi, mi], [mi, b - mi], [a - mi, b / 2]] : [];
+    if (v.edge === 'free' && !mounts.length) g.h = Math.max(g.h, 1e-3); // a free plate needs some way out for the heat
+    const useFD = v.spm !== 'none' || mounts.length > 0 || v.edge === 'free';
+    let fieldAt, snaps, Tat, Tpk, tau1, dSS, toAir, toMounts = 0, driftCurve, mapGrid, LL = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
+    if (!useFD) {
+      const F = field(M, g), LI = F.lineInt(pA, pB);
+      const driftAt = (time) => { let d = 0; for (let m = 0; m < NM; m++) for (let n = 0; n < NM; n++) d += F.A[m][n] * LI.I[m][n] * (time === Infinity ? 1 : 1 - Math.exp(-time / F.tau[m][n])); return M.alpha * d; };
+      Tat = F.T; Tpk = F.T(g.x0, g.y0); tau1 = F.tau1; dSS = driftAt(Infinity); toAir = v.P > 0 ? (2 * v.h * F.intT) / v.P : 0;
+      driftCurve = (tt) => tt.map(driftAt);
+      let basis = null; // sin(mπx/a), sin(nπy/b) at 64 × ny cell centres, made on first use
+      fieldAt = (time) => {
+        if (!basis) { const nx = 64, ny = Math.max(8, Math.min(64, Math.round((64 * b) / a))); basis = { nx, ny, Sx: [], Sy: [] }; for (let m = 0; m < NM; m++) { basis.Sx.push(Float64Array.from({ length: nx }, (_, i) => Math.sin(((m + 1) * Math.PI * (i + 0.5)) / nx))); basis.Sy.push(Float64Array.from({ length: ny }, (_, j) => Math.sin(((m + 1) * Math.PI * (j + 0.5)) / ny))); } }
+        const { nx, ny, Sx, Sy } = basis, out = new Float32Array(nx * ny);
+        for (let m = 0; m < NM; m++) {
+          const Bm = new Float64Array(ny);
+          for (let n = 0; n < NM; n++) { const c = F.A[m][n] * (1 - Math.exp(-time / F.tau[m][n])); if (c) for (let j = 0; j < ny; j++) Bm[j] += c * Sy[n][j]; }
+          for (let j = 0; j < ny; j++) { const bj = Bm[j], row = j * nx; for (let i = 0; i < nx; i++) out[row + i] += Sx[m][i] * bj; }
+        }
+        return { nx, ny, T: out };
+      };
+      mapGrid = () => { // series evaluated at 64 × ny cell centres
+        const nx = 64, ny = Math.max(8, Math.min(64, Math.round((64 * b) / a))), Sx = [], Sy = [];
+        for (let m = 0; m < NM; m++) { Sx.push(Array.from({ length: nx }, (_, i) => Math.sin(((m + 1) * Math.PI * (i + 0.5)) / nx))); Sy.push(Array.from({ length: ny }, (_, j) => Math.sin(((m + 1) * Math.PI * (j + 0.5)) / ny))); }
+        const Bm = F.A.map((row) => Array.from({ length: ny }, (_, j) => row.reduce((s, A, n) => s + A * Sy[n][j], 0)));
+        return { nx, ny, grid: Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => { let s = 0; for (let m = 0; m < NM; m++) s += Sx[m][i] * Bm[m][j]; return s; })) };
+      };
+    } else {
+      const sp = v.spm !== 'none' ? { M: mat(v.spm), size: v.sps * mm, t: v.spt * mm } : null;
+      const D = fdModel(M, g, { nx: 64, edges: v.edge, spreader: sp, mounts, G: v.mg });
+      Tat = D.at; Tpk = D.Tmax; tau1 = D.tau1; dSS = M.alpha * D.lineInt(pA, pB);
+      toAir = v.P > 0 ? D.air / v.P : 0; toMounts = v.P > 0 ? D.mounts / v.P : 0;
+      driftCurve = (tt) => { const fr = TK._cap ? null : [new Float32Array(D.nx * D.ny)]; snaps = fr; return D.transient(tt, (T) => { if (fr) fr.push(Float32Array.from(T)); return M.alpha * D.lineIntOf(T, pA, pB); }); };
+      fieldAt = (time, k) => ({ nx: D.nx, ny: D.ny, T: snaps[k] });
+      mapGrid = () => ({ nx: D.nx, ny: D.ny, grid: Array.from({ length: D.ny }, (_, j) => Array.from(D.T.slice(j * D.nx, (j + 1) * D.nx))) });
+    }
+    return { M, mm, a, b, t, g, pA, pB, mi, mounts, useFD, fieldAt, Tat, Tpk, tau1, dSS, toAir, toMounts, driftCurve, mapGrid, LL, cl };
+  };
+  TK.plateModel = model;
+
   TK.register({
     id: 'plate', short: 'Heat on a plate', title: 'Local heat source on a plate', area: 'Measurement', chapter: '8.1.7, 9.5.1.1',
     blurb: '2-D temperature field around a local heat source, drift between two points, heat lost to the air, and transient bending when one face is heated.',
@@ -250,47 +298,7 @@
         <p class="note">Model: a uniform plate, edges at ambient temperature or free, the same heat transfer coefficient on both faces, a spreader in perfect contact, mounts as point sinks to ambient, temperature uniform through the thickness for the in-plane field. The drift between two points assumes free expansion along the line (no constraint stresses). Bending uses a 1-D model through the thickness with a uniform heat flux and treats the plate as a beam along x. Use a finite-element model for complex shapes and mounts.</p>
         <p class="ref-tag">Book: 8.1.7 (thermal disturbances), 9.5.1.1 (thermal effects in wafer scanners). Solutions: standard conduction theory (double Fourier series; 1-D transient conduction).</p></div>`,
     update(v, el) {
-      const M = mat(v.mat), mm = 1e-3;
-      const a = v.a * mm, b = v.b * mm, t = v.t * mm;
-      const cl = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-      const g = { a, b, t, h: v.h, P: v.P, x0: cl(v.x0 * mm, 0, a), y0: cl(v.y0 * mm, 0, b), s: v.s * mm };
-      const pA = [cl(v.xa * mm, 0, a), cl(v.ya * mm, 0, b)], pB = [cl(v.xb * mm, 0, a), cl(v.yb * mm, 0, b)];
-      const mi = Math.min(v.mi * mm, a / 2, b / 2);
-      const mounts = v.mnt === '4' ? [[mi, mi], [a - mi, mi], [mi, b - mi], [a - mi, b - mi]] : v.mnt === '3' ? [[mi, mi], [mi, b - mi], [a - mi, b / 2]] : [];
-      if (v.edge === 'free' && !mounts.length) g.h = Math.max(g.h, 1e-3); // a free plate needs some way out for the heat
-      const useFD = v.spm !== 'none' || mounts.length > 0 || v.edge === 'free';
-      let fieldAt, snaps, Tat, Tpk, tau1, dSS, toAir, toMounts = 0, driftCurve, mapGrid, LL = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
-      if (!useFD) {
-        const F = field(M, g), LI = F.lineInt(pA, pB);
-        const driftAt = (time) => { let d = 0; for (let m = 0; m < NM; m++) for (let n = 0; n < NM; n++) d += F.A[m][n] * LI.I[m][n] * (time === Infinity ? 1 : 1 - Math.exp(-time / F.tau[m][n])); return M.alpha * d; };
-        Tat = F.T; Tpk = F.T(g.x0, g.y0); tau1 = F.tau1; dSS = driftAt(Infinity); toAir = v.P > 0 ? (2 * v.h * F.intT) / v.P : 0;
-        driftCurve = (tt) => tt.map(driftAt);
-        let basis = null; // sin(mπx/a), sin(nπy/b) at 64 × ny cell centres, made on first use
-        fieldAt = (time) => {
-          if (!basis) { const nx = 64, ny = Math.max(8, Math.min(64, Math.round((64 * b) / a))); basis = { nx, ny, Sx: [], Sy: [] }; for (let m = 0; m < NM; m++) { basis.Sx.push(Float64Array.from({ length: nx }, (_, i) => Math.sin(((m + 1) * Math.PI * (i + 0.5)) / nx))); basis.Sy.push(Float64Array.from({ length: ny }, (_, j) => Math.sin(((m + 1) * Math.PI * (j + 0.5)) / ny))); } }
-          const { nx, ny, Sx, Sy } = basis, out = new Float32Array(nx * ny);
-          for (let m = 0; m < NM; m++) {
-            const Bm = new Float64Array(ny);
-            for (let n = 0; n < NM; n++) { const c = F.A[m][n] * (1 - Math.exp(-time / F.tau[m][n])); if (c) for (let j = 0; j < ny; j++) Bm[j] += c * Sy[n][j]; }
-            for (let j = 0; j < ny; j++) { const bj = Bm[j], row = j * nx; for (let i = 0; i < nx; i++) out[row + i] += Sx[m][i] * bj; }
-          }
-          return { nx, ny, T: out };
-        };
-        mapGrid = () => { // series evaluated at 64 × ny cell centres
-          const nx = 64, ny = Math.max(8, Math.min(64, Math.round((64 * b) / a))), Sx = [], Sy = [];
-          for (let m = 0; m < NM; m++) { Sx.push(Array.from({ length: nx }, (_, i) => Math.sin(((m + 1) * Math.PI * (i + 0.5)) / nx))); Sy.push(Array.from({ length: ny }, (_, j) => Math.sin(((m + 1) * Math.PI * (j + 0.5)) / ny))); }
-          const Bm = F.A.map((row) => Array.from({ length: ny }, (_, j) => row.reduce((s, A, n) => s + A * Sy[n][j], 0)));
-          return { nx, ny, grid: Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => { let s = 0; for (let m = 0; m < NM; m++) s += Sx[m][i] * Bm[m][j]; return s; })) };
-        };
-      } else {
-        const sp = v.spm !== 'none' ? { M: mat(v.spm), size: v.sps * mm, t: v.spt * mm } : null;
-        const D = fdModel(M, g, { nx: 64, edges: v.edge, spreader: sp, mounts, G: v.mg });
-        Tat = D.at; Tpk = D.Tmax; tau1 = D.tau1; dSS = M.alpha * D.lineInt(pA, pB);
-        toAir = v.P > 0 ? D.air / v.P : 0; toMounts = v.P > 0 ? D.mounts / v.P : 0;
-        driftCurve = (tt) => { const fr = TK._cap ? null : [new Float32Array(D.nx * D.ny)]; snaps = fr; return D.transient(tt, (T) => { if (fr) fr.push(Float32Array.from(T)); return M.alpha * D.lineIntOf(T, pA, pB); }); };
-        fieldAt = (time, k) => ({ nx: D.nx, ny: D.ny, T: snaps[k] });
-        mapGrid = () => ({ nx: D.nx, ny: D.ny, grid: Array.from({ length: D.ny }, (_, j) => Array.from(D.T.slice(j * D.nx, (j + 1) * D.nx))) });
-      }
+      const { M, mm, a, b, t, g, pA, pB, mi, mounts, useFD, fieldAt, Tat, Tpk, tau1, dSS, toAir, toMounts, driftCurve, mapGrid, LL, cl } = model(v);
       const F = { tau1 };
       const kapSS = bend(M, v.q, t, v.back, Infinity), span = v.sup === 'cant' ? 0.5 : 0.125;
       const tauB = v.back === 'sink' ? (4 * t * t) / (Math.PI ** 2 * M.a) : (t * t) / (Math.PI ** 2 * M.a);
@@ -342,6 +350,7 @@
           { x: tb.map((x) => x / sb[0]), y: tb.map((x) => bend(M, v.q, t, v.back === 'sink' ? 'ins' : 'sink', x) * span * a * a), name: v.back === 'sink' ? 'other face insulated' : 'other face cooled', color: 'var(--s6)', dash: '5 3', width: 1.2 }],
         vlines: [{ x: tauB / sb[0], label: 'τ' }],
       });
+      window.dispatchEvent(new CustomEvent('plate-changed'));
     },
   });
 }

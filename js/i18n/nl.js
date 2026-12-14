@@ -1286,4 +1286,15 @@ TK_I18N.nl = {
   "1ggu93l": "skyhook", // skyhook
   "ms7zld": "Animatie van een passief gedempte en een skyhook-gedempte machine op dezelfde trillende vloer", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
   "1uyd27": "# · nuttige last beweegt # × de vloer met een passieve demper, # × met skyhook", // # · payload moves # × the floor with a passive damper, # × with skyhook
+  "8y8r6": "Thermische drift is traag: het meeste ervan ligt onder de laagste frequentie. Het type \"Trage drift\" haalt die uit de module Thermische drift of Warmte op een plaat en houdt alleen wat binnen één periode van de laagste frequentie verandert, de vuistregel van het boek voor de waarnemingstijd. Het gemiddelde in dat venster is een offset voor de kalibratie. Een lagere f₀ maakt het venster langer en laat meer drift toe; de schaalfactor rekent de drift om naar het punt van belang, bijvoorbeeld via een Abbe-arm.", // Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type t
+  "e20r2g": "Trage drift (module Thermisch of Plaat)", // Slow drift (Thermal or Plate module)
+  "lv75or": "schaal naar het punt van belang [×]", // scale to the point of interest [×]
+  "16b8siv": "Thermische drift: warmtelast ingeschakeld", // Thermal drift: heat load switched on
+  "yryigj": "Thermische drift: schommeling van de luchttemperatuur", // Thermal drift: air temperature swing
+  "olh8fi": "Warmte op een plaat: bron ingeschakeld", // Heat on a plate: source switched on
+  "lz85n8": "drift uit", // drift from
+  "69f8qw": "Trage drift komt uit de modules <a href=\"#thermal\">Thermische drift</a> en <a href=\"#plate\">Warmte op een plaat</a>, met hun huidige invoer. Over een venster van één periode van de laagste frequentie (#) is het gemiddelde een offset die de kalibratie wegneemt; het budget houdt de variatie eromheen.", // Slow drift is taken from the <a href="#thermal">Thermal drift</a> and <a href="#plate">Hea
+  "ybxg3c": "einddrift #, tijdconstante #; verandert # in het venster na inschakelen, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
+  "13yd2xi": "amplitude #, periode #; verandert # in het venster, σ = #", // amplitude #, period #; changes by # in the window, σ = #
+  "1y2q24o": "eis # · voldoet", // requirement # · meets
 };

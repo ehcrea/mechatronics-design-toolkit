@@ -10,6 +10,31 @@
     pidT: { name: 'Sensor noise × |T| (PID)', p1: 'ASD [m/√Hz]', p2: 'not used' },
     pidS: { name: 'Displacement dist. × |S| (PID)', p1: 'ASD [m/√Hz]', p2: 'corner [Hz], blank = white' },
     pidGS: { name: 'Force noise × |G·S| (PID)', p1: 'ASD [N/√Hz]', p2: 'not used' },
+    qs: { name: 'Slow drift (Thermal or Plate module)', p1: 'scale to the point of interest [×]', p2: 'drift from' },
+  };
+  /* quasi-static drift, taken live from the thermal modules. Over the observation window T = 1/f₀ (the book's rule of
+     thumb: one period of the lowest relevant frequency) the mean is a calibrated offset, and what remains is the variance of
+     the drift about its mean inside the window, taken at the worst moment: right after switch-on for a heat load, around
+     the zero crossing for a periodic air swing. All of it lies at or below f₀, so it enters the cumulative spectrum as a
+     step at f₀ (at the swing frequency if that lies inside the band). */
+  const QS = { thermal: 'Thermal drift: heat load switched on', air: 'Thermal drift: air temperature swing', plate: 'Heat on a plate: source switched on' };
+  const winVar = (fn, t0, T) => { const n = 241; let s = 0, s2 = 0, lo = Infinity, hi = -Infinity; for (let i = 0; i < n; i++) { const d = fn(t0 + (T * i) / (n - 1)); s += d; s2 += d * d; lo = Math.min(lo, d); hi = Math.max(hi, d); } const m = s / n; return { var: Math.max(0, s2 / n - m * m), span: hi - lo }; };
+  const qsDrift = (src, f0) => {
+    const T = 1 / f0;
+    if (src === 'plate') {
+      if (!TK.plateModel) return null;
+      const P = TK.plateModel(TK.moduleValues('plate')), tt = Array.from({ length: 241 }, (_, i) => (T * i) / 240), d = P.driftCurve(tt);
+      let s = 0, s2 = 0; d.forEach((x) => { s += x; s2 += x * x; }); const m = s / d.length;
+      return { var: Math.max(0, s2 / d.length - m * m), span: Math.max(...d) - Math.min(...d), ss: P.dSS, tau: P.tau1, fs: f0, mod: 'plate' };
+    }
+    if (!TK.thermalCalc) return null;
+    const v = TK.moduleValues('thermal'), { M, r } = TK.thermalCalc(v);
+    if (src === 'air') {
+      const Pd = v.per * 60, amp = r.amb(Pd), w = winVar((t) => amp * Math.sin((TK.TAU * t) / Pd), -T / 2, T);
+      return { ...w, ss: amp, tau: Pd, fs: Math.max(f0, 1 / Pd), mod: 'thermal', periodic: true };
+    }
+    const w = winVar((t) => (t > 0 ? TK.thermalDrift(M, v.P, r.A, r.L, t, r.mf) : 0), 0, T);
+    return { ...w, ss: r.ss, tau: r.tauK, fs: f0, mod: 'thermal' };
   };
   const DEF = [
     { on: true, name: 'Sensor noise (interferometer)', type: 'pidT', p1: 1e-11, p2: '' },
@@ -17,6 +42,7 @@
     { on: true, name: 'Amplifier/actuator force noise', type: 'pidGS', p1: 5e-6, p2: '' },
     { on: true, name: 'Electronics 1/f drift', type: 'pink', p1: 3e-12, p2: '2' },
     { on: true, name: 'Cooling-water pump tone', type: 'tone', p1: 0.15e-9, p2: '97' },
+    { on: false, name: 'Frame drift after the heat load switches on', type: 'qs', p1: 1, p2: 'thermal' },
   ];
   let rows = (TK.store.get('deb-rows') || DEF).map((r) => ({ ...r }));
   let last = null, elRef = null;
@@ -41,7 +67,7 @@
       <td><input type="text" data-f="name" value="${TK.esc(r.name)}" aria-label="Source name" style="width:100%;min-width:140px"></td>
       <td><select data-f="type" aria-label="Spectrum type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${k === r.type ? 'selected' : ''}>${t.name}</option>`).join('')}</select></td>
       <td><input type="number" step="any" data-f="p1" value="${TK.esc(r.p1)}" aria-label="${TYPES[r.type].p1}" title="${TYPES[r.type].p1}" style="min-width:110px"><small class="note">${TYPES[r.type].p1}</small></td>
-      <td><input type="text" data-f="p2" value="${TK.esc(r.p2)}" aria-label="${TYPES[r.type].p2}" title="${TYPES[r.type].p2}" style="min-width:90px"><small class="note">${TYPES[r.type].p2}</small></td>
+      <td>${r.type === 'qs' ? `<select data-f="p2" aria-label="${TYPES.qs.p2}">${Object.entries(QS).map(([k, n]) => `<option value="${k}" ${k === r.p2 ? 'selected' : ''}>${n}</option>`).join('')}</select>` : `<input type="text" data-f="p2" value="${TK.esc(r.p2)}" aria-label="${TYPES[r.type].p2}" title="${TYPES[r.type].p2}" style="min-width:90px">`}<small class="note">${TYPES[r.type].p2}</small></td>
       <td><button class="btn" data-del aria-label="Remove source">✕</button></td></tr>`).join('')}</tbody></table>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>Add source</button><button class="btn" data-def>Restore example budget</button></div>`, true);
   };
@@ -93,7 +119,7 @@
       { id: 'f0', label: 'Lowest frequency', unit: 'Hz', value: 0.1, min: 1e-3, max: 10, log: true },
       { id: 'f1', label: 'Highest frequency', unit: 'Hz', value: 5000, min: 10, max: 1e6, log: true },
     ],
-    layout: `<p class="note card" id="deb-pid" hidden style="margin:0"></p><div class="card"><h3>Error sources</h3><div class="scroll" id="deb-table"></div></div>
+    layout: `<p class="note card" id="deb-pid" hidden style="margin:0"></p><div class="note card" id="deb-qs" hidden style="margin:0"></div><div class="card"><h3>Error sources</h3><div class="scroll" id="deb-table"></div></div>
       <div class="card" id="deb-animcard"><h3>The budget filling up</h3><div id="deb-anim"></div>
         <p class="an-cap">A cursor sweeps from the lowest to the highest frequency and the variance of each source piles up behind it. Broad noise grows as a slope, a tone as a sudden step. At the right edge the stack is the total σ², and the bars show each source's share.</p></div>
       <div class="grid2"><div class="card"><div class="fig" id="deb-psd"></div></div><div class="card"><div class="fig" id="deb-cps"></div></div></div>
@@ -101,12 +127,15 @@
     explain: `<div><h2>Power adds, amplitudes don't</h2><p>For independent random sources the variances add. The total standard deviation is the root of the summed powers (RSS). The power spectral density (PSD) gives the power per hertz. Integrating it from low to high frequency gives the cumulative power spectrum (CPS), whose end value is σ². Steps in the CPS show exactly where the error comes from.</p>
       <div class="eq"><div data-tex="\\sigma^2=\\int_{f_0}^{f_1}S_{xx}(f)\\,df,\\qquad \\sigma_{tot}=\\sqrt{\\textstyle\\sum_i\\sigma_i^2},\\qquad \\text{tone: }\\sigma=\\frac{\\hat{x}}{\\sqrt2}"></div><div data-tex="S_{x,\\,closed}(f)=|T|^2S_{noise}+|S|^2S_{dist}+|GS|^2S_{F}"></div></div>
       <p>The book warns not to plot a "cumulative amplitude spectrum" (the integral of the ASD). It overweights broad, low-level noise and its end value is not the RMS.</p></div>
-      <div><h3>How to use this budget</h3><ul><li>Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do the shaping for you with the loop from the PID designer: sensor noise passes through T, floor or reference disturbances through S, and force noise (amplifier, cables, air flow) through the process sensitivity G·S.</li><li>Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the total.</li><li>Tones add a vertical step to the CPS. One tone can use up the whole budget.</li></ul><p class="ref-tag">Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumulative power, noise sources).</p></div>`,
+      <div><h3>How to use this budget</h3><ul><li>Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do the shaping for you with the loop from the PID designer: sensor noise passes through T, floor or reference disturbances through S, and force noise (amplifier, cables, air flow) through the process sensitivity G·S.</li><li>Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the total.</li><li>Tones add a vertical step to the CPS. One tone can use up the whole budget.</li><li>Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type takes it from the Thermal drift or Heat on a plate module and keeps only what changes within one period of the lowest frequency, the book's rule of thumb for the observation time. The mean in that window is an offset for calibration. Lowering f₀ lengthens the window and lets more of the drift in; the scale factor converts the drift to the point of interest, for example through an Abbe arm.</li></ul><p class="ref-tag">Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumulative power, noise sources).</p></div>`,
     init(el) {
       elRef = el; renderTable();
       window.addEventListener('pid-changed', () => { if (last && rows.some((r) => r.on && r.type.startsWith('pid'))) upd(last, el); });
+      const qsUse = (mod) => () => { if (last && rows.some((r) => r.on && r.type === 'qs' && (mod === 'plate' ? r.p2 === 'plate' : r.p2 !== 'plate'))) upd(last, el); };
+      window.addEventListener('thermal-changed', qsUse('thermal'));
+      window.addEventListener('plate-changed', qsUse('plate'));
       const host = el.querySelector('#deb-table');
-      host.addEventListener('input', (e) => { const tr = e.target.closest('tr'); if (!tr) return; const r = rows[+tr.dataset.i], k = e.target.dataset.f; r[k] = k === 'on' ? e.target.checked : e.target.value; if (k === 'type') renderTable(); save(); });
+      host.addEventListener('input', (e) => { const tr = e.target.closest('tr'); if (!tr) return; const r = rows[+tr.dataset.i], k = e.target.dataset.f; r[k] = k === 'on' ? e.target.checked : e.target.value; if (k === 'type') { if (r.type === 'qs' && !QS[r.p2]) { r.p2 = 'thermal'; r.p1 = 1; } renderTable(); } save(); });
       host.addEventListener('change', (e) => { if (e.target.dataset.f === 'type') renderTable(); });
       host.addEventListener('click', (e) => {
         if (e.target.dataset.add !== undefined) { rows.push({ on: true, name: 'New source', type: 'white', p1: 1e-12, p2: '100' }); renderTable(); save(); }
@@ -131,8 +160,17 @@
         let psd = f.map((x) => psdOf(r, x, loop)), cps = [0];
         for (let k = 1; k < f.length; k++) cps.push(cps[k - 1] + ((psd[k] + psd[k - 1]) / 2) * (f[k] - f[k - 1]));
         if (r.type === 'tone') { const ft = +r.p2, a = +r.p1; cps = f.map((x) => (x >= ft ? a * a : 0)); psd = f.map(() => NaN); }
-        return { r, psd, cps, var: cps[cps.length - 1], color: TK.palette[(i + 1) % 6] };
+        let qs = null;
+        if (r.type === 'qs') { qs = qsDrift(r.p2, v.f0); const vq = qs ? qs.var * r.p1 * r.p1 : 0; cps = f.map((x) => (qs && x >= qs.fs * (1 - 1e-9) ? vq : 0)); psd = f.map(() => NaN); }
+        return { r, psd, cps, qs, var: cps[cps.length - 1], color: TK.palette[(i + 1) % 6] };
       });
+      const qsNote = el.querySelector('#deb-qs'), qsRows = res.filter((q) => q.qs);
+      qsNote.hidden = !qsRows.length;
+      if (qsRows.length) {
+        const W = TK.si(1 / v.f0, 's');
+        qsNote.innerHTML = TK.tHTML(`Slow drift is taken from the <a href="#thermal">Thermal drift</a> and <a href="#plate">Heat on a plate</a> modules, with their current inputs. Over a window of one period of the lowest frequency (${TK.esc(W)}) the mean is an offset that calibration removes; the budget keeps the variation about it.`, true) +
+          `<ul style="margin:6px 0 0">${qsRows.map((q) => `<li><b>${TK.esc(q.r.name)}</b>: ${TK.td(q.qs.periodic ? `amplitude ${TK.si(q.qs.ss * q.r.p1, 'm')}, period ${TK.si(q.qs.tau, 's')}; changes by ${TK.si(q.qs.span * q.r.p1, 'm')} in the window, σ = ${TK.si(Math.sqrt(q.var), 'm')}` : `final drift ${TK.si(q.qs.ss * q.r.p1, 'm')}, time constant ${TK.si(q.qs.tau, 's')}; changes by ${TK.si(q.qs.span * q.r.p1, 'm')} in the window after switch-on, σ = ${TK.si(Math.sqrt(q.var), 'm')}`)}</li>`).join('')}</ul>`;
+      }
       const total = f.map((_, k) => res.reduce((s, q) => s + q.cps[k], 0));
       const vt = total[total.length - 1], sig = Math.sqrt(vt);
       el.querySelector('#deb-animcard').hidden = !res.length;
@@ -146,8 +184,8 @@
       ]);
       TK.plot(el.querySelector('#deb-psd'), {
         title: 'Power spectral density per source', xlog: true, ylog: true, xlabel: 'Frequency [Hz]', ylabel: 'PSD [m²/Hz]', xname: 'f', xfmt: (x) => TK.si(x, 'Hz'), yfmt: (y) => TK.num(y, 3),
-        series: res.filter((q) => q.r.type !== 'tone').map((q) => ({ x: f, y: q.psd, name: q.r.name, color: q.color })),
-        vlines: res.filter((q) => q.r.type === 'tone').map((q) => ({ x: +q.r.p2, label: q.r.name })), legend: true,
+        series: res.filter((q) => q.r.type !== 'tone' && q.r.type !== 'qs').map((q) => ({ x: f, y: q.psd, name: q.r.name, color: q.color })),
+        vlines: res.filter((q) => q.r.type === 'tone' || q.qs).map((q) => ({ x: q.qs ? q.qs.fs : +q.r.p2, label: q.r.name })), legend: true,
       });
       TK.plot(el.querySelector('#deb-cps'), {
         title: 'Cumulative power spectrum', xlog: true, xlabel: 'Frequency [Hz]', ylabel: 'Cumulative variance [m²]', xname: 'f', xfmt: (x) => TK.si(x, 'Hz'), yfmt: (y) => `${TK.num(y, 3)} (σ ${TK.si(Math.sqrt(Math.max(0, y)), 'm')})`,

@@ -47,6 +47,8 @@ function strings() {
   TK.byId.pid.presets.forEach((_, i) => { h.run('pid', i); h.run('robust'); });
   TK.store.set('pid-frf', { text: TK.pidExampleFRF(), dB: '1' });
   TK.byId.pid.presets.forEach((p, i) => { if (p.values.plant === 'measured') { h.run('pid', i); h.run('robust'); } });
+  // the error budget with each kind of slow drift switched on
+  for (const p2 of ['thermal', 'air', 'plate']) { const h2 = load({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'x', type: 'qs', p1: 1, p2 }]) }); h2.TK._collect = out; h2.run('deb'); h2.TK._collect = null; }
   TK._collect = null;
   // page text marked data-i18n (inner HTML, whitespace collapsed, as index.html looks it up)
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

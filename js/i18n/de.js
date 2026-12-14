@@ -1286,4 +1286,15 @@ TK_I18N.de = {
   "1ggu93l": "Skyhook", // skyhook
   "ms7zld": "Animation einer passiv gedämpften und einer Skyhook-gedämpften Maschine auf demselben schwingenden Boden", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
   "1uyd27": "# · die Nutzlast bewegt sich # × so weit wie der Boden mit passivem Dämpfer, # × mit Skyhook", // # · payload moves # × the floor with a passive damper, # × with skyhook
+  "8y8r6": "Thermische Drift ist langsam: Das meiste davon liegt unterhalb der niedrigsten Frequenz. Der Typ „Langsame Drift“ übernimmt sie aus dem Modul Thermische Drift oder Wärme auf einer Platte und behält nur, was sich innerhalb einer Periode der niedrigsten Frequenz ändert, der Faustregel des Buchs für die Beobachtungszeit. Der Mittelwert in diesem Fenster ist ein Offset für die Kalibrierung. Ein kleineres f₀ verlängert das Fenster und lässt mehr Drift herein; der Skalierungsfaktor rechnet die Drift auf den interessierenden Punkt um, zum Beispiel über einen Abbe-Arm.", // Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type t
+  "e20r2g": "Langsame Drift (Modul Thermisch oder Platte)", // Slow drift (Thermal or Plate module)
+  "lv75or": "Skalierung auf den interessierenden Punkt [×]", // scale to the point of interest [×]
+  "16b8siv": "Thermische Drift: Wärmelast eingeschaltet", // Thermal drift: heat load switched on
+  "yryigj": "Thermische Drift: Schwankung der Lufttemperatur", // Thermal drift: air temperature swing
+  "olh8fi": "Wärme auf einer Platte: Quelle eingeschaltet", // Heat on a plate: source switched on
+  "lz85n8": "Drift aus", // drift from
+  "69f8qw": "Langsame Drift kommt aus den Modulen <a href=\"#thermal\">Thermische Drift</a> und <a href=\"#plate\">Wärme auf einer Platte</a>, mit deren aktuellen Eingaben. Über ein Fenster von einer Periode der niedrigsten Frequenz (#) ist der Mittelwert ein Offset, den die Kalibrierung entfernt; das Budget behält die Schwankung darum herum.", // Slow drift is taken from the <a href="#thermal">Thermal drift</a> and <a href="#plate">Hea
+  "ybxg3c": "Enddrift #, Zeitkonstante #; ändert sich im Fenster nach dem Einschalten um #, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
+  "13yd2xi": "Amplitude #, Periode #; ändert sich im Fenster um #, σ = #", // amplitude #, period #; changes by # in the window, σ = #
+  "1y2q24o": "Anforderung # · erfüllt", // requirement # · meets
 };

@@ -1286,4 +1286,15 @@ TK_I18N.tr = {
   "1ggu93l": "skyhook", // skyhook
   "ms7zld": "Aynı titreşen zemin üzerinde pasif ve skyhook sönümlü iki makinenin animasyonu", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
   "1uyd27": "# · yük, pasif sönümleyiciyle zeminin # katı, skyhook ile # katı hareket ediyor", // # · payload moves # × the floor with a passive damper, # × with skyhook
+  "8y8r6": "Isıl kayma yavaştır: çoğu en düşük frekansın altında kalır. \"Yavaş kayma\" türü bunu Isıl kayma veya Plakada ısı modülünden alır ve yalnızca en düşük frekansın bir periyodu içinde değişen kısmı tutar; bu, kitabın gözlem süresi için verdiği pratik kuraldır. Bu penceredeki ortalama, kalibrasyon için bir ofsettir. f₀'ı düşürmek pencereyi uzatır ve kaymanın daha fazlasını içeri alır; ölçek çarpanı kaymayı ilgilenilen noktaya, örneğin bir Abbe kolu üzerinden, dönüştürür.", // Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type t
+  "e20r2g": "Yavaş kayma (Isıl veya Plaka modülü)", // Slow drift (Thermal or Plate module)
+  "lv75or": "ilgilenilen noktaya ölçek [×]", // scale to the point of interest [×]
+  "16b8siv": "Isıl kayma: ısı yükü açıldı", // Thermal drift: heat load switched on
+  "yryigj": "Isıl kayma: hava sıcaklığı salınımı", // Thermal drift: air temperature swing
+  "olh8fi": "Plakada ısı: kaynak açıldı", // Heat on a plate: source switched on
+  "lz85n8": "kayma kaynağı", // drift from
+  "69f8qw": "Yavaş kayma, <a href=\"#thermal\">Isıl kayma</a> ve <a href=\"#plate\">Plakada ısı</a> modüllerinden, güncel girdileriyle alınır. En düşük frekansın bir periyodu kadar bir pencerede (#) ortalama, kalibrasyonun kaldırdığı bir ofsettir; bütçe onun etrafındaki değişimi tutar.", // Slow drift is taken from the <a href="#thermal">Thermal drift</a> and <a href="#plate">Hea
+  "ybxg3c": "son kayma #, zaman sabiti #; açıldıktan sonraki pencerede # değişir, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
+  "13yd2xi": "genlik #, periyot #; pencerede # değişir, σ = #", // amplitude #, period #; changes by # in the window, σ = #
+  "1y2q24o": "gereksinim # · karşılıyor", // requirement # · meets
 };

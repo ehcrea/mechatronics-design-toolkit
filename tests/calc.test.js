@@ -672,3 +672,52 @@ test('Error budget: slow drift from the Thermal and Plate modules, over the wind
   const link = d.TK.shareHash('deb'), e = load({}); e.TK.shareApply(link);
   assert.equal(e.TK.store.get('thermal').P, 4, 'share link carries the thermal inputs');
 });
+
+test('Tolerance analysis: notch detuning and coefficient word length', () => {
+  const base = { n: 120, dist: 'u', seed: 5, tm: 0, tk: 0, tz: 0, tf: 0, tdl: 0, tg: 0, pmMin: 30, msMax: 8 };
+  // notch on (collocated preset): a detuned notch is a parameter of its own, and only then
+  h.run('pid', 3);
+  assert.ok(!TK.robustRun({ ...base, tn: 0 }).ps.some((p) => p.id === 'fn'));
+  const N = TK.robustRun({ ...base, tn: 20 }), ni = N.ps.findIndex((p) => p.id === 'fn');
+  assert.ok(ni >= 0, 'notch parameter');
+  const s0 = N.samples.reduce((a, s) => (Math.abs(s.e[ni]) < Math.abs(a.e[ni]) ? s : a));
+  near(s0.ms, N.nom.ms, 0.01, 'a sample with the notch nearly in place matches the nominal loop');
+  assert.ok(Math.max(...N.samples.map((s) => s.ms)) > N.nom.ms + 0.1, 'a detuned notch raises the |S| peak');
+  h.run('pid', 0, { notch: 'off' });
+  assert.ok(!TK.robustRun({ ...base, tn: 20 }).ps.some((p) => p.id === 'fn'), 'no notch, no notch tolerance');
+  // word length: exact coefficients change nothing, 24 bits next to nothing, 12 bits at a high sample rate cost phase
+  h.run('pid', 0, { fsd: 1e5 });
+  const ex = TK.robustRun({ ...base, wl: '0' }), w24 = TK.robustRun({ ...base, wl: '24' }), w12 = TK.robustRun({ ...base, wl: '12' });
+  assert.equal(ex.qInfo, null);
+  assert.ok(Math.abs(w24.nom.pm - ex.nom.pm) < 0.5, '24 bits: a fraction of a degree');
+  assert.ok(w12.nom.pm < ex.nom.pm - 5, `12-bit at 100 kHz loses phase (${w12.nom.pm} vs ${ex.nom.pm})`);
+  assert.ok(Math.abs(w12.qInfo.deg) > 5, 'and the readout says so');
+  // 'as exported' follows the PID designer's filter structure
+  h.run('pid', 0, { impl: 'q16' });
+  assert.equal(TK.robustRun({ ...base, wl: 'pid' }).qInfo.bits, 16);
+  const r = h.run('robust', 3);
+  assert.ok(r.ro['16-bit coefficients'], 'readout on the page');
+});
+
+test('Plate: two sources add up, the grid model agrees with the series, and a hole insulates', () => {
+  const base = h.values('plate', 0);
+  const M = (o) => TK.plateModel({ ...base, ...o });
+  // superposition: the drift of two sources is the sum of their drifts (series)
+  const one = M({ P: 5, P2: 0 }).dSS, two = M({ P: 0.0, P2: 3, x2: 320, y2: 230 }).dSS, both = M({ P: 5, P2: 3, x2: 320, y2: 230 });
+  near(both.dSS, one + two, 1e-6, 'superposition');
+  near(both.Ptot, 8, 1e-12, 'total heat');
+  // the grid model (free edges off, but a 1 mm hole in a corner forces it) gives the same drift within a few per cent
+  const fd = M({ P: 5, P2: 3, x2: 320, y2: 230, hd: 1, hx: 5, hy: 5 });
+  assert.ok(fd.useFD);
+  near(fd.dSS, both.dSS, 0.04, 'grid vs series, two sources');
+  // a hole between the source and the line A–B blocks the heat path: the source gets hotter
+  const solid = M({ hd: 1, hx: 5, hy: 5 }), wall = M({ hd: 90, hx: 100, hy: 160 });
+  assert.ok(wall.Tpk > solid.Tpk * 1.05, `blocked path raises the peak (${wall.Tpk} vs ${solid.Tpk})`);
+  // inside the hole the line integral uses the rim temperature, and the field there is not drawn
+  assert.ok(wall.holeMask.some((x) => x) && isFinite(wall.dSS));
+  // a source that falls entirely inside the hole is left out and reported
+  const r = h.run('plate', 0, { hd: 100, hx: 100, hy: 100, s: 20 });
+  assert.ok(r.ro['Source in the hole'], 'warning readout');
+  const pr = h.run('plate', 'Two sources');
+  assert.match(pr.sub['Peak temperature rise'], /two sources, 8\.00\sW in total/);
+});

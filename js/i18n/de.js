@@ -512,7 +512,7 @@ TK_I18N.de = {
   "vbjc34": "Vereinfachte, lineare Modelle mit konzentrierten Parametern für den Konzeptentwurf und Plausibilitätsprüfungen. Prüfen Sie endgültige Entwürfe mit detaillierten Modellen und Messungen. Abschnittsnummern beziehen sich auf die 3. überarbeitete Auflage (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Weitere Ingenieurwerkzeuge", // More engineering tools
   "dpmjo6": "MIT-Lizenz", // MIT License
-  "1biwv5c": "Version 1.7 · von E. Tozlu", // Version 1.7 · by E. Tozlu
+  "1a0ejl": "Version 1.8 · von E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Eine kostenlose, browserbasierte Sammlung von Rechnern und visuellen Erklärungen für Ingenieure, Konstrukteure und Studierende, die an hochpräzisen Bewegungssystemen arbeiten: Masse-Feder-Dynamik und Eigenmoden, Schwingungsisolation, PID-Loop-Shaping mit Export als digitaler C-Code, Trajektorien und Vorsteuerung, Lorentz-, Reluktanz- und Piezoaktoren, OPV-Filter, Schaltverstärker, dynamische Fehlerbudgets, thermische Drift, Abtastung und Präzisions-Schnellrechner. Alle Berechnungen laufen in Ihrem Browser, und jedes Modul zeigt seine Gleichungen. Entwürfe lassen sich in einer Datei speichern und daraus öffnen. Jedes Modul hat einen Link zum Teilen und einen druckbaren Bericht, und die Oberfläche gibt es auf Englisch, Deutsch, Niederländisch, Türkisch und Spanisch.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Die Modelle folgen der öffentlichen Literatur zum mechatronischen Entwurf, vor allem <i>The Design of High Performance Mechatronics</i>, 3. überarbeitete Auflage, von R. Munnig Schmidt, G. Schitter, A. Rankers und J. van Eijk (IOS Press / Delft University Press, 2020). Abschnittsnummern beziehen sich auf dieses Buch. Abbildungen sind neu gezeichnet und der Text ist sinngemäß wiedergegeben. Keine Verbindung zu den Autoren oder dem Verlag und nicht von ihnen unterstützt.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge auf <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> und <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1297,4 +1297,57 @@ TK_I18N.de = {
   "ybxg3c": "Enddrift #, Zeitkonstante #; ändert sich im Fenster nach dem Einschalten um #, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
   "13yd2xi": "Amplitude #, Periode #; ändert sich im Fenster um #, σ = #", // amplitude #, period #; changes by # in the window, σ = #
   "1y2q24o": "Anforderung # · erfüllt", // requirement # · meets
+  "1oag5c4": "ein Filterabschnitt hat nach dem Runden einen Pol außerhalb des Einheitskreises", // a filter section has a pole outside the unit circle after rounding
+  "6j8qui": "Wärme einer zweiten Quelle", // Heat of a second source
+  "1ugrgm2": "0 = keine zweite Quelle", // 0 = no second source
+  "7m3l7i": "Zweite Quelle und ein Loch", // Second source and a hole
+  "1n7cnje": "Zweite Quelle x", // Second source x
+  "1nhc98d": "Zweite Quelle y", // Second source y
+  "92c7q3": "Größe der zweiten Quelle (quadratisch)", // Second source size (square)
+  "1r7a84e": "Lochdurchmesser", // Hole diameter
+  "1a1jn5y": "0 = kein Loch; ein Loch ist ein isolierter Ausschnitt, zum Beispiel für Kabel oder eine Linse", // 0 = no hole; a hole is an insulated cut-out, for example for cables or a lens
+  "17y0q2y": "Lochmitte x", // Hole centre x
+  "1880brx": "Lochmitte y", // Hole centre y
+  "1ll99po": "Zwei Quellen und ein Kabelloch dazwischen", // Two sources and a cable hole between them
+  "1sp2l14": "Mehrere Quellen addieren sich einfach: Die Wärmeleitungsgleichung ist linear. Eine zweite Quelle auf der anderen Seite von A–B kann die Drift der ersten sogar teilweise aufheben, aber nur im stationären Zustand, da die beiden unterschiedlich schnell warm werden.", // Several sources simply add up: the temperature equation is linear. A second source on the 
+  "1tbjq7v": "Ein Loch ist ein isolierter Ausschnitt. Zwischen einer Quelle und dem Rahmen blockiert es den Wärmepfad, sodass die Quelle heißer wird; zwischen der Quelle und der Messlinie schirmt es die Linie ab. Über das Loch hinweg verwendet die Drift die Temperatur des Rands.", // A hole is an insulated cut-out. Placed between a source and the frame it blocks the heat p
+  "1w1kdh1": "zwei Quellen, insgesamt #", // two sources, # in total
+  "1865mxu": "Kerbfrequenz (Regler)", // Notch frequency (controller)
+  "1iwcgac": "nur wenn das Kerbfilter im PID-Designer eingeschaltet ist: analoge Bauteile oder ein an einer anderen Maschine abgestimmtes Kerbfilter", // only when the notch is on in the PID designer: analog parts, or a notch tuned on another m
+  "5sc4v9": "Digitaler Regler", // Digital controller
+  "1wmqs60": "Wie vom PID-Designer exportiert", // As exported by the PID designer
+  "v8f0cj": "Exakt (Gleitkomma)", // Exact (floating point)
+  "5o7au5": "24-Bit-Festkomma", // 24-bit fixed point
+  "1a3r0tg": "16-Bit-Festkomma", // 16-bit fixed point
+  "1kr0v9s": "12-Bit-Festkomma", // 12-bit fixed point
+  "1ecynm9": "Kerbfilter ± 5 % verstimmt und 16-Bit-Koeffizienten", // Notch detuned ± 5 % and 16-bit coefficients
+  "1nu554f": "Ein Kerbfilter wirkt nur, solange es auf der Resonanz sitzt. Seine eigene Frequenz kann ebenfalls abweichen (analoge Bauteile, ein an einer anderen Maschine abgestimmtes Kerbfilter), und die Toleranzen von Steifigkeit und Masse verschieben die Resonanz: Zusammen bestimmen sie, wie breit das Kerbfilter sein muss. Probieren Sie die Voreinstellung mit eingeschaltetem Kerbfilter im PID-Designer.", // A notch only works while it sits on the resonance. Its own frequency can be off as well (a
+  "sydnzl": "Festkomma-Koeffizienten verschieben die Pole und Nullstellen des digitalen Filters. Der Schaden ist am größten für Pole nahe z = 1: eine niedrige Integrator- oder Kerbfrequenz bei hoher Abtastrate. Die Wortlänge gilt für jede Stichprobe; die Tabelle zeigt, wie stark sie den Regler bei der Durchtrittsfrequenz verschiebt.", // Fixed-point coefficients move the poles and zeros of the digital filter. The damage is lar
+  "y57s1s": "Änderung bei f_c · höchstens # dB bei #", // change at f_c · largest # dB at #
+  "1ivsvfa": "Quelle im Loch", // Source in the hole
+  "1bxilul": "eine Quelle liegt vollständig im Loch und wird weggelassen", // a source lies entirely inside the hole and is left out
+  "1esoh6h": "Tour starten", // Take the tour
+  "1rrxv6z": "<b>Neu hier?</b> Eine einminütige Tour zeigt, wo alles ist.", // <b>New here?</b> A one-minute tour shows where everything is.
+  "13g1wjf": "Nein danke", // No thanks
+  "1nccmit": "Tour überspringen", // Skip the tour
+  "1hzmxtu": "Zurück", // Back
+  "1padbm0": "Weiter", // Next
+  "13cn9g1": "Fertig", // Done
+  "134v75m": "Schritt # von #", // Step # of #
+  "168ocb5": "Einen Rechner wählen", // Pick a calculator
+  "xb1tq": "Jeder Reiter ist ein Modul, das auf einem Abschnitt des Buchs beruht. Die Übersichtsseite listet alle mit einer kurzen Beschreibung. Die Tour geht im Modul Masse–Feder–Dämpfer weiter.", // Each tab is one module, built on a section of the book. The overview page lists them all w
+  "1x5tdqd": "Eingaben und Voreinstellungen", // Inputs and presets
+  "65ww37": "Ändern Sie jeden Wert im Feld oder mit dem Schieberegler. Voreinstellungen laden durchgerechnete Beispiele aus dem Buch. Ihre Eingaben werden in diesem Browser gespeichert, auch nach dem Neuladen.", // Change any value with the field or the slider. Presets load worked examples from the book.
+  "17jx85x": "Ergebnisse", // Results
+  "x9hkye": "Die wichtigsten Ergebnisse aktualisieren sich während der Eingabe. Ein roter Wert verletzt eine Anforderung oder eine Entwurfsregel; der kleine Text unter jedem Wert sagt, wie er ermittelt wurde.", // The key results update as you type. A red value breaks a requirement or a design rule; the
+  "1cs0rdv": "Diagramme", // Plots
+  "x1iw4z": "Fahren Sie über ein Diagramm oder tippen Sie darauf, um Werte abzulesen. Die Schaltfläche in der Ecke lädt die dargestellten Daten als CSV herunter.", // Hover over a plot, or touch it, to read values. The button in the corner downloads the plo
+  "jr4rd6": "Animationen", // Animations
+  "b1zmjl": "Viele Module zeigen die Physik in Bewegung, berechnet aus Ihren Eingaben. Abspielen, pausieren, den Zeitregler ziehen oder die Geschwindigkeit ändern. Sie laufen nur, solange sie zu sehen sind.", // Many modules show the physics in motion, computed from your inputs. Play, pause, drag the 
+  "8kq6dd": "Vergleichen, teilen und drucken", // Compare, share and print
+  "1lsenh5": "Behalten Sie einen Entwurf als Referenz, um ihn neben Ihren Änderungen zu sehen. Ein geteilter Link enthält alle Eingaben des Moduls, und Drucken liefert einen sauberen Bericht mit den Eingaben.", // Keep a design as a reference to see it next to your changes. A share link carries all inpu
+  "e8giz8": "Die Physik dahinter", // The physics behind it
+  "4td0ca": "Unter dem Rechner erklärt jedes Modul sein Modell, die Gleichungen und die Entwurfsregeln des Buchs, mit den Abschnittsnummern zum Nachschlagen.", // Below the calculator, each module explains its model, the equations and the book's design 
+  "iec1b4": "Sprache, Hilfe und Design", // Language, help and theme
+  "15gjhiy": "Wechseln Sie hier die Sprache oder zwischen hell und dunkel. Über enthält Hintergründe und startet diese Tour erneut. Die Entwurfsdatei auf der Übersichtsseite speichert alle Module auf einmal.", // Switch the language or between light and dark here. About has background and starts this t
 };

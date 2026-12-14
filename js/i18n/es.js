@@ -512,7 +512,7 @@ TK_I18N.es = {
   "vbjc34": "Modelos simplificados, lineales y de parámetros concentrados, pensados para el diseño conceptual y comprobaciones de coherencia. Verifique los diseños finales con modelos detallados y mediciones. Los números de sección se refieren a la 3.ª edición revisada (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Más herramientas de ingeniería", // More engineering tools
   "dpmjo6": "Licencia MIT", // MIT License
-  "1biwv5c": "Versión 1.7 · por E. Tozlu", // Version 1.7 · by E. Tozlu
+  "1a0ejl": "Versión 1.8 · por E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Un conjunto gratuito de calculadoras y explicaciones visuales en el navegador para ingenieros, diseñadores y estudiantes que trabajan en sistemas de movimiento de alta precisión: dinámica masa-muelle y modos propios, aislamiento de vibraciones, conformación del lazo PID con exportación a código C digital, trayectorias y prealimentación, actuadores Lorentz, de reluctancia y piezoeléctricos, filtros con amplificador operacional, amplificadores conmutados, presupuestos dinámicos de error, deriva térmica, muestreo y cálculos rápidos de precisión. Todos los cálculos se ejecutan en su navegador y cada módulo muestra sus ecuaciones. Los diseños se pueden guardar en un archivo y abrir desde él. Cada módulo tiene un enlace para compartir y un informe imprimible, y la interfaz está disponible en inglés, alemán, neerlandés, turco y español.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Los modelos siguen la literatura pública sobre diseño mecatrónico, principalmente <i>The Design of High Performance Mechatronics</i>, 3.ª edición revisada, de R. Munnig Schmidt, G. Schitter, A. Rankers y J. van Eijk (IOS Press / Delft University Press, 2020). Los números de sección se refieren a ese libro. Las figuras están redibujadas y el texto parafraseado. Sin afiliación ni respaldo de los autores o la editorial.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Hecho por E. Tozlu. Más herramientas de ingeniería en <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> y <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1297,4 +1297,57 @@ TK_I18N.es = {
   "ybxg3c": "deriva final #, constante de tiempo #; cambia # en la ventana tras el encendido, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
   "13yd2xi": "amplitud #, periodo #; cambia # en la ventana, σ = #", // amplitude #, period #; changes by # in the window, σ = #
   "1y2q24o": "requisito # · cumple", // requirement # · meets
+  "1oag5c4": "una sección del filtro tiene un polo fuera del círculo unidad tras el redondeo", // a filter section has a pole outside the unit circle after rounding
+  "6j8qui": "Calor de una segunda fuente", // Heat of a second source
+  "1ugrgm2": "0 = sin segunda fuente", // 0 = no second source
+  "7m3l7i": "Segunda fuente y un agujero", // Second source and a hole
+  "1n7cnje": "Segunda fuente x", // Second source x
+  "1nhc98d": "Segunda fuente y", // Second source y
+  "92c7q3": "Tamaño de la segunda fuente (cuadrada)", // Second source size (square)
+  "1r7a84e": "Diámetro del agujero", // Hole diameter
+  "1a1jn5y": "0 = sin agujero; un agujero es un recorte aislado, por ejemplo para cables o una lente", // 0 = no hole; a hole is an insulated cut-out, for example for cables or a lens
+  "17y0q2y": "Centro del agujero x", // Hole centre x
+  "1880brx": "Centro del agujero y", // Hole centre y
+  "1ll99po": "Dos fuentes y un agujero para cables entre ellas", // Two sources and a cable hole between them
+  "1sp2l14": "Varias fuentes simplemente se suman: la ecuación del calor es lineal. Una segunda fuente al otro lado de A–B puede incluso compensar en parte la deriva de la primera, pero solo en régimen permanente, porque las dos se calientan a ritmos distintos.", // Several sources simply add up: the temperature equation is linear. A second source on the 
+  "1tbjq7v": "Un agujero es un recorte aislado. Entre una fuente y el bastidor bloquea el camino del calor, de modo que la fuente se calienta más; entre la fuente y la línea de medida protege la línea. A través del agujero, la deriva usa la temperatura del borde.", // A hole is an insulated cut-out. Placed between a source and the frame it blocks the heat p
+  "1w1kdh1": "dos fuentes, # en total", // two sources, # in total
+  "1865mxu": "Frecuencia del notch (controlador)", // Notch frequency (controller)
+  "1iwcgac": "solo cuando el notch está activado en el diseñador PID: componentes analógicos, o un notch ajustado en otra máquina", // only when the notch is on in the PID designer: analog parts, or a notch tuned on another m
+  "5sc4v9": "Controlador digital", // Digital controller
+  "1wmqs60": "Como lo exporta el diseñador PID", // As exported by the PID designer
+  "v8f0cj": "Exactos (coma flotante)", // Exact (floating point)
+  "5o7au5": "Coma fija de 24 bits", // 24-bit fixed point
+  "1a3r0tg": "Coma fija de 16 bits", // 16-bit fixed point
+  "1kr0v9s": "Coma fija de 12 bits", // 12-bit fixed point
+  "1ecynm9": "Notch desajustado ± 5 % y coeficientes de 16 bits", // Notch detuned ± 5 % and 16-bit coefficients
+  "1nu554f": "Un notch solo funciona mientras está sobre la resonancia. Su propia frecuencia también puede desviarse (componentes analógicos, un notch ajustado en otra máquina), y las tolerancias de rigidez y masa desplazan la resonancia: juntas deciden lo ancho que debe ser el notch. Pruebe el preajuste con el notch activado en el diseñador PID.", // A notch only works while it sits on the resonance. Its own frequency can be off as well (a
+  "sydnzl": "Los coeficientes en coma fija desplazan los polos y ceros del filtro digital. El daño es mayor para polos cercanos a z = 1: una frecuencia de integrador o de notch baja con una frecuencia de muestreo alta. La longitud de palabra se aplica a todas las muestras; la tabla muestra cuánto desplaza el controlador en el cruce.", // Fixed-point coefficients move the poles and zeros of the digital filter. The damage is lar
+  "y57s1s": "cambio en f_c · como máximo # dB a #", // change at f_c · largest # dB at #
+  "1ivsvfa": "Fuente en el agujero", // Source in the hole
+  "1bxilul": "una fuente queda entera dentro del agujero y se omite", // a source lies entirely inside the hole and is left out
+  "1esoh6h": "Hacer el recorrido", // Take the tour
+  "1rrxv6z": "<b>¿Es nuevo aquí?</b> Un recorrido de un minuto muestra dónde está todo.", // <b>New here?</b> A one-minute tour shows where everything is.
+  "13g1wjf": "No, gracias", // No thanks
+  "1nccmit": "Saltar el recorrido", // Skip the tour
+  "1hzmxtu": "Atrás", // Back
+  "1padbm0": "Siguiente", // Next
+  "13cn9g1": "Hecho", // Done
+  "134v75m": "Paso # de #", // Step # of #
+  "168ocb5": "Elija una calculadora", // Pick a calculator
+  "xb1tq": "Cada pestaña es un módulo basado en una sección del libro. La página de resumen los muestra todos con una breve descripción. El recorrido continúa en el módulo masa–muelle–amortiguador.", // Each tab is one module, built on a section of the book. The overview page lists them all w
+  "1x5tdqd": "Entradas y preajustes", // Inputs and presets
+  "65ww37": "Cambie cualquier valor en el campo o con el deslizador. Los preajustes cargan ejemplos resueltos del libro. Sus entradas se guardan en este navegador, también tras recargar.", // Change any value with the field or the slider. Presets load worked examples from the book.
+  "17jx85x": "Resultados", // Results
+  "x9hkye": "Los resultados clave se actualizan mientras escribe. Un valor en rojo incumple un requisito o una regla de diseño; el texto pequeño bajo cada valor dice cómo se obtuvo.", // The key results update as you type. A red value breaks a requirement or a design rule; the
+  "1cs0rdv": "Gráficas", // Plots
+  "x1iw4z": "Pase el ratón sobre una gráfica, o tóquela, para leer valores. El botón de la esquina descarga los datos representados como CSV.", // Hover over a plot, or touch it, to read values. The button in the corner downloads the plo
+  "jr4rd6": "Animaciones", // Animations
+  "b1zmjl": "Muchos módulos muestran la física en movimiento, calculada a partir de sus entradas. Reproduzca, pause, arrastre el deslizador de tiempo o cambie la velocidad. Solo se ejecutan mientras están en pantalla.", // Many modules show the physics in motion, computed from your inputs. Play, pause, drag the 
+  "8kq6dd": "Comparar, compartir e imprimir", // Compare, share and print
+  "1lsenh5": "Guarde un diseño como referencia para verlo junto a sus cambios. Un enlace compartido lleva todas las entradas del módulo, e imprimir da un informe limpio con las entradas.", // Keep a design as a reference to see it next to your changes. A share link carries all inpu
+  "e8giz8": "La física detrás", // The physics behind it
+  "4td0ca": "Bajo la calculadora, cada módulo explica su modelo, las ecuaciones y las reglas de diseño del libro, con los números de sección para consultarlas.", // Below the calculator, each module explains its model, the equations and the book's design 
+  "iec1b4": "Idioma, ayuda y tema", // Language, help and theme
+  "15gjhiy": "Cambie aquí el idioma o entre claro y oscuro. Acerca de da contexto y vuelve a iniciar este recorrido. El archivo de diseño de la página de resumen guarda todos los módulos a la vez.", // Switch the language or between light and dark here. About has background and starts this t
 };

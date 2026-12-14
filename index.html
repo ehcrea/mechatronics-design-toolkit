@@ -24,7 +24,7 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Toolkit home">
       <img class="logo" src="icons/favicon.svg" width="30" height="30" alt="">
-      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.7</small></span>
+      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.8</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
@@ -58,7 +58,7 @@
     </div></div>
     <div class="band" style="padding-top:0"><div class="wrap">
       <div class="tiles" id="tiles"></div>
-      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button><a class="btn" href="#report" data-i18n>Combined report</a></div>
+      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button><a class="btn" href="#report" data-i18n>Combined report</a><button class="btn" id="tour-home" data-tour-start data-i18n>Take the tour</button></div>
     </div></div>
     <div class="band"><div class="wrap">
       <h2 style="font-weight:500;font-size:26px;margin:0 0 6px" data-i18n>Main design rules for precision</h2>
@@ -81,14 +81,29 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close" data-i18n-title>✕</button></form>
-  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.7 · by E. Tozlu</p></div></div>
+  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.8 · by E. Tozlu</p></div></div>
   <p data-i18n>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file. Every module has a share link and a printable report, and the interface is available in English, German, Dutch, Turkish and Spanish.</p>
   <p data-i18n>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
   <p data-i18n>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
   <p data-i18n>Open source under the <a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>; the source code is on <a href="https://github.com/ehcrea/mechatronics-design-toolkit" target="_blank" rel="noopener">GitHub</a>.</p>
   <div class="about-support"><p data-i18n><strong>Finding it useful?</strong> The tool is free for everyone and I build it in my spare time. You can support its development on Patreon.</p><a class="btn-support" data-i18n href="https://www.patreon.com/ehcrea" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support me on Patreon</a></div>
+  <p><button type="button" class="btn" data-tour-start data-i18n>Take the tour</button></p>
   <p class="about-meta" data-i18n>Results are design guidance from simplified linear models. Confirm critical designs with detailed models and measurements.</p>
 </dialog>
+<div class="tour-offer" id="tour-offer" hidden role="region" aria-label="Guided tour" data-i18n-title title="Guided tour"><p data-i18n><b>New here?</b> A one-minute tour shows where everything is.</p><div class="tour-btns"><button type="button" class="btn" data-tour-dismiss data-i18n>No thanks</button><button type="button" class="btn on" data-tour-start data-i18n>Take the tour</button></div></div>
+<div class="tour" id="tour" hidden role="dialog" aria-labelledby="tour-h" aria-describedby="tour-body"><p class="tour-n" aria-live="polite"></p><h3 id="tour-h"></h3><div id="tour-body"></div>
+  <div class="tour-btns"><button type="button" class="btn" data-tour-skip data-i18n>Skip the tour</button><span class="tour-sp"></span><button type="button" class="btn" data-tour-back data-i18n>Back</button><button type="button" class="btn on" data-tour-next data-i18n>Next</button></div></div>
+<div id="tour-steps" hidden>
+  <span data-done data-i18n>Done</span><span data-of data-i18n>Step # of #</span>
+  <div data-sel="#nav"><h3 data-i18n>Pick a calculator</h3><p data-i18n>Each tab is one module, built on a section of the book. The overview page lists them all with a short description. The tour continues on the mass–spring–damper module.</p></div>
+  <div data-sel=".inputs"><h3 data-i18n>Inputs and presets</h3><p data-i18n>Change any value with the field or the slider. Presets load worked examples from the book. Your inputs are remembered in this browser, also after a reload.</p></div>
+  <div data-sel=".readouts"><h3 data-i18n>Results</h3><p data-i18n>The key results update as you type. A red value breaks a requirement or a design rule; the small text under each value says how it was found.</p></div>
+  <div data-sel=".out .fig"><h3 data-i18n>Plots</h3><p data-i18n>Hover over a plot, or touch it, to read values. The button in the corner downloads the plotted data as CSV.</p></div>
+  <div data-sel=".out .an-bar"><h3 data-i18n>Animations</h3><p data-i18n>Many modules show the physics in motion, computed from your inputs. Play, pause, drag the time slider or change the speed. They only run while they are on screen.</p></div>
+  <div data-sel=".head-tools"><h3 data-i18n>Compare, share and print</h3><p data-i18n>Keep a design as a reference to see it next to your changes. A share link carries all inputs of the module, and print gives a clean report with the inputs.</p></div>
+  <div data-sel=".explain"><h3 data-i18n>The physics behind it</h3><p data-i18n>Below the calculator, each module explains its model, the equations and the book's design rules, with the section numbers to look them up.</p></div>
+  <div data-sel=".rail .tools"><h3 data-i18n>Language, help and theme</h3><p data-i18n>Switch the language or between light and dark here. About has background and starts this tour again. The design file on the overview page saves all modules at once.</p></div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
 <script>/* load only the interface strings of the chosen language (same rule as TK.lang in lib.js) */
@@ -197,7 +212,7 @@
       try { if (m.init) m.init(box); m.update(TK.moduleValues(id), box); } catch (e) { console.error(e); }
       box.querySelectorAll('input,textarea,select,button:not(.csv)').forEach(x => { if (!x.closest('.inputs')) x.disabled = true; });
     }
-    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.7 · tools.ehcrea.com</p>`;
+    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.8 · tools.ehcrea.com</p>`;
     TK.tex(repOut);
   };
   document.getElementById('rep-all').addEventListener('click', () => repList.querySelectorAll('input').forEach(i => (i.checked = true)));
@@ -241,10 +256,43 @@
     const id = (location.hash || '').slice(1).split('?')[0];
     if (!mounted[id]) return;
     const link = location.origin + location.pathname + TK.shareHash(id);
-    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.7 · tools.ehcrea.com</p>
+    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.8 · tools.ehcrea.com</p>
       <h3>${t('Inputs')}</h3>${TK.inputsSummary(id)}<p class="note">${t('Open these inputs again:')} <a href="${TK.esc(link)}">${TK.esc(link.length > 90 ? link.slice(0, 90) + '…' : link)}</a></p>`;
   });
   route();
+  // guided tour: highlights one part of a module page per step; offered once on the first visit
+  {
+    const box = document.getElementById('tour'), offer = document.getElementById('tour-offer'), src = document.getElementById('tour-steps');
+    const steps = [...src.querySelectorAll('[data-sel]')], doneTxt = src.querySelector('[data-done]').innerHTML, nextTxt = box.querySelector('[data-tour-next]').innerHTML, ofTxt = src.querySelector('[data-of]').innerHTML;
+    const seen = () => { try { localStorage.setItem('mtk:tour', '1'); } catch (e) { /* private mode */ } };
+    let k = -1, hi = null;
+    const target = (sel) => { const view = [...document.querySelectorAll('.view')].find((v) => !v.hidden); return (view && view.querySelector(sel)) || document.querySelector(sel); };
+    const show = () => {
+      if (hi) hi.classList.remove('tour-hi');
+      const st = steps[k], el = target(st.dataset.sel);
+      box.querySelector('.tour-n').textContent = ofTxt.replace('#', k + 1).replace('#', steps.length);
+      box.querySelector('#tour-h').innerHTML = st.querySelector('h3').innerHTML;
+      box.querySelector('#tour-body').innerHTML = st.querySelector('p').innerHTML;
+      box.querySelector('[data-tour-back]').disabled = k === 0;
+      box.querySelector('[data-tour-next]').innerHTML = k === steps.length - 1 ? doneTxt : nextTxt;
+      if (el) { hi = el; el.classList.add('tour-hi'); if (!el.closest('.rail')) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    };
+    const stop = () => { if (hi) hi.classList.remove('tour-hi'); hi = null; k = -1; box.hidden = true; seen(); };
+    const start = () => {
+      offer.hidden = true; if (about.open) about.close(); seen();
+      if (!/^#msd$/.test(location.hash)) location.hash = '#msd';
+      k = 0; box.hidden = false; setTimeout(show, 60); box.querySelector('[data-tour-next]').focus();
+    };
+    document.querySelectorAll('[data-tour-start]').forEach((b) => b.addEventListener('click', start));
+    offer.querySelector('[data-tour-dismiss]').addEventListener('click', () => { offer.hidden = true; seen(); });
+    box.querySelector('[data-tour-skip]').addEventListener('click', stop);
+    box.querySelector('[data-tour-back]').addEventListener('click', () => { if (k > 0) { k--; show(); } });
+    box.querySelector('[data-tour-next]').addEventListener('click', () => { if (k < steps.length - 1) { k++; show(); } else stop(); });
+    document.addEventListener('keydown', (e) => { if (k >= 0 && e.key === 'Escape') stop(); });
+    window.addEventListener('hashchange', () => { if (k >= 0 && location.hash !== '#msd') stop(); });
+    let first = null; try { first = localStorage.getItem('mtk:tour'); } catch (e) { /* private mode */ }
+    if (!first && !/\?s=/.test(location.hash) && !navigator.webdriver) setTimeout(() => { if (k < 0) offer.hidden = false; }, 1500);
+  }
   // home hero: PID-controlled mass open loop
   {
     const f = TK.logspace(1, 1e4, 400), fc = 100, wc = TK.TAU * fc, a = 3;

@@ -512,7 +512,7 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "1biwv5c": "Versie 1.7 · door E. Tozlu", // Version 1.7 · by E. Tozlu
+  "1a0ejl": "Versie 1.8 · door E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1297,4 +1297,57 @@ TK_I18N.nl = {
   "ybxg3c": "einddrift #, tijdconstante #; verandert # in het venster na inschakelen, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
   "13yd2xi": "amplitude #, periode #; verandert # in het venster, σ = #", // amplitude #, period #; changes by # in the window, σ = #
   "1y2q24o": "eis # · voldoet", // requirement # · meets
+  "1oag5c4": "een filtersectie heeft na afronden een pool buiten de eenheidscirkel", // a filter section has a pole outside the unit circle after rounding
+  "6j8qui": "Warmte van een tweede bron", // Heat of a second source
+  "1ugrgm2": "0 = geen tweede bron", // 0 = no second source
+  "7m3l7i": "Tweede bron en een gat", // Second source and a hole
+  "1n7cnje": "Tweede bron x", // Second source x
+  "1nhc98d": "Tweede bron y", // Second source y
+  "92c7q3": "Grootte tweede bron (vierkant)", // Second source size (square)
+  "1r7a84e": "Gatdiameter", // Hole diameter
+  "1a1jn5y": "0 = geen gat; een gat is een geïsoleerde uitsparing, bijvoorbeeld voor kabels of een lens", // 0 = no hole; a hole is an insulated cut-out, for example for cables or a lens
+  "17y0q2y": "Middelpunt gat x", // Hole centre x
+  "1880brx": "Middelpunt gat y", // Hole centre y
+  "1ll99po": "Twee bronnen en een kabelgat ertussen", // Two sources and a cable hole between them
+  "1sp2l14": "Meerdere bronnen tellen gewoon op: de warmtevergelijking is lineair. Een tweede bron aan de andere kant van A–B kan de drift van de eerste zelfs deels opheffen, maar alleen in de stationaire toestand, omdat de twee niet even snel opwarmen.", // Several sources simply add up: the temperature equation is linear. A second source on the 
+  "1tbjq7v": "Een gat is een geïsoleerde uitsparing. Tussen een bron en het frame blokkeert het de warmteweg, zodat de bron heter wordt; tussen de bron en de meetlijn schermt het de lijn af. Over het gat heen gebruikt de drift de temperatuur van de rand.", // A hole is an insulated cut-out. Placed between a source and the frame it blocks the heat p
+  "1w1kdh1": "twee bronnen, in totaal #", // two sources, # in total
+  "1865mxu": "Notchfrequentie (regelaar)", // Notch frequency (controller)
+  "1iwcgac": "alleen als de notch aan staat in de PID-ontwerper: analoge onderdelen, of een notch die op een andere machine is afgesteld", // only when the notch is on in the PID designer: analog parts, or a notch tuned on another m
+  "5sc4v9": "Digitale regelaar", // Digital controller
+  "1wmqs60": "Zoals geëxporteerd door de PID-ontwerper", // As exported by the PID designer
+  "v8f0cj": "Exact (drijvende komma)", // Exact (floating point)
+  "5o7au5": "24-bit vaste komma", // 24-bit fixed point
+  "1a3r0tg": "16-bit vaste komma", // 16-bit fixed point
+  "1kr0v9s": "12-bit vaste komma", // 12-bit fixed point
+  "1ecynm9": "Notch ± 5 % verstemd en 16-bit coëfficiënten", // Notch detuned ± 5 % and 16-bit coefficients
+  "1nu554f": "Een notch werkt alleen zolang hij op de resonantie zit. Zijn eigen frequentie kan ook afwijken (analoge onderdelen, een notch die op een andere machine is afgesteld), en de toleranties van stijfheid en massa verschuiven de resonantie: samen bepalen ze hoe breed de notch moet zijn. Probeer de voorinstelling met de notch aan in de PID-ontwerper.", // A notch only works while it sits on the resonance. Its own frequency can be off as well (a
+  "sydnzl": "Coëfficiënten in vaste komma verschuiven de polen en nulpunten van het digitale filter. De schade is het grootst voor polen dicht bij z = 1: een lage integrator- of notchfrequentie bij een hoge bemonsteringsfrequentie. De woordlengte geldt voor elke steekproef; de tabel toont hoeveel ze de regelaar bij de cross-over verschuift.", // Fixed-point coefficients move the poles and zeros of the digital filter. The damage is lar
+  "y57s1s": "verandering bij f_c · hoogstens # dB bij #", // change at f_c · largest # dB at #
+  "1ivsvfa": "Bron in het gat", // Source in the hole
+  "1bxilul": "een bron ligt volledig in het gat en wordt weggelaten", // a source lies entirely inside the hole and is left out
+  "1esoh6h": "Rondleiding volgen", // Take the tour
+  "1rrxv6z": "<b>Nieuw hier?</b> Een rondleiding van een minuut laat zien waar alles staat.", // <b>New here?</b> A one-minute tour shows where everything is.
+  "13g1wjf": "Nee, bedankt", // No thanks
+  "1nccmit": "Rondleiding overslaan", // Skip the tour
+  "1hzmxtu": "Terug", // Back
+  "1padbm0": "Volgende", // Next
+  "13cn9g1": "Klaar", // Done
+  "134v75m": "Stap # van #", // Step # of #
+  "168ocb5": "Kies een rekenmodule", // Pick a calculator
+  "xb1tq": "Elk tabblad is een module, gebaseerd op een sectie van het boek. De overzichtspagina toont ze allemaal met een korte beschrijving. De rondleiding gaat verder in de module massa–veer–demper.", // Each tab is one module, built on a section of the book. The overview page lists them all w
+  "1x5tdqd": "Invoer en voorinstellingen", // Inputs and presets
+  "65ww37": "Wijzig elke waarde in het veld of met de schuifregelaar. Voorinstellingen laden uitgewerkte voorbeelden uit het boek. Uw invoer wordt in deze browser onthouden, ook na herladen.", // Change any value with the field or the slider. Presets load worked examples from the book.
+  "17jx85x": "Resultaten", // Results
+  "x9hkye": "De belangrijkste resultaten worden bijgewerkt terwijl u typt. Een rode waarde schendt een eis of een ontwerpregel; de kleine tekst onder elke waarde zegt hoe die is bepaald.", // The key results update as you type. A red value breaks a requirement or a design rule; the
+  "1cs0rdv": "Grafieken", // Plots
+  "x1iw4z": "Beweeg over een grafiek of tik erop om waarden af te lezen. De knop in de hoek downloadt de getoonde gegevens als CSV.", // Hover over a plot, or touch it, to read values. The button in the corner downloads the plo
+  "jr4rd6": "Animaties", // Animations
+  "b1zmjl": "Veel modules tonen de fysica in beweging, berekend uit uw invoer. Afspelen, pauzeren, de tijdschuif slepen of de snelheid wijzigen. Ze lopen alleen zolang ze in beeld zijn.", // Many modules show the physics in motion, computed from your inputs. Play, pause, drag the 
+  "8kq6dd": "Vergelijken, delen en afdrukken", // Compare, share and print
+  "1lsenh5": "Bewaar een ontwerp als referentie om het naast uw wijzigingen te zien. Een gedeelde link bevat alle invoer van de module, en afdrukken geeft een net rapport met de invoer.", // Keep a design as a reference to see it next to your changes. A share link carries all inpu
+  "e8giz8": "De fysica erachter", // The physics behind it
+  "4td0ca": "Onder de rekenmodule legt elke module zijn model, de vergelijkingen en de ontwerpregels van het boek uit, met de sectienummers om ze op te zoeken.", // Below the calculator, each module explains its model, the equations and the book's design 
+  "iec1b4": "Taal, hulp en thema", // Language, help and theme
+  "15gjhiy": "Wissel hier de taal of tussen licht en donker. Over geeft achtergrond en start deze rondleiding opnieuw. Het ontwerpbestand op de overzichtspagina bewaart alle modules tegelijk.", // Switch the language or between light and dark here. About has background and starts this t
 };

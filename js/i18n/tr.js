@@ -512,7 +512,7 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "1biwv5c": "Sürüm 1.7 · E. Tozlu", // Version 1.7 · by E. Tozlu
+  "1a0ejl": "Sürüm 1.8 · E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1297,4 +1297,57 @@ TK_I18N.tr = {
   "ybxg3c": "son kayma #, zaman sabiti #; açıldıktan sonraki pencerede # değişir, σ = #", // final drift #, time constant #; changes by # in the window after switch-on, σ = #
   "13yd2xi": "genlik #, periyot #; pencerede # değişir, σ = #", // amplitude #, period #; changes by # in the window, σ = #
   "1y2q24o": "gereksinim # · karşılıyor", // requirement # · meets
+  "1oag5c4": "yuvarlamadan sonra bir filtre bölümünün birim çemberin dışında bir kutbu var", // a filter section has a pole outside the unit circle after rounding
+  "6j8qui": "İkinci kaynağın ısısı", // Heat of a second source
+  "1ugrgm2": "0 = ikinci kaynak yok", // 0 = no second source
+  "7m3l7i": "İkinci kaynak ve bir delik", // Second source and a hole
+  "1n7cnje": "İkinci kaynak x", // Second source x
+  "1nhc98d": "İkinci kaynak y", // Second source y
+  "92c7q3": "İkinci kaynağın boyutu (kare)", // Second source size (square)
+  "1r7a84e": "Delik çapı", // Hole diameter
+  "1a1jn5y": "0 = delik yok; delik yalıtılmış bir kesiktir, örneğin kablolar veya bir mercek için", // 0 = no hole; a hole is an insulated cut-out, for example for cables or a lens
+  "17y0q2y": "Delik merkezi x", // Hole centre x
+  "1880brx": "Delik merkezi y", // Hole centre y
+  "1ll99po": "İki kaynak ve aralarında bir kablo deliği", // Two sources and a cable hole between them
+  "1sp2l14": "Birden çok kaynak basitçe toplanır: ısı denklemi doğrusaldır. A–B'nin öbür tarafındaki ikinci bir kaynak, birincinin kaymasını kısmen bile giderebilir, ama yalnızca kararlı durumda, çünkü ikisi farklı hızlarda ısınır.", // Several sources simply add up: the temperature equation is linear. A second source on the 
+  "1tbjq7v": "Delik yalıtılmış bir kesiktir. Bir kaynak ile çerçeve arasında ısı yolunu keser, bu yüzden kaynak daha sıcak çalışır; kaynak ile ölçüm çizgisi arasında çizgiyi korur. Deliğin üzerinden geçerken kayma, kenarın sıcaklığını kullanır.", // A hole is an insulated cut-out. Placed between a source and the frame it blocks the heat p
+  "1w1kdh1": "iki kaynak, toplam #", // two sources, # in total
+  "1865mxu": "Çentik frekansı (kontrolcü)", // Notch frequency (controller)
+  "1iwcgac": "yalnızca PID tasarımcısında çentik açıkken: analog parçalar veya başka bir makinede ayarlanmış bir çentik", // only when the notch is on in the PID designer: analog parts, or a notch tuned on another m
+  "5sc4v9": "Dijital kontrolcü", // Digital controller
+  "1wmqs60": "PID tasarımcısının dışa aktardığı gibi", // As exported by the PID designer
+  "v8f0cj": "Tam (kayan nokta)", // Exact (floating point)
+  "5o7au5": "24 bit sabit nokta", // 24-bit fixed point
+  "1a3r0tg": "16 bit sabit nokta", // 16-bit fixed point
+  "1kr0v9s": "12 bit sabit nokta", // 12-bit fixed point
+  "1ecynm9": "Çentik ± %5 kaymış ve 16 bit katsayılar", // Notch detuned ± 5 % and 16-bit coefficients
+  "1nu554f": "Bir çentik yalnızca rezonansın üzerinde durduğu sürece işe yarar. Kendi frekansı da sapabilir (analog parçalar, başka bir makinede ayarlanmış bir çentik) ve rijitlik ile kütle toleransları rezonansı kaydırır: birlikte çentiğin ne kadar geniş olması gerektiğine karar verirler. PID tasarımcısında çentik açıkken ön ayarı deneyin.", // A notch only works while it sits on the resonance. Its own frequency can be off as well (a
+  "sydnzl": "Sabit noktalı katsayılar dijital filtrenin kutuplarını ve sıfırlarını kaydırır. Zarar en çok z = 1'e yakın kutuplarda olur: yüksek örnekleme hızında düşük bir integratör veya çentik frekansı. Kelime uzunluğu her örneğe uygulanır; tablo, kontrolcüyü geçiş frekansında ne kadar kaydırdığını gösterir.", // Fixed-point coefficients move the poles and zeros of the digital filter. The damage is lar
+  "y57s1s": "f_c'de değişim · en çok # dB (# frekansında)", // change at f_c · largest # dB at #
+  "1ivsvfa": "Delikteki kaynak", // Source in the hole
+  "1bxilul": "bir kaynak tamamen deliğin içinde ve hesaba katılmıyor", // a source lies entirely inside the hole and is left out
+  "1esoh6h": "Turu başlat", // Take the tour
+  "1rrxv6z": "<b>Yeni misiniz?</b> Bir dakikalık bir tur her şeyin nerede olduğunu gösterir.", // <b>New here?</b> A one-minute tour shows where everything is.
+  "13g1wjf": "Hayır, teşekkürler", // No thanks
+  "1nccmit": "Turu atla", // Skip the tour
+  "1hzmxtu": "Geri", // Back
+  "1padbm0": "İleri", // Next
+  "13cn9g1": "Bitti", // Done
+  "134v75m": "Adım # / #", // Step # of #
+  "168ocb5": "Bir hesaplayıcı seçin", // Pick a calculator
+  "xb1tq": "Her sekme, kitabın bir bölümüne dayanan bir modüldür. Genel bakış sayfası hepsini kısa bir açıklamayla listeler. Tur, kütle–yay–sönümleyici modülünde devam eder.", // Each tab is one module, built on a section of the book. The overview page lists them all w
+  "1x5tdqd": "Girdiler ve ön ayarlar", // Inputs and presets
+  "65ww37": "Her değeri alanda veya kaydırıcıyla değiştirin. Ön ayarlar kitaptan çözülmüş örnekleri yükler. Girdileriniz bu tarayıcıda, yeniden yüklemeden sonra da hatırlanır.", // Change any value with the field or the slider. Presets load worked examples from the book.
+  "17jx85x": "Sonuçlar", // Results
+  "x9hkye": "Temel sonuçlar siz yazarken güncellenir. Kırmızı bir değer bir gereksinimi veya tasarım kuralını ihlal eder; her değerin altındaki küçük metin nasıl bulunduğunu söyler.", // The key results update as you type. A red value breaks a requirement or a design rule; the
+  "1cs0rdv": "Grafikler", // Plots
+  "x1iw4z": "Değerleri okumak için bir grafiğin üzerine gelin veya dokunun. Köşedeki düğme çizilen verileri CSV olarak indirir.", // Hover over a plot, or touch it, to read values. The button in the corner downloads the plo
+  "jr4rd6": "Animasyonlar", // Animations
+  "b1zmjl": "Birçok modül fiziği girdilerinizden hesaplanmış olarak hareket halinde gösterir. Oynatın, duraklatın, zaman kaydırıcısını sürükleyin veya hızı değiştirin. Yalnızca ekrandayken çalışırlar.", // Many modules show the physics in motion, computed from your inputs. Play, pause, drag the 
+  "8kq6dd": "Karşılaştır, paylaş ve yazdır", // Compare, share and print
+  "1lsenh5": "Bir tasarımı, değişikliklerinizin yanında görmek için referans olarak saklayın. Paylaşım bağlantısı modülün tüm girdilerini taşır ve yazdırma girdilerle birlikte temiz bir rapor verir.", // Keep a design as a reference to see it next to your changes. A share link carries all inpu
+  "e8giz8": "Arkasındaki fizik", // The physics behind it
+  "4td0ca": "Hesaplayıcının altında her modül modelini, denklemleri ve kitabın tasarım kurallarını, bakmanız için bölüm numaralarıyla birlikte açıklar.", // Below the calculator, each module explains its model, the equations and the book's design 
+  "iec1b4": "Dil, yardım ve tema", // Language, help and theme
+  "15gjhiy": "Dili veya açık ile koyu arasında burada geçiş yapın. Hakkında arka plan bilgisi verir ve bu turu yeniden başlatır. Genel bakış sayfasındaki tasarım dosyası tüm modülleri bir kerede kaydeder.", // Switch the language or between light and dark here. About has background and starts this t
 };

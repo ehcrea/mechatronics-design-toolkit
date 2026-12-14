@@ -7,8 +7,8 @@
   const fmtP = (x) => (x > 0 ? '+' : '') + TK.num(x, 2) + ' %';
 
   /* one loop evaluation: margins, |S| peak and stability for a plant design d and controller Cs times gain g */
-  const evalLoop = (v, d, Cs, g, f) => {
-    const Lfun = (w) => C.mul([g, 0], C.mul(TK.evalTF(Cs, w), d.Gfun(w)));
+  const evalLoop = (v, d, Cs, g, f, q) => {
+    const Lfun = q ? (w) => C.mul(q.Q(w), C.mul([g, 0], C.mul(TK.evalTF(Cs, w), d.Gfun(w)))) : (w) => C.mul([g, 0], C.mul(TK.evalTF(Cs, w), d.Gfun(w)));
     const r = TK.freqResp(Lfun, f), mg = TK.margins(r, v.fc);
     let stable;
     if (d.Gtf) {
@@ -16,6 +16,9 @@
       if (v.td > 0) { const pd = TK.pade2(v.td); Ln = P.mul(Ln, pd.num); Ld = P.mul(Ld, pd.den); }
       stable = P.roots(P.add(Ld, Ln), TAU * v.fc).every((x) => x[0] < -1e-9 * C.abs(x));
     } else stable = mg.pm !== null && mg.pm > 0 && (!mg.gm || mg.gm > 1);
+    // rounded coefficients: a section pole on or outside the unit circle (other than an exact integrator) is unstable,
+    // and the poles of the continuous model no longer tell the whole story, so the margins must hold as well
+    if (q) stable = stable && q.ok && mg.pm !== null && mg.pm > 0;
     return { r, stable, pm: mg.pm, gm: mg.gm ? 20 * Math.log10(mg.gm) : Infinity, ms: 20 * Math.log10(mg.ms), fc: mg.fc };
   };
 
@@ -35,11 +38,14 @@
       }
       if (v0.plant === 'modes') (v0._modes || []).forEach((row, i) => add('f' + i, `Mode ${i + 1} frequency`, u.tf / 100, (v, e) => { v._modes = v._modes.map((r, j) => (j === i ? [r[0] * (1 + e), r[1], r[2]] : r)); }));
     }
+    if (v0.notch === 'on') add('fn', 'Notch frequency (controller)', (u.tn || 0) / 100, (v, e, s) => (s.fn = v0.fn * (1 + e)));
     add('td', 'Loop delay', u.tdl * 1e-6, (v, e) => (v.td = Math.max(0, v.td + e)));
     add('g', 'Loop gain', u.tg / 100, (v, e, s) => (s.g *= 1 + e));
     return list;
   };
 
+  /* coefficient word length: this page's choice, or the one the PID designer exports */
+  const wordLength = (u, v0) => { const w = u.wl === undefined ? 'pid' : u.wl; return w === 'pid' ? (v0.impl === 'q32' ? 32 : v0.impl === 'q16' ? 16 : 0) : +w || 0; };
   TK.robustRun = (u, pid) => {
     const v0 = { ...(pid || TK.pidValues()) };
     const d0 = TK.pidDesign(v0);
@@ -48,7 +54,19 @@
     const meas = v0.plant === 'measured';
     const fLo = meas ? Math.max(d0.rows[0][0], v0.fc / 1000) : Math.max(0.01, v0.fc / 1000), fHi = meas ? Math.min(d0.rows[d0.rows.length - 1][0], v0.fc * 200) : v0.fc * 200;
     const f = TK.logspace(fLo, fHi, 500);
-    const nom = evalLoop(v0, d0, d0.Cs, 1, f);
+    /* digital controller with rounded coefficients: Q(ω) = C_rounded(z)/C_exact(z), the error that the word length adds on
+       top of the Tustin design; the plant model stays continuous */
+    const bits = wordLength(u, v0), fs = v0.fsd, fw = v0.prew === 'fc' && v0.fc < 0.475 * fs ? v0.fc : 0;
+    const quant = (Cs) => {
+      if (!bits) return null;
+      const dz = TK.c2d(Cs, fs, fw), qs = TK.quantSOS(TK.sos(Cs, fs, fw), bits), ny = TAU * fs * 0.4999;
+      const ok = qs.sections.every((x) => (x.integ ? x.rmax <= 1 + 1e-12 : x.rmax < 1));
+      return { bits, qs, ok, Q: (w) => (w < ny ? C.div(TK.evalSOS(qs, w, fs), TK.evalZ(dz, w, fs)) : [1, 0]) };
+    };
+    /* a detuned notch: the controller rebuilt with the notch moved, its gain kept at the nominal kp */
+    const withNotch = (fn) => { const d = TK.pidDesign({ ...v0, fn }), k = d0.kp / d.kp; return { num: d.Cs.num.map((x) => x * k), den: d.Cs.den }; };
+    const q0 = quant(d0.Cs);
+    const nom = evalLoop(v0, d0, d0.Cs, 1, f, q0);
     const ps = params(v0, u), rnd = rng(u.seed);
     const draw = () => { if (u.dist === 'u') return 2 * rnd() - 1; let x = 0; while (!x) x = rnd(); return (Math.sqrt(-2 * Math.log(x)) * Math.cos(TAU * rnd())) / 3; };
     const samples = [];
@@ -56,7 +74,7 @@
       const v = { ...v0, _modes: v0._modes && v0._modes.map((r) => [...r]) }, st = { g: 1 }, e = ps.map(() => draw());
       ps.forEach((p, i) => p.apply(v, e[i] * p.tol, st));
       let res;
-      try { res = evalLoop(v, TK.pidDesign(v), d0.Cs, st.g, f); } catch (err) { res = { stable: false, pm: null, gm: 0, ms: Infinity, fc: null }; }
+      try { const Cs = st.fn ? withNotch(st.fn) : d0.Cs; res = evalLoop(v, TK.pidDesign(v), Cs, st.g, f, st.fn ? quant(Cs) : q0); } catch (err) { res = { stable: false, pm: null, gm: 0, ms: Infinity, fc: null }; }
       samples.push({ e, ...res });
     }
     // linear effect of each parameter over ± its tolerance (least squares on all parameters at once is overkill: one-at-a-time regression)
@@ -67,7 +85,13 @@
       let sxy = 0, sxx = 0; pts.forEach((s) => { sxy += (s.e[i] - mx) * (s[key] - my); sxx += (s.e[i] - mx) ** 2; });
       return sxx ? (2 * sxy) / sxx : 0; // change from −tol to +tol
     });
-    return { v0, d0, f, nom, ps, samples, effPm: eff('pm'), effMs: eff('ms') };
+    let qInfo = null;
+    if (q0) { // what the rounding does to the nominal controller at the crossover, and its largest deviation below f_s/2
+      const at = q0.Q(TAU * v0.fc); let worst = 0, fW = 0;
+      for (const ff of TK.logspace(Math.max(f[0], v0.fc / 100), fs * 0.475, 300)) { const e = Math.abs(20 * Math.log10(C.abs(q0.Q(TAU * ff)))); if (e > worst) { worst = e; fW = ff; } }
+      qInfo = { bits, ok: q0.ok, dB: 20 * Math.log10(C.abs(at)), deg: (C.arg(at) * 180) / Math.PI, worst, fW };
+    }
+    return { v0, d0, f, nom, ps, samples, effPm: eff('pm'), effMs: eff('ms'), qInfo };
   };
 
   /* animation: the samples arrive one by one; each sample's |S| flashes on the left, the phase-margin histogram fills on
@@ -131,6 +155,8 @@
       { id: 'tf', label: 'Mode frequencies (modal sum)', unit: '± %', value: 5, min: 0, max: 50 },
       { id: 'tdl', label: 'Loop delay', unit: '± µs', value: 10, min: 0, max: 1000 },
       { id: 'tg', label: 'Loop gain (actuator, amplifier, sensor)', unit: '± %', value: 10, min: 0, max: 80 },
+      { id: 'tn', label: 'Notch frequency (controller)', unit: '± %', value: 0, min: 0, max: 30, help: 'only when the notch is on in the PID designer: analog parts, or a notch tuned on another machine' },
+      { id: 'wl', label: 'Controller coefficients', type: 'select', value: 'pid', group: 'Digital controller', options: [['pid', 'As exported by the PID designer'], ['0', 'Exact (floating point)'], ['24', '24-bit fixed point'], ['16', '16-bit fixed point'], ['12', '12-bit fixed point']] },
       { id: 'pmMin', label: 'Minimum phase margin', unit: '°', value: 30, min: 0, max: 80, group: 'Requirements' },
       { id: 'msMax', label: 'Maximum |S| peak', unit: 'dB', value: 8, min: 1, max: 20 },
     ],
@@ -138,6 +164,7 @@
       { name: 'Typical production spread (normal, 3σ)', values: { n: 300, dist: 'n', tm: 10, tk: 20, tz: 30, tf: 5, tdl: 10, tg: 10 } },
       { name: 'Payload from empty to full (mass ± 40 %)', values: { n: 300, dist: 'u', tm: 40, tk: 5, tz: 10, tf: 3, tdl: 0, tg: 5 } },
       { name: 'Worst-case corners (uniform, wide)', values: { n: 600, dist: 'u', tm: 20, tk: 30, tz: 50, tf: 10, tdl: 30, tg: 20 } },
+      { name: 'Notch detuned ± 5 % and 16-bit coefficients', values: { n: 300, dist: 'n', tm: 5, tk: 10, tz: 30, tf: 5, tdl: 5, tg: 5, tn: 5, wl: '16' } },
     ],
     layout: `<p class="note" id="rb-src"></p>
       <div class="card"><h3>Drawing the samples</h3><div id="rb-anim"></div>
@@ -153,7 +180,9 @@
         <li>On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule the phase lead is wide, so the margins change slowly: a well-tamed PID tolerates large mass and gain spreads.</li>
         <li>A resonance near the crossover is the usual cause of failures. Keep the crossover at least a factor 3–5 below a non-collocated mode, or notch it with a wider notch when its frequency varies.</li>
         <li>Delay costs phase in proportion to the crossover frequency: a few microseconds matter at kilohertz bandwidths.</li>
-        <li>With a measured FRF, only the gain and the delay can be varied: the measurement itself fixes the rest.</li></ul>
+        <li>With a measured FRF, only the gain and the delay can be varied: the measurement itself fixes the rest.</li>
+        <li>A notch only works while it sits on the resonance. Its own frequency can be off as well (analog parts, a notch tuned on another machine), and the stiffness and mass tolerances move the resonance: together they decide how wide the notch must be. Try the preset with the notch on in the PID designer.</li>
+        <li>Fixed-point coefficients move the poles and zeros of the digital filter. The damage is largest for poles close to z = 1: a low integrator or notch frequency at a high sample rate. The word length is applied to every sample; the table shows how much it shifts the controller at the crossover.</li></ul>
         <p class="note">The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently. Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.</p>
         <p class="ref-tag">Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass and spring-supported plants), 3.3 (modal sum).</p></div>`,
     update(u, el) {
@@ -178,6 +207,8 @@
         { label: 'Phase margin, 5th percentile', value: deg(pct(pms, 0.05)), sub: `nominal ${deg(nom.pm ?? NaN)} · lowest ${deg(pms.length ? Math.min(...pms) : NaN)}` },
         { label: '|S| peak, 95th percentile', value: dB(pct(mss, 0.95)), sub: `nominal ${dB(nom.ms)} · highest ${dB(mss.length ? Math.max(...mss) : NaN)}` },
         { label: 'Gain margin, 5th percentile', value: dB(pct(gms, 0.05)), sub: `nominal ${dB(nom.gm)}` },
+        ...(R.qInfo ? [{ label: TK.td(`${R.qInfo.bits}-bit coefficients`), noT: true, value: R.qInfo.ok ? `${TK.num(R.qInfo.dB, 3)} dB · ${TK.num(R.qInfo.deg, 3)}°` : 'UNSTABLE', warn: !R.qInfo.ok || R.qInfo.worst > 1,
+          sub: R.qInfo.ok ? `change at f_c · largest ${TK.num(R.qInfo.worst, 3)} dB at ${TK.si(R.qInfo.fW, 'Hz')}` : 'a filter section has a pole outside the unit circle after rounding' }] : []),
         { label: 'Crossover, 5–95 %', wide: true, value: fcs.length ? `${TK.si(pct(fcs, 0.05), 'Hz')} – ${TK.si(pct(fcs, 0.95), 'Hz')}` : '—', sub: `nominal ${nom.fc ? TK.si(nom.fc, 'Hz') : '—'}` },
         { label: 'Worst sample', value: worst ? deg(worst.pm ?? NaN) : '—', wide: true, rawSub: true, sub: worst ? ps.map((p, i) => `${TK.td(p.name)} ${p.id === 'td' ? (worst.e[i] * p.tol >= 0 ? '+' : '−') + TK.si(Math.abs(worst.e[i] * p.tol), 's') : fmtP(100 * worst.e[i] * p.tol)}`).join(' · ') : '' },
       ]);

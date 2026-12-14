@@ -19,7 +19,8 @@ const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the i
   'Reference', 'Reference #', 'Keep these inputs as a reference: plots and results then show it next to your changes',
   'This is not a Mechatronics Design Toolkit file.', 'This file has no inputs for this module.', 'Could not open this file.', 'Choose at least one module.',
   'Dotted curves and the “Reference” lines show the reference design.', 'Download the plotted data as CSV',
-  'Play', 'Pause', 'Animation time', 'Animation speed', 'What the animation shows', 'input too fast to draw', 'Mass motion clipped: not to scale'];
+  'Play', 'Pause', 'Animation time', 'Animation speed', 'What the animation shows', 'input too fast to draw', 'Mass motion clipped: not to scale',
+  'a filter section has a pole outside the unit circle after rounding'];
 
 /* Runs every module (defaults, every preset, every option of every select) in collection mode: each string the
    page would look up is recorded, values in dynamic texts replaced by # (TK.tpl). */
@@ -47,6 +48,8 @@ function strings() {
   TK.byId.pid.presets.forEach((_, i) => { h.run('pid', i); h.run('robust'); });
   TK.store.set('pid-frf', { text: TK.pidExampleFRF(), dB: '1' });
   TK.byId.pid.presets.forEach((p, i) => { if (p.values.plant === 'measured') { h.run('pid', i); h.run('robust'); } });
+  // a heat source that falls inside the plate's hole
+  h.run('plate', 0, { hd: 100, hx: 100, hy: 100, s: 20 });
   // the error budget with each kind of slow drift switched on
   for (const p2 of ['thermal', 'air', 'plate']) { const h2 = load({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'x', type: 'qs', p1: 1, p2 }]) }); h2.TK._collect = out; h2.run('deb'); h2.TK._collect = null; }
   TK._collect = null;

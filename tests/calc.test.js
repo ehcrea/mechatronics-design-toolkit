@@ -621,3 +621,30 @@ test('Animations: two-mass anti-resonance, PID step and push, trajectory phases,
   assert.match(rl, /^600 of 600 samples/);
   near(after(rl, 'samples · ') + 1, parse(rq.ro['Meet the requirements']) + 1, 1e-6, 'yield');
 });
+
+test('Animations: skyhook vs passive isolation, reluctance pull-in at ⅔ of the gap, piezo load line, error budget build-up', () => {
+  const after = (lab, key) => parse(lab.split(key)[1].split(/ · |, /)[0]);
+  // isolation: near 10 Hz the skyhook payload moves as the readout says, and above 3·f₀ skyhook always beats the passive damper
+  const iq = h.run('vib', 0), V = TK._anims.vib;
+  const ip = Array.from({ length: 1201 }, (_, i) => { const l = V.label((i / 1200) * V.dur); return { f: parse(l.split(' · ')[0]), pa: after(l, 'payload moves '), sk: after(l, 'damper, ') }; });
+  const at10 = ip.reduce((a, b) => (Math.abs(Math.log(b.f / 10)) < Math.abs(Math.log(a.f / 10)) ? b : a));
+  near(at10.sk, parse(iq.ro['Transmissibility @ 10 Hz']), 0.03, 'skyhook payload at 10 Hz');
+  assert.ok(ip.filter((p) => p.f > 3).every((p) => p.sk < p.pa), 'skyhook isolates better above 3·f₀');
+  // reluctance: on the way up the armature pulls in at 1.5 × the current, after closing to about two thirds of the gap;
+  // it lets go only at a much lower current on the way down
+  h.run('reluct', 0, {}); const R = TK._anims.reluct, g = 2e-4, I = 0.5;
+  const rp = Array.from({ length: 1801 }, (_, i) => { const t = (i / 1800) * R.dur, l = R.label(t); return { t, i: after(l, 'I = '), x: after(l, 'gap '), s: /Pulled in/.test(l) ? 'in' : /Held/.test(l) ? 'held' : 'open' }; });
+  const k1 = rp.findIndex((p) => p.s === 'in');
+  near(rp[k1].i, 1.5 * I, 0.02, 'pull-in current');
+  near(rp[k1 - 1].x, (2 * g) / 3, 0.04, 'last stable gap ≈ ⅔ g');
+  const rel = rp.findIndex((p, j) => j > k1 && p.s === 'open');
+  assert.ok(rel > 0 && rp[rel].i < 0.6 * rp[k1].i, 'release far below the pull-in current');
+  // piezo: at full voltage the stroke and the load force are those of the readouts
+  const pq = h.run('piezo', null, { kL: 10 }), Pz = TK._anims.piezo, top = Pz.label(2);
+  near(after(top, 'stroke '), parse(pq.ro['Stroke under load']), 1e-3, 'stroke under load');
+  near(after(top, 'force on the load '), 10e6 * parse(pq.ro['Stroke under load']), 2e-3, 'force = k_L · stroke');
+  // error budget: at the top frequency the stack holds the total variance
+  const dq = h.run('deb'), D = TK._anims.deb, end = D.label(D.dur);
+  near(after(end, 'σ = '), parse(dq.ro['Total σ (RMS)']), 2e-3, 'σ at the end');
+  assert.match(end, /100 % of the total variance/);
+});

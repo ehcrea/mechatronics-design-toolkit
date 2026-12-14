@@ -113,8 +113,13 @@ Verified: grid model against the series (0.5 %) and the heat balance; crossover 
 | ✓ | Tolerance analysis: samples one by one, \|S\| of the newest, phase-margin histogram split into pass and fail, running yield |
 | ✓ | `TK.simLoop` takes an optional force disturbance; the number pattern for translated templates also covers exponents and the femto prefix |
 
-### Phase 9 (ideas)
-- More animations: isolation (skyhook vs passive on a moving floor), reluctance actuator (negative stiffness), piezo (load line), the error budget's cumulative spectrum building up.
+### Phase 9: last animations (v1.7) and the remaining ideas
+| Done | What |
+|---|---|
+| ✓ | Isolation: a passive and a skyhook machine (frame + payload on its internal mode) on the same floor, frequency sweeping, with both transmissibilities |
+| ✓ | Reluctance actuator: armature on a spring, current ramping up and down; pull-in at ⅔ of the gap, release far lower (hysteresis); force-vs-gap chart |
+| ✓ | Piezo: stack pushing the mass against the load spring, operating point sliding on the load line as the voltage changes |
+| ✓ | Error budget: a frequency cursor sweeps and the cumulative variance of each source stacks up behind it, with per-source bars |
 - Feed the thermal and plate drift into the error budget as slow (quasi-static) sources.
 - Tolerance analysis for the notch and for the digital implementation (coefficient word length).
 - Plate with holes or several heat sources.

@@ -512,7 +512,7 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "1pojd2z": "Versie 1.6 · door E. Tozlu", // Version 1.6 · by E. Tozlu
+  "1biwv5c": "Versie 1.7 · door E. Tozlu", // Version 1.7 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1248,4 +1248,42 @@ TK_I18N.nl = {
   "nznspf": "Beweging bij de resonantie afgekapt: niet op schaal", // Motion clipped near the resonance: not to scale
   "lause8": "Mode 1: de massa's bewegen samen op de ophanging", // Mode 1: the masses move together on the suspension
   "ov9zbh": "instabiel", // unstable
+  "1q0akij": "Het budget loopt vol", // The budget filling up
+  "1qmf7bc": "Een cursor loopt van de laagste naar de hoogste frequentie en de variantie van elke bron stapelt zich erachter op. Breedbandige ruis groeit als een helling, een toon als een plotselinge stap. Aan de rechterrand is de stapel de totale σ², en de balken tonen het aandeel van elke bron.", // A cursor sweeps from the lowest to the highest frequency and the variance of each source p
+  "bif0u4": "Cumulatieve variantie, gestapeld per bron", // Cumulative variance, stacked by source
+  "zmy5xx": "Animatie van het cumulatieve vermogensspectrum dat zich opbouwt", // Animation of the cumulative power spectrum building up
+  "fxt06u": "tot #: σ = #, # % van de totale variantie", // up to #: σ = #, # % of the total variance
+  "p39o03": "De stapel tegen zijn last", // The stack against its load
+  "76qb4p": "De spanning stijgt en daalt langzaam. Elke laag groeit met d₃₃·V, dus de stapel zou op zichzelf de gestreepte vrije slag halen. De lastveer duwt terug, en de stapel, zelf een veer, geeft mee: het werkpunt ligt waar de piëzolijn bij deze spanning de lastlijn snijdt. Hoe stijver de last, hoe meer slag verloren gaat.", // The voltage rises and falls slowly. Every layer grows by d₃₃·V, so the stack would reach t
+  "1n6u6l5": "vrije slag", // free stroke
+  "olv4yl": "slag vergroot getekend", // stroke drawn enlarged
+  "1etf391": "slag", // stroke
+  "1nayogb": "piëzo bij deze spanning", // piezo at this voltage
+  "1by3j36": "lastveer", // load spring
+  "156j0ll": "Animatie van een piëzostapel die tegen een lastveer duwt", // Animation of a piezo stack pushing against a load spring
+  "mzdfa8": "V = # · slag # van # vrij · kracht op de last #", // V = # · stroke # of # free · force on the load #
+  "1gsetj2": "Negatieve stijfheid: aantrekken en loslaten", // Negative stiffness: pull-in and release
+  "4totj9": "Het anker hangt aan een veer, hier zo gekozen dat het aantrekt bij 1,5 × uw stroom, of lager als het ijzer eerst zou verzadigen. Als de stroom stijgt, sluit de spleet en groeit de magneetkracht sneller dan de veerkracht. Bij twee derde van de oorspronkelijke spleet snijden de krommen elkaar niet meer en klapt het anker op de aanslag. Het laat pas los als de stroom veel verder is gedaald: dezelfde negatieve stijfheid die een regelaar moet overwinnen.", // The armature hangs on a spring, chosen here so that it pulls in at 1.5 × your current, or 
+  "agsipm": "Stabiel: de veer is stijver dan de magneettrek", // Stable: the spring is stiffer than the magnet pull
+  "p8abw3": "Aangetrokken: de negatieve stijfheid van de magneet heeft gewonnen", // Pulled in: the negative stiffness of the magnet won
+  "9rr7np": "Vastgehouden: de stroom moet ver onder de aantrekstroom zakken om los te laten", // Held closed: the current must drop far below the pull-in current to release
+  "19gocz2": "anker", // armature
+  "1mwm4oi": "spoel", // coil
+  "khsgg8": "Kracht op het anker tegen de spleet", // Force on the armature vs gap
+  "k039an": "spleet", // gap
+  "1keyeat": "aanslag", // stop
+  "13b9m06": "magneettrek", // magnet pull
+  "rqalws": "veer", // spring
+  "cbryuk": "Animatie van een anker dat door een elektromagneet tegen een veer in wordt aangetrokken", // Animation of an armature pulled in by an electromagnet against a spring
+  "102ihxa": "I = # · spleet # · magneet #", // I = # · gap # · magnet #
+  "m0c8tk": "Passieve demper of skyhook op dezelfde vloer", // Passive damper or skyhook on the same floor
+  "1ny2gnl": "De vloer (onder) schudt beide machines met dezelfde frequentie, die langzaam oploopt. Bij de isolatorfrequentie f₀ zijn beide even gedempt. Daarboven duwt de passieve demper de vloerbeweging in het frame, terwijl de skyhookdemper aan de \"hemel\" vastzit en dat niet doet: zijn nuttige last wordt steeds stiller. Het kleine blok bovenop is de nuttige last op zijn interne eigenmode.", // The floor (bottom) shakes both machines at the same frequency, which sweeps slowly upwards
+  "mpqu2z": "passieve demper", // passive damper
+  "1n3ynxu": "skyhookdemper", // skyhook damper
+  "1kxdy5y": "hemel", // sky
+  "3e20a8": "Beweging nuttige last ÷ vloerbeweging", // Payload motion ÷ floor motion
+  "1afqyji": "passief", // passive
+  "1ggu93l": "skyhook", // skyhook
+  "ms7zld": "Animatie van een passief gedempte en een skyhook-gedempte machine op dezelfde trillende vloer", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
+  "1uyd27": "# · nuttige last beweegt # × de vloer met een passieve demper, # × met skyhook", // # · payload moves # × the floor with a passive damper, # × with skyhook
 };

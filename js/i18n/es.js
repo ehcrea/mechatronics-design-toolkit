@@ -512,7 +512,7 @@ TK_I18N.es = {
   "vbjc34": "Modelos simplificados, lineales y de parámetros concentrados, pensados para el diseño conceptual y comprobaciones de coherencia. Verifique los diseños finales con modelos detallados y mediciones. Los números de sección se refieren a la 3.ª edición revisada (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Más herramientas de ingeniería", // More engineering tools
   "dpmjo6": "Licencia MIT", // MIT License
-  "1pojd2z": "Versión 1.6 · por E. Tozlu", // Version 1.6 · by E. Tozlu
+  "1biwv5c": "Versión 1.7 · por E. Tozlu", // Version 1.7 · by E. Tozlu
   "1b6d3z8": "Un conjunto gratuito de calculadoras y explicaciones visuales en el navegador para ingenieros, diseñadores y estudiantes que trabajan en sistemas de movimiento de alta precisión: dinámica masa-muelle y modos propios, aislamiento de vibraciones, conformación del lazo PID con exportación a código C digital, trayectorias y prealimentación, actuadores Lorentz, de reluctancia y piezoeléctricos, filtros con amplificador operacional, amplificadores conmutados, presupuestos dinámicos de error, deriva térmica, muestreo y cálculos rápidos de precisión. Todos los cálculos se ejecutan en su navegador y cada módulo muestra sus ecuaciones. Los diseños se pueden guardar en un archivo y abrir desde él. Cada módulo tiene un enlace para compartir y un informe imprimible, y la interfaz está disponible en inglés, alemán, neerlandés, turco y español.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Los modelos siguen la literatura pública sobre diseño mecatrónico, principalmente <i>The Design of High Performance Mechatronics</i>, 3.ª edición revisada, de R. Munnig Schmidt, G. Schitter, A. Rankers y J. van Eijk (IOS Press / Delft University Press, 2020). Los números de sección se refieren a ese libro. Las figuras están redibujadas y el texto parafraseado. Sin afiliación ni respaldo de los autores o la editorial.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Hecho por E. Tozlu. Más herramientas de ingeniería en <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> y <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1248,4 +1248,42 @@ TK_I18N.es = {
   "nznspf": "Movimiento recortado cerca de la resonancia: no a escala", // Motion clipped near the resonance: not to scale
   "lause8": "Modo 1: las masas se mueven juntas sobre la suspensión", // Mode 1: the masses move together on the suspension
   "ov9zbh": "inestable", // unstable
+  "1q0akij": "El presupuesto se llena", // The budget filling up
+  "1qmf7bc": "Un cursor recorre de la frecuencia más baja a la más alta y la varianza de cada fuente se acumula detrás. El ruido de banda ancha crece como una rampa, un tono como un escalón repentino. En el borde derecho la pila es la σ² total, y las barras muestran la parte de cada fuente.", // A cursor sweeps from the lowest to the highest frequency and the variance of each source p
+  "bif0u4": "Varianza acumulada, apilada por fuente", // Cumulative variance, stacked by source
+  "zmy5xx": "Animación del espectro de potencia acumulado formándose", // Animation of the cumulative power spectrum building up
+  "fxt06u": "hasta #: σ = #, # % de la varianza total", // up to #: σ = #, # % of the total variance
+  "p39o03": "La pila contra su carga", // The stack against its load
+  "76qb4p": "La tensión sube y baja lentamente. Cada capa crece d₃₃·V, así que la pila por sí sola llegaría a la carrera libre discontinua. El muelle de carga empuja en sentido contrario y la pila, que también es un muelle, cede: el punto de trabajo está donde la recta del piezo a esta tensión corta la recta de carga. Cuanto más rígida la carga, más carrera se pierde.", // The voltage rises and falls slowly. Every layer grows by d₃₃·V, so the stack would reach t
+  "1n6u6l5": "carrera libre", // free stroke
+  "olv4yl": "carrera dibujada ampliada", // stroke drawn enlarged
+  "1etf391": "carrera", // stroke
+  "1nayogb": "piezo a esta tensión", // piezo at this voltage
+  "1by3j36": "muelle de carga", // load spring
+  "156j0ll": "Animación de una pila piezoeléctrica empujando contra un muelle de carga", // Animation of a piezo stack pushing against a load spring
+  "mzdfa8": "V = # · carrera # de # libre · fuerza sobre la carga #", // V = # · stroke # of # free · force on the load #
+  "1gsetj2": "Rigidez negativa: atracción y liberación", // Negative stiffness: pull-in and release
+  "4totj9": "La armadura cuelga de un muelle, elegido aquí para que se atraiga a 1,5 × su corriente, o antes si el hierro se saturase primero. Al subir la corriente el entrehierro se cierra y la atracción del imán crece más deprisa que la fuerza del muelle. A dos tercios del entrehierro inicial las curvas ya no se cortan y la armadura salta al tope. Solo se suelta cuando la corriente ha bajado mucho más: la misma rigidez negativa que un controlador tiene que vencer.", // The armature hangs on a spring, chosen here so that it pulls in at 1.5 × your current, or 
+  "agsipm": "Estable: el muelle es más rígido que la atracción del imán", // Stable: the spring is stiffer than the magnet pull
+  "p8abw3": "Atraída: ganó la rigidez negativa del imán", // Pulled in: the negative stiffness of the magnet won
+  "9rr7np": "Retenida: la corriente debe bajar muy por debajo de la de atracción para soltarla", // Held closed: the current must drop far below the pull-in current to release
+  "19gocz2": "armadura", // armature
+  "1mwm4oi": "bobina", // coil
+  "khsgg8": "Fuerza sobre la armadura frente al entrehierro", // Force on the armature vs gap
+  "k039an": "entrehierro", // gap
+  "1keyeat": "tope", // stop
+  "13b9m06": "atracción del imán", // magnet pull
+  "rqalws": "muelle", // spring
+  "cbryuk": "Animación de una armadura atraída por un electroimán contra un muelle", // Animation of an armature pulled in by an electromagnet against a spring
+  "102ihxa": "I = # · entrehierro # · imán #", // I = # · gap # · magnet #
+  "m0c8tk": "Amortiguador pasivo o skyhook sobre el mismo suelo", // Passive damper or skyhook on the same floor
+  "1ny2gnl": "El suelo (abajo) sacude ambas máquinas a la misma frecuencia, que sube lentamente. A la frecuencia del aislador f₀ ambas se amortiguan igual. Por encima, el amortiguador pasivo empuja el movimiento del suelo hacia el bastidor, mientras que el amortiguador skyhook está fijo al «cielo» y no lo hace: su carga útil se queda cada vez más quieta. El bloque pequeño de arriba es la carga útil sobre su modo interno.", // The floor (bottom) shakes both machines at the same frequency, which sweeps slowly upwards
+  "mpqu2z": "amortiguador pasivo", // passive damper
+  "1n3ynxu": "amortiguador skyhook", // skyhook damper
+  "1kxdy5y": "cielo", // sky
+  "3e20a8": "Movimiento de la carga útil ÷ movimiento del suelo", // Payload motion ÷ floor motion
+  "1afqyji": "pasivo", // passive
+  "1ggu93l": "skyhook", // skyhook
+  "ms7zld": "Animación de una máquina con amortiguación pasiva y otra con skyhook sobre el mismo suelo vibrante", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
+  "1uyd27": "# · la carga útil se mueve # × el suelo con amortiguador pasivo, # × con skyhook", // # · payload moves # × the floor with a passive damper, # × with skyhook
 };

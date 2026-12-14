@@ -45,6 +45,43 @@
       <td><button class="btn" data-del aria-label="Remove source">✕</button></td></tr>`).join('')}</tbody></table>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>Add source</button><button class="btn" data-def>Restore example budget</button></div>`, true);
   };
+  /* animation: a cursor sweeps from the lowest to the highest frequency (log, 12 s); the cumulative variance of each source
+     stacks up to the cursor, and the bars show each source's share of the final total so far */
+  const DUR = 12;
+  const debAnim = (host, f, res, vt) => {
+    const N = f.length, idx = []; for (let k = 0; k < N; k += Math.max(1, Math.floor(N / 220))) idx.push(k); if (idx[idx.length - 1] !== N - 1) idx.push(N - 1);
+    const ord = [...res].sort((a, b) => b.var - a.var);
+    const X0 = 40, X1 = 400, Y0 = 30, Y1 = 210, lf0 = Math.log(f[0]), lf1 = Math.log(f[N - 1]);
+    const x = (fi) => X0 + ((Math.log(fi) - lf0) / (lf1 - lf0)) * (X1 - X0), y = (vv) => Y1 - (vt > 0 ? vv / vt : 0) * (Y1 - Y0);
+    const kAt = (t) => Math.min(N - 1, Math.round((t / DUR) * (N - 1)));
+    const stack = (k) => { let acc = 0; return ord.map((q) => (acc += q.cps[k])); };
+    TK.anim(host, {
+      id: 'deb',
+      dur: DUR, hold: 2,
+      label: (t) => { const k = kAt(t), c = stack(k), tot = c[c.length - 1] || 0; return TK.td(`up to ${TK.si(f[k], 'Hz')}: σ = ${TK.si(Math.sqrt(tot), 'm')}, ${TK.num(vt > 0 ? (100 * tot) / vt : 0, 3)} % of the total variance`); },
+      draw(t, stage) {
+        const k = kAt(t), ks = idx.filter((j) => j <= k).concat(k), pts = ks.map((j) => ({ j, c: stack(j) }));
+        let o = `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="var(--line)"/>`;
+        // stacked areas, largest source at the bottom
+        for (let m = ord.length - 1; m >= 0; m--) {
+          const top = pts.map((p, i) => `${i ? 'L' : 'M'}${x(f[p.j]).toFixed(1)} ${y(p.c[m]).toFixed(1)}`).join('');
+          o += `<path d="${top}L${x(f[k]).toFixed(1)} ${Y1}L${X0} ${Y1}Z" fill="${ord[m].color}" fill-opacity=".55" stroke="${ord[m].color}" stroke-width="1"/>`;
+        }
+        o += `<line x1="${x(f[k]).toFixed(1)}" x2="${x(f[k]).toFixed(1)}" y1="${Y0}" y2="${Y1}" stroke="var(--ink)" stroke-width="1.2"/>
+          <text x="${X0}" y="${Y0 - 10}" data-fit="360">${TK.t('Cumulative variance, stacked by source')}</text>
+          <text x="${X0 - 6}" y="${Y0 + 4}" text-anchor="end" class="mt">σ²</text><text x="${X0 - 6}" y="${Y1}" text-anchor="end" class="mt">0</text>
+          <text x="${X0}" y="${Y1 + 16}" class="mt">${TK.esc(TK.si(f[0], 'Hz'))}</text><text x="${X1}" y="${Y1 + 16}" text-anchor="end" class="mt">${TK.esc(TK.si(f[N - 1], 'Hz'))}</text>`;
+        // bars: each source's variance so far as a share of the final total
+        const BX0 = 440, BX1 = 640, bh = Math.min(28, 180 / Math.max(1, ord.length));
+        ord.forEach((q, m) => {
+          const yy = Y0 + m * (bh + 4), sh = vt > 0 ? q.cps[k] / vt : 0;
+          o += `<rect x="${BX0}" y="${yy + bh * 0.45}" width="${BX1 - BX0}" height="${bh * 0.5}" fill="var(--panel2)"/><rect x="${BX0}" y="${yy + bh * 0.45}" width="${((BX1 - BX0) * sh).toFixed(1)}" height="${bh * 0.5}" fill="${q.color}"/>
+            <text x="${BX0}" y="${yy + bh * 0.38}" class="mt" style="font-size:${Math.min(13, bh * 0.45).toFixed(1)}px" data-fit="150">${TK.esc(q.r.name)}</text><text x="${BX1}" y="${yy + bh * 0.38}" text-anchor="end" class="mt" style="font-size:${Math.min(13, bh * 0.45).toFixed(1)}px">${TK.esc(TK.num(100 * sh, 3))} %</text>`;
+        });
+        stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of the cumulative power spectrum building up'))}">${o}</svg>`;
+      },
+    });
+  };
   const save = () => { TK.store.set('deb-rows', rows); if (last) upd(last, elRef); };
   let upd;
   TK.register({
@@ -57,6 +94,8 @@
       { id: 'f1', label: 'Highest frequency', unit: 'Hz', value: 5000, min: 10, max: 1e6, log: true },
     ],
     layout: `<p class="note card" id="deb-pid" hidden style="margin:0"></p><div class="card"><h3>Error sources</h3><div class="scroll" id="deb-table"></div></div>
+      <div class="card" id="deb-animcard"><h3>The budget filling up</h3><div id="deb-anim"></div>
+        <p class="an-cap">A cursor sweeps from the lowest to the highest frequency and the variance of each source piles up behind it. Broad noise grows as a slope, a tone as a sudden step. At the right edge the stack is the total σ², and the bars show each source's share.</p></div>
       <div class="grid2"><div class="card"><div class="fig" id="deb-psd"></div></div><div class="card"><div class="fig" id="deb-cps"></div></div></div>
       <div class="card"><h3>Contribution to total variance</h3><div id="deb-bars"></div></div>`,
     explain: `<div><h2>Power adds, amplitudes don't</h2><p>For independent random sources the variances add. The total standard deviation is the root of the summed powers (RSS). The power spectral density (PSD) gives the power per hertz. Integrating it from low to high frequency gives the cumulative power spectrum (CPS), whose end value is σ². Steps in the CPS show exactly where the error comes from.</p>
@@ -96,6 +135,8 @@
       });
       const total = f.map((_, k) => res.reduce((s, q) => s + q.cps[k], 0));
       const vt = total[total.length - 1], sig = Math.sqrt(vt);
+      el.querySelector('#deb-animcard').hidden = !res.length;
+      if (res.length) debAnim(el.querySelector('#deb-anim'), f, res, vt);
       const top = [...res].sort((a, b) => b.var - a.var)[0];
       TK.readouts(el.querySelector('.readouts'), [
         { label: 'Total 3σ', value: TK.si(3 * sig, 'm'), big: true, sub: `requirement ${TK.si(v.req, 'm')} · ${3 * sig <= v.req ? 'meets' : 'exceeds'}`, warn: 3 * sig > v.req },

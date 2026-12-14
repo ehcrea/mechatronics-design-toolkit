@@ -512,7 +512,7 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "1pojd2z": "Sürüm 1.6 · E. Tozlu", // Version 1.6 · by E. Tozlu
+  "1biwv5c": "Sürüm 1.7 · E. Tozlu", // Version 1.7 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1248,4 +1248,42 @@ TK_I18N.tr = {
   "nznspf": "Rezonans yakınında hareket kırpıldı: ölçekli değil", // Motion clipped near the resonance: not to scale
   "lause8": "Mod 1: kütleler süspansiyon üzerinde birlikte hareket eder", // Mode 1: the masses move together on the suspension
   "ov9zbh": "kararsız", // unstable
+  "1q0akij": "Bütçe doluyor", // The budget filling up
+  "1qmf7bc": "Bir imleç en düşük frekanstan en yükseğe ilerler ve her kaynağın varyansı arkasında birikir. Geniş bantlı gürültü bir eğim gibi, bir ton ise ani bir basamak gibi büyür. Sağ kenarda yığın toplam σ²'dir ve çubuklar her kaynağın payını gösterir.", // A cursor sweeps from the lowest to the highest frequency and the variance of each source p
+  "bif0u4": "Kümülatif varyans, kaynağa göre yığılmış", // Cumulative variance, stacked by source
+  "zmy5xx": "Kümülatif güç spektrumunun oluşmasının animasyonu", // Animation of the cumulative power spectrum building up
+  "fxt06u": "#'e kadar: σ = #, toplam varyansın % #'i", // up to #: σ = #, # % of the total variance
+  "p39o03": "Yüküne karşı yığın", // The stack against its load
+  "76qb4p": "Gerilim yavaşça artıp azalır. Her katman d₃₃·V kadar uzar, bu yüzden yığın tek başına kesikli serbest stroka ulaşırdı. Yük yayı geri iter ve kendisi de bir yay olan yığın esner: çalışma noktası, bu gerilimdeki piezo doğrusunun yük doğrusunu kestiği yerdir. Yük ne kadar sertse o kadar çok strok kaybolur.", // The voltage rises and falls slowly. Every layer grows by d₃₃·V, so the stack would reach t
+  "1n6u6l5": "serbest strok", // free stroke
+  "olv4yl": "strok büyütülmüş çizildi", // stroke drawn enlarged
+  "1etf391": "strok", // stroke
+  "1nayogb": "bu gerilimdeki piezo", // piezo at this voltage
+  "1by3j36": "yük yayı", // load spring
+  "156j0ll": "Bir yük yayına karşı iten piezo yığınının animasyonu", // Animation of a piezo stack pushing against a load spring
+  "mzdfa8": "V = # · strok #, serbest # · yüke kuvvet #", // V = # · stroke # of # free · force on the load #
+  "1gsetj2": "Negatif rijitlik: çekme ve bırakma", // Negative stiffness: pull-in and release
+  "4totj9": "Armatür bir yaya asılıdır; yay burada akımınızın 1,5 katında, demir daha önce doyuma gidecekse daha düşükte çekilecek şekilde seçilmiştir. Akım arttıkça aralık kapanır ve mıknatıs çekişi yay kuvvetinden hızlı büyür. Asıl aralığın üçte ikisinde eğriler artık kesişmez ve armatür dayanağa yapışır. Ancak akım çok daha fazla düştüğünde bırakır: bir kontrolcünün yenmesi gereken aynı negatif rijitlik.", // The armature hangs on a spring, chosen here so that it pulls in at 1.5 × your current, or 
+  "agsipm": "Kararlı: yay mıknatıs çekişinden daha sert", // Stable: the spring is stiffer than the magnet pull
+  "p8abw3": "Çekildi: mıknatısın negatif rijitliği kazandı", // Pulled in: the negative stiffness of the magnet won
+  "9rr7np": "Kapalı tutuluyor: bırakması için akım çekme akımının çok altına inmeli", // Held closed: the current must drop far below the pull-in current to release
+  "19gocz2": "armatür", // armature
+  "1mwm4oi": "bobin", // coil
+  "khsgg8": "Armatüre etkiyen kuvvet - aralık", // Force on the armature vs gap
+  "k039an": "aralık", // gap
+  "1keyeat": "dayanak", // stop
+  "13b9m06": "mıknatıs çekişi", // magnet pull
+  "rqalws": "yay", // spring
+  "cbryuk": "Bir elektromıknatısın yaya karşı çektiği armatürün animasyonu", // Animation of an armature pulled in by an electromagnet against a spring
+  "102ihxa": "I = # · aralık # · mıknatıs #", // I = # · gap # · magnet #
+  "m0c8tk": "Aynı zeminde pasif sönümleyici veya skyhook", // Passive damper or skyhook on the same floor
+  "1ny2gnl": "Zemin (altta) iki makineyi de yavaşça yükselen aynı frekansta sarsar. İzolatör frekansı f₀'da ikisi de aynı şekilde sönümlenir. Bunun üstünde pasif sönümleyici zemin hareketini çerçeveye iter; \"gökyüzüne\" bağlı skyhook sönümleyici ise bunu yapmaz: yükü giderek durgunlaşır. Üstteki küçük blok, iç modu üzerindeki yüktür.", // The floor (bottom) shakes both machines at the same frequency, which sweeps slowly upwards
+  "mpqu2z": "pasif sönümleyici", // passive damper
+  "1n3ynxu": "skyhook sönümleyici", // skyhook damper
+  "1kxdy5y": "gökyüzü", // sky
+  "3e20a8": "Yük hareketi ÷ zemin hareketi", // Payload motion ÷ floor motion
+  "1afqyji": "pasif", // passive
+  "1ggu93l": "skyhook", // skyhook
+  "ms7zld": "Aynı titreşen zemin üzerinde pasif ve skyhook sönümlü iki makinenin animasyonu", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
+  "1uyd27": "# · yük, pasif sönümleyiciyle zeminin # katı, skyhook ile # katı hareket ediyor", // # · payload moves # × the floor with a passive damper, # × with skyhook
 };

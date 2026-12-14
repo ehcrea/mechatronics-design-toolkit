@@ -512,7 +512,7 @@ TK_I18N.de = {
   "vbjc34": "Vereinfachte, lineare Modelle mit konzentrierten Parametern für den Konzeptentwurf und Plausibilitätsprüfungen. Prüfen Sie endgültige Entwürfe mit detaillierten Modellen und Messungen. Abschnittsnummern beziehen sich auf die 3. überarbeitete Auflage (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Weitere Ingenieurwerkzeuge", // More engineering tools
   "dpmjo6": "MIT-Lizenz", // MIT License
-  "1pojd2z": "Version 1.6 · von E. Tozlu", // Version 1.6 · by E. Tozlu
+  "1biwv5c": "Version 1.7 · von E. Tozlu", // Version 1.7 · by E. Tozlu
   "1b6d3z8": "Eine kostenlose, browserbasierte Sammlung von Rechnern und visuellen Erklärungen für Ingenieure, Konstrukteure und Studierende, die an hochpräzisen Bewegungssystemen arbeiten: Masse-Feder-Dynamik und Eigenmoden, Schwingungsisolation, PID-Loop-Shaping mit Export als digitaler C-Code, Trajektorien und Vorsteuerung, Lorentz-, Reluktanz- und Piezoaktoren, OPV-Filter, Schaltverstärker, dynamische Fehlerbudgets, thermische Drift, Abtastung und Präzisions-Schnellrechner. Alle Berechnungen laufen in Ihrem Browser, und jedes Modul zeigt seine Gleichungen. Entwürfe lassen sich in einer Datei speichern und daraus öffnen. Jedes Modul hat einen Link zum Teilen und einen druckbaren Bericht, und die Oberfläche gibt es auf Englisch, Deutsch, Niederländisch, Türkisch und Spanisch.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Die Modelle folgen der öffentlichen Literatur zum mechatronischen Entwurf, vor allem <i>The Design of High Performance Mechatronics</i>, 3. überarbeitete Auflage, von R. Munnig Schmidt, G. Schitter, A. Rankers und J. van Eijk (IOS Press / Delft University Press, 2020). Abschnittsnummern beziehen sich auf dieses Buch. Abbildungen sind neu gezeichnet und der Text ist sinngemäß wiedergegeben. Keine Verbindung zu den Autoren oder dem Verlag und nicht von ihnen unterstützt.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge auf <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> und <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1248,4 +1248,42 @@ TK_I18N.de = {
   "nznspf": "Bewegung nahe der Resonanz abgeschnitten: nicht maßstäblich", // Motion clipped near the resonance: not to scale
   "lause8": "Eigenform 1: die Massen bewegen sich gemeinsam auf der Aufhängung", // Mode 1: the masses move together on the suspension
   "ov9zbh": "instabil", // unstable
+  "1q0akij": "Das Budget füllt sich", // The budget filling up
+  "1qmf7bc": "Ein Cursor läuft von der niedrigsten zur höchsten Frequenz, und die Varianz jeder Quelle stapelt sich dahinter. Breitbandiges Rauschen wächst als Rampe, ein Ton als plötzliche Stufe. Am rechten Rand ist der Stapel die gesamte σ², und die Balken zeigen den Anteil jeder Quelle.", // A cursor sweeps from the lowest to the highest frequency and the variance of each source p
+  "bif0u4": "Kumulative Varianz, nach Quelle gestapelt", // Cumulative variance, stacked by source
+  "zmy5xx": "Animation des sich aufbauenden kumulativen Leistungsspektrums", // Animation of the cumulative power spectrum building up
+  "fxt06u": "bis #: σ = #, # % der Gesamtvarianz", // up to #: σ = #, # % of the total variance
+  "p39o03": "Der Stapel gegen seine Last", // The stack against its load
+  "76qb4p": "Die Spannung steigt und fällt langsam. Jede Schicht wächst um d₃₃·V, sodass der Stapel allein den gestrichelten freien Hub erreichen würde. Die Lastfeder drückt zurück, und der Stapel, selbst eine Feder, gibt nach: Der Arbeitspunkt liegt dort, wo die Piezo-Linie bei dieser Spannung die Lastlinie schneidet. Je steifer die Last, desto mehr Hub geht verloren.", // The voltage rises and falls slowly. Every layer grows by d₃₃·V, so the stack would reach t
+  "1n6u6l5": "freier Hub", // free stroke
+  "olv4yl": "Hub vergrößert gezeichnet", // stroke drawn enlarged
+  "1etf391": "Hub", // stroke
+  "1nayogb": "Piezo bei dieser Spannung", // piezo at this voltage
+  "1by3j36": "Lastfeder", // load spring
+  "156j0ll": "Animation eines Piezostapels, der gegen eine Lastfeder drückt", // Animation of a piezo stack pushing against a load spring
+  "mzdfa8": "V = # · Hub # von # frei · Kraft auf die Last #", // V = # · stroke # of # free · force on the load #
+  "1gsetj2": "Negative Steifigkeit: Anzug und Abfall", // Negative stiffness: pull-in and release
+  "4totj9": "Der Anker hängt an einer Feder, hier so gewählt, dass er bei 1,5 × Ihrem Strom anzieht, oder früher, wenn das Eisen vorher sättigen würde. Mit steigendem Strom schließt sich der Spalt, und die Magnetkraft wächst schneller als die Federkraft. Bei zwei Dritteln des ursprünglichen Spalts schneiden sich die Kurven nicht mehr, und der Anker schnappt auf den Anschlag. Er lässt erst los, wenn der Strom viel weiter gesunken ist: dieselbe negative Steifigkeit, die ein Regler überwinden muss.", // The armature hangs on a spring, chosen here so that it pulls in at 1.5 × your current, or 
+  "agsipm": "Stabil: die Feder ist steifer als der Magnetzug", // Stable: the spring is stiffer than the magnet pull
+  "p8abw3": "Angezogen: die negative Steifigkeit des Magneten hat gewonnen", // Pulled in: the negative stiffness of the magnet won
+  "9rr7np": "Gehalten: der Strom muss weit unter den Anzugsstrom fallen, damit er loslässt", // Held closed: the current must drop far below the pull-in current to release
+  "19gocz2": "Anker", // armature
+  "1mwm4oi": "Spule", // coil
+  "khsgg8": "Kraft auf den Anker über dem Spalt", // Force on the armature vs gap
+  "k039an": "Spalt", // gap
+  "1keyeat": "Anschlag", // stop
+  "13b9m06": "Magnetzug", // magnet pull
+  "rqalws": "Feder", // spring
+  "cbryuk": "Animation eines Ankers, den ein Elektromagnet gegen eine Feder anzieht", // Animation of an armature pulled in by an electromagnet against a spring
+  "102ihxa": "I = # · Spalt # · Magnet #", // I = # · gap # · magnet #
+  "m0c8tk": "Passiver Dämpfer oder Skyhook auf demselben Boden", // Passive damper or skyhook on the same floor
+  "1ny2gnl": "Der Boden (unten) schüttelt beide Maschinen mit derselben Frequenz, die langsam nach oben läuft. Bei der Isolatorfrequenz f₀ sind beide gleich gedämpft. Darüber drückt der passive Dämpfer die Bodenbewegung in den Rahmen, der Skyhook-Dämpfer ist am „Himmel“ befestigt und tut das nicht: Seine Nutzlast wird immer ruhiger. Der kleine Block oben ist die Nutzlast auf ihrer inneren Eigenform.", // The floor (bottom) shakes both machines at the same frequency, which sweeps slowly upwards
+  "mpqu2z": "passiver Dämpfer", // passive damper
+  "1n3ynxu": "Skyhook-Dämpfer", // skyhook damper
+  "1kxdy5y": "Himmel", // sky
+  "3e20a8": "Nutzlastbewegung ÷ Bodenbewegung", // Payload motion ÷ floor motion
+  "1afqyji": "passiv", // passive
+  "1ggu93l": "Skyhook", // skyhook
+  "ms7zld": "Animation einer passiv gedämpften und einer Skyhook-gedämpften Maschine auf demselben schwingenden Boden", // Animation of a passively damped and a skyhook-damped machine on the same vibrating floor
+  "1uyd27": "# · die Nutzlast bewegt sich # × so weit wie der Boden mit passivem Dämpfer, # × mit Skyhook", // # · payload moves # × the floor with a passive damper, # × with skyhook
 };

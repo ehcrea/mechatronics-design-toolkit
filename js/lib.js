@@ -252,6 +252,31 @@
     for (let i = 1; i < rows.length; i++) { while (rows[i][2] - rows[i - 1][2] > 180) rows[i][2] -= 360; while (rows[i][2] - rows[i - 1][2] < -180) rows[i][2] += 360; }
     return rows.filter((r) => r[1] > 0);
   };
+  /* measured spectrum: two columns, frequency and value; header and comment lines are skipped, decimal commas are read when
+     the columns are separated by a semicolon, a tab or a space */
+  TK.parseSpectrum = (text) => {
+    const m = new Map();
+    String(text || '').split(/\r?\n/).forEach((ln) => {
+      ln = ln.replace(/#.*/, '').trim();
+      if (/[;\t]/.test(ln) || /^\S+,\S*\s+\S+$|^\S+\s+\S*\d,\d\S*$/.test(ln) && !/,\s/.test(ln)) ln = ln.replace(/,(?=\d)/g, '.');
+      const v = ln.split(/[\s,;]+/).filter(Boolean).slice(0, 2).map(Number);
+      if (v.length === 2 && v.every(isFinite) && v[0] > 0 && v[1] >= 0) m.set(v[0], v[1]);
+    });
+    return [...m].sort((a, b) => a[0] - b[0]);
+  };
+  /* at most n points on a logarithmic grid; each keeps the average power of its band, so the variance stays the same */
+  TK.condenseSpectrum = (rows, power, n = 300) => {
+    if (rows.length <= n) return rows;
+    const p = rows.map((r) => (power ? r[1] : r[1] * r[1])), f = rows.map((r) => r[0]), N = f.length;
+    const edge = (i) => (i <= 0 ? f[0] : i >= N ? f[N - 1] : (f[i - 1] + f[i]) / 2), q = Math.log(f[N - 1] / f[0]) / (n - 1), out = [];
+    for (let i = 0; i < N;) {
+      let j = i + 1; const top = f[i] * Math.exp(q); while (j < N && f[j] < top) j++;
+      let s = 0, w = 0; for (let k = i; k < j; k++) { const d = edge(k + 1) - edge(k); s += p[k] * d; w += d; }
+      const v = j - i === 1 || !w ? p[i] : s / w;
+      out.push([j - i === 1 ? f[i] : (edge(i) + edge(j)) / 2, power ? v : Math.sqrt(v)]); i = j;
+    }
+    return out;
+  };
   TK.copyBtn = (btn, getText) => btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(getText()); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Copy blocked: select the text manually'; }
     setTimeout(() => (btn.textContent = 'Copy'), 1800);
@@ -389,7 +414,10 @@
     for (let v = Math.ceil(a / step) * step; v <= b + step * 1e-9; v += step) t.push(+v.toPrecision(12));
     return t;
   };
-  const fmtTick = (v, log) => {
+  /* digits after the point that the ticks of a linear axis need in exponent form, so that no two labels read the same */
+  const tickDigits = (t) => { for (let d = 0; d < 4; d++) if (t.every((v) => Math.abs(+v.toExponential(d) - v) <= 1e-6 * Math.abs(v))) return d; return 4; };
+  TK.tickLabels = (t, log) => { const d = log ? 0 : tickDigits(t); return t.map((v) => fmtTick(v, log, d)); };
+  const fmtTick = (v, log, d = 0) => {
     if (log) {
       const e = Math.round(Math.log10(v));
       if (Math.abs(v - Math.pow(10, e)) / v < 1e-6) {
@@ -399,7 +427,7 @@
       return '';
     }
     const a = Math.abs(v);
-    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(0).replace('e', 'e');
+    if (a !== 0 && (a >= 1e5 || a < 1e-3)) return v.toExponential(d);
     return String(+v.toPrecision(4));
   };
   TK.palette = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)'];
@@ -473,11 +501,24 @@
   }
   function draw(host) {
     const cfg = host._cfg, svg = host.querySelector('svg');
-    const W = host.clientWidth, H = host.clientHeight;
+    const W = host.clientWidth; let H = host.clientHeight;
     if (!W || !H) return;
     const narrow = W < 440;
     const m = { l: narrow ? 44 : 58, r: 12, t: cfg.title ? 24 : 10, b: cfg.xlabel ? 38 : 22 };
-    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    // legend: inside the plot; from five entries on, or in a narrow plot, it gets its own space above, so that it hides no curve
+    let lg = host.querySelector('.legend');
+    const named = cfg.series.filter((s) => s.name);
+    if (!cfg.noLegend && (named.length > 1 || cfg.legend)) {
+      if (!lg) { lg = document.createElement('div'); lg.className = 'legend'; host.appendChild(lg); }
+      lg.innerHTML = cfg.series.map((s, i) => (s.name ? `<span><i style="background:${s.color || TK.palette[i % 6]}"></i>${TK.esc(s.name)}</span>` : '')).join('');
+      const above = named.length > 4 || (narrow && named.length > 1);
+      lg.classList.toggle('above', above);
+      lg.style.left = m.l + (above ? -8 : 8) + 'px'; lg.style.top = m.t + (above ? -2 : 6) + 'px';
+      const room = above ? lg.offsetHeight + 4 : 0;
+      if ((host._room || 0) !== room) { host._room = room; host.style.minHeight = ''; if (room) host.style.minHeight = parseFloat(getComputedStyle(host).minHeight) + room + 'px'; }
+      if (above) { m.t += room; H = host.clientHeight; }
+    } else if (lg) lg.remove();
+    let iw = W - m.l - m.r; const ih = H - m.t - m.b;
     let xr = cfg.xr || extent(cfg.series.map((s) => s.x), cfg.xlog);
     let yr = cfg.yr || extent(cfg.series.map((s) => s.y), cfg.ylog);
     if (!cfg.yr && !cfg.ylog) { const pad = (yr[1] - yr[0]) * 0.06; yr = [yr[0] - pad, yr[1] + pad]; }
@@ -486,10 +527,6 @@
       if (yr[1] / yr[0] > 1e12) yr[0] = yr[1] / 1e12;
       yr = [yr[0] / 1.5, yr[1] * 1.5];
     }
-    const tx = (v) => m.l + (cfg.xlog ? (Math.log10(v) - Math.log10(xr[0])) / (Math.log10(xr[1]) - Math.log10(xr[0])) : (v - xr[0]) / (xr[1] - xr[0])) * iw;
-    const ty = (v) => m.t + ih - (cfg.ylog ? (Math.log10(v) - Math.log10(yr[0])) / (Math.log10(yr[1]) - Math.log10(yr[0])) : (v - yr[0]) / (yr[1] - yr[0])) * ih;
-    host._map = { tx, ty, xr, yr, m, iw, ih, cfg };
-    let o = '';
     const ticks = (r, log, n) => {
       if (!log) return niceTicksLin(r[0], r[1], n);
       const t = [], e0 = Math.floor(Math.log10(r[0])), e1 = Math.ceil(Math.log10(r[1]));
@@ -497,14 +534,22 @@
       for (let e = e0; e <= e1; e += stepE) { const v = Math.pow(10, e); if (v >= r[0] * 0.999 && v <= r[1] * 1.001) t.push(v); }
       return t;
     };
-    const xt = ticks(xr, cfg.xlog, narrow ? 4 : 8), yt = ticks(yr, cfg.ylog, Math.max(3, Math.floor(ih / 42)));
+    const yt = ticks(yr, cfg.ylog, Math.max(3, Math.floor(ih / 42))), yl = TK.tickLabels(yt, cfg.ylog);
+    // wide tick labels push the plot to the right, clear of the axis title
+    const need = (cfg.ylabel ? 26 : 10) + 7 * Math.max(0, ...yl.map((x) => x.length));
+    if (need > m.l) { m.l = need; iw = W - m.l - m.r; if (lg && lg.isConnected) lg.style.left = m.l + (lg.classList.contains('above') ? -8 : 8) + 'px'; }
+    const tx = (v) => m.l + (cfg.xlog ? (Math.log10(v) - Math.log10(xr[0])) / (Math.log10(xr[1]) - Math.log10(xr[0])) : (v - xr[0]) / (xr[1] - xr[0])) * iw;
+    const ty = (v) => m.t + ih - (cfg.ylog ? (Math.log10(v) - Math.log10(yr[0])) / (Math.log10(yr[1]) - Math.log10(yr[0])) : (v - yr[0]) / (yr[1] - yr[0])) * ih;
+    host._map = { tx, ty, xr, yr, m, iw, ih, cfg };
+    let o = '';
+    const xt = ticks(xr, cfg.xlog, narrow ? 4 : 8), xl = TK.tickLabels(xt, cfg.xlog);
     // minor log grid
     if (cfg.xlog) {
       const e0 = Math.floor(Math.log10(xr[0])), e1 = Math.ceil(Math.log10(xr[1]));
       if (e1 - e0 <= 8) for (let e = e0; e <= e1; e++) for (let k = 2; k < 10; k++) { const v = k * Math.pow(10, e); if (v > xr[0] && v < xr[1]) o += `<line class="gm" x1="${tx(v)}" x2="${tx(v)}" y1="${m.t}" y2="${m.t + ih}"/>`; }
     }
-    xt.forEach((v) => { const x = tx(v); o += `<line class="g" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}"/><text class="tk" x="${x}" y="${m.t + ih + 15}" text-anchor="middle">${fmtTick(v, cfg.xlog)}</text>`; });
-    yt.forEach((v) => { const y = ty(v); o += `<line class="g" x1="${m.l}" x2="${m.l + iw}" y1="${y}" y2="${y}"/><text class="tk" x="${m.l - 6}" y="${y + 4}" text-anchor="end">${fmtTick(v, cfg.ylog)}</text>`; });
+    xt.forEach((v, i) => { const x = tx(v); o += `<line class="g" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}"/><text class="tk" x="${x}" y="${m.t + ih + 15}" text-anchor="middle">${xl[i]}</text>`; });
+    yt.forEach((v, i) => { const y = ty(v); o += `<line class="g" x1="${m.l}" x2="${m.l + iw}" y1="${y}" y2="${y}"/><text class="tk" x="${m.l - 6}" y="${y + 4}" text-anchor="end">${yl[i]}</text>`; });
     o += `<rect class="frame" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/>`;
     const cp = host._cp || (host._cp = TK.uid('cp')); // unique: the same module can be on the page twice (combined report)
     o += `<clipPath id="${cp}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath><g clip-path="url(#${cp})">`;
@@ -523,7 +568,7 @@
     });
     (cfg.points || []).forEach((p) => { o += `<circle class="pt" cx="${tx(p.x)}" cy="${ty(p.y)}" r="4.5"/>`; });
     o += '</g>';
-    (cfg.vlines || []).forEach((v) => { if (v.label) { const x = tx(v.x); if (x > m.l && x < m.l + iw) o += `<text class="rl" x="${x + 4}" y="${m.t + 12}">${TK.esc(v.label)}</text>`; } });
+    (cfg.vlines || []).forEach((v) => { if (v.label) { const x = tx(v.x); const left = x + 4 + 6.8 * String(v.label).length > W && x - m.l > W - x; if (x > m.l && x < m.l + iw) o += `<text class="rl" x="${left ? x - 4 : x + 4}" y="${m.t + 12}"${left ? ' text-anchor="end"' : ''}>${TK.esc(v.label)}</text>`; } });
     (cfg.hlines || []).forEach((h) => { if (h.label) { const y = ty(h.y); if (y > m.t && y < m.t + ih) o += `<text class="rl" x="${m.l + iw - 4}" y="${y - 4}" text-anchor="end">${TK.esc(h.label)}</text>`; } });
     (cfg.points || []).forEach((p) => { if (p.label) { const x = tx(p.x), y = ty(p.y); if (x > m.l && x < m.l + iw && y > m.t && y < m.t + ih) o += `<text class="rl" x="${x + 7}" y="${y - 7}">${TK.esc(p.label)}</text>`; } });
     if (cfg.title) o += `<text class="pt-title" x="${m.l}" y="15">${TK.esc(cfg.title)}</text>`;
@@ -532,14 +577,9 @@
     o += `<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" style="display:none"/>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = o;
-    // legend
-    let lg = host.querySelector('.legend');
-    const named = cfg.series.filter((s) => s.name);
-    if (!cfg.noLegend && (named.length > 1 || cfg.legend)) {
-      if (!lg) { lg = document.createElement('div'); lg.className = 'legend'; host.appendChild(lg); }
-      lg.innerHTML = cfg.series.map((s, i) => (s.name ? `<span><i style="background:${s.color || TK.palette[i % 6]}"></i>${TK.esc(s.name)}</span>` : '')).join('');
-      lg.style.left = m.l + 8 + 'px'; lg.style.top = m.t + 6 + 'px';
-    } else if (lg) lg.remove();
+    // a long title shrinks to stay clear of the CSV button
+    const ti = svg.querySelector('.pt-title'), room = W - m.l - 48, len = ti && ti.getComputedTextLength ? ti.getComputedTextLength() : 0;
+    if (len > room) ti.style.fontSize = Math.max(10, (parseFloat(getComputedStyle(ti).fontSize) * room) / len) + 'px';
   }
   function hover(host, ev) {
     const mp = host._map; if (!mp) return;
@@ -647,7 +687,7 @@
     pid: (v) => (v.plant === 'modes' ? ['pid-modes'] : v.plant === 'measured' ? ['pid-frf'] : []),
     deb: () => { // the rows, and the inputs of the modules that the rows take their spectra or drift from
       const on = (store.get('deb-rows') || []).filter((r) => r && r.on), out = ['deb-rows'];
-      if (on.some((r) => String(r.type).startsWith('pid'))) out.push('pid', ...SHARE_EXTRA.pid(TK.moduleValues('pid')));
+      if (on.some((r) => String(r.type).startsWith('pid') || (r.type === 'psd' && r.shape && r.shape !== 'none'))) out.push('pid', ...SHARE_EXTRA.pid(TK.moduleValues('pid')));
       if (on.some((r) => r.type === 'qs' && (r.p2 === 'thermal' || r.p2 === 'air'))) out.push('thermal');
       if (on.some((r) => r.type === 'qs' && r.p2 === 'plate')) out.push('plate');
       return out;
@@ -675,7 +715,7 @@
   TK.inputsSummary = (id) => {
     const m = TK.byId[id], v = TK.moduleValues(id), t = TK.t;
     return `<table class="t"><tbody>${m.inputs.map((d) => {
-      const val = d.type === 'select' ? t((d.options.find((o) => o[0] === v[d.id]) || [, v[d.id]])[1]) : `${TK.num(+v[d.id], 4)} ${d.unit || ''}`;
+      const val = d.type === 'cuts' ? cutsText(v[d.id]) : d.type === 'select' ? t((d.options.find((o) => o[0] === v[d.id]) || [, v[d.id]])[1]) : `${TK.num(+v[d.id], 4)} ${d.unit || ''}`;
       return `<tr><td>${t(d.label)}</td><td class="n">${TK.esc(val)}</td></tr>`;
     }).join('')}</tbody></table>`;
   };
@@ -696,6 +736,14 @@
     inp.click();
   };
 
+  /* list of cut-outs, stored as one string so that presets, share links and design files carry it like any other input:
+     "o,x,y,d;r,x,y,w,h" in mm (round or rectangular, centre x, y) */
+  TK.CUTMAX = 8;
+  TK.parseCuts = (str) => String(str || '').split(';').map((c) => { const [type, ...n] = c.split(','); return { type, n: n.map(Number) }; })
+    .filter((c) => (c.type === 'o' ? c.n.length === 3 : c.type === 'r' && c.n.length === 4) && c.n.every((x) => isFinite(x) && x >= 0)).slice(0, TK.CUTMAX);
+  TK.cutsStr = (list) => list.map((c) => [c.type, ...c.n].join(',')).join(';');
+  const cutsText = (str) => TK.parseCuts(str).map(({ type, n }) => (type === 'o' ? `⌀ ${n[2]}` : `▭ ${n[2]} × ${n[3]}`) + ` @ ${n[0]}, ${n[1]} mm`).join('; ') || '—';
+
   /* Build input panel. inputs: [{id,label,unit,value,min,max,step,log,type:'select',options,group,help}] */
   TK.inputs = (host, mod, onChange) => {
     const saved = store.get(mod.id) || {};
@@ -710,6 +758,8 @@
       const id = `in-${mod.id}-${d.id}`;
       if (d.type === 'select') {
         html += `<label class="fld" for="${id}"><span>${t(d.label)}</span><select id="${id}" data-k="${d.id}">${d.options.map((o) => `<option value="${o[0]}">${TK.esc(t(o[1]))}</option>`).join('')}</select></label>`;
+      } else if (d.type === 'cuts') {
+        html += `<div class="fld cuts" data-cuts="${d.id}"><span>${t(d.label)}${d.help ? ` <small>${t(d.help)}</small>` : ''}</span><div class="cut-rows"></div><div class="cut-add"><button type="button" class="btn" data-cut-add="o">+ ${t('Round')}</button><button type="button" class="btn" data-cut-add="r">+ ${t('Rectangle')}</button></div></div>`;
       } else {
         html += `<div class="fld num"><label for="${id}">${t(d.label)}${d.help ? ` <small>${t(d.help)}</small>` : ''}</label><div class="nr"><input id="${id}" data-k="${d.id}" type="number" inputmode="decimal" step="any"><em>${d.unit || ''}</em></div>${d.min !== undefined ? `<input type="range" data-r="${d.id}" min="0" max="1000" aria-label="${TK.esc(t(d.label).replace(/<[^>]+>/g, ''))}">` : ''}</div>`;
       }
@@ -720,8 +770,14 @@
     const def = Object.fromEntries(mod.inputs.map((d) => [d.id, d]));
     const toR = (d, v) => (d.log ? (Math.log(v / d.min) / Math.log(d.max / d.min)) * 1000 : ((v - d.min) / (d.max - d.min)) * 1000);
     const fromR = (d, r) => { let v = d.log ? d.min * Math.pow(d.max / d.min, r / 1000) : d.min + ((d.max - d.min) * r) / 1000; return +v.toPrecision(3); };
+    const cutRows = (id) => {
+      const list = TK.parseCuts(vals[id]), L = { o: ['x', 'y', '⌀'], r: ['x', 'y', t('width'), t('height')] };
+      host.querySelector(`[data-cuts="${id}"] .cut-rows`).innerHTML = list.map(({ type, n }, i) => `<div class="cut" data-i="${i}" data-type="${type}"><b>${t(type === 'o' ? 'Round' : 'Rectangle')}</b><button type="button" class="btn" data-cut-del aria-label="${t('Remove cut-out')}">✕</button>${n.map((x, j) => `<label>${L[type][j]}<input type="number" inputmode="decimal" step="any" min="0" value="${x}"></label>`).join('')}</div>`).join('');
+      host.querySelectorAll(`[data-cuts="${id}"] [data-cut-add]`).forEach((b) => (b.disabled = list.length >= TK.CUTMAX));
+    };
     const sync = () => {
       mod.inputs.forEach((d) => {
+        if (d.type === 'cuts') { cutRows(d.id); return; }
         const el = host.querySelector(`[data-k="${d.id}"]`);
         if (document.activeElement !== el) el.value = vals[d.id];
         const r = host.querySelector(`[data-r="${d.id}"]`);
@@ -731,6 +787,12 @@
     let raf = 0;
     const fire = () => { clearTimeout(raf); raf = setTimeout(() => { store.set(mod.id, vals); onChange({ ...vals }); }, 16); };
     host.addEventListener('input', (e) => {
+      const cut = e.target.closest('.cut');
+      if (cut) { // an empty field waits until it holds a number
+        const rows = [...cut.parentElement.children].map((c) => ({ type: c.dataset.type, n: [...c.querySelectorAll('input')].map((x) => parseFloat(x.value)) }));
+        if (rows.every((c) => c.n.every((x) => isFinite(x) && x >= 0))) { vals[cut.closest('[data-cuts]').dataset.cuts] = TK.cutsStr(rows); fire(); }
+        return;
+      }
       const k = e.target.dataset.k, r = e.target.dataset.r;
       if (k) {
         const d = def[k];
@@ -743,6 +805,14 @@
       if (e.target.dataset.preset !== undefined && e.target.value !== '') {
         Object.assign(vals, mod.presets[+e.target.value].values); sync(); fire(); e.target.value = '';
       }
+    });
+    host.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-cut-add]'), del = e.target.closest('[data-cut-del]');
+      if (!add && !del) return;
+      const id = e.target.closest('[data-cuts]').dataset.cuts, list = TK.parseCuts(vals[id]);
+      if (add) list.push(add.dataset.cutAdd === 'o' ? { type: 'o', n: [60, 60, 40] } : { type: 'r', n: [60, 60, 60, 30] }); else list.splice(+del.closest('.cut').dataset.i, 1);
+      vals[id] = TK.cutsStr(list); cutRows(id); fire();
+      if (add) { const f = host.querySelectorAll(`[data-cuts="${id}"] .cut:last-child input`)[0]; if (f) f.focus(); }
     });
     host.querySelector('[data-reset]').addEventListener('click', () => { mod.inputs.forEach((d) => (vals[d.id] = d.value)); sync(); fire(); });
     host.querySelector('[data-design-save]').addEventListener('click', TK.designSave);
@@ -786,6 +856,7 @@
       const x = val[d.id];
       if (x === undefined) continue;
       if (d.type === 'select') { if (d.options.some((o) => o[0] === x)) clean[d.id] = x; else skipped.push(`${m.id}.${d.id}`); }
+      else if (d.type === 'cuts') { if (typeof x === 'string' && TK.cutsStr(TK.parseCuts(x)) === x) clean[d.id] = x; else skipped.push(`${m.id}.${d.id}`); }
       else if (typeof x === 'number' && isFinite(x)) clean[d.id] = x;
       else skipped.push(`${m.id}.${d.id}`);
     }

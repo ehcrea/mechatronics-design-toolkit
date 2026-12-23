@@ -11,7 +11,47 @@
     pidS: { name: 'Displacement dist. × |S| (PID)', p1: 'ASD [m/√Hz]', p2: 'corner [Hz], blank = white' },
     pidGS: { name: 'Force noise × |G·S| (PID)', p1: 'ASD [N/√Hz]', p2: 'not used' },
     qs: { name: 'Slow drift (Thermal or Plate module)', p1: 'scale to the point of interest [×]', p2: 'drift from' },
+    psd: { name: 'Measured spectrum', p1: 'scale to the point of interest [×]', p2: 'values in the data' },
   };
+  /* measured spectra: the row keeps the pasted text (data), the quantity (p2) and the loop shaping (shape) */
+  const QTY = { asd: 'Displacement ASD [m/√Hz]', psd: 'Displacement PSD [m²/Hz]', aasd: 'Acceleration ASD [(m/s²)/√Hz]', apsd: 'Acceleration PSD [(m/s²)²/Hz]' };
+  const SHAPE = { none: 'as it is', S: '× |S| (PID): floor or reference disturbance', T: '× |T| (PID): sensor noise', GS: '× |G·S| (PID): force, data in N instead of m' };
+  const usesLoop = (r) => r.type.startsWith('pid') || (r.type === 'psd' && r.shape && r.shape !== 'none');
+  /* displacement PSD of the data, interpolated on log axes, zero outside the measured band */
+  const spectrum = (r) => {
+    const pow = /psd$/.test(r.p2), acc = /^a[ap]/.test(r.p2) && r.p2 !== 'asd', k = (+r.p1) ** 2;
+    const rows = TK.parseSpectrum(r.data).map(([f, v]) => [f, (k * (pow ? v : v * v)) / (acc ? (TAU * f) ** 4 : 1)]);
+    let i = 1;
+    const at = (f) => {
+      const n = rows.length;
+      if (n < 2 || f < rows[0][0] || f > rows[n - 1][0]) return 0;
+      if (rows[i - 1][0] > f) i = 1;
+      while (i < n - 1 && rows[i][0] < f) i++;
+      const [f0, a] = rows[i - 1], [f1, b] = rows[i];
+      return a > 0 && b > 0 ? a * (b / a) ** (Math.log(f / f0) / Math.log(f1 / f0)) : a + ((b - a) * (f - f0)) / (f1 - f0);
+    };
+    return { rows, at };
+  };
+  const shapeAt = (r, loop, f) => {
+    if (!r.shape || r.shape === 'none') return 1;
+    if (!loop) return 0;
+    const g = TK.C.abs(loop.at(f)[r.shape]) ** 2;
+    return isFinite(g) ? g : 0;
+  };
+  /* PSD on the plot grid f; the variance is integrated on that grid plus the data points, so that no measured peak is missed */
+  const measured = (r, f, loop) => {
+    const m = spectrum(r), lo = f[0], hi = f[f.length - 1], own = m.rows.map((x) => x[0]).filter((x) => x > lo && x < hi);
+    const x = [...new Set([...f, ...own])].sort((a, b) => a - b), y = x.map((q) => m.at(q) * shapeAt(r, loop, q)), psd = [], cps = [];
+    let acc = 0, j = 0;
+    x.forEach((q, k) => { if (k) acc += ((y[k] + y[k - 1]) / 2) * (q - x[k - 1]); if (q === f[j]) { psd.push(y[k]); cps.push(acc); j++; } });
+    return { psd, cps, rows: m.rows };
+  };
+  /* made-up floor spectrum in the style of a quiet laboratory: a slope, building resonances and two machine tones */
+  const EXAMPLE = () => '# f [Hz]; acceleration ASD [(m/s²)/√Hz] (made-up example)\n' + TK.logspace(0.5, 400, 220).map((f) => {
+    const pk = (f0, z, a) => a / Math.sqrt((1 - (f / f0) ** 2) ** 2 + (2 * z * (f / f0)) ** 2) / 50;
+    return `${+f.toPrecision(4)}; ${(1.5e-5 * Math.sqrt(1 + (f / 6) ** 2) / (1 + (f / 45) ** 2) + pk(11, 0.08, 4e-5) + pk(24.5, 0.01, 6e-5) + pk(49, 0.01, 3e-5)).toPrecision(3)}`;
+  }).join('\n');
+  TK.debExample = EXAMPLE;
   /* quasi-static drift, taken live from the thermal modules. Over the observation window T = 1/f₀ (the book's rule of
      thumb: one period of the lowest relevant frequency) the mean is a calibrated offset, and what remains is the variance of
      the drift about its mean inside the window, taken at the worst moment: right after switch-on for a heat load, around
@@ -67,9 +107,20 @@
       <td><input type="text" data-f="name" value="${TK.esc(r.name)}" aria-label="Source name" style="width:100%;min-width:140px"></td>
       <td><select data-f="type" aria-label="Spectrum type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${k === r.type ? 'selected' : ''}>${t.name}</option>`).join('')}</select></td>
       <td><input type="number" step="any" data-f="p1" value="${TK.esc(r.p1)}" aria-label="${TYPES[r.type].p1}" title="${TYPES[r.type].p1}" style="min-width:110px"><small class="note">${TYPES[r.type].p1}</small></td>
-      <td>${r.type === 'qs' ? `<select data-f="p2" aria-label="${TYPES.qs.p2}">${Object.entries(QS).map(([k, n]) => `<option value="${k}" ${k === r.p2 ? 'selected' : ''}>${n}</option>`).join('')}</select>` : `<input type="text" data-f="p2" value="${TK.esc(r.p2)}" aria-label="${TYPES[r.type].p2}" title="${TYPES[r.type].p2}" style="min-width:90px">`}<small class="note">${TYPES[r.type].p2}</small></td>
+      <td>${r.type === 'psd' ? `<select data-f="p2" aria-label="${TYPES.psd.p2}">${Object.entries(QTY).map(([k, n]) => `<option value="${k}" ${k === r.p2 ? 'selected' : ''}>${n}</option>`).join('')}</select>` : r.type === 'qs' ? `<select data-f="p2" aria-label="${TYPES.qs.p2}">${Object.entries(QS).map(([k, n]) => `<option value="${k}" ${k === r.p2 ? 'selected' : ''}>${n}</option>`).join('')}</select>` : `<input type="text" data-f="p2" value="${TK.esc(r.p2)}" aria-label="${TYPES[r.type].p2}" title="${TYPES[r.type].p2}" style="min-width:90px">`}<small class="note">${TYPES[r.type].p2}</small></td>
       <td><button class="btn" data-del aria-label="Remove source">✕</button></td></tr>`).join('')}</tbody></table>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>Add source</button><button class="btn" data-def>Restore example budget</button></div>`, true);
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-add>${TK.t('Add source')}</button><button class="btn" data-addm>${TK.t('Add measured spectrum')}</button><button class="btn" data-def>${TK.t('Restore example budget')}</button></div>`, true);
+    renderMeas();
+  };
+  /* one box per measured spectrum: the data, the shaping by the loop, and what was read */
+  const renderMeas = () => {
+    const host = elRef.querySelector('#deb-meas'), list = rows.map((r, i) => [r, i]).filter(([r]) => r.type === 'psd');
+    elRef.querySelector('#deb-meascard').hidden = !list.length;
+    host.innerHTML = TK.tHTML(list.map(([r, i]) => `<div class="meas" data-i="${i}"><b>${TK.esc(r.name)}</b>
+      <textarea rows="6" spellcheck="false" data-m="data" aria-label="Measured spectrum data">${TK.esc(r.data || '')}</textarea>
+      <div class="meas-bar"><label>${TK.t('Through the loop')} <select data-m="shape">${Object.entries(SHAPE).map(([k, n]) => `<option value="${k}" ${k === (r.shape || 'none') ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="btn">${TK.t('Open a file')}<input type="file" data-m="file" accept=".csv,.txt,.dat,.tsv,text/plain,text/csv" hidden></label><button class="btn" data-mex>${TK.t('Load example data')}</button></div>
+      <p class="note" data-info></p></div>`).join(''), true);
   };
   /* animation: a cursor sweeps from the lowest to the highest frequency (log, 12 s); the cumulative variance of each source
      stacks up to the cursor, and the bars show each source's share of the final total so far */
@@ -102,7 +153,7 @@
         ord.forEach((q, m) => {
           const yy = Y0 + m * (bh + 4), sh = vt > 0 ? q.cps[k] / vt : 0;
           o += `<rect x="${BX0}" y="${yy + bh * 0.45}" width="${BX1 - BX0}" height="${bh * 0.5}" fill="var(--panel2)"/><rect x="${BX0}" y="${yy + bh * 0.45}" width="${((BX1 - BX0) * sh).toFixed(1)}" height="${bh * 0.5}" fill="${q.color}"/>
-            <text x="${BX0}" y="${yy + bh * 0.38}" class="mt" style="font-size:${Math.min(13, bh * 0.45).toFixed(1)}px" data-fit="150">${TK.esc(q.r.name)}</text><text x="${BX1}" y="${yy + bh * 0.38}" text-anchor="end" class="mt" style="font-size:${Math.min(13, bh * 0.45).toFixed(1)}px">${TK.esc(TK.num(100 * sh, 3))} %</text>`;
+            <text x="${BX0}" y="${yy + bh * 0.38}" class="mt" style="font-size:${Math.min(13, bh * 0.45).toFixed(1)}px" data-fit="140">${TK.esc(q.r.name)}</text><text x="${BX1}" y="${yy + bh * 0.38}" text-anchor="end" class="mt" style="font-size:${Math.min(13, bh * 0.45).toFixed(1)}px">${TK.esc(TK.num(Math.round(1e4 * sh) / 100, 3))} %</text>`;
         });
         stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of the cumulative power spectrum building up'))}">${o}</svg>`;
       },
@@ -120,6 +171,7 @@
       { id: 'f1', label: 'Highest frequency', unit: 'Hz', value: 5000, min: 10, max: 1e6, log: true },
     ],
     layout: `<p class="note card" id="deb-pid" hidden style="margin:0"></p><div class="note card" id="deb-qs" hidden style="margin:0"></div><div class="card"><h3>Error sources</h3><div class="scroll" id="deb-table"></div></div>
+      <div class="card" id="deb-meascard" hidden><h3>Measured spectra</h3><p class="note">Paste two columns, frequency in Hz and the spectrum, or open a text file. Header lines are skipped. The data stay in this browser. A long measurement is condensed to 300 points; each point keeps the average power of its band.</p><div id="deb-meas"></div></div>
       <div class="card" id="deb-animcard"><h3>The budget filling up</h3><div id="deb-anim"></div>
         <p class="an-cap">A cursor sweeps from the lowest to the highest frequency and the variance of each source piles up behind it. Broad noise grows as a slope, a tone as a sudden step. At the right edge the stack is the total σ², and the bars show each source's share.</p></div>
       <div class="grid2"><div class="card"><div class="fig" id="deb-psd"></div></div><div class="card"><div class="fig" id="deb-cps"></div></div></div>
@@ -127,27 +179,38 @@
     explain: `<div><h2>Power adds, amplitudes don't</h2><p>For independent random sources the variances add. The total standard deviation is the root of the summed powers (RSS). The power spectral density (PSD) gives the power per hertz. Integrating it from low to high frequency gives the cumulative power spectrum (CPS), whose end value is σ². Steps in the CPS show exactly where the error comes from.</p>
       <div class="eq"><div data-tex="\\sigma^2=\\int_{f_0}^{f_1}S_{xx}(f)\\,df,\\qquad \\sigma_{tot}=\\sqrt{\\textstyle\\sum_i\\sigma_i^2},\\qquad \\text{tone: }\\sigma=\\frac{\\hat{x}}{\\sqrt2}"></div><div data-tex="S_{x,\\,closed}(f)=|T|^2S_{noise}+|S|^2S_{dist}+|GS|^2S_{F}"></div></div>
       <p>The book warns not to plot a "cumulative amplitude spectrum" (the integral of the ASD). It overweights broad, low-level noise and its end value is not the RMS.</p></div>
-      <div><h3>How to use this budget</h3><ul><li>Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do the shaping for you with the loop from the PID designer: sensor noise passes through T, floor or reference disturbances through S, and force noise (amplifier, cables, air flow) through the process sensitivity G·S.</li><li>Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the total.</li><li>Tones add a vertical step to the CPS. One tone can use up the whole budget.</li><li>Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type takes it from the Thermal drift or Heat on a plate module and keeps only what changes within one period of the lowest frequency, the book's rule of thumb for the observation time. The mean in that window is an offset for calibration. Lowering f₀ lengthens the window and lets more of the drift in; the scale factor converts the drift to the point of interest, for example through an Abbe arm.</li></ul><p class="ref-tag">Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumulative power, noise sources).</p></div>`,
+      <div><h3>How to use this budget</h3><ul><li>Enter each source as it appears <em>at the point of interest</em>. The "(PID)" types do the shaping for you with the loop from the PID designer: sensor noise passes through T, floor or reference disturbances through S, and force noise (amplifier, cables, air flow) through the process sensitivity G·S.</li><li>Sort by contribution and attack the largest. Halving a 10 % contributor barely changes the total.</li><li>Tones add a vertical step to the CPS. One tone can use up the whole budget.</li><li>Thermal drift is slow: most of it lies below the lowest frequency. The "Slow drift" type takes it from the Thermal drift or Heat on a plate module and keeps only what changes within one period of the lowest frequency, the book's rule of thumb for the observation time. The mean in that window is an offset for calibration. Lowering f₀ lengthens the window and lets more of the drift in; the scale factor converts the drift to the point of interest, for example through an Abbe arm.</li><li>A measured spectrum beats a guess. Floor vibration usually comes as an acceleration spectrum: the tool divides the PSD by (2πf)⁴ to get displacement, and the loop shapes it with |S|. Check whether your analyser gives an ASD (per √Hz) or a PSD (per Hz), and one-sided values.</li></ul><p class="ref-tag">Book: 8.1.1–8.1.7 (error statistics, normal distribution, combining sources, PSD and cumulative power, noise sources).</p></div>`,
     init(el) {
       elRef = el; renderTable();
-      window.addEventListener('pid-changed', () => { if (last && rows.some((r) => r.on && r.type.startsWith('pid'))) upd(last, el); });
+      window.addEventListener('pid-changed', () => { if (last && rows.some((r) => r.on && usesLoop(r))) upd(last, el); });
       const qsUse = (mod) => () => { if (last && rows.some((r) => r.on && r.type === 'qs' && (mod === 'plate' ? r.p2 === 'plate' : r.p2 !== 'plate'))) upd(last, el); };
       window.addEventListener('thermal-changed', qsUse('thermal'));
       window.addEventListener('plate-changed', qsUse('plate'));
       const host = el.querySelector('#deb-table');
-      host.addEventListener('input', (e) => { const tr = e.target.closest('tr'); if (!tr) return; const r = rows[+tr.dataset.i], k = e.target.dataset.f; r[k] = k === 'on' ? e.target.checked : e.target.value; if (k === 'type') { if (r.type === 'qs' && !QS[r.p2]) { r.p2 = 'thermal'; r.p1 = 1; } renderTable(); } save(); });
+      host.addEventListener('input', (e) => { const tr = e.target.closest('tr'); if (!tr) return; const r = rows[+tr.dataset.i], k = e.target.dataset.f; r[k] = k === 'on' ? e.target.checked : e.target.value; if (k === 'type') { if (r.type === 'qs' && !QS[r.p2]) { r.p2 = 'thermal'; r.p1 = 1; } if (r.type === 'psd' && !QTY[r.p2]) { r.p2 = 'aasd'; r.p1 = 1; r.shape = r.shape || 'S'; } renderTable(); } save(); });
       host.addEventListener('change', (e) => { if (e.target.dataset.f === 'type') renderTable(); });
       host.addEventListener('click', (e) => {
         if (e.target.dataset.add !== undefined) { rows.push({ on: true, name: 'New source', type: 'white', p1: 1e-12, p2: '100' }); renderTable(); save(); }
+        if (e.target.dataset.addm !== undefined) { rows.push({ on: true, name: TK.t('Measured spectrum'), type: 'psd', p1: 1, p2: 'aasd', shape: 'S', data: '' }); renderTable(); save(); }
         if (e.target.dataset.def !== undefined) { rows = DEF.map((r) => ({ ...r })); renderTable(); save(); }
         if (e.target.dataset.del !== undefined) { rows.splice(+e.target.closest('tr').dataset.i, 1); renderTable(); save(); }
       });
+      const meas = el.querySelector('#deb-meas'), rowOf = (e) => rows[+e.target.closest('.meas').dataset.i];
+      const condense = (r) => { const all = TK.parseSpectrum(r.data); if (all.length > 300) r.data = `# ${TK.td(`condensed from ${all.length} points`)}\n` + TK.condenseSpectrum(all, /psd$/.test(r.p2)).map(([f, v]) => `${+f.toPrecision(6)}; ${+v.toPrecision(5)}`).join('\n'); };
+      const take = (r, text) => { r.data = text; condense(r); renderMeas(); save(); };
+      meas.addEventListener('input', (e) => { const r = rowOf(e), k = e.target.dataset.m; if (k === 'shape') { r.shape = e.target.value; save(); } else if (k === 'data' && e.target.value.length < 2e4) { r.data = e.target.value; save(); } });
+      meas.addEventListener('change', (e) => {
+        const r = rowOf(e), k = e.target.dataset.m;
+        if (k === 'data' && TK.parseSpectrum(e.target.value).length > 300) take(r, e.target.value);
+        if (k === 'file' && e.target.files[0]) e.target.files[0].text().then((x) => take(r, x));
+      });
+      meas.addEventListener('click', (e) => { if (e.target.dataset.mex !== undefined) { const r = rowOf(e); r.p1 = 1; r.p2 = 'aasd'; r.shape = 'S'; r.data = EXAMPLE(); renderTable(); save(); } });
     },
     update: (upd = (v, el) => {
       last = v; elRef = el;
       const f = TK.logspace(v.f0, v.f1, 2500);
       const act = rows.filter((r) => r.on && isFinite(+r.p1));
-      const usesPid = act.some((r) => r.type.startsWith('pid'));
+      const usesPid = act.some(usesLoop);
       let loop = null;
       if (usesPid) { try { loop = TK.pidLoop(); } catch (e) { loop = null; } }
       const pidNote = el.querySelector('#deb-pid');
@@ -157,12 +220,18 @@
         pidNote.hidden = false;
       } else pidNote.hidden = true;
       const res = act.map((r, i) => {
+        if (r.type === 'psd') { const m = measured(r, f, loop); return { r, psd: m.psd, cps: m.cps, meas: m.rows, qs: null, var: m.cps[m.cps.length - 1], color: TK.palette[(i + 1) % 6] }; }
         let psd = f.map((x) => psdOf(r, x, loop)), cps = [0];
         for (let k = 1; k < f.length; k++) cps.push(cps[k - 1] + ((psd[k] + psd[k - 1]) / 2) * (f[k] - f[k - 1]));
         if (r.type === 'tone') { const ft = +r.p2, a = +r.p1; cps = f.map((x) => (x >= ft ? a * a : 0)); psd = f.map(() => NaN); }
         let qs = null;
         if (r.type === 'qs') { qs = qsDrift(r.p2, v.f0); const vq = qs ? qs.var * r.p1 * r.p1 : 0; cps = f.map((x) => (qs && x >= qs.fs * (1 - 1e-9) ? vq : 0)); psd = f.map(() => NaN); }
         return { r, psd, cps, qs, var: cps[cps.length - 1], color: TK.palette[(i + 1) % 6] };
+      });
+      el.querySelectorAll('.meas').forEach((box) => {
+        const r = rows[+box.dataset.i], q = res.find((x) => x.r === r), d = q ? q.meas : TK.parseSpectrum(r.data), n = d.length, info = box.querySelector('[data-info]');
+        info.textContent = n < 2 ? TK.t('No data yet: at least 2 rows with a frequency and a value are needed.')
+          : TK.td(`${n} points, ${TK.si(d[0][0], 'Hz')} to ${TK.si(d[n - 1][0], 'Hz')}`) + (q ? ' · ' + TK.td(`σ = ${TK.si(Math.sqrt(q.var), 'm')}`) : '') + (d[0][0] > v.f0 * 1.001 || d[n - 1][0] < v.f1 * 0.999 ? ' · ' + TK.t('Outside the measured band this source counts as zero.') : '');
       });
       const qsNote = el.querySelector('#deb-qs'), qsRows = res.filter((q) => q.qs);
       qsNote.hidden = !qsRows.length;

@@ -22,6 +22,16 @@
     return { r, stable, pm: mg.pm, gm: mg.gm ? 20 * Math.log10(mg.gm) : Infinity, ms: 20 * Math.log10(mg.ms), fc: mg.fc };
   };
 
+  /* one payload changes several parameters at once: a payload of x (share of the moving mass) raises the mass by x; the share
+     of it that a mode feels (lk) raises that mode's moving mass, and its frequency falls with the square root. For the
+     two-body plant this is the second mass, whose frequency then follows from k₁₂. */
+  const payload = (v, x, lk) => {
+    const q = 1 + lk * x;
+    v.m *= 1 + x; v.m2 *= q;
+    if (v._modes) v._modes = v._modes.map((r) => [r[0] / Math.sqrt(q), r[1], r[2] * q]);
+  };
+  TK.payload = payload;
+  const lkOf = (u) => (u.lk === undefined ? 100 : u.lk) / 100;
   /* the uncertain parameters that matter for the plant model in use */
   const params = (v0, u) => {
     const list = [];
@@ -41,6 +51,7 @@
     if (v0.notch === 'on') add('fn', 'Notch frequency (controller)', (u.tn || 0) / 100, (v, e, s) => (s.fn = v0.fn * (1 + e)));
     add('td', 'Loop delay', u.tdl * 1e-6, (v, e) => (v.td = Math.max(0, v.td + e)));
     add('g', 'Loop gain', u.tg / 100, (v, e, s) => (s.g *= 1 + e));
+    if (!meas) add('pl', 'Payload (linked)', Math.min(0.9, (u.tp || 0) / 100), (v, e) => payload(v, e, lkOf(u)));
     return list;
   };
 
@@ -91,7 +102,11 @@
       for (const ff of TK.logspace(Math.max(f[0], v0.fc / 100), fs * 0.475, 300)) { const e = Math.abs(20 * Math.log10(C.abs(q0.Q(TAU * ff)))); if (e > worst) { worst = e; fW = ff; } }
       qInfo = { bits, ok: q0.ok, dB: 20 * Math.log10(C.abs(at)), deg: (C.arg(at) * 180) / Math.PI, worst, fW };
     }
-    return { v0, d0, f, nom, ps, samples, effPm: eff('pm'), effMs: eff('ms'), qInfo };
+    // the payload alone, from its lightest to its heaviest value
+    let sweep = null;
+    const pl = ps.find((p) => p.id === 'pl');
+    if (pl) sweep = Array.from({ length: 41 }, (_, i) => { const x = pl.tol * (i / 20 - 1), v = { ...v0 }; payload(v, x, lkOf(u)); const r = evalLoop(v, TK.pidDesign(v), d0.Cs, 1, f, q0); return { x, pm: r.stable && r.pm !== null ? r.pm : NaN, ms: r.ms, stable: r.stable }; });
+    return { v0, d0, f, nom, ps, samples, sweep, effPm: eff('pm'), effMs: eff('ms'), qInfo };
   };
 
   /* animation: the samples arrive one by one; each sample's |S| flashes on the left, the phase-margin histogram fills on
@@ -150,6 +165,8 @@
       { id: 'dist', label: 'Distribution', type: 'select', value: 'n', options: [['n', 'Normal, tolerance = 3σ'], ['u', 'Uniform within ± tolerance']] },
       { id: 'seed', label: 'Random seed', unit: '', value: 1, min: 1, max: 9999, help: 'change it to draw a different set of samples' },
       { id: 'tm', label: 'Masses (m, m₂)', unit: '± %', value: 10, min: 0, max: 80, group: 'Tolerances' },
+      { id: 'tp', label: 'Payload, linked to the modes', unit: '± %', value: 0, min: 0, max: 80, help: 'share of the moving mass; one payload changes the mass and the mode frequencies together' },
+      { id: 'lk', label: 'Share of the payload that the modes feel', unit: '%', value: 100, min: 0, max: 100, help: '0 = it sits at a node, 100 = it moves fully with the mode' },
       { id: 'tk', label: 'Stiffnesses (k, k₁₂)', unit: '± %', value: 20, min: 0, max: 80 },
       { id: 'tz', label: 'Damping ratios', unit: '± %', value: 30, min: 0, max: 90 },
       { id: 'tf', label: 'Mode frequencies (modal sum)', unit: '± %', value: 5, min: 0, max: 50 },
@@ -161,16 +178,18 @@
       { id: 'msMax', label: 'Maximum |S| peak', unit: 'dB', value: 8, min: 1, max: 20 },
     ],
     presets: [
-      { name: 'Typical production spread (normal, 3σ)', values: { n: 300, dist: 'n', tm: 10, tk: 20, tz: 30, tf: 5, tdl: 10, tg: 10 } },
-      { name: 'Payload from empty to full (mass ± 40 %)', values: { n: 300, dist: 'u', tm: 40, tk: 5, tz: 10, tf: 3, tdl: 0, tg: 5 } },
-      { name: 'Worst-case corners (uniform, wide)', values: { n: 600, dist: 'u', tm: 20, tk: 30, tz: 50, tf: 10, tdl: 30, tg: 20 } },
-      { name: 'Notch detuned ± 5 % and 16-bit coefficients', values: { n: 300, dist: 'n', tm: 5, tk: 10, tz: 30, tf: 5, tdl: 5, tg: 5, tn: 5, wl: '16' } },
+      { name: 'Typical production spread (normal, 3σ)', values: { n: 300, dist: 'n', tm: 10, tk: 20, tz: 30, tf: 5, tdl: 10, tg: 10, tp: 0 } },
+      { name: 'Payload from empty to full (mass ± 40 %)', values: { n: 300, dist: 'u', tm: 40, tk: 5, tz: 10, tf: 3, tdl: 0, tg: 5, tp: 0 } },
+      { name: 'Worst-case corners (uniform, wide)', values: { n: 600, dist: 'u', tm: 20, tk: 30, tz: 50, tf: 10, tdl: 30, tg: 20, tp: 0 } },
+      { name: 'Notch detuned ± 5 % and 16-bit coefficients', values: { n: 300, dist: 'n', tm: 5, tk: 10, tz: 30, tf: 5, tdl: 5, tg: 5, tn: 5, wl: '16', tp: 0 } },
+      { name: 'Changing payload ± 40 %, mass and modes linked', values: { n: 300, dist: 'u', tm: 0, tp: 40, lk: 100, tk: 5, tz: 10, tf: 1, tdl: 0, tg: 5, tn: 0 } },
     ],
     layout: `<p class="note" id="rb-src"></p>
       <div class="card"><h3>Drawing the samples</h3><div id="rb-anim"></div>
         <p class="an-cap">Each sample is one plant drawn within your tolerances, with the same controller. Its sensitivity |S| is shown on the left and its phase margin drops into the histogram on the right. The share that meets the requirements settles as the samples add up: with few samples it still jumps around.</p></div>
       <div class="grid2"><div class="card"><div class="fig" id="rb-L"></div></div><div class="card"><div class="fig" id="rb-S"></div></div></div>
-      <div class="grid2"><div class="card"><div class="fig" id="rb-hist"></div></div><div class="card"><h3>Which tolerance matters</h3><div id="rb-sens"></div></div></div>`,
+      <div class="grid2"><div class="card"><div class="fig" id="rb-hist"></div></div><div class="card"><h3>Which tolerance matters</h3><div id="rb-sens"></div></div></div>
+      <div class="card" id="rb-paycard" hidden><div class="fig" id="rb-pay"></div></div>`,
     explain: `<div><h2>Robustness is margin you keep when the plant changes</h2>
       <p>A loop designed on nominal values meets its margins only for that one plant. A heavier payload lowers the crossover frequency, a lower actuator gain does the same, and a stiffer or softer spring moves a resonance into or out of the crossover region. The phase margin and the peak of the sensitivity |S| tell how much change the loop can take, but not how likely a given change is. A Monte Carlo run answers that: it draws many plants within the tolerances, keeps the controller fixed, and counts how many meet the requirements.</p>
       <div class="eq"><div data-tex="p_i = p_{i,0}\\,(1+\\varepsilon_i),\\qquad L_k(j\\omega)=g_k\\,C(j\\omega)\\,G_k(j\\omega),\\qquad \\text{yield}=\\frac{\\#\\{\\text{stable},\\ \\varphi_m\\ge\\varphi_{min},\\ |S|_{max}\\le S_{max}\\}}{N}"></div></div>
@@ -179,11 +198,12 @@
       <div><h3>Design hints</h3><ul>
         <li>On a mass line, a gain change of x % moves the crossover by about x/2 %. With the α-rule the phase lead is wide, so the margins change slowly: a well-tamed PID tolerates large mass and gain spreads.</li>
         <li>A resonance near the crossover is the usual cause of failures. Keep the crossover at least a factor 3–5 below a non-collocated mode, or notch it with a wider notch when its frequency varies.</li>
+        <li>Tolerances are not always independent. A heavier payload lowers the crossover <em>and</em> the mode frequencies, a lighter one raises both. Drawn separately, the two can meet in combinations that no real machine has, or miss the ones it does have. Use the linked payload for the load, and keep the mass tolerance for the parts themselves.</li>
         <li>Delay costs phase in proportion to the crossover frequency: a few microseconds matter at kilohertz bandwidths.</li>
         <li>With a measured FRF, only the gain and the delay can be varied: the measurement itself fixes the rest.</li>
         <li>A notch only works while it sits on the resonance. Its own frequency can be off as well (analog parts, a notch tuned on another machine), and the stiffness and mass tolerances move the resonance: together they decide how wide the notch must be. Try the preset with the notch on in the PID designer.</li>
         <li>Fixed-point coefficients move the poles and zeros of the digital filter. The damage is largest for poles close to z = 1: a low integrator or notch frequency at a high sample rate. The word length is applied to every sample; the table shows how much it shifts the controller at the crossover.</li></ul>
-        <p class="note">The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently. Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.</p>
+        <p class="note">The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently, except the linked payload, which moves the masses and the mode frequencies together: f ∝ 1/√(1 + share × payload). Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.</p>
         <p class="ref-tag">Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass and spring-supported plants), 3.3 (modal sum).</p></div>`,
     update(u, el) {
       const pv = TK.pidValues();
@@ -230,6 +250,10 @@
         TK.plot(el.querySelector('#rb-hist'), { title: 'Phase margin over the samples', xlabel: 'Phase margin [°]', ylabel: 'Share of samples [%]', xname: 'φm', xfmt: (x) => TK.num(x, 3) + '°', yfmt: (y) => TK.num(y, 3) + ' %',
           series: [{ x: hx, y: hy, name: 'samples', fill: 'color-mix(in srgb, var(--s1) 25%, transparent)' }], vlines: [{ x: u.pmMin, label: 'minimum' }, ...(nom.pm !== null ? [{ x: nom.pm, label: 'nominal' }] : [])] });
       }
+      // the payload on its own
+      el.querySelector('#rb-paycard').hidden = !R.sweep;
+      if (R.sweep) TK.plot(el.querySelector('#rb-pay'), { title: 'Phase margin over the payload, everything else nominal', xlabel: 'Change of the payload [% of the moving mass]', ylabel: 'Phase margin [°]', xname: 'Δm', xfmt: (x) => TK.num(x, 3) + ' %', yfmt: (y) => TK.num(y, 3) + '°',
+        series: [{ x: R.sweep.map((q) => 100 * q.x), y: R.sweep.map((q) => q.pm), name: 'phase margin' }], hlines: [{ y: u.pmMin, label: 'minimum' }] });
       // effect table
       const rows = ps.map((p, i) => ({ p, a: R.effPm[i], b: R.effMs[i] })).sort((x, y) => Math.abs(y.a || 0) - Math.abs(x.a || 0));
       const tolTxt = (p) => (p.id === 'td' ? '± ' + TK.si(p.tol, 's') : '± ' + TK.num(p.tol * 100, 3) + ' %');

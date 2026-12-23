@@ -482,6 +482,12 @@ test('Plate: bending from heating one face, series against 1-D finite difference
   }
 });
 
+test('Plot ticks: small values on a linear axis get labels that differ', () => {
+  assert.deepEqual([...TK.tickLabels([1.8e-7, 1.9e-7, 2e-7, 2.1e-7])], ['1.8e-7', '1.9e-7', '2.0e-7', '2.1e-7']);
+  assert.deepEqual([...TK.tickLabels([0, 1e-8, 2e-8])], ['0', '1e-8', '2e-8']);
+  assert.deepEqual([...TK.tickLabels([1, 1000, 1e5], true)], ['1', '1000', '10⁵']);
+});
+
 test('CSV export of plotted data: one x column for shared x, long format otherwise', () => {
   const x = [1, 2, 3];
   assert.equal(TK.plotCSV({ xlabel: 'Frequency [Hz]', series: [{ x, y: [1, 2, 3], name: 'L' }, { x, y: [4, 5, NaN], name: 'S, closed' }] }),
@@ -720,6 +726,81 @@ test('Plate: two sources add up, the grid model agrees with the series, and a ho
   assert.ok(r.ro['Source in the hole'], 'warning readout');
   const pr = h.run('plate', 'Two sources');
   assert.match(pr.sub['Peak temperature rise'], /two sources, 8\.00\sW in total/);
+});
+
+test('Plate cut-outs: a list of round and rectangular ones, checked, shared and solved on the grid', () => {
+  const base = h.values('plate', 0), M = (o) => TK.plateModel({ ...base, ...o });
+  // the same round hole gives the same result as the hole inputs or as an entry in the list
+  near(M({ cuts: 'o,190,225,70' }).dSS, M({ hd: 70, hx: 190, hy: 225 }).dSS, 1e-9, 'one hole, two ways to enter it');
+  // a rectangle removes its own area of cells (within a cell row), and two cut-outs both count
+  const R = M({ cuts: 'r,200,150,100,75;o,60,240,50' }), n = R.holeMask.reduce((x, y) => x + y, 0) / R.holeMask.length;
+  near(n, (100 * 75 + Math.PI * 625) / (400 * 300), 0.06, 'area of the cut-outs');
+  // a slot between the source and the line A–B shields it; the source gets hotter
+  const open = M({ cuts: 'o,5,5,1' }), slot = M({ cuts: 'r,160,150,10,240' });
+  assert.ok(Math.abs(slot.dSS) < 0.6 * open.dSS && slot.Tpk > open.Tpk, `thermal barrier (${slot.dSS} vs ${open.dSS})`);
+  assert.equal(open.tiny, 1, 'a cut-out smaller than a cell is reported');
+  // a part cut off from the frame without heat transfer to the air still gives finite numbers
+  assert.ok(isFinite(M({ h: 0, cuts: 'r,200,150,20,300' }).dSS) && isFinite(M({ cuts: 'r,200,150,5000,5000' }).dSS));
+  // the string is checked like any other input and survives a share link
+  assert.deepEqual([...TK.parseCuts('o,1,2,3;x,1;r,1,2,3;r,1,2,3,-4')].length, 1);
+  assert.equal(TK.cleanInputs(TK.byId.plate, { cuts: 'o,1,2,3"><script>' }).clean.cuts, undefined);
+  const a = load(); a.run('plate', null, { cuts: 'r,200,150,100,75;o,60,240,50' });
+  const b = load(); b.TK.shareApply(a.TK.shareHash('plate'));
+  assert.equal(b.TK.store.get('plate').cuts, 'r,200,150,100,75;o,60,240,50');
+  assert.match(b.TK.inputsSummary('plate'), /▭ 100 × 75 @ 200, 150 mm; ⌀ 50 @ 60, 240 mm/);
+});
+
+test('Plate: switching sources match the exact periodic solution mode by mode', () => {
+  const base = h.values('plate', 0), M = (o) => TK.plateModel({ ...base, ...o }), per = 120, D = 0.4;
+  const S = M({ P: 10, du1: 100 * D, per1: per }), F = TK.plateField(TK.thermalMat('al'), { a: 0.4, b: 0.3, t: 0.02, h: 5, src: [{ P: 10, x0: 0.1, y0: 0.1, s: 0.04 }] }), LI = F.lineInt([0.2, 0.15], [0.35, 0.15]);
+  const exact = (x) => { let d = 0; F.A.forEach((row, m) => row.forEach((A, n) => { const tau = F.tau[m][n], on = Math.exp((-D * per) / tau), off = Math.exp((-(1 - D) * per) / tau), x0 = (off * (1 - on)) / (1 - on * off), x1 = 1 - (1 - x0) * on; d += A * LI.I[m][n] * (x < D * per ? 1 - (1 - x0) * Math.exp(-x / tau) : x1 * Math.exp(-(x - D * per) / tau)); })); return d * TK.thermalMat('al').alpha; };
+  for (const x of [0, 12, 48, 60, 90]) assert.ok(Math.abs(S.sw.drift[S.sw.tc.indexOf(x)] - exact(x)) < 0.005 * S.sw.ripple, `periodic drift at ${x} s`);
+  near(S.dSS, D * M({ P: 10 }).dSS, 1e-9, 'the average follows the average heat');
+  // from a cold start: the first on-time is the plain step response, and many cycles later the average is reached
+  near(S.driftCurve([20])[0], M({ P: 10 }).driftCurve([20])[0], 1e-3, 'first on-time');
+  const late = S.driftCurve(Array.from({ length: 240 }, (_, i) => 1e5 + i * 0.5)); near(late.reduce((x, y) => x + y, 0) / 240, S.dSS, 0.005, 'mean after many cycles');
+  // the grid model gives the same ripple, a fast period hardly any, two periods add up
+  near(M({ P: 10, du1: 40, per1: per, cuts: 'o,3,3,1' }).sw.ripple, S.sw.ripple, 0.03, 'grid vs series');
+  assert.ok(M({ P: 10, du1: 40, per1: 5 }).sw.ripple < 0.02 * S.sw.ripple, 'fast switching is filtered');
+  const two = M({ P: 10, du1: 40, per1: per, P2: 3, du2: 30, per2: 77 }), alone = M({ P: 0, P2: 3, du2: 30, per2: 77 });
+  near(two.sw.ripple, S.sw.ripple + alone.sw.ripple, 1e-3, 'ripples of two periods add');
+  // animation: the cycle view starts at the drift of the plot
+  h.run('plate', 'Heater with a thermostat'); const A = TK._anims.plate;
+  assert.ok(A.modes.some((m) => m[0] === 'cyc')); assert.match(A.label(0, 'cyc'), /into the cycle/);
+  h.run('plate', 0); assert.equal(TK._anims.plate.modes.length, 0, 'no cycle view without switching');
+});
+
+test('Error budget: measured spectra', () => {
+  const sig = (r, over) => { const g = load({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'x', p1: 1, p2: '', ...r }]) }); g.run('pid'); return parse(g.run('deb', null, over).ro['Total σ (RMS)']); };
+  const psd = (o) => ({ type: 'psd', p2: 'asd', shape: 'none', ...o });
+  near(sig(psd({ data: '1 1e-9\n101 1e-9' })), 1e-8, 5e-3, 'flat ASD over 100 Hz');
+  near(sig(psd({ p2: 'psd', data: '1 1e-18\n101 1e-18' })), 1e-8, 5e-3, 'the same as a PSD');
+  near(sig(psd({ p1: 1e-9, data: '1 1\n101 1' })), 1e-8, 5e-3, 'scale from nm');
+  near(sig(psd({ p2: 'aasd', data: 'f;a\n1,0;1e-6\n10;1e-6' })), Math.sqrt((1e-12 / (2 * Math.PI) ** 4) * (1 - 1e-3) / 3), 1e-2, 'acceleration to displacement, decimal comma, header');
+  near(sig(psd({ shape: 'S', data: '0.5 1e-10\n500 1e-10' }), { f0: 1, f1: 400 }), sig({ type: 'pidS', p1: 1e-10 }, { f0: 1, f1: 400 }), 5e-3, 'the loop shapes data like the built-in source');
+  assert.equal(sig(psd({ data: '' })), 0);
+  // condensing keeps the variance, also with narrow peaks
+  const rows = Array.from({ length: 4096 }, (_, i) => [(i + 1) * 0.25, (1 + (i % 97 === 0) * 300) / (i + 20)]), c = TK.condenseSpectrum(rows, false);
+  const vr = (r) => r.reduce((s, x, i) => (i ? s + ((x[1] ** 2 + r[i - 1][1] ** 2) / 2) * (x[0] - r[i - 1][0]) : 0), 0);
+  assert.ok(c.length <= 300); near(vr(c), vr(rows), 5e-3, 'variance of the condensed spectrum');
+  // the share link carries the data, and the loop when it shapes them
+  const g = load({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'x', p1: 1, ...psd({ shape: 'S', data: '1 1e-9\n9 1e-9' }) }]) }); g.run('pid', null, { fc: 77 });
+  const e = load(); e.TK.shareApply(g.TK.shareHash('deb')); assert.equal(e.TK.store.get('pid').fc, 77); assert.match(e.TK.store.get('deb-rows')[0].data, /9 1e-9/);
+});
+
+test('Tolerance analysis: one payload moves the mass and the mode frequencies together', () => {
+  const base = { n: 60, dist: 'u', seed: 3, tm: 0, tk: 0, tz: 0, tf: 0, tdl: 0, tg: 0, pmMin: 30, msMax: 8 };
+  // two-body plant with both masses scaled = modal sum with mass, modal mass and frequency scaled
+  const v = { m: 2, m2: 0.5, k12: 1e6, _modes: [[600, 0.02, 8]] }; TK.payload(v, 0.44, 1);
+  near(v._modes[0][0], 500, 1e-9, 'f ∝ 1/√1.44'); near(v._modes[0][2], 8 * 1.44, 1e-9, 'modal mass'); near(v.m2, 0.72, 1e-9, 'second mass');
+  const w = { m: 2, m2: 0.5, _modes: [[600, 0.02, 8]] }; TK.payload(w, 0.44, 0); assert.equal(w._modes[0][0], 600, 'payload at a node'); near(w.m, 2.88, 1e-9, 'mass');
+  // on a plain mass it is the same as the mass tolerance
+  h.run('pid', 1);
+  const a = TK.robustRun({ ...base, tp: 30 }), b = TK.robustRun({ ...base, tm: 30 });
+  near(a.samples[7].pm, b.samples[7].pm, 1e-9, 'mass only');
+  assert.equal(b.sweep, null); assert.equal(a.sweep.length, 41); near(a.sweep[20].pm, a.nom.pm, 1e-9, 'sweep passes through the nominal loop');
+  h.run('pid', 'Multi-mode'); const c = TK.robustRun({ ...base, tp: 40 });
+  assert.equal(c.ps.length, 1, 'one linked parameter'); assert.ok(h.run('robust', 'Changing payload').ro['Meet the requirements']);
 });
 
 test('Experiments: every one changes its readout as the answer says', () => {

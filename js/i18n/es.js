@@ -1107,7 +1107,6 @@ TK_I18N.es = {
   "1o1liob": "Una resonancia cerca del cruce es la causa habitual de los fallos. Mantén el cruce al menos un factor 3–5 por debajo de un modo no colocado, o suprímelo con un notch más ancho cuando su frecuencia varíe.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
   "3v7gks": "El retardo cuesta fase en proporción a la frecuencia de cruce: a anchos de banda de kilohercios importan unos pocos microsegundos.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
   "5twsth": "Con una FRF medida solo pueden variar la ganancia y el retardo: la propia medida fija el resto.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
-  "12l3cou": "El controlador es el del diseñador PID, escalado a su cruce nominal. Cada parámetro varía de forma independiente. La estabilidad se obtiene de los polos en lazo cerrado (retardo como Padé de 2.º orden) para procesos modelados, y de los márgenes para una FRF medida. Las estimaciones de efecto son lineales e ignoran las interacciones.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
   "1d37lme": "Libro: 4.3.1–4.3.2 (sensibilidad, márgenes de estabilidad y robustez), 4.4 (diseño PID para masas y procesos sobre muelles), 3.3 (suma modal).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
   "djm6rn": "Qué tolerancia importa", // Which tolerance matters
   "7e50jn": "# parámetros inciertos", // # uncertain parameters
@@ -1184,7 +1183,6 @@ TK_I18N.es = {
   "1jwi4ah": "A la frecuencia de perturbación", // At the disturbance frequency
   "ap4v9d": "Barrido a través de la resonancia", // Sweep through the resonance
   "9m63vt": "Calentamiento tras encender la fuente", // Warming up after the source is switched on
-  "1d4hvwt": "Los colores usan la escala del mapa estacionario de arriba. La barra muestra la deriva entre A y B como fracción de su valor final: tras una constante de tiempo τ ha alcanzado unos dos tercios.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "Deriva entre A y B como fracción de su valor final", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · deriva A–B #", // # τ · drift A–B #
   "1jnzvht": "La bobina en acción", // The coil at work
@@ -1533,7 +1531,81 @@ TK_I18N.es = {
   "2pb69u": "Una simulación real del lazo: control PID, 0,2 ms de retardo y una prealimentación con un 5 % de error. La banda verde son los ±30 nm que permite la medición. <a href=\"#pid\">Ajuste su propio lazo</a>", // A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a>
   "1s6s7nv": "Ejemplo resuelto: diseñe una plataforma en 7 pasos", // Worked example: design a stage in 7 steps
   "1kf7th6": "Una plataforma de 10 kg, del primer movimiento al presupuesto de errores. Cada paso abre un módulo con los valores del ejemplo, y sus propias entradas se conservan.", // One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.
-  "1tf4f6e": "Versión 1.9 · por E. Tozlu", // Version 1.9 · by E. Tozlu
   "1nvvgy7": "Este menú muestra todos los módulos por tema, y las pestañas de al lado muestran los módulos del tema actual. La visita continúa en el módulo masa–muelle–amortiguador.", // This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.
   "mp0vu5": "Pequeños experimentos: adivine primero la respuesta y luego pulse el botón. Se cargan los valores del ejemplo, y puede recuperar sus propias entradas cuando quiera.", // Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.
+  "1vx0wyj": "Redondo", // Round
+  "6dmxwu": "Rectángulo", // Rectangle
+  "15hlqfz": "ancho", // width
+  "1nb00ua": "alto", // height
+  "1g9t650": "Quitar el recorte", // Remove cut-out
+  "18pwwy4": "Espectro medido", // Measured spectrum
+  "x2w9eu": "Aún no hay datos: se necesitan al menos 2 filas con una frecuencia y un valor.", // No data yet: at least 2 rows with a frequency and a value are needed.
+  "1lnog7x": "Fuera de la banda medida, esta fuente cuenta como cero.", // Outside the measured band this source counts as zero.
+  "eeb19h": "Un espectro medido es mejor que una estimación. La vibración del suelo suele venir como espectro de aceleración: la herramienta divide la PSD por (2πf)⁴ para obtener el desplazamiento, y el lazo le da forma con |S|. Compruebe si su analizador da una ASD (por √Hz) o una PSD (por Hz), y si los valores son unilaterales.", // A measured spectrum beats a guess. Floor vibration usually comes as an acceleration spectrum: the tool divides the PSD by (2πf)⁴ to get displacement, and the loop shapes it with |S|. Check whether your analyser gives an ASD (per √Hz) or a PSD (per Hz), and one-sided values.
+  "3qnvnp": "Espectros medidos", // Measured spectra
+  "wmjbcz": "Pegue dos columnas, la frecuencia en Hz y el espectro, o abra un archivo de texto. Las líneas de encabezado se omiten. Los datos se quedan en este navegador. Una medición larga se condensa a 300 puntos; cada punto conserva la potencia media de su banda.", // Paste two columns, frequency in Hz and the spectrum, or open a text file. Header lines are skipped. The data stay in this browser. A long measurement is condensed to 300 points; each point keeps the average power of its band.
+  "nnhuzi": "Más recortes", // More cut-outs
+  "uzgkz7": "redondos o rectangulares, centro x, y y tamaño en mm", // round or rectangular, centre x, y and size in mm
+  "13phf3x": "Tiempo encendido de la fuente", // On-time of the source
+  "179iy7f": "100 % = siempre encendida; el calor de arriba es el calor mientras está encendida", // 100 % = always on; the heat above is the heat while it is on
+  "1q5j75f": "Fuentes que se encienden y apagan", // Sources that switch on and off
+  "1c1ms7v": "Período de la fuente", // Period of the source
+  "1bjcjp5": "Tiempo encendido de la segunda fuente", // On-time of the second source
+  "1y6vnor": "Período de la segunda fuente", // Period of the second source
+  "1bnd4nt": "Placa de bastidor con cuatro vaciados", // Frame plate with four pockets
+  "g1phls": "Calefactor con termostato: 10 W, la mitad del tiempo, cada 2 minutos", // Heater with a thermostat: 10 W, half of the time, every 2 minutes
+  "16kamyu": "Un termostato, un motor que se mueve una vez por ciclo o una lámpara que parpadea calienta la placa a pulsos. La deriva media sigue al calor medio. Encima de ella, la deriva ondula con la conmutación. La placa es un filtro paso bajo: un período de conmutación mucho más corto que la constante de tiempo apenas se nota, y un punto lejos de la fuente ve menos ondulación, y más tarde, que un punto cercano.", // A thermostat, a motor that moves once per cycle or a lamp that blinks heats the plate in pulses. The mean drift follows the average heat. On top of it the drift ripples with the switching. The plate is a low-pass filter: a switching period much shorter than the time constant hardly shows, and a point far from the source sees less ripple, and later, than a point close to it.
+  "yvdsyp": "Aquí s(t) es la deriva tras encender la fuente una vez, T el período y D la parte del tiempo que está encendida.", // Here s(t) is the drift after switching the source on once, T the period and D the share of the time it is on.
+  "h43jf2": "Los vaciados y las ranuras dejan nervios estrechos, y el calor tiene que pasar por ellos. Una ranura entre la fuente y la línea de medida actúa como barrera térmica, pero también hace la placa menos rígida.", // Pockets and slots leave narrow ribs, and the heat has to squeeze through them. A slot between the source and the measurement line works as a thermal barrier, but it also makes the plate less stiff.
+  "nwd9cj": "La calibración elimina la deriva media, no la ondulación. Acorte el período de conmutación, o mantenga el calor constante con una carga ficticia que esté encendida cuando la fuente está apagada.", // Calibration removes the mean drift, not the ripple. Shorten the switching period, or keep the heat constant with a dummy load that is on when the source is off.
+  "1ery5jj": "Los colores usan la escala del mapa estacionario de arriba. La barra muestra la deriva entre A y B como fracción de su valor final: tras una constante de tiempo τ ha alcanzado unos dos tercios. Con una fuente que conmuta, esta vista usa su calor medio; elija «Un ciclo, ya caliente» para ver la conmutación.", // The colours use the scale of the steady-state map above. The bar shows the drift between A and B as a share of its final value: after one time constant τ it has reached about two thirds. With a source that switches, this view uses its average heat; choose “One cycle, warmed up” to see the switching.
+  "ckmop4": "media de los ciclos · # de separación · aumento medio #", // average over the cycles · # apart · mean rise #
+  "1s821mp": "Ondulación de la deriva, pico a pico", // Drift ripple, peak to peak
+  "1lb1a9h": "en cada ciclo de #", // in every cycle of #
+  "12k9qj3": "Momento más caliente en una fuente", // Hottest moment at a source
+  "207t2f": "al final de un tiempo de encendido", // at the end of an on-time
+  "1qhduuj": "en la fuente, media de los ciclos", // at the source, average over the cycles
+  "1xhcpo4": "Deriva A–B tras empezar la conmutación", // Drift A–B after the switching starts
+  "6hfodk": "media", // average
+  "1t7qset": "Deriva A–B con la placa ya caliente", // Drift A–B once the plate has warmed up
+  "16k4brb": "deriva con la conmutación", // drift with the switching
+  "1bicsne": "apagada", // off
+  "1d4yy65": "Calentamiento", // Warming up
+  "1fcg5ie": "Un ciclo, ya caliente", // One cycle, warmed up
+  "ky5fjg": "Deriva entre A y B durante un ciclo", // Drift between A and B over one cycle
+  "1psbqza": "pico a pico", // peak to peak
+  "1x06rqo": "# dentro del ciclo · deriva A–B #", // # into the cycle · drift A–B #
+  "poptfu": "Carga, vinculada a los modos", // Payload, linked to the modes
+  "1ro1lcs": "parte de la masa móvil; una misma carga cambia a la vez la masa y las frecuencias de los modos", // share of the moving mass; one payload changes the mass and the mode frequencies together
+  "ejluoy": "Parte de la carga que sienten los modos", // Share of the payload that the modes feel
+  "fkewkp": "0 = está en un nodo, 100 = se mueve por completo con el modo", // 0 = it sits at a node, 100 = it moves fully with the mode
+  "1dz7rok": "Carga variable ± 40 %, masa y modos vinculados", // Changing payload ± 40 %, mass and modes linked
+  "1aaq8zb": "Las tolerancias no siempre son independientes. Una carga más pesada baja el cruce <em>y</em> las frecuencias de los modos, una más ligera sube ambos. Sorteadas por separado, pueden dar combinaciones que ninguna máquina real tiene, o pasar por alto las que sí tiene. Use la carga vinculada para la carga útil y deje la tolerancia de masa para las propias piezas.", // Tolerances are not always independent. A heavier payload lowers the crossover <em>and</em> the mode frequencies, a lighter one raises both. Drawn separately, the two can meet in combinations that no real machine has, or miss the ones it does have. Use the linked payload for the load, and keep the mass tolerance for the parts themselves.
+  "5x14ie": "El controlador es el del diseñador PID, escalado a su cruce nominal. Cada parámetro varía de forma independiente, salvo la carga vinculada, que mueve a la vez las masas y las frecuencias de los modos: f ∝ 1/√(1 + parte × carga). La estabilidad se obtiene de los polos en lazo cerrado (retardo como Padé de 2.º orden) para procesos modelados, y de los márgenes para una FRF medida. Las estimaciones de efecto son lineales e ignoran las interacciones.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently, except the linked payload, which moves the masses and the mode frequencies together: f ∝ 1/√(1 + share × payload). Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.
+  "12r3yl7": "Carga (vinculada)", // Payload (linked)
+  "1if5zjd": "Margen de fase según la carga, todo lo demás nominal", // Phase margin over the payload, everything else nominal
+  "1yjlxi6": "Cambio de la carga [% de la masa móvil]", // Change of the payload [% of the moving mass]
+  "104lmwn": "La fuente da el doble de calor, pero solo la mitad del tiempo, en ciclos de 2 minutos. ¿Qué pasa con la deriva media?", // The source gives twice the heat, but only half of the time, in cycles of 2 minutes. What happens to the average drift?
+  "1kgy89q": "Nada: el calor medio es el mismo. Pero ahora la deriva oscila alrededor de esa media en cada ciclo, en torno a una quinta parte de ella. La calibración no puede eliminar esa ondulación.", // Nothing: the average heat is the same. But the drift now swings around that average in every cycle, by about a fifth of it. Calibration cannot remove that ripple.
+  "xjpk98": "períodos distintos: ambas ondulaciones sumadas, el peor caso", // different periods: both ripples added, the worst case
+  "xxsis": "Recortes omitidos", // Cut-outs left out
+  "1xrjtev": "menor que una celda de la malla de #", // smaller than a grid cell of #
+  "1cif7c0": "ASD de desplazamiento [m/√Hz]", // Displacement ASD [m/√Hz]
+  "joznq1": "PSD de desplazamiento [m²/Hz]", // Displacement PSD [m²/Hz]
+  "1vwk0yy": "ASD de aceleración [(m/s²)/√Hz]", // Acceleration ASD [(m/s²)/√Hz]
+  "1pewy79": "PSD de aceleración [(m/s²)²/Hz]", // Acceleration PSD [(m/s²)²/Hz]
+  "v53y7": "valores de los datos", // values in the data
+  "ppls6q": "tal cual", // as it is
+  "qz792p": "× |S| (PID): perturbación del suelo o de la referencia", // × |S| (PID): floor or reference disturbance
+  "1lws3dk": "× |T| (PID): ruido del sensor", // × |T| (PID): sensor noise
+  "17npdtr": "× |G·S| (PID): fuerza, datos en N en lugar de m", // × |G·S| (PID): force, data in N instead of m
+  "1ntdzra": "# puntos, # a #", // # points, # to #
+  "1gyj6we": "condensado de # puntos", // condensed from # points
+  "pw8zzo": "Versión 1.10 · por E. Tozlu", // Version 1.10 · by E. Tozlu
+  "8ppsg9": "Añadir fuente", // Add source
+  "79btcf": "Añadir espectro medido", // Add measured spectrum
+  "yhrqyc": "Restaurar el presupuesto de ejemplo", // Restore example budget
+  "rue11": "A través del lazo", // Through the loop
+  "n8kdq4": "Abrir un archivo", // Open a file
+  "11v3eu9": "Cargar datos de ejemplo", // Load example data
 };

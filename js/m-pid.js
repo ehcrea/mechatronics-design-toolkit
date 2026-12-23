@@ -240,7 +240,7 @@ int32_t pid_step(int32_t e)
         <textarea id="pid-frftext" rows="7" spellcheck="false" aria-label="Measured FRF data" style="width:100%;font:13px var(--mono);border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px"></textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
           <select id="pid-frfdb" aria-label="Magnitude unit" style="width:auto"><option value="1">Magnitude in dB</option><option value="0">Magnitude linear</option></select>
-          <button class="btn" id="pid-frfex">Load example data</button>
+          <button class="btn" id="pid-frfex">${TK.t('Load example data')}</button>
           <span class="note" id="pid-frfinfo"></span>
         </div>
       </div>

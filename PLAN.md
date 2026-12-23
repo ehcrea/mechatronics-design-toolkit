@@ -139,10 +139,18 @@ Verified: grid model against the series (0.5 %) and the heat balance; crossover 
 
 Content lives in `js/learn.js`; the tests run every experiment and check the factor in its answer.
 
-### Phase 11 (ideas)
-- Plate: several holes and rectangular cut-outs; sources with their own time profile (duty cycles).
-- Error budget: import a measured PSD as a source.
-- Tolerances: correlated parameters (one payload changes m and the mode frequencies together).
+### Phase 11: cut-outs, switching sources, measured spectra, linked payload (v1.10)
+- Plate: list of round and rectangular cut-outs (input type `cuts`, one string, so presets, share links and design files carry it).
+- Plate: on-time and period per source. One step response per source on a geometric time grid; every switched result is a weighted sum of its samples (`TK.plateWeights`). New view "One cycle, warmed up".
+- Grid solver: incomplete Cholesky preconditioner and variable time steps, about three times faster.
+- Error budget: source type "Measured spectrum" (`TK.parseSpectrum`, `TK.condenseSpectrum`), with |S|, |T| or |G·S| shaping.
+- Tolerances: linked payload (`TK.payload`) and a plot of the phase margin over the payload.
+- Plots: legends sit above the plot when it is narrow or has five or more entries; tick labels, long titles and line labels no longer collide.
+
+### Phase 12 (ideas)
+- Error budget: export the total as a spectrum, and compare a measured result with the prediction.
+- Plate: sources that follow a measured power profile; a map of the ripple.
+- Tolerances: links that the user defines (for example temperature that changes stiffness and motor constant together).
 
 ### Architecture
 ```

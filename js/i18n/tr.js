@@ -1107,7 +1107,6 @@ TK_I18N.tr = {
   "1o1liob": "Geçiş frekansına yakın bir rezonans, arızaların olağan nedenidir. Geçiş frekansını eş konumlu olmayan bir modun en az 3–5 katı altında tutun veya frekansı değişiyorsa onu daha geniş bir çentikle bastırın.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
   "3v7gks": "Gecikme, geçiş frekansıyla orantılı faz kaybettirir: kilohertz bant genişliklerinde birkaç mikrosaniye önemlidir.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
   "5twsth": "Ölçülmüş bir FRF'de yalnızca kazanç ve gecikme değiştirilebilir: gerisini ölçümün kendisi belirler.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
-  "12l3cou": "Denetleyici, nominal geçiş frekansına ölçeklenmiş olarak PID tasarımcısındaki denetleyicidir. Her parametre bağımsız olarak değişir. Kararlılık, model süreçlerde kapalı döngü kutuplarından (gecikme 2. dereceden Padé olarak), ölçülmüş bir FRF'de paylardan gelir. Etki tahminleri doğrusaldır ve etkileşimleri yok sayar.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
   "1d37lme": "Kitap: 4.3.1–4.3.2 (duyarlılık, kararlılık payları ve gürbüzlük), 4.4 (kütle ve yay yataklı süreçler için PID tasarımı), 3.3 (modal toplam).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
   "djm6rn": "Hangi tolerans önemli", // Which tolerance matters
   "7e50jn": "# belirsiz parametre", // # uncertain parameters
@@ -1184,7 +1183,6 @@ TK_I18N.tr = {
   "1jwi4ah": "Bozucu frekansta", // At the disturbance frequency
   "ap4v9d": "Rezonans boyunca tarama", // Sweep through the resonance
   "9m63vt": "Kaynak açıldıktan sonra ısınma", // Warming up after the source is switched on
-  "1d4hvwt": "Renkler yukarıdaki kararlı durum haritasının ölçeğini kullanır. Çubuk, A ile B arasındaki kaymayı son değerinin oranı olarak gösterir: bir zaman sabiti τ sonra yaklaşık üçte ikisine ulaşır.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "A ile B arasındaki kayma, son değerinin oranı olarak", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · A–B kayması #", // # τ · drift A–B #
   "1jnzvht": "Bobin çalışırken", // The coil at work
@@ -1533,7 +1531,81 @@ TK_I18N.tr = {
   "2pb69u": "Gerçek bir döngü benzetimi: PID kontrol, 0,2 ms gecikme ve %5 hatalı bir ileri besleme. Yeşil bant, ölçmenin izin verdiği ±30 nm'dir. <a href=\"#pid\">Kendi döngünüzü ayarlayın</a>", // A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a>
   "1s6s7nv": "Çözümlü örnek: 7 adımda bir tabla tasarlayın", // Worked example: design a stage in 7 steps
   "1kf7th6": "10 kg'lık bir tabla, ilk hareketten hata bütçesine kadar. Her adım bir modülü örnek değerlerle açar ve kendi girdileriniz saklanır.", // One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.
-  "1tf4f6e": "Sürüm 1.9 · E. Tozlu", // Version 1.9 · by E. Tozlu
   "1nvvgy7": "Bu menü bütün modülleri konularına göre listeler, yanındaki sekmeler geçerli konunun modüllerini gösterir. Tur, kütle–yay–sönümleyici modülünde devam eder.", // This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.
   "mp0vu5": "Küçük deneyler: önce yanıtı tahmin edin, sonra düğmeye basın. Örnek değerler yüklenir ve kendi girdilerinizi istediğiniz zaman geri alabilirsiniz.", // Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.
+  "1vx0wyj": "Yuvarlak", // Round
+  "6dmxwu": "Dikdörtgen", // Rectangle
+  "15hlqfz": "genişlik", // width
+  "1nb00ua": "yükseklik", // height
+  "1g9t650": "Kesiği kaldır", // Remove cut-out
+  "18pwwy4": "Ölçülmüş spektrum", // Measured spectrum
+  "x2w9eu": "Henüz veri yok: frekans ve değer içeren en az 2 satır gerekir.", // No data yet: at least 2 rows with a frequency and a value are needed.
+  "1lnog7x": "Ölçülen bandın dışında bu kaynak sıfır sayılır.", // Outside the measured band this source counts as zero.
+  "eeb19h": "Ölçülmüş bir spektrum tahminden iyidir. Zemin titreşimi genellikle ivme spektrumu olarak gelir: araç, yer değiştirmeyi bulmak için PSD'yi (2πf)⁴ ile böler ve döngü onu |S| ile şekillendirir. Analizörünüzün ASD (√Hz başına) mi yoksa PSD (Hz başına) mi verdiğini ve değerlerin tek taraflı olup olmadığını kontrol edin.", // A measured spectrum beats a guess. Floor vibration usually comes as an acceleration spectrum: the tool divides the PSD by (2πf)⁴ to get displacement, and the loop shapes it with |S|. Check whether your analyser gives an ASD (per √Hz) or a PSD (per Hz), and one-sided values.
+  "3qnvnp": "Ölçülmüş spektrumlar", // Measured spectra
+  "wmjbcz": "İki sütun yapıştırın, Hz cinsinden frekans ve spektrum, veya bir metin dosyası açın. Başlık satırları atlanır. Veriler bu tarayıcıda kalır. Uzun bir ölçüm 300 noktaya indirgenir; her nokta kendi bandının ortalama gücünü korur.", // Paste two columns, frequency in Hz and the spectrum, or open a text file. Header lines are skipped. The data stay in this browser. A long measurement is condensed to 300 points; each point keeps the average power of its band.
+  "nnhuzi": "Diğer kesikler", // More cut-outs
+  "uzgkz7": "yuvarlak veya dikdörtgen, merkez x, y ve mm cinsinden boyut", // round or rectangular, centre x, y and size in mm
+  "13phf3x": "Kaynağın açık kalma oranı", // On-time of the source
+  "179iy7f": "%100 = her zaman açık; yukarıdaki ısı, kaynak açıkken verilen ısıdır", // 100 % = always on; the heat above is the heat while it is on
+  "1q5j75f": "Açılıp kapanan kaynaklar", // Sources that switch on and off
+  "1c1ms7v": "Kaynağın periyodu", // Period of the source
+  "1bjcjp5": "İkinci kaynağın açık kalma oranı", // On-time of the second source
+  "1y6vnor": "İkinci kaynağın periyodu", // Period of the second source
+  "1bnd4nt": "Dört cepli çerçeve plakası", // Frame plate with four pockets
+  "g1phls": "Termostatlı ısıtıcı: 10 W, zamanın yarısında, 2 dakikada bir", // Heater with a thermostat: 10 W, half of the time, every 2 minutes
+  "16kamyu": "Bir termostat, her çevrimde bir kez hareket eden bir motor veya yanıp sönen bir lamba plakayı darbeler hâlinde ısıtır. Ortalama kayma ortalama ısıyı izler. Bunun üzerinde kayma, anahtarlamayla birlikte dalgalanır. Plaka bir alçak geçiren filtredir: zaman sabitinden çok daha kısa bir anahtarlama periyodu neredeyse görünmez ve kaynaktan uzak bir nokta dalgalanmayı yakındaki bir noktadan daha zayıf ve daha geç hisseder.", // A thermostat, a motor that moves once per cycle or a lamp that blinks heats the plate in pulses. The mean drift follows the average heat. On top of it the drift ripples with the switching. The plate is a low-pass filter: a switching period much shorter than the time constant hardly shows, and a point far from the source sees less ripple, and later, than a point close to it.
+  "yvdsyp": "Burada s(t), kaynak bir kez açıldıktan sonraki kayma, T periyot ve D kaynağın açık olduğu zaman oranıdır.", // Here s(t) is the drift after switching the source on once, T the period and D the share of the time it is on.
+  "h43jf2": "Cepler ve yarıklar geriye dar kaburgalar bırakır ve ısı bunların arasından geçmek zorunda kalır. Kaynak ile ölçüm çizgisi arasındaki bir yarık ısıl engel görevi görür, ancak plakanın rijitliğini de azaltır.", // Pockets and slots leave narrow ribs, and the heat has to squeeze through them. A slot between the source and the measurement line works as a thermal barrier, but it also makes the plate less stiff.
+  "nwd9cj": "Kalibrasyon ortalama kaymayı giderir, dalgalanmayı gidermez. Anahtarlama periyodunu kısaltın veya kaynak kapalıyken açık olan bir yapay yükle ısıyı sabit tutun.", // Calibration removes the mean drift, not the ripple. Shorten the switching period, or keep the heat constant with a dummy load that is on when the source is off.
+  "1ery5jj": "Renkler yukarıdaki kararlı durum haritasının ölçeğini kullanır. Çubuk, A ile B arasındaki kaymayı son değerinin oranı olarak gösterir: bir zaman sabiti τ sonra yaklaşık üçte ikisine ulaşır. Açılıp kapanan bir kaynakta bu görünüm ortalama ısıyı kullanır; anahtarlamayı görmek için “Bir çevrim, ısınmış” seçeneğini seçin.", // The colours use the scale of the steady-state map above. The bar shows the drift between A and B as a share of its final value: after one time constant τ it has reached about two thirds. With a source that switches, this view uses its average heat; choose “One cycle, warmed up” to see the switching.
+  "ckmop4": "çevrimlerin ortalaması · # aralık · ortalama artış #", // average over the cycles · # apart · mean rise #
+  "1s821mp": "Kayma dalgalanması, tepeden tepeye", // Drift ripple, peak to peak
+  "1lb1a9h": "#'lik her çevrimde", // in every cycle of #
+  "12k9qj3": "Bir kaynaktaki en sıcak an", // Hottest moment at a source
+  "207t2f": "açık kalma süresinin sonunda", // at the end of an on-time
+  "1qhduuj": "kaynakta, çevrimlerin ortalaması", // at the source, average over the cycles
+  "1xhcpo4": "Anahtarlama başladıktan sonra A–B kayması", // Drift A–B after the switching starts
+  "6hfodk": "ortalama", // average
+  "1t7qset": "Plaka ısındıktan sonra A–B kayması", // Drift A–B once the plate has warmed up
+  "16k4brb": "anahtarlamalı kayma", // drift with the switching
+  "1bicsne": "kapalı", // off
+  "1d4yy65": "Isınma", // Warming up
+  "1fcg5ie": "Bir çevrim, ısınmış", // One cycle, warmed up
+  "ky5fjg": "Bir çevrim boyunca A ile B arasındaki kayma", // Drift between A and B over one cycle
+  "1psbqza": "tepeden tepeye", // peak to peak
+  "1x06rqo": "çevrimde # · A–B kayması #", // # into the cycle · drift A–B #
+  "poptfu": "Modlara bağlı yük", // Payload, linked to the modes
+  "1ro1lcs": "hareketli kütlenin oranı; tek bir yük, kütleyi ve mod frekanslarını birlikte değiştirir", // share of the moving mass; one payload changes the mass and the mode frequencies together
+  "ejluoy": "Yükün modlarca hissedilen oranı", // Share of the payload that the modes feel
+  "fkewkp": "0 = bir düğüm noktasında durur, 100 = modla birlikte tam hareket eder", // 0 = it sits at a node, 100 = it moves fully with the mode
+  "1dz7rok": "Değişen yük ± %40, kütle ve modlar bağlı", // Changing payload ± 40 %, mass and modes linked
+  "1aaq8zb": "Toleranslar her zaman bağımsız değildir. Daha ağır bir yük geçiş frekansını <em>ve</em> mod frekanslarını düşürür, daha hafif bir yük ikisini de yükseltir. Ayrı ayrı çekildiklerinde hiçbir gerçek makinede olmayan birleşimler ortaya çıkabilir veya gerçek olanlar kaçırılabilir. Taşınan yük için bağlı yükü kullanın, kütle toleransını parçaların kendisi için bırakın.", // Tolerances are not always independent. A heavier payload lowers the crossover <em>and</em> the mode frequencies, a lighter one raises both. Drawn separately, the two can meet in combinations that no real machine has, or miss the ones it does have. Use the linked payload for the load, and keep the mass tolerance for the parts themselves.
+  "5x14ie": "Denetleyici, nominal geçiş frekansına ölçeklenmiş olarak PID tasarımcısındaki denetleyicidir. Kütleleri ve mod frekanslarını birlikte değiştiren bağlı yük dışında her parametre bağımsız olarak değişir: f ∝ 1/√(1 + oran × yük). Kararlılık, model süreçlerde kapalı döngü kutuplarından (gecikme 2. dereceden Padé olarak), ölçülmüş bir FRF'de paylardan gelir. Etki tahminleri doğrusaldır ve etkileşimleri yok sayar.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently, except the linked payload, which moves the masses and the mode frequencies together: f ∝ 1/√(1 + share × payload). Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.
+  "12r3yl7": "Yük (bağlı)", // Payload (linked)
+  "1if5zjd": "Yüke göre faz payı, diğer her şey nominal", // Phase margin over the payload, everything else nominal
+  "1yjlxi6": "Yükün değişimi [hareketli kütlenin %'si]", // Change of the payload [% of the moving mass]
+  "104lmwn": "Kaynak iki kat ısı verir, ama yalnızca zamanın yarısında, 2 dakikalık çevrimlerle. Ortalama kaymaya ne olur?", // The source gives twice the heat, but only half of the time, in cycles of 2 minutes. What happens to the average drift?
+  "1kgy89q": "Hiçbir şey: ortalama ısı aynıdır. Ama kayma artık her çevrimde bu ortalamanın etrafında, onun yaklaşık beşte biri kadar salınır. Kalibrasyon bu dalgalanmayı gideremez.", // Nothing: the average heat is the same. But the drift now swings around that average in every cycle, by about a fifth of it. Calibration cannot remove that ripple.
+  "xjpk98": "farklı periyotlar: iki dalgalanma toplandı, en kötü durum", // different periods: both ripples added, the worst case
+  "xxsis": "Dışarıda bırakılan kesikler", // Cut-outs left out
+  "1xrjtev": "#'lik bir ızgara hücresinden küçük", // smaller than a grid cell of #
+  "1cif7c0": "Yer değiştirme ASD'si [m/√Hz]", // Displacement ASD [m/√Hz]
+  "joznq1": "Yer değiştirme PSD'si [m²/Hz]", // Displacement PSD [m²/Hz]
+  "1vwk0yy": "İvme ASD'si [(m/s²)/√Hz]", // Acceleration ASD [(m/s²)/√Hz]
+  "1pewy79": "İvme PSD'si [(m/s²)²/Hz]", // Acceleration PSD [(m/s²)²/Hz]
+  "v53y7": "verideki değerler", // values in the data
+  "ppls6q": "olduğu gibi", // as it is
+  "qz792p": "× |S| (PID): zemin veya referans bozucusu", // × |S| (PID): floor or reference disturbance
+  "1lws3dk": "× |T| (PID): sensör gürültüsü", // × |T| (PID): sensor noise
+  "17npdtr": "× |G·S| (PID): kuvvet, veriler m yerine N", // × |G·S| (PID): force, data in N instead of m
+  "1ntdzra": "# nokta, # ile # arası", // # points, # to #
+  "1gyj6we": "# noktadan indirgendi", // condensed from # points
+  "pw8zzo": "Sürüm 1.10 · E. Tozlu", // Version 1.10 · by E. Tozlu
+  "8ppsg9": "Kaynak ekle", // Add source
+  "79btcf": "Ölçülmüş spektrum ekle", // Add measured spectrum
+  "yhrqyc": "Örnek bütçeyi geri yükle", // Restore example budget
+  "rue11": "Döngü üzerinden", // Through the loop
+  "n8kdq4": "Dosya aç", // Open a file
+  "11v3eu9": "Örnek verileri yükle", // Load example data
 };

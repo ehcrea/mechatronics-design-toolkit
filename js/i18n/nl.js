@@ -1107,7 +1107,6 @@ TK_I18N.nl = {
   "1o1liob": "Een resonantie bij de kruisfrequentie is de gebruikelijke oorzaak van falen. Houd de kruisfrequentie minstens een factor 3–5 onder een niet-gecoloceerde mode, of onderdruk die met een bredere notch als haar frequentie varieert.", // A resonance near the crossover is the usual cause of failures. Keep the crossover at least
   "3v7gks": "Vertraging kost fase in verhouding tot de kruisfrequentie: bij bandbreedtes in het kilohertzgebied tellen een paar microseconden.", // Delay costs phase in proportion to the crossover frequency: a few microseconds matter at k
   "5twsth": "Bij een gemeten FRF kunnen alleen de versterking en de vertraging variëren: de meting zelf legt de rest vast.", // With a measured FRF, only the gain and the delay can be varied: the measurement itself fix
-  "12l3cou": "De regelaar is die uit de PID-ontwerper, geschaald op zijn nominale kruisfrequentie. Elke parameter varieert onafhankelijk. Stabiliteit volgt voor modelprocessen uit de polen van de gesloten lus (vertraging als Padé van de 2e orde) en voor een gemeten FRF uit de marges. De effectschattingen zijn lineair en negeren interacties.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each par
   "1d37lme": "Boek: 4.3.1–4.3.2 (gevoeligheid, stabiliteitsmarges en robuustheid), 4.4 (PID-ontwerp voor massa- en veergelagerde processen), 3.3 (modale som).", // Book: 4.3.1–4.3.2 (sensitivity, stability margins and robustness), 4.4 (PID design on mass
   "djm6rn": "Welke tolerantie telt", // Which tolerance matters
   "7e50jn": "# onzekere parameters", // # uncertain parameters
@@ -1184,7 +1183,6 @@ TK_I18N.nl = {
   "1jwi4ah": "Bij de storingsfrequentie", // At the disturbance frequency
   "ap4v9d": "Sweep door de resonantie", // Sweep through the resonance
   "9m63vt": "Opwarmen na het inschakelen van de bron", // Warming up after the source is switched on
-  "1d4hvwt": "De kleuren gebruiken de schaal van de stationaire kaart hierboven. De balk toont de drift tussen A en B als deel van de eindwaarde: na één tijdconstante τ is ongeveer twee derde bereikt.", // The colours use the scale of the steady-state map above. The bar shows the drift between A
   "1sbdwv2": "Drift tussen A en B als deel van de eindwaarde", // Drift between A and B as a share of its final value
   "1ilocwv": "# τ · drift A–B #", // # τ · drift A–B #
   "1jnzvht": "De spoel aan het werk", // The coil at work
@@ -1533,7 +1531,81 @@ TK_I18N.nl = {
   "2pb69u": "Een echte simulatie van de lus: PID-regeling, 0,2 ms vertraging en een feedforward die er 5 % naast zit. De groene band is de ±30 nm die de meting toestaat. <a href=\"#pid\">Stem je eigen lus af</a>", // A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a>
   "1s6s7nv": "Uitgewerkt voorbeeld: ontwerp een stage in 7 stappen", // Worked example: design a stage in 7 steps
   "1kf7th6": "Eén stage van 10 kg, van de eerste beweging tot het foutenbudget. Elke stap opent een module met de voorbeeldwaarden, en je eigen invoer blijft bewaard.", // One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.
-  "1tf4f6e": "Versie 1.9 · door E. Tozlu", // Version 1.9 · by E. Tozlu
   "1nvvgy7": "Dit menu toont alle modules per onderwerp, en de tabbladen ernaast tonen de modules van het huidige onderwerp. De rondleiding gaat verder bij de module massa–veer–demper.", // This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.
   "mp0vu5": "Kleine experimenten: raad eerst het antwoord en druk dan op de knop. De voorbeeldwaarden worden geladen, en je kunt je eigen invoer altijd terugzetten.", // Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.
+  "1vx0wyj": "Rond", // Round
+  "6dmxwu": "Rechthoek", // Rectangle
+  "15hlqfz": "breedte", // width
+  "1nb00ua": "hoogte", // height
+  "1g9t650": "Uitsparing verwijderen", // Remove cut-out
+  "18pwwy4": "Gemeten spectrum", // Measured spectrum
+  "x2w9eu": "Nog geen gegevens: er zijn minstens 2 regels met een frequentie en een waarde nodig.", // No data yet: at least 2 rows with a frequency and a value are needed.
+  "1lnog7x": "Buiten de gemeten band telt deze bron als nul.", // Outside the measured band this source counts as zero.
+  "eeb19h": "Een gemeten spectrum is beter dan een schatting. Vloertrillingen komen meestal als versnellingsspectrum: de tool deelt de PSD door (2πf)⁴ om de verplaatsing te krijgen, en de lus vormt die met |S|. Controleer of je analyser een ASD (per √Hz) of een PSD (per Hz) geeft, en of de waarden enkelzijdig zijn.", // A measured spectrum beats a guess. Floor vibration usually comes as an acceleration spectrum: the tool divides the PSD by (2πf)⁴ to get displacement, and the loop shapes it with |S|. Check whether your analyser gives an ASD (per √Hz) or a PSD (per Hz), and one-sided values.
+  "3qnvnp": "Gemeten spectra", // Measured spectra
+  "wmjbcz": "Plak twee kolommen, de frequentie in Hz en het spectrum, of open een tekstbestand. Kopregels worden overgeslagen. De gegevens blijven in deze browser. Een lange meting wordt teruggebracht tot 300 punten; elk punt houdt het gemiddelde vermogen van zijn band.", // Paste two columns, frequency in Hz and the spectrum, or open a text file. Header lines are skipped. The data stay in this browser. A long measurement is condensed to 300 points; each point keeps the average power of its band.
+  "nnhuzi": "Meer uitsparingen", // More cut-outs
+  "uzgkz7": "rond of rechthoekig, middelpunt x, y en afmetingen in mm", // round or rectangular, centre x, y and size in mm
+  "13phf3x": "Aan-tijd van de bron", // On-time of the source
+  "179iy7f": "100 % = altijd aan; de warmte hierboven geldt zolang de bron aan is", // 100 % = always on; the heat above is the heat while it is on
+  "1q5j75f": "Bronnen die in- en uitschakelen", // Sources that switch on and off
+  "1c1ms7v": "Periode van de bron", // Period of the source
+  "1bjcjp5": "Aan-tijd van de tweede bron", // On-time of the second source
+  "1y6vnor": "Periode van de tweede bron", // Period of the second source
+  "1bnd4nt": "Frameplaat met vier uitsparingen", // Frame plate with four pockets
+  "g1phls": "Verwarming met thermostaat: 10 W, de helft van de tijd, elke 2 minuten", // Heater with a thermostat: 10 W, half of the time, every 2 minutes
+  "16kamyu": "Een thermostaat, een motor die één keer per cyclus beweegt of een knipperende lamp verwarmt de plaat in pulsen. De gemiddelde drift volgt de gemiddelde warmte. Daarbovenop rimpelt de drift mee met het schakelen. De plaat is een laagdoorlaatfilter: een schakelperiode die veel korter is dan de tijdconstante is nauwelijks te zien, en een punt ver van de bron voelt de rimpel zwakker en later dan een punt dichtbij.", // A thermostat, a motor that moves once per cycle or a lamp that blinks heats the plate in pulses. The mean drift follows the average heat. On top of it the drift ripples with the switching. The plate is a low-pass filter: a switching period much shorter than the time constant hardly shows, and a point far from the source sees less ripple, and later, than a point close to it.
+  "yvdsyp": "Hier is s(t) de drift nadat de bron één keer is ingeschakeld, T de periode en D het deel van de tijd dat de bron aan is.", // Here s(t) is the drift after switching the source on once, T the period and D the share of the time it is on.
+  "h43jf2": "Uitsparingen en sleuven laten smalle ribben over, en de warmte moet zich daar doorheen wringen. Een sleuf tussen de bron en de meetlijn werkt als thermische barrière, maar maakt de plaat ook minder stijf.", // Pockets and slots leave narrow ribs, and the heat has to squeeze through them. A slot between the source and the measurement line works as a thermal barrier, but it also makes the plate less stiff.
+  "nwd9cj": "Kalibratie verwijdert de gemiddelde drift, niet de rimpel. Verkort de schakelperiode, of houd de warmte constant met een dummybelasting die aan is als de bron uit is.", // Calibration removes the mean drift, not the ripple. Shorten the switching period, or keep the heat constant with a dummy load that is on when the source is off.
+  "1ery5jj": "De kleuren gebruiken de schaal van de stationaire kaart hierboven. De balk toont de drift tussen A en B als deel van de eindwaarde: na één tijdconstante τ is ongeveer twee derde bereikt. Bij een schakelende bron gebruikt deze weergave de gemiddelde warmte; kies \"Eén cyclus, opgewarmd\" om het schakelen te zien.", // The colours use the scale of the steady-state map above. The bar shows the drift between A and B as a share of its final value: after one time constant τ it has reached about two thirds. With a source that switches, this view uses its average heat; choose “One cycle, warmed up” to see the switching.
+  "ckmop4": "gemiddelde over de cycli · # uit elkaar · gemiddelde stijging #", // average over the cycles · # apart · mean rise #
+  "1s821mp": "Driftrimpel, piek-piek", // Drift ripple, peak to peak
+  "1lb1a9h": "in elke cyclus van #", // in every cycle of #
+  "12k9qj3": "Heetste moment bij een bron", // Hottest moment at a source
+  "207t2f": "aan het eind van een aan-periode", // at the end of an on-time
+  "1qhduuj": "bij de bron, gemiddelde over de cycli", // at the source, average over the cycles
+  "1xhcpo4": "Drift A–B nadat het schakelen begint", // Drift A–B after the switching starts
+  "6hfodk": "gemiddelde", // average
+  "1t7qset": "Drift A–B als de plaat is opgewarmd", // Drift A–B once the plate has warmed up
+  "16k4brb": "drift met het schakelen", // drift with the switching
+  "1bicsne": "uit", // off
+  "1d4yy65": "Opwarmen", // Warming up
+  "1fcg5ie": "Eén cyclus, opgewarmd", // One cycle, warmed up
+  "ky5fjg": "Drift tussen A en B over één cyclus", // Drift between A and B over one cycle
+  "1psbqza": "piek-piek", // peak to peak
+  "1x06rqo": "# in de cyclus · drift A–B #", // # into the cycle · drift A–B #
+  "poptfu": "Lading, gekoppeld aan de modes", // Payload, linked to the modes
+  "1ro1lcs": "deel van de bewegende massa; één lading verandert de massa en de modefrequenties samen", // share of the moving mass; one payload changes the mass and the mode frequencies together
+  "ejluoy": "Deel van de lading dat de modes voelen", // Share of the payload that the modes feel
+  "fkewkp": "0 = de lading zit in een knoop, 100 = ze beweegt volledig mee met de mode", // 0 = it sits at a node, 100 = it moves fully with the mode
+  "1dz7rok": "Wisselende lading ± 40 %, massa en modes gekoppeld", // Changing payload ± 40 %, mass and modes linked
+  "1aaq8zb": "Toleranties zijn niet altijd onafhankelijk. Een zwaardere lading verlaagt de kruisfrequentie <em>en</em> de modefrequenties, een lichtere verhoogt beide. Los van elkaar getrokken kunnen ze combinaties geven die geen echte machine heeft, of de echte combinaties missen. Gebruik de gekoppelde lading voor de last en houd de massatolerantie voor de onderdelen zelf.", // Tolerances are not always independent. A heavier payload lowers the crossover <em>and</em> the mode frequencies, a lighter one raises both. Drawn separately, the two can meet in combinations that no real machine has, or miss the ones it does have. Use the linked payload for the load, and keep the mass tolerance for the parts themselves.
+  "5x14ie": "De regelaar is die uit de PID-ontwerper, geschaald op zijn nominale kruisfrequentie. Elke parameter varieert onafhankelijk, behalve de gekoppelde lading, die de massa's en de modefrequenties samen verschuift: f ∝ 1/√(1 + deel × lading). Stabiliteit volgt voor modelprocessen uit de polen van de gesloten lus (vertraging als Padé van de 2e orde) en voor een gemeten FRF uit de marges. De effectschattingen zijn lineair en negeren interacties.", // The controller is the one from the PID designer, scaled to its nominal crossover. Each parameter varies independently, except the linked payload, which moves the masses and the mode frequencies together: f ∝ 1/√(1 + share × payload). Stability comes from the closed-loop poles (delay as a 2nd-order Padé) for model plants, and from the margins for a measured FRF. The effect estimates are linear and ignore interactions.
+  "12r3yl7": "Lading (gekoppeld)", // Payload (linked)
+  "1if5zjd": "Fasemarge over de lading, al het andere nominaal", // Phase margin over the payload, everything else nominal
+  "1yjlxi6": "Verandering van de lading [% van de bewegende massa]", // Change of the payload [% of the moving mass]
+  "104lmwn": "De bron geeft twee keer zoveel warmte, maar slechts de helft van de tijd, in cycli van 2 minuten. Wat gebeurt er met de gemiddelde drift?", // The source gives twice the heat, but only half of the time, in cycles of 2 minutes. What happens to the average drift?
+  "1kgy89q": "Niets: de gemiddelde warmte is gelijk. Maar de drift schommelt nu in elke cyclus rond dat gemiddelde, met ongeveer een vijfde ervan. Die rimpel kan kalibratie niet verwijderen.", // Nothing: the average heat is the same. But the drift now swings around that average in every cycle, by about a fifth of it. Calibration cannot remove that ripple.
+  "xjpk98": "verschillende perioden: beide rimpels opgeteld, het ongunstigste geval", // different periods: both ripples added, the worst case
+  "xxsis": "Weggelaten uitsparingen", // Cut-outs left out
+  "1xrjtev": "kleiner dan een roostercel van #", // smaller than a grid cell of #
+  "1cif7c0": "Verplaatsings-ASD [m/√Hz]", // Displacement ASD [m/√Hz]
+  "joznq1": "Verplaatsings-PSD [m²/Hz]", // Displacement PSD [m²/Hz]
+  "1vwk0yy": "Versnellings-ASD [(m/s²)/√Hz]", // Acceleration ASD [(m/s²)/√Hz]
+  "1pewy79": "Versnellings-PSD [(m/s²)²/Hz]", // Acceleration PSD [(m/s²)²/Hz]
+  "v53y7": "waarden in de gegevens", // values in the data
+  "ppls6q": "ongewijzigd", // as it is
+  "qz792p": "× |S| (PID): vloer- of referentieverstoring", // × |S| (PID): floor or reference disturbance
+  "1lws3dk": "× |T| (PID): sensorruis", // × |T| (PID): sensor noise
+  "17npdtr": "× |G·S| (PID): kracht, gegevens in N in plaats van m", // × |G·S| (PID): force, data in N instead of m
+  "1ntdzra": "# punten, # tot #", // # points, # to #
+  "1gyj6we": "teruggebracht vanuit # punten", // condensed from # points
+  "pw8zzo": "Versie 1.10 · door E. Tozlu", // Version 1.10 · by E. Tozlu
+  "8ppsg9": "Bron toevoegen", // Add source
+  "79btcf": "Gemeten spectrum toevoegen", // Add measured spectrum
+  "yhrqyc": "Voorbeeldbudget herstellen", // Restore example budget
+  "rue11": "Door de lus", // Through the loop
+  "n8kdq4": "Bestand openen", // Open a file
+  "11v3eu9": "Voorbeeldgegevens laden", // Load example data
 };

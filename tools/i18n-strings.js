@@ -22,6 +22,7 @@ const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the i
   'Play', 'Pause', 'Animation time', 'Animation speed', 'What the animation shows', 'input too fast to draw', 'Mass motion clipped: not to scale',
   'All modules', 'In one sentence', 'Continue with', 'Predict, then check', 'Try it', 'Again', 'Example values are loaded.', 'Put my inputs back', 'Keep these',
   'Worked example, step # of #', 'Back', 'Next step', 'Leave the example', 'Finish', 'Open the budget',
+  'Round', 'Rectangle', 'width', 'height', 'Remove cut-out', 'Measured spectrum', 'No data yet: at least 2 rows with a frequency and a value are needed.', 'Outside the measured band this source counts as zero.',
   'a filter section has a pole outside the unit circle after rounding'];
 
 /* Runs every module (defaults, every preset, every option of every select) in collection mode: each string the
@@ -58,6 +59,11 @@ function strings() {
   TK.byId.pid.presets.forEach((p, i) => { if (p.values.plant === 'measured') { h.run('pid', i); h.run('robust'); } });
   // a heat source that falls inside the plate's hole
   h.run('plate', 0, { hd: 100, hx: 100, hy: 100, s: 20 });
+  // two sources with different periods, and a cut-out smaller than the grid
+  h.run('plate', 0, { P2: 3, du1: 50, du2: 30, per1: 120, per2: 77, cuts: 'o,5,5,1' });
+  // the error budget with a measured spectrum, and the notes under its data
+  { const h2 = load({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'x', type: 'psd', p1: 1, p2: 'aasd', shape: 'S', data: '1 1e-6\n9 1e-6' }]) }); h2.TK._collect = out; h2.run('deb'); h2.TK._collect = null; }
+  TK.td(`${120} points, ${TK.si(1, 'Hz')} to ${TK.si(1500, 'Hz')}`); TK.td(`σ = ${TK.si(1e-9, 'm')}`); TK.td(`condensed from ${4096} points`);
   // the error budget with each kind of slow drift switched on
   for (const p2 of ['thermal', 'air', 'plate']) { const h2 = load({ 'mtk:deb-rows': JSON.stringify([{ on: true, name: 'x', type: 'qs', p1: 1, p2 }]) }); h2.TK._collect = out; h2.run('deb'); h2.TK._collect = null; }
   TK._collect = null;

@@ -512,7 +512,6 @@ TK_I18N.de = {
   "vbjc34": "Vereinfachte, lineare Modelle mit konzentrierten Parametern für den Konzeptentwurf und Plausibilitätsprüfungen. Prüfen Sie endgültige Entwürfe mit detaillierten Modellen und Messungen. Abschnittsnummern beziehen sich auf die 3. überarbeitete Auflage (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Weitere Ingenieurwerkzeuge", // More engineering tools
   "dpmjo6": "MIT-Lizenz", // MIT License
-  "1a0ejl": "Version 1.8 · von E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Eine kostenlose, browserbasierte Sammlung von Rechnern und visuellen Erklärungen für Ingenieure, Konstrukteure und Studierende, die an hochpräzisen Bewegungssystemen arbeiten: Masse-Feder-Dynamik und Eigenmoden, Schwingungsisolation, PID-Loop-Shaping mit Export als digitaler C-Code, Trajektorien und Vorsteuerung, Lorentz-, Reluktanz- und Piezoaktoren, OPV-Filter, Schaltverstärker, dynamische Fehlerbudgets, thermische Drift, Abtastung und Präzisions-Schnellrechner. Alle Berechnungen laufen in Ihrem Browser, und jedes Modul zeigt seine Gleichungen. Entwürfe lassen sich in einer Datei speichern und daraus öffnen. Jedes Modul hat einen Link zum Teilen und einen druckbaren Bericht, und die Oberfläche gibt es auf Englisch, Deutsch, Niederländisch, Türkisch und Spanisch.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Die Modelle folgen der öffentlichen Literatur zum mechatronischen Entwurf, vor allem <i>The Design of High Performance Mechatronics</i>, 3. überarbeitete Auflage, von R. Munnig Schmidt, G. Schitter, A. Rankers und J. van Eijk (IOS Press / Delft University Press, 2020). Abschnittsnummern beziehen sich auf dieses Buch. Abbildungen sind neu gezeichnet und der Text ist sinngemäß wiedergegeben. Keine Verbindung zu den Autoren oder dem Verlag und nicht von ihnen unterstützt.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Erstellt von E. Tozlu. Weitere Ingenieurwerkzeuge auf <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> und <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1350,4 +1349,191 @@ TK_I18N.de = {
   "4td0ca": "Unter dem Rechner erklärt jedes Modul sein Modell, die Gleichungen und die Entwurfsregeln des Buchs, mit den Abschnittsnummern zum Nachschlagen.", // Below the calculator, each module explains its model, the equations and the book's design 
   "iec1b4": "Sprache, Hilfe und Design", // Language, help and theme
   "15gjhiy": "Wechseln Sie hier die Sprache oder zwischen hell und dunkel. Über enthält Hintergründe und startet diese Tour erneut. Die Entwurfsdatei auf der Übersichtsseite speichert alle Module auf einmal.", // Switch the language or between light and dark here. About has background and starts this t
+  "620e9h": "Alle Module", // All modules
+  "yxhccj": "In einem Satz", // In one sentence
+  "pcl1hg": "Weiter mit", // Continue with
+  "1yc7mn1": "Erst schätzen, dann prüfen", // Predict, then check
+  "1c7r8bb": "Ausprobieren", // Try it
+  "ootbe7": "Nochmal", // Again
+  "1fydf1y": "Beispielwerte sind geladen.", // Example values are loaded.
+  "qb37dg": "Meine Eingaben zurückholen", // Put my inputs back
+  "18fqem7": "Diese behalten", // Keep these
+  "1e30p3g": "Durchgerechnetes Beispiel, Schritt # von #", // Worked example, step # of #
+  "1bhqoze": "Nächster Schritt", // Next step
+  "1bnyhn9": "Beispiel verlassen", // Leave the example
+  "185ucaa": "Fertig", // Finish
+  "10wpdt7": "Budget öffnen", // Open the budget
+  "f5796e": "Was die Elektronik mit einem Signal macht", // What the electronics do to a signal
+  "md6o01": "Auch ein Filter weit oberhalb der Durchtrittsfrequenz verzögert das Signal ein wenig, und der Regelkreis bezahlt diese Verzögerung mit Phasenreserve. Die zweite Ansicht verlangt am Ausgang ein großes Signal mit steigender Frequenz. Oberhalb der Großsignalbandbreite kann der Ausgang nicht mehr folgen, und aus dem Sinus wird ein Dreieck.", // A filter far above the crossover still delays the signal a little, and the motion loop pays for that delay in phase margin. The second view asks the output for a large signal at a rising frequency. Above the full-power bandwidth the output can no longer follow and turns into a triangle.
+  "nn2tpw": "Eine Sinuswelle und ihre verzögerte Kopie nach Filter und Verstärker", // A sine wave and its delayed copy after the filter and the amplifier
+  "1jgjtkn": "Filter", // filter
+  "1x7x75w": "Verstärker", // amplifier
+  "1q69bas": "verlorene Phase", // lost phase
+  "3g87pn": "f = # · der Ausgang eilt #° nach, wie bei einer Verzögerung von #", // f = # · the output lags #°, like a delay of #
+  "15dhk52": "Phasennacheilung an der Durchtrittsfrequenz", // Phase lag at the loop crossover
+  "1y48d5r": "Anstiegsrate: zu schnell, zu groß", // Slew rate: too fast, too large
+  "q0vufd": "Eine Sinuswelle, die durch die Anstiegsrate des Verstärkers begrenzt wird", // A sine wave that is limited by the slew rate of the amplifier
+  "1ipt42h": "Operationsverstärker", // op-amp
+  "1lojuni": "gewünscht", // wanted
+  "15neddg": "erreichte Amplitude", // amplitude reached
+  "g62d3f": "f = # · Großsignalbandbreite #", // f = # · full-power bandwidth #
+  "lla0dm": "Zwei Wege, einen Nanometer zu messen", // Two ways to measure a nanometre
+  "qber5g": "Eine Führung, die um Mikroradiant kippt, bewegt alles, was nicht auf der Maßstabsachse liegt, und der Maßstab merkt es nicht. Die zweite Ansicht zeigt, wie ein Interferometer Hell und Dunkel zählt und warum die Wellenlänge des Lichts sein Lineal ist.", // A guide that tilts by microradians moves everything that is not on the scale axis, and the scale does not notice. The second view shows how an interferometer counts light and dark, and why its ruler is the wavelength of the light.
+  "aax46x": "Ein kippender Schlitten: Der interessierende Punkt bewegt sich seitlich, während die Maßstabsanzeige gleich bleibt", // A carriage that tilts: the point of interest moves sideways while the scale reading stays the same
+  "ihkqe3": "Fehler der Anzeige", // scale reading error
+  "1f31z23": "Fehler am Punkt", // error at the point
+  "53rwr0": "Kippung vergrößert gezeichnet", // tilt drawn enlarged
+  "jn8v8o": "Kippung = # · Fehler = d · Kippung", // tilt = # · error = d · tilt
+  "15q6lbf": "Abbe-Fehler: eine kippende Führung", // Abbe error: a tilting guide
+  "166gn9z": "Interferometer: Streifen zählen", // Interferometer: counting fringes
+  "7tyhyk": "Interferometer mit bewegtem Spiegel und dem Lichtsignal am Detektor", // Interferometer with a moving mirror and the light signal on the detector
+  "17qyh70": "Laser", // laser
+  "197pp6g": "fester Spiegel", // fixed mirror
+  "v9hffz": "Detektor", // detector
+  "15wgh6q": "bewegter Spiegel", // moving mirror
+  "1w0xyyb": "Licht am Detektor", // light on the detector
+  "1j790tk": "# Streifen = #", // # fringes = #
+  "5ncu40": "ein Streifen = λ/k = # · ein Zählschritt = #", // one fringe = λ/k = # · one count = #
+  "1y0co2l": "Dem Stab beim Wachsen zusehen", // Watch the bar grow
+  "mibo9a": "Eine Wärmequelle erwärmt zuerst ihr eigenes Ende. Die Wärme braucht Zeit, um sich auszubreiten. Deshalb geht die Drift noch lange weiter, wenn sich das Teil an der Quelle schon warm anfühlt. In der zweiten Ansicht schwankt der ganze Raum: Ein schwerer Stab folgt spät und schwächer. Darum schützt thermische Masse nur vor schnellen Änderungen.", // A heat source warms its own end first. The heat needs time to spread, so the drift goes on long after the part near the source feels warm. In the second view the whole room swings: a heavy bar follows late and by less, and that is why thermal mass protects against fast changes only.
+  "iw0fi2": "Ein Stab, der am rechten Ende geheizt wird und wächst", // A bar that is heated at its right end and grows
+  "1dtiv82": "Temperatur entlang des Stabs", // temperature along the bar
+  "9jpymr": "Wärme", // heat
+  "1jhinko": "Ausdehnung vergrößert gezeichnet", // expansion drawn enlarged
+  "xr7z8z": "Drift des Endes", // drift of the end
+  "1mpwxma": "# nach dem Einschalten", // # after switch-on
+  "1pef40y": "# min nach dem Einschalten", // # min after switch-on
+  "yiawbu": "# h nach dem Einschalten", // # h after switch-on
+  "1hlb7ie": "Wärmequelle eingeschaltet", // Heat source switched on
+  "1immn0j": "Raumtemperatur schwankt", // Room temperature swings
+  "45b2nz": "Ein Stab in einem Raum, dessen Temperatur langsam schwankt", // A bar in a room whose temperature swings slowly
+  "fj9bp6": "Raum", // room
+  "wxttsq": "Stab", // bar
+  "1g97xr0": "Schwankung # min · der Stab folgt # min später mit # % der Schwankung", // swing # min · the bar follows # min later with # % of the swing
+  "14bkvli": "# d nach dem Einschalten", // # d after switch-on
+  "16odeom": "Wie sich Massen, Federn und Böden bewegen", // How masses, springs and floors move
+  "yilmwx": "Wie der Tisch dorthin fährt, wo er hin soll", // How to make the stage go where you want
+  "8h08kh": "Aktoren und Elektronik", // Actuators and electronics
+  "1yy2lem": "Was drückt und was es antreibt", // What pushes, and what drives it
+  "q9csk9": "Messung und Fehler", // Measurement and errors
+  "1j6aexc": "Was die letzten Nanometer begrenzt", // What limits the last nanometres
+  "1qb5h8z": "Unterhalb der Resonanz hält die Feder die Masse. Oberhalb hält sie nur noch ihre Trägheit.", // Below resonance the spring holds the mass. Above resonance only its inertia does.
+  "620iu3": "Sie machen die Lagerung viermal so steif. Wie stark steigt die Eigenfrequenz?", // You make the support four times stiffer. How much does the natural frequency rise?
+  "oc5kve": "Sie verdoppelt sich nur. Die Eigenfrequenz wächst mit der Wurzel aus k/m, also kostet jeder Faktor zwei einen Faktor vier an Steifigkeit.", // It only doubles. The natural frequency grows with the square root of k/m, so every factor of two costs a factor of four in stiffness.
+  "7p54cl": "Sie dämpfen zehnmal stärker, um die Resonanz zu beruhigen. Kommt jetzt weniger von der Bodenschwingung mit 50 Hz durch?", // You add ten times more damping to calm the resonance. Does less of the 50 Hz floor vibration get through?
+  "1a4l1un": "Nein, etwa dreimal mehr. Oberhalb der Resonanz ist der Dämpfer ein zweiter Weg vom Boden zur Masse. Er beruhigt die Spitze und verdirbt die Isolation.", // No, about three times more. Above resonance the damper is a second path from the floor to the mass. It calms the peak and spoils the isolation.
+  "x8rc0i": "Ein Tisch ist nie eine einzige starre Masse. Die erste innere Eigenform bestimmt, wie schnell die Regelung sein darf.", // A stage is never one rigid mass. The first internal mode sets how fast the control can be.
+  "huaqvs": "Insgesamt bleiben es 3 kg, aber Sie teilen sie gleichmäßig auf beide Körper auf. Was passiert mit der inneren Eigenfrequenz?", // The total stays 3 kg, but you split it equally over the two bodies. What happens to the internal mode?
+  "7kh1z3": "Sie fällt auf den kleinsten Wert für diese Verbindung. Eine gleiche Aufteilung ergibt die größte reduzierte Masse. Ein leichtes Teil auf einem schweren schwingt mit höherer Frequenz.", // It drops to its lowest value for this link. An equal split gives the largest reduced mass. A light part on a heavy one resonates at a higher frequency.
+  "1nq2zw9": "Sie halbieren die Masse des zweiten Körpers. Wie viel gewinnt die sichere Durchtrittsfrequenz?", // You halve the mass of the second body. How much does the safe crossover gain?
+  "3b3njm": "Etwa 30 %. Die reduzierte Masse sinkt von 0,67 auf 0,4 kg, und die Frequenz folgt ihrer Wurzel.", // About 30 %. The reduced mass falls from 0.67 to 0.4 kg, and the frequency follows its square root.
+  "bqkkv5": "Eine weiche Lagerung isoliert gut. Dämpfung sollte gegen eine ruhige Referenz wirken und nicht gegen den schwankenden Boden.", // A soft mount isolates well. Damping should act against a quiet reference, not against the shaking floor.
+  "xwwjvo": "Die Lagerung geht von 1 Hz auf 0,5 Hz. Wie viel weniger Bodenschwingung kommt bei 10 Hz durch?", // The mounts go from 1 Hz to 0.5 Hz. How much less floor vibration comes through at 10 Hz?
+  "1xgr5un": "Mehr als dreimal weniger. Der Preis ist die Einsenkung durch das Gewicht: viermal so viel, bei einer einfachen Feder etwa ein Meter. Deshalb sind so weiche Lager Luftfedern.", // More than three times less. The price is the sag under gravity: four times more, about a metre for a plain spring. That is why such soft mounts are air springs.
+  "g6cte2": "Sie ersetzen die Skyhook-Dämpfung durch gleich viel gewöhnliche Dämpfung zum Boden. Was passiert bei 10 Hz?", // You replace the skyhook damping by the same amount of ordinary damping to the floor. What happens at 10 Hz?
+  "1digtb5": "Es kommt mehr als fünfmal so viel Schwingung durch. Die Resonanz ist genauso ruhig, aber der Dämpfer überträgt jetzt die Bodenbewegung auf den Rahmen.", // More than five times as much vibration comes through. The resonance is just as calm, but the damper now carries floor motion to the frame.
+  "1a05o3o": "Ein glatter Sollwert regt weniger an. Die Vorsteuerung erledigt die Arbeit, und die Regelung räumt den Rest auf.", // A smooth setpoint excites less. Feedforward does the work, and feedback cleans up what is left.
+  "b7vqs7": "Sie erlauben die doppelte Beschleunigung. Wie viel kürzer wird die Bewegung über 300 mm?", // You allow twice the acceleration. How much shorter does the 300 mm move get?
+  "zynvqb": "Nur etwa 2 %. Wegen der Ruckgrenze erreicht der Tisch die neue Beschleunigung nie, und die meiste Zeit fährt er mit konstanter Geschwindigkeit.", // Only about 2 %. The jerk limit keeps the stage from ever reaching the new acceleration, and most of the time is spent at constant velocity.
+  "n0ong6": "Sie erlauben stattdessen die doppelte Geschwindigkeit. Was macht das mit der Motorwärme?", // You allow twice the velocity instead. What does that do to the motor heat?
+  "e44aqs": "Die Bewegung dauert 100 ms weniger, aber der Motor erzeugt fast dreimal so viel Wärme, weil er über einen viel größeren Teil des Zyklus beschleunigt.", // The move takes 100 ms less, but the motor gets almost three times as hot, because it accelerates for a much larger part of the cycle.
+  "di6gmi": "Bandbreite kauft man mit Phase. Jede Verzögerung und jede Resonanz nimmt etwas davon weg.", // Bandwidth is bought with phase. Every delay and every resonance takes some of it away.
+  "125hu1z": "Eine Millisekunde Verzögerung kommt in den Regelkreis. Was bleibt von der Phasenreserve?", // One millisecond of delay enters the loop. What is left of the phase margin?
+  "1adh6sn": "Nur etwa 13°. Eine Verzögerung kostet 360° × Durchtrittsfrequenz × Verzögerung: hier 36° bei 100 Hz.", // Only about 13°. A delay costs 360° × crossover frequency × delay: here 36° at 100 Hz.
+  "1ollpkv": "Sie wollen die doppelte Durchtrittsfrequenz. Wie viel mehr Verstärkung braucht der Regler?", // You want twice the crossover frequency. How much more gain does the controller need?
+  "rp1vnx": "Viermal mehr. Oberhalb ihrer eigenen Resonanz ist die Strecke eine reine Masse, und die Antwort einer Masse fällt mit dem Quadrat der Frequenz.", // Four times more. Above its own resonance the plant is a pure mass, and the response of a mass falls with the square of the frequency.
+  "waqdgc": "Ein Regelkreis, der auf dem Papier funktioniert, muss auch an der schlechtesten ausgelieferten Maschine funktionieren.", // A loop that works on paper must also work on the worst machine you ship.
+  "my0805": "Die bewegte Masse kann um ±40 % schwanken, zum Beispiel mit und ohne Nutzlast. Wie weit streut die Durchtrittsfrequenz?", // The moving mass can vary by ±40 %, for example with and without a payload. How far does the crossover spread?
+  "2qzu81": "Viel weiter. Ein leichterer Tisch hat eine höhere Durchtrittsfrequenz und ein schwererer eine niedrigere. Der Regler muss seine Phasenreserve also über den ganzen Bereich behalten.", // Much further. A lighter stage crosses over at a higher frequency and a heavier one lower, so the controller has to keep its phase margin over the whole range.
+  "1vf8myd": "Die Verzögerung schwankt um bis zu 200 µs statt um 10 µs. Was passiert mit den schlechtesten Phasenreserven?", // The delay varies by up to 200 µs instead of 10 µs. What happens to the worst phase margins?
+  "4dndn7": "Sie verlieren ein paar Grad. Zeitliches Zittern kostet Phase, genau wie eine feste Verzögerung.", // They lose a few degrees. Jitter in the timing costs phase, just like a fixed delay does.
+  "19ew89s": "Die Kraft ist proportional zum Strom, die Wärme zum Quadrat des Stroms. Magnet und Kupfervolumen entscheiden, wie gut der Motor ist.", // Force is proportional to current, and heat to current squared. The magnet and the copper volume decide how good the motor is.
+  "w1cj3g": "Sie verlangen die doppelte Kraft. Wie viel mehr Wärme erzeugt die Spule?", // You ask for twice the force. How much more heat does the coil make?
+  "1bgve7g": "Viermal mehr. Deshalb sind Spitzenkräfte für einen Moment in Ordnung, und die Effektivkraft über den Zyklus bestimmt die Größe des Motors.", // Four times more. That is why peak forces are fine for a moment, and the RMS force over the cycle sizes the motor.
+  "5mejp8": "Gleicher Spulenraum, aber doppelt so viele Windungen aus dünnerem Draht (R und L viermal so groß). Bleibt der Motor kühler?", // Same coil space, but twice the turns of thinner wire (R and L four times higher). Does the motor run cooler?
+  "3gzi21": "Nein, die Wärme ist genau gleich. Die Windungszahl tauscht nur Strom gegen Spannung. Kühler wird es nur mit mehr Kupfer oder einem stärkeren Magneten.", // No, the heat is exactly the same. The number of turns only trades current against voltage. Cooler needs more copper or a stronger magnet.
+  "1djajd6": "Eisen zieht über kleine Spalte sehr stark, aber es zieht nur, und je näher es kommt, desto stärker.", // Iron pulls hard over small gaps, but only pulls, and it pulls harder the closer it gets.
+  "w9iux5": "Der Luftspalt verdoppelt sich bei gleichem Strom von 0,5 auf 1 mm. Was bleibt von der Kraft?", // The gap doubles from 0.5 to 1 mm at the same current. What is left of the force?
+  "15za3rh": "Ein Viertel. Der Fluss halbiert sich, und die Kraft folgt dem Quadrat des Flusses. Reluktanzaktoren gehören an kleine Spalte.", // A quarter. The flux halves, and the force follows the square of the flux. Reluctance actuators belong at small gaps.
+  "2hfa0p": "Sie halbieren den Strom. Ein einfacher Magnet verliert drei Viertel seiner Kraft. Und der hybride?", // You halve the current. A plain magnet loses three quarters of its force. And the hybrid one?
+  "1wpt2qc": "Genau die Hälfte. Die Vormagnetisierung durch den Permanentmagneten macht aus dem quadratischen Gesetz eine Gerade, und der Regelkreis bekommt eine konstante Verstärkung.", // Exactly half. The permanent-magnet bias turns the square law into a straight line, and the control loop gets a constant gain.
+  "1ccb5az": "Ein Piezo ist eine sehr steife Feder, die man mit Spannung dehnen kann. Die Laststeifigkeit nimmt einen Teil des Hubs weg.", // A piezo is a very stiff spring that you can stretch with voltage. The load stiffness takes part of the stroke.
+  "15rfpjq": "Die Last ist so steif wie der Stapel selbst (278 N/µm). Wie viel Hub bleibt übrig?", // The load is as stiff as the stack itself (278 N/µm). How much stroke is left?
+  "1uipbke": "Die Hälfte des freien Hubs. Der Stapel dehnt die Lastfeder und wird selbst um denselben Betrag gestaucht.", // Half of the free stroke. The stack stretches the load spring and compresses itself by the same amount.
+  "lfvgsl": "Schichten von 50 µm statt 100 µm bei gleicher Spannung. Der Hub verdoppelt sich. Was passiert mit der Geschwindigkeit?", // Layers of 50 µm instead of 100 µm, at the same voltage. The stroke doubles. What happens to the speed?
+  "1f3wupw": "Sie fällt auf ein Viertel. Doppelt so viele Schichten mit jeweils doppelter Kapazität brauchen die vierfache Ladung aus demselben Verstärker.", // It falls to a quarter. Twice as many layers, each with twice the capacitance, need four times the charge from the same amplifier.
+  "91ttn3": "Schalten ist effizient, aber es stört. Das Ausgangsfilter entfernt die Welligkeit und darf selbst nicht schwingen.", // Switching is efficient but noisy. The output filter removes the ripple and must not ring itself.
+  "1wme1ng": "Sie schalten mit 200 kHz statt mit 100 kHz. Was passiert mit der Stromwelligkeit?", // You switch at 200 kHz instead of 100 kHz. What happens to the ripple current?
+  "1o1ett5": "Sie halbiert sich, weil die Drossel nur halb so viel Zeit zum Aufladen hat. Die Schaltverluste verdoppeln sich aber: Sehen Sie sich die Verlustaufteilung an.", // It halves, because the inductor has only half the time to charge. The switching losses double, though: look at the loss breakdown.
+  "1ii0z6a": "Sie lassen das Dämpfungsnetzwerk weg, um zwei Bauteile zu sparen. Was macht das Filter an seiner Eckfrequenz?", // You leave out the damping network to save two parts. What does the filter do at its corner frequency?
+  "1d3gcqu": "Es schwingt mit einer hohen Spitze. Der Verstärker würde jedes Stellsignal und jedes Rauschen nahe dieser Frequenz stark verstärken.", // It rings with a tall peak. The amplifier would strongly amplify any control signal or noise near that frequency.
+  "cjyo92": "Jedes Filter im Sensorpfad kostet Phase an der Durchtrittsfrequenz des Regelkreises.", // Every filter in the sensor path costs phase at the crossover of the motion loop.
+  "1lf20wq": "Sie schieben die Grenzfrequenz des Filters von 2 kHz auf 10 kHz. Wie viel Phase bekommt der Regelkreis zurück?", // You move the filter cut-off from 2 kHz to 10 kHz. How much phase does the loop get back?
+  "19sdi0h": "Mehr als 6°. Weit unterhalb seiner Grenzfrequenz wirkt ein Filter wie eine kleine Verzögerung, und diese wird umgekehrt proportional zur Grenzfrequenz kleiner.", // More than 6°. Well below its cut-off a filter behaves like a small delay, and that delay shrinks in proportion to the cut-off frequency.
+  "1di4u4u": "Sie verlangen vom selben Operationsverstärker eine Verstärkung von 100 statt 10. Was passiert mit der Bandbreite?", // You ask for a gain of 100 instead of 10 from the same op-amp. What happens to the bandwidth?
+  "1ikk7p3": "Sie fällt auf ein Zehntel. Verstärkung mal Bandbreite ist ein festes Budget. Zwei Stufen mit zehn sind viel schneller als eine Stufe mit hundert.", // It falls to a tenth. Gain times bandwidth is a fixed budget. Two stages of ten are much faster than one stage of a hundred.
+  "1dxkwc4": "Addieren Sie Varianzen, nicht Fehler. Die größte Quelle entscheidet, also fangen Sie bei ihr an.", // Add variances, not errors. The largest source decides, so work on that one first.
+  "5entw": "Sie zählen den Fehler erst ab 10 Hz statt ab 0,1 Hz. Wird die Summe kleiner?", // You count the error only from 10 Hz instead of 0.1 Hz upwards. Does the total get smaller?
+  "wk1oep": "Vergleichen Sie die beiden Werte. Wenn sie sich kaum unterscheiden, liegen Ihre Fehler bei hohen Frequenzen, und häufiges Kalibrieren hilft nicht. Wenn die Summe sinkt, spielt langsame Drift eine Rolle, und Kalibrieren lohnt sich.", // Compare the two values. If they hardly differ, your errors live at high frequencies and re-calibrating often will not help. If the total drops, slow drift matters and calibration pays off.
+  "6hls8h": "Bei einer örtlichen Wärmequelle zählt gute Wärmeleitung genauso viel wie geringe Ausdehnung.", // With a local heat source, conducting the heat away counts as much as low expansion.
+  "tsfe7": "Aluminium dehnt sich doppelt so stark aus wie Stahl. Driftet der geheizte Stab in Aluminium auch stärker?", // Aluminium expands twice as much as steel. Does the heated bar also drift more in aluminium?
+  "oatziv": "Nein, weniger. Aluminium leitet die Wärme viel besser ab, also bleibt der Stab kühler. Bei einer Wärmelast zählt α/λ und nicht α allein.", // No, less. Aluminium conducts the heat away much better, so the bar stays cooler. For a heat load α/λ counts, and α alone does not.
+  "6gkp7": "Der Stab wird doppelt so lang, mit derselben Wärme am Ende. Wie viel mehr driftet er?", // The bar gets twice as long, with the same heat at its end. How much more does it drift?
+  "1bl4krr": "Viermal mehr: Das Ende wird doppelt so warm, und es gibt doppelt so viel Material, das sich ausdehnt. Kurze Messkreise gewinnen doppelt.", // Four times more: the end gets twice as warm, and there is twice as much material to expand. Short metrology loops win twice.
+  "1m3bzgc": "Wärme erzeugt einen örtlichen Temperaturhügel. Halten Sie die Messpunkte davon fern oder setzen Sie beide in gleicher Lage dazu.", // Heat makes a local bump of temperature. Keep the measuring points away from it, or on equal terms with it.
+  "c146nm": "Sie machen die Aluminiumplatte doppelt so dick. Was passiert mit der Drift zwischen A und B?", // You make the aluminium plate twice as thick. What happens to the drift between A and B?
+  "1uh2g7s": "Sie halbiert sich ungefähr. Dieselbe Wärme verteilt sich auf den doppelten Querschnitt, also ist jeder Temperaturunterschied halb so groß.", // It roughly halves. The same heat spreads through twice the cross-section, so every temperature difference is half as large.
+  "1rdxqsc": "Sie setzen den Motor ganz nach oben links, weg von der Linie A–B. Lohnt sich das?", // You move the motor to the far upper left corner, away from the line A–B. Is that worth it?
+  "vmkucb": "Ja. Nahe am kalten Rahmen fließt die meiste Wärme ab, bevor sie die Messlinie erreicht. Eine Quelle zu versetzen ist oft billiger, als sie zu kühlen.", // Yes. Near the cold frame most of the heat leaves before it reaches the measuring line. Moving a source is often cheaper than cooling it.
+  "utx4b7": "Ein abgetasteter Regelkreis blickt immer in die Vergangenheit. Abtasten und Rechnen kosten Phase.", // A sampled loop always looks at the past. Sampling and computing cost phase.
+  "foyo61": "Eine Schwingung mit 9,9 kHz wird mit 10 kHz abgetastet. Was sieht der Regler?", // A vibration at 9.9 kHz is sampled at 10 kHz. What does the controller see?
+  "2514r5": "Eine langsame Bewegung mit 100 Hz, mitten in der Regelbandbreite. Nach dem Abtasten kann sie niemand von einer echten unterscheiden, also filtern Sie vor dem ADC.", // A slow motion at 100 Hz, right inside the control bandwidth. After sampling nobody can tell it from a real one, so filter before the ADC.
+  "1k3cssr": "Sie tasten doppelt so schnell ab. Wie viel von der verlorenen Phase kommt zurück?", // You sample twice as fast. How much of the lost phase comes back?
+  "10hujx7": "Fast die Hälfte. Die Wandlungszeit des ADC bleibt gleich, deshalb bekommen Sie nicht alles.", // Almost half. The ADC conversion time stays the same, so you do not get all of it.
+  "m4fxbp": "Mikrometer an Drift verstecken sich in kleinen Winkeln, Millikelvin und Luft. Eine schnelle Abschätzung zeigt, was Sie zuerst angehen sollten.", // Micrometres of drift hide in small angles, millikelvins and air. A quick estimate shows which one to attack.
+  "1icjrij": "Der Luftdruck ändert sich um 100 Pa statt um 20 Pa, wie an einem windigen Tag. Was macht das Laserinterferometer daraus?", // The air pressure changes by 100 Pa instead of 20 Pa, as on a windy day. What does the laser interferometer make of it?
+  "1tbpxjf": "Mehr als 100 nm auf einem halben Meter Luft. Eine Auflösung von 154 pm hilft nicht, wenn sich die Wellenlänge selbst ändert.", // More than 100 nm over half a metre of air. A resolution of 154 pm does not help when the wavelength itself changes.
+  "eloya7": "Der Raum wird zehnmal stabiler: 10 mK. Welcher Fehler ist jetzt der größte?", // The room gets ten times more stable: 10 mK. Which error is now the largest?
+  "1wtv14w": "Der Abbe-Fehler mit 100 nm. Die Ausdehnung beträgt nur noch 46 nm, also ist der nächste Schritt der Versatz des Maßstabs und nicht ein noch besserer Raum.", // The Abbe error of 100 nm. Expansion is down to 46 nm, so the next step is the offset of the scale and not an even better room.
+  "1e2fd5t": "Wie stark muss der Tisch geschoben werden?", // How hard must the stage be pushed?
+  "16ny5qb": "Ein 10-kg-Tisch fährt 300 mm. Die Trajektorie liefert die Spitzenkraft und die Effektivkraft über den Zyklus.", // A 10 kg stage moves 300 mm. The trajectory gives the peak force and the RMS force over the cycle.
+  "fqhmu8": "Schafft das ein Motor, ohne zu überhitzen?", // Can a motor deliver that without cooking?
+  "1pwb419": "Legen Sie einen Lorentz-Motor für die Effektivkraft aus, und prüfen Sie seine Wärme und die Spannung bei voller Geschwindigkeit.", // Size a Lorentz motor for the RMS force, and check its heat and the voltage at full speed.
+  "17w1ei": "Welche Resonanz steht im Weg?", // Which resonance is in the way?
+  "1ea5c4n": "Der Motor treibt 8 kg an, und darauf sitzt eine 2-kg-Plattform. Ihre Verbindung bestimmt die erste innere Eigenfrequenz.", // The motor drives 8 kg, and a 2 kg table sits on top. Their connection sets the first internal mode.
+  "c0r5h6": "Was kostet der Rechner?", // What does the computer cost?
+  "1twyrjh": "Der Regler läuft mit 20 kHz. Abtasten und Rechnen kosten bei einer Durchtrittsfrequenz von 150 Hz bereits etwas Phase.", // The controller runs at 20 kHz. Sampling and computing already take some phase at a crossover of 150 Hz.
+  "57ahmg": "Ist der Regelkreis stabil, mit genug Reserve?", // Is the loop stable, with margin to spare?
+  "1m4g6wb": "Stimmen Sie den PID bei 150 Hz für den 10-kg-Tisch mit dieser Verzögerung ab.", // Tune the PID at 150 Hz for the 10 kg stage with that delay.
+  "epp8m8": "Stört der Boden?", // Does the floor disturb it?
+  "1epq974": "Der Tisch steht auf einem 2500-kg-Rahmen mit weichen Lagern und Skyhook-Dämpfung.", // The stage stands on a 2500 kg frame with soft mounts and skyhook damping.
+  "1rjsrpi": "Ist er genau genug?", // Is it precise enough?
+  "wogbg2": "Addieren Sie alle verbleibenden Fehler im dynamischen Fehlerbudget, und sehen Sie, welchen Sie als Nächstes angehen.", // Add up all remaining errors in the dynamic error budget, and see which one to attack next.
+  "1fno5na": "Einschwingzeit", // settling time
+  "19b05hi": "Phasenreserve", // phase margin
+  "zfuth": "Zu langsam: Der Tisch steht vor dem nächsten Schritt noch nicht still.", // Too slow: the stage is not still before the next step.
+  "jlgh8w": "Ein Tisch auf einer isolierten Granitplatte macht einen Schritt, und die Kurve darunter zeigt seinen Positionsfehler", // A stage on an isolated granite table makes a step, and the plot below shows its position error
+  "1l0r8yk": "Granitplatte auf weichen Lagern", // granite table on soft mounts
+  "v3mdt6": "Messkopf", // measuring head
+  "vgec4o": "Positionsfehler", // Position error
+  "6qnlsk": "Bewegung", // move
+  "1wl47hj": "kommt nie zur Ruhe", // never still
+  "dra7tz": "fährt", // moving
+  "i3w0pp": "schwingt ein", // settling
+  "1amilw4": "Ruhig, aber langsam: Die Maschine wartet auf den Tisch.", // Calm but slow: the machine waits for the stage.
+  "13hjuzy": "# warten, dann messen", // waiting #, then measure
+  "9x5wdc": "ruhig genug zum Messen", // still enough to measure
+  "19cf6qk": "Ein guter Kompromiss: schnell eingeschwungen und mit genug Reserve.", // A good compromise: quick to settle, with margin to spare.
+  "2ocwbd": "Auf dem Papier schnell, aber nervös: Eine etwas schwerere Last oder eine längere Verzögerung macht den Kreis instabil.", // Quick on paper, but nervous: a slightly heavier load or a longer delay makes it unstable.
+  "1uy8j89": "Instabil: Die Verzögerung frisst die ganze Phase, und der Tisch schaukelt sich auf.", // Unstable: the delay eats all the phase, and the stage shakes itself apart.
+  "nphrwh": "Ändern Sie eine Zahl und sehen Sie, wie die Maschine reagiert. Jedes Modul stellt einen Live-Rechner neben die Physik dahinter, mit Animationen, kleinen Experimenten und den Konstruktionsregeln.", // Change a number and watch the machine react. Each module puts a live calculator next to the physics it comes from, with animations, small experiments and the design rules.
+  "hmx367": "Einen Tisch in 7 Schritten auslegen", // Design a stage in 7 steps
+  "lajncs": "Probieren Sie es aus: Wie schnell sollte dieser Tisch geregelt werden?", // Try it: how fast should this stage be controlled?
+  "amolpn": "Regelbandbreite", // Control bandwidth
+  "2pb69u": "Eine echte Simulation des Regelkreises: PID-Regelung, 0,2 ms Verzögerung und eine Vorsteuerung, die um 5 % daneben liegt. Das grüne Band sind die ±30 nm, die die Messung erlaubt. <a href=\"#pid\">Eigenen Regelkreis abstimmen</a>", // A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a>
+  "1s6s7nv": "Durchgerechnetes Beispiel: einen Tisch in 7 Schritten auslegen", // Worked example: design a stage in 7 steps
+  "1kf7th6": "Ein 10-kg-Tisch, von der ersten Bewegung bis zum Fehlerbudget. Jeder Schritt öffnet ein Modul mit den Beispielwerten, und Ihre eigenen Eingaben bleiben erhalten.", // One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.
+  "1tf4f6e": "Version 1.9 · von E. Tozlu", // Version 1.9 · by E. Tozlu
+  "1nvvgy7": "Dieses Menü listet alle Module nach Themen, und die Reiter daneben zeigen die Module des aktuellen Themas. Die Tour geht beim Modul Masse–Feder–Dämpfer weiter.", // This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.
+  "mp0vu5": "Kleine Experimente: Schätzen Sie zuerst die Antwort und drücken Sie dann den Knopf. Die Beispielwerte werden geladen, und Sie können Ihre eigenen Eingaben jederzeit zurückholen.", // Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.
 };

@@ -512,7 +512,6 @@ TK_I18N.nl = {
   "vbjc34": "Vereenvoudigde, lineaire modellen met geconcentreerde parameters, bedoeld voor conceptontwerp en plausibiliteitscontroles. Verifieer definitieve ontwerpen met gedetailleerde modellen en metingen. Paragraafnummers verwijzen naar de 3e herziene druk (2020).", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Meer engineeringtools", // More engineering tools
   "dpmjo6": "MIT-licentie", // MIT License
-  "1a0ejl": "Versie 1.8 · door E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Een gratis set calculators en visuele uitleg in de browser voor ingenieurs, ontwerpers en studenten die werken aan zeer nauwkeurige bewegingssystemen: massa-veerdynamica en eigenmodes, trillingsisolatie, PID-loop-shaping met export naar digitale C-code, trajecten en feedforward, Lorentz-, reluctantie- en piëzoactuatoren, opamp-filters, geschakelde versterkers, dynamische foutenbudgetten, thermische drift, bemonstering en snelle precisieberekeningen. Alle berekeningen draaien in je browser en elke module toont haar vergelijkingen. Ontwerpen kunnen in een bestand worden opgeslagen en daaruit worden geopend. Elke module heeft een deellink en een afdrukbaar rapport, en de interface is beschikbaar in het Engels, Duits, Nederlands, Turks en Spaans.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "De modellen volgen de openbare literatuur over mechatronisch ontwerp, vooral <i>The Design of High Performance Mechatronics</i>, 3e herziene druk, door R. Munnig Schmidt, G. Schitter, A. Rankers en J. van Eijk (IOS Press / Delft University Press, 2020). Paragraafnummers verwijzen naar dat boek. Figuren zijn opnieuw getekend en de tekst is in eigen woorden weergegeven. Niet verbonden aan of goedgekeurd door de auteurs of de uitgever.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "Gemaakt door E. Tozlu. Meer engineeringtools op <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> en <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1350,4 +1349,191 @@ TK_I18N.nl = {
   "4td0ca": "Onder de rekenmodule legt elke module zijn model, de vergelijkingen en de ontwerpregels van het boek uit, met de sectienummers om ze op te zoeken.", // Below the calculator, each module explains its model, the equations and the book's design 
   "iec1b4": "Taal, hulp en thema", // Language, help and theme
   "15gjhiy": "Wissel hier de taal of tussen licht en donker. Over geeft achtergrond en start deze rondleiding opnieuw. Het ontwerpbestand op de overzichtspagina bewaart alle modules tegelijk.", // Switch the language or between light and dark here. About has background and starts this t
+  "620e9h": "Alle modules", // All modules
+  "yxhccj": "In één zin", // In one sentence
+  "pcl1hg": "Ga verder met", // Continue with
+  "1yc7mn1": "Eerst voorspellen, dan controleren", // Predict, then check
+  "1c7r8bb": "Probeer het", // Try it
+  "ootbe7": "Opnieuw", // Again
+  "1fydf1y": "Voorbeeldwaarden zijn geladen.", // Example values are loaded.
+  "qb37dg": "Mijn invoer terugzetten", // Put my inputs back
+  "18fqem7": "Deze houden", // Keep these
+  "1e30p3g": "Uitgewerkt voorbeeld, stap # van #", // Worked example, step # of #
+  "1bhqoze": "Volgende stap", // Next step
+  "1bnyhn9": "Voorbeeld verlaten", // Leave the example
+  "185ucaa": "Klaar", // Finish
+  "10wpdt7": "Open het budget", // Open the budget
+  "f5796e": "Wat de elektronica met een signaal doet", // What the electronics do to a signal
+  "md6o01": "Ook een filter ver boven de kruisfrequentie vertraagt het signaal een beetje, en de regellus betaalt die vertraging met fasemarge. De tweede weergave vraagt een groot signaal aan de uitgang bij een stijgende frequentie. Boven de full-power-bandbreedte kan de uitgang niet meer volgen en wordt de sinus een driehoek.", // A filter far above the crossover still delays the signal a little, and the motion loop pays for that delay in phase margin. The second view asks the output for a large signal at a rising frequency. Above the full-power bandwidth the output can no longer follow and turns into a triangle.
+  "nn2tpw": "Een sinusgolf en de vertraagde kopie na het filter en de versterker", // A sine wave and its delayed copy after the filter and the amplifier
+  "1jgjtkn": "filter", // filter
+  "1x7x75w": "versterker", // amplifier
+  "1q69bas": "verloren fase", // lost phase
+  "3g87pn": "f = # · de uitgang loopt #° achter, als een vertraging van #", // f = # · the output lags #°, like a delay of #
+  "15dhk52": "Faseachterstand bij de kruisfrequentie van de lus", // Phase lag at the loop crossover
+  "1y48d5r": "Slew rate: te snel, te groot", // Slew rate: too fast, too large
+  "q0vufd": "Een sinusgolf die wordt begrensd door de slew rate van de versterker", // A sine wave that is limited by the slew rate of the amplifier
+  "1ipt42h": "opamp", // op-amp
+  "1lojuni": "gewenst", // wanted
+  "15neddg": "bereikte amplitude", // amplitude reached
+  "g62d3f": "f = # · full-power-bandbreedte #", // f = # · full-power bandwidth #
+  "lla0dm": "Twee manieren om een nanometer te meten", // Two ways to measure a nanometre
+  "qber5g": "Een geleiding die microradialen kantelt, beweegt alles wat niet op de as van de liniaal ligt, en de liniaal merkt er niets van. De tweede weergave laat zien hoe een interferometer licht en donker telt, en waarom de golflengte van het licht zijn liniaal is.", // A guide that tilts by microradians moves everything that is not on the scale axis, and the scale does not notice. The second view shows how an interferometer counts light and dark, and why its ruler is the wavelength of the light.
+  "aax46x": "Een kantelende slede: het punt van interesse beweegt opzij terwijl de aflezing van de liniaal gelijk blijft", // A carriage that tilts: the point of interest moves sideways while the scale reading stays the same
+  "ihkqe3": "fout in de aflezing", // scale reading error
+  "1f31z23": "fout op het punt", // error at the point
+  "53rwr0": "kanteling vergroot getekend", // tilt drawn enlarged
+  "jn8v8o": "kanteling = # · fout = d · kanteling", // tilt = # · error = d · tilt
+  "15q6lbf": "Abbe-fout: een kantelende geleiding", // Abbe error: a tilting guide
+  "166gn9z": "Interferometer: franjes tellen", // Interferometer: counting fringes
+  "7tyhyk": "Interferometer met een bewegende spiegel en het lichtsignaal op de detector", // Interferometer with a moving mirror and the light signal on the detector
+  "17qyh70": "laser", // laser
+  "197pp6g": "vaste spiegel", // fixed mirror
+  "v9hffz": "detector", // detector
+  "15wgh6q": "bewegende spiegel", // moving mirror
+  "1w0xyyb": "licht op de detector", // light on the detector
+  "1j790tk": "# franjes = #", // # fringes = #
+  "5ncu40": "één franje = λ/k = # · één telling = #", // one fringe = λ/k = # · one count = #
+  "1y0co2l": "Zie de staaf groeien", // Watch the bar grow
+  "mibo9a": "Een warmtebron verwarmt eerst zijn eigen uiteinde. De warmte heeft tijd nodig om zich te verspreiden, dus de drift gaat nog lang door nadat het deel bij de bron al warm aanvoelt. In de tweede weergave schommelt de hele ruimte: een zware staaf volgt laat en minder sterk. Daarom beschermt thermische massa alleen tegen snelle veranderingen.", // A heat source warms its own end first. The heat needs time to spread, so the drift goes on long after the part near the source feels warm. In the second view the whole room swings: a heavy bar follows late and by less, and that is why thermal mass protects against fast changes only.
+  "iw0fi2": "Een staaf die aan het rechteruiteinde wordt verwarmd en groeit", // A bar that is heated at its right end and grows
+  "1dtiv82": "temperatuur langs de staaf", // temperature along the bar
+  "9jpymr": "warmte", // heat
+  "1jhinko": "uitzetting vergroot getekend", // expansion drawn enlarged
+  "xr7z8z": "drift van het uiteinde", // drift of the end
+  "1mpwxma": "# na het inschakelen", // # after switch-on
+  "1pef40y": "# min na het inschakelen", // # min after switch-on
+  "yiawbu": "# h na het inschakelen", // # h after switch-on
+  "1hlb7ie": "Warmtebron ingeschakeld", // Heat source switched on
+  "1immn0j": "Kamertemperatuur schommelt", // Room temperature swings
+  "45b2nz": "Een staaf in een ruimte waarvan de temperatuur langzaam schommelt", // A bar in a room whose temperature swings slowly
+  "fj9bp6": "ruimte", // room
+  "wxttsq": "staaf", // bar
+  "1g97xr0": "schommeling # min · de staaf volgt # min later met # % van de schommeling", // swing # min · the bar follows # min later with # % of the swing
+  "14bkvli": "# d na het inschakelen", // # d after switch-on
+  "16odeom": "Hoe massa's, veren en vloeren bewegen", // How masses, springs and floors move
+  "yilmwx": "Hoe je de stage laat gaan waar jij wilt", // How to make the stage go where you want
+  "8h08kh": "Actuatoren en elektronica", // Actuators and electronics
+  "1yy2lem": "Wat duwt, en wat het aandrijft", // What pushes, and what drives it
+  "q9csk9": "Meten en fouten", // Measurement and errors
+  "1j6aexc": "Wat de laatste nanometers begrenst", // What limits the last nanometres
+  "1qb5h8z": "Onder de resonantie houdt de veer de massa vast. Boven de resonantie doet alleen haar traagheid dat.", // Below resonance the spring holds the mass. Above resonance only its inertia does.
+  "620iu3": "Je maakt de ophanging vier keer zo stijf. Hoeveel stijgt de eigenfrequentie?", // You make the support four times stiffer. How much does the natural frequency rise?
+  "oc5kve": "Die verdubbelt alleen maar. De eigenfrequentie groeit met de wortel van k/m, dus elke factor twee kost een factor vier in stijfheid.", // It only doubles. The natural frequency grows with the square root of k/m, so every factor of two costs a factor of four in stiffness.
+  "7p54cl": "Je voegt tien keer meer demping toe om de resonantie te kalmeren. Komt er nu minder van de vloertrilling van 50 Hz door?", // You add ten times more damping to calm the resonance. Does less of the 50 Hz floor vibration get through?
+  "1a4l1un": "Nee, ongeveer drie keer meer. Boven de resonantie is de demper een tweede weg van de vloer naar de massa. Hij kalmeert de piek en bederft de isolatie.", // No, about three times more. Above resonance the damper is a second path from the floor to the mass. It calms the peak and spoils the isolation.
+  "x8rc0i": "Een stage is nooit één starre massa. De eerste interne trilvorm bepaalt hoe snel de regeling mag zijn.", // A stage is never one rigid mass. The first internal mode sets how fast the control can be.
+  "huaqvs": "Het totaal blijft 3 kg, maar je verdeelt het gelijk over de twee lichamen. Wat gebeurt er met de interne eigenfrequentie?", // The total stays 3 kg, but you split it equally over the two bodies. What happens to the internal mode?
+  "7kh1z3": "Die daalt naar de laagste waarde voor deze verbinding. Een gelijke verdeling geeft de grootste gereduceerde massa. Een licht deel op een zwaar deel resoneert op een hogere frequentie.", // It drops to its lowest value for this link. An equal split gives the largest reduced mass. A light part on a heavy one resonates at a higher frequency.
+  "1nq2zw9": "Je halveert de massa van het tweede lichaam. Hoeveel wint de veilige kruisfrequentie?", // You halve the mass of the second body. How much does the safe crossover gain?
+  "3b3njm": "Ongeveer 30 %. De gereduceerde massa daalt van 0,67 naar 0,4 kg, en de frequentie volgt de wortel daarvan.", // About 30 %. The reduced mass falls from 0.67 to 0.4 kg, and the frequency follows its square root.
+  "bqkkv5": "Een slappe ophanging isoleert goed. Demping moet werken tegen een rustige referentie, niet tegen de trillende vloer.", // A soft mount isolates well. Damping should act against a quiet reference, not against the shaking floor.
+  "xwwjvo": "De ophanging gaat van 1 Hz naar 0,5 Hz. Hoeveel minder vloertrilling komt er bij 10 Hz door?", // The mounts go from 1 Hz to 0.5 Hz. How much less floor vibration comes through at 10 Hz?
+  "1xgr5un": "Meer dan drie keer minder. De prijs is de doorzakking door het gewicht: vier keer meer, ongeveer een meter voor een gewone veer. Daarom zijn zulke slappe ophangingen luchtveren.", // More than three times less. The price is the sag under gravity: four times more, about a metre for a plain spring. That is why such soft mounts are air springs.
+  "g6cte2": "Je vervangt de skyhook-demping door evenveel gewone demping naar de vloer. Wat gebeurt er bij 10 Hz?", // You replace the skyhook damping by the same amount of ordinary damping to the floor. What happens at 10 Hz?
+  "1digtb5": "Er komt meer dan vijf keer zoveel trilling door. De resonantie is even kalm, maar de demper brengt nu vloerbeweging over op het frame.", // More than five times as much vibration comes through. The resonance is just as calm, but the damper now carries floor motion to the frame.
+  "1a05o3o": "Een vloeiend setpoint exciteert minder. De feedforward doet het werk, en de feedback ruimt de rest op.", // A smooth setpoint excites less. Feedforward does the work, and feedback cleans up what is left.
+  "b7vqs7": "Je staat twee keer de versnelling toe. Hoeveel korter wordt de beweging van 300 mm?", // You allow twice the acceleration. How much shorter does the 300 mm move get?
+  "zynvqb": "Slechts ongeveer 2 %. Door de jerklimiet haalt de stage de nieuwe versnelling nooit, en de meeste tijd rijdt hij met constante snelheid.", // Only about 2 %. The jerk limit keeps the stage from ever reaching the new acceleration, and most of the time is spent at constant velocity.
+  "n0ong6": "Je staat in plaats daarvan twee keer de snelheid toe. Wat doet dat met de motorwarmte?", // You allow twice the velocity instead. What does that do to the motor heat?
+  "e44aqs": "De beweging duurt 100 ms korter, maar de motor maakt bijna drie keer zoveel warmte, omdat hij tijdens een veel groter deel van de cyclus versnelt.", // The move takes 100 ms less, but the motor gets almost three times as hot, because it accelerates for a much larger part of the cycle.
+  "di6gmi": "Bandbreedte koop je met fase. Elke vertraging en elke resonantie neemt er iets van weg.", // Bandwidth is bought with phase. Every delay and every resonance takes some of it away.
+  "125hu1z": "Er komt één milliseconde vertraging in de lus. Wat blijft er over van de fasemarge?", // One millisecond of delay enters the loop. What is left of the phase margin?
+  "1adh6sn": "Slechts ongeveer 13°. Een vertraging kost 360° × kruisfrequentie × vertraging: hier 36° bij 100 Hz.", // Only about 13°. A delay costs 360° × crossover frequency × delay: here 36° at 100 Hz.
+  "1ollpkv": "Je wilt twee keer de kruisfrequentie. Hoeveel meer versterking heeft de regelaar nodig?", // You want twice the crossover frequency. How much more gain does the controller need?
+  "rp1vnx": "Vier keer meer. Boven zijn eigen resonantie is het systeem een zuivere massa, en de responsie van een massa daalt met het kwadraat van de frequentie.", // Four times more. Above its own resonance the plant is a pure mass, and the response of a mass falls with the square of the frequency.
+  "waqdgc": "Een lus die op papier werkt, moet ook werken op de slechtste machine die je levert.", // A loop that works on paper must also work on the worst machine you ship.
+  "my0805": "De bewegende massa kan ±40 % variëren, bijvoorbeeld met en zonder lading. Hoe ver spreidt de kruisfrequentie?", // The moving mass can vary by ±40 %, for example with and without a payload. How far does the crossover spread?
+  "2qzu81": "Veel verder. Een lichtere stage heeft een hogere kruisfrequentie en een zwaardere een lagere. De regelaar moet dus over het hele bereik fasemarge houden.", // Much further. A lighter stage crosses over at a higher frequency and a heavier one lower, so the controller has to keep its phase margin over the whole range.
+  "1vf8myd": "De vertraging varieert tot 200 µs in plaats van 10 µs. Wat gebeurt er met de slechtste fasemarges?", // The delay varies by up to 200 µs instead of 10 µs. What happens to the worst phase margins?
+  "4dndn7": "Ze verliezen een paar graden. Jitter in de timing kost fase, net als een vaste vertraging.", // They lose a few degrees. Jitter in the timing costs phase, just like a fixed delay does.
+  "19ew89s": "Kracht is evenredig met stroom, en warmte met het kwadraat van de stroom. De magneet en het kopervolume bepalen hoe goed de motor is.", // Force is proportional to current, and heat to current squared. The magnet and the copper volume decide how good the motor is.
+  "w1cj3g": "Je vraagt twee keer zoveel kracht. Hoeveel meer warmte maakt de spoel?", // You ask for twice the force. How much more heat does the coil make?
+  "1bgve7g": "Vier keer meer. Daarom zijn piekkrachten even geen probleem, en bepaalt de RMS-kracht over de cyclus de grootte van de motor.", // Four times more. That is why peak forces are fine for a moment, and the RMS force over the cycle sizes the motor.
+  "5mejp8": "Dezelfde spoelruimte, maar twee keer zoveel windingen van dunnere draad (R en L vier keer hoger). Blijft de motor koeler?", // Same coil space, but twice the turns of thinner wire (R and L four times higher). Does the motor run cooler?
+  "3gzi21": "Nee, de warmte is precies gelijk. Het aantal windingen ruilt alleen stroom tegen spanning. Koeler vraagt meer koper of een sterkere magneet.", // No, the heat is exactly the same. The number of turns only trades current against voltage. Cooler needs more copper or a stronger magnet.
+  "1djajd6": "IJzer trekt hard over kleine luchtspleten, maar het trekt alleen, en harder naarmate het dichterbij komt.", // Iron pulls hard over small gaps, but only pulls, and it pulls harder the closer it gets.
+  "w9iux5": "De luchtspleet verdubbelt van 0,5 naar 1 mm bij dezelfde stroom. Wat blijft er over van de kracht?", // The gap doubles from 0.5 to 1 mm at the same current. What is left of the force?
+  "15za3rh": "Een kwart. De flux halveert, en de kracht volgt het kwadraat van de flux. Reluctantie-actuatoren horen bij kleine spleten.", // A quarter. The flux halves, and the force follows the square of the flux. Reluctance actuators belong at small gaps.
+  "2hfa0p": "Je halveert de stroom. Een gewone magneet verliest driekwart van zijn kracht. En de hybride?", // You halve the current. A plain magnet loses three quarters of its force. And the hybrid one?
+  "1wpt2qc": "Precies de helft. De voormagnetisatie met de permanente magneet maakt van de kwadratische wet een rechte lijn, en de regellus krijgt een constante versterking.", // Exactly half. The permanent-magnet bias turns the square law into a straight line, and the control loop gets a constant gain.
+  "1ccb5az": "Een piëzo is een zeer stijve veer die je met spanning kunt uitrekken. De laststijfheid neemt een deel van de slag weg.", // A piezo is a very stiff spring that you can stretch with voltage. The load stiffness takes part of the stroke.
+  "15rfpjq": "De last is even stijf als de stapel zelf (278 N/µm). Hoeveel slag blijft er over?", // The load is as stiff as the stack itself (278 N/µm). How much stroke is left?
+  "1uipbke": "De helft van de vrije slag. De stapel rekt de lastveer uit en wordt zelf evenveel ingedrukt.", // Half of the free stroke. The stack stretches the load spring and compresses itself by the same amount.
+  "lfvgsl": "Lagen van 50 µm in plaats van 100 µm, bij dezelfde spanning. De slag verdubbelt. Wat gebeurt er met de snelheid?", // Layers of 50 µm instead of 100 µm, at the same voltage. The stroke doubles. What happens to the speed?
+  "1f3wupw": "Die daalt naar een kwart. Twee keer zoveel lagen, elk met twee keer de capaciteit, vragen vier keer de lading van dezelfde versterker.", // It falls to a quarter. Twice as many layers, each with twice the capacitance, need four times the charge from the same amplifier.
+  "91ttn3": "Schakelen is efficiënt maar onrustig. Het uitgangsfilter verwijdert de rimpel en mag zelf niet opslingeren.", // Switching is efficient but noisy. The output filter removes the ripple and must not ring itself.
+  "1wme1ng": "Je schakelt op 200 kHz in plaats van 100 kHz. Wat gebeurt er met de rimpelstroom?", // You switch at 200 kHz instead of 100 kHz. What happens to the ripple current?
+  "1o1ett5": "Die halveert, omdat de spoel maar half zoveel tijd heeft om op te laden. De schakelverliezen verdubbelen wel: kijk naar de verliesverdeling.", // It halves, because the inductor has only half the time to charge. The switching losses double, though: look at the loss breakdown.
+  "1ii0z6a": "Je laat het dempingsnetwerk weg om twee onderdelen te besparen. Wat doet het filter bij zijn hoekfrequentie?", // You leave out the damping network to save two parts. What does the filter do at its corner frequency?
+  "1d3gcqu": "Het slingert op met een hoge piek. De versterker zou elk regelsignaal en elke ruis bij die frequentie sterk versterken.", // It rings with a tall peak. The amplifier would strongly amplify any control signal or noise near that frequency.
+  "cjyo92": "Elk filter in het sensorpad kost fase bij de kruisfrequentie van de bewegingslus.", // Every filter in the sensor path costs phase at the crossover of the motion loop.
+  "1lf20wq": "Je verschuift de afsnijfrequentie van het filter van 2 kHz naar 10 kHz. Hoeveel fase krijgt de lus terug?", // You move the filter cut-off from 2 kHz to 10 kHz. How much phase does the loop get back?
+  "19sdi0h": "Meer dan 6°. Ver onder de afsnijfrequentie gedraagt een filter zich als een kleine vertraging, en die wordt omgekeerd evenredig met de afsnijfrequentie kleiner.", // More than 6°. Well below its cut-off a filter behaves like a small delay, and that delay shrinks in proportion to the cut-off frequency.
+  "1di4u4u": "Je vraagt een versterking van 100 in plaats van 10 van dezelfde opamp. Wat gebeurt er met de bandbreedte?", // You ask for a gain of 100 instead of 10 from the same op-amp. What happens to the bandwidth?
+  "1ikk7p3": "Die daalt naar een tiende. Versterking maal bandbreedte is een vast budget. Twee trappen van tien zijn veel sneller dan één trap van honderd.", // It falls to a tenth. Gain times bandwidth is a fixed budget. Two stages of ten are much faster than one stage of a hundred.
+  "1dxkwc4": "Tel varianties op, geen fouten. De grootste bron beslist, dus begin daarmee.", // Add variances, not errors. The largest source decides, so work on that one first.
+  "5entw": "Je telt de fout pas vanaf 10 Hz in plaats van vanaf 0,1 Hz. Wordt het totaal kleiner?", // You count the error only from 10 Hz instead of 0.1 Hz upwards. Does the total get smaller?
+  "wk1oep": "Vergelijk de twee waarden. Als ze nauwelijks verschillen, zitten je fouten bij hoge frequenties en helpt vaak kalibreren niet. Als het totaal daalt, speelt langzame drift een rol en loont kalibreren.", // Compare the two values. If they hardly differ, your errors live at high frequencies and re-calibrating often will not help. If the total drops, slow drift matters and calibration pays off.
+  "6hls8h": "Bij een lokale warmtebron telt goed warmte afvoeren even zwaar als een lage uitzetting.", // With a local heat source, conducting the heat away counts as much as low expansion.
+  "tsfe7": "Aluminium zet twee keer zoveel uit als staal. Drift de verwarmde staaf in aluminium ook meer?", // Aluminium expands twice as much as steel. Does the heated bar also drift more in aluminium?
+  "oatziv": "Nee, minder. Aluminium voert de warmte veel beter af, dus de staaf blijft koeler. Bij een warmtelast telt α/λ, en niet α alleen.", // No, less. Aluminium conducts the heat away much better, so the bar stays cooler. For a heat load α/λ counts, and α alone does not.
+  "6gkp7": "De staaf wordt twee keer zo lang, met dezelfde warmte aan het uiteinde. Hoeveel meer drift hij?", // The bar gets twice as long, with the same heat at its end. How much more does it drift?
+  "1bl4krr": "Vier keer meer: het uiteinde wordt twee keer zo warm, en er is twee keer zoveel materiaal om uit te zetten. Korte meetlussen winnen dubbel.", // Four times more: the end gets twice as warm, and there is twice as much material to expand. Short metrology loops win twice.
+  "1m3bzgc": "Warmte maakt een lokale temperatuurbult. Houd de meetpunten ervan weg, of zet ze er in een gelijke positie bij.", // Heat makes a local bump of temperature. Keep the measuring points away from it, or on equal terms with it.
+  "c146nm": "Je maakt de aluminium plaat twee keer zo dik. Wat gebeurt er met de drift tussen A en B?", // You make the aluminium plate twice as thick. What happens to the drift between A and B?
+  "1uh2g7s": "Die halveert ongeveer. Dezelfde warmte verdeelt zich over twee keer de doorsnede, dus elk temperatuurverschil is half zo groot.", // It roughly halves. The same heat spreads through twice the cross-section, so every temperature difference is half as large.
+  "1rdxqsc": "Je verplaatst de motor helemaal naar linksboven, weg van de lijn A–B. Is dat de moeite waard?", // You move the motor to the far upper left corner, away from the line A–B. Is that worth it?
+  "vmkucb": "Ja. Dicht bij het koude frame verdwijnt de meeste warmte voordat ze de meetlijn bereikt. Een bron verplaatsen is vaak goedkoper dan koelen.", // Yes. Near the cold frame most of the heat leaves before it reaches the measuring line. Moving a source is often cheaper than cooling it.
+  "utx4b7": "Een bemonsterde lus kijkt altijd naar het verleden. Bemonsteren en rekenen kosten fase.", // A sampled loop always looks at the past. Sampling and computing cost phase.
+  "foyo61": "Een trilling van 9,9 kHz wordt bemonsterd met 10 kHz. Wat ziet de regelaar?", // A vibration at 9.9 kHz is sampled at 10 kHz. What does the controller see?
+  "2514r5": "Een langzame beweging van 100 Hz, midden in de regelbandbreedte. Na het bemonsteren kan niemand haar van een echte onderscheiden, dus filter vóór de ADC.", // A slow motion at 100 Hz, right inside the control bandwidth. After sampling nobody can tell it from a real one, so filter before the ADC.
+  "1k3cssr": "Je bemonstert twee keer zo snel. Hoeveel van de verloren fase komt terug?", // You sample twice as fast. How much of the lost phase comes back?
+  "10hujx7": "Bijna de helft. De conversietijd van de ADC blijft gelijk, dus je krijgt niet alles terug.", // Almost half. The ADC conversion time stays the same, so you do not get all of it.
+  "m4fxbp": "Micrometers drift zitten verstopt in kleine hoeken, millikelvins en lucht. Een snelle schatting laat zien wat je eerst moet aanpakken.", // Micrometres of drift hide in small angles, millikelvins and air. A quick estimate shows which one to attack.
+  "1icjrij": "De luchtdruk verandert 100 Pa in plaats van 20 Pa, zoals op een winderige dag. Wat maakt de laserinterferometer daarvan?", // The air pressure changes by 100 Pa instead of 20 Pa, as on a windy day. What does the laser interferometer make of it?
+  "1tbpxjf": "Meer dan 100 nm over een halve meter lucht. Een resolutie van 154 pm helpt niet als de golflengte zelf verandert.", // More than 100 nm over half a metre of air. A resolution of 154 pm does not help when the wavelength itself changes.
+  "eloya7": "De ruimte wordt tien keer stabieler: 10 mK. Welke fout is nu de grootste?", // The room gets ten times more stable: 10 mK. Which error is now the largest?
+  "1wtv14w": "De Abbe-fout van 100 nm. De uitzetting is nog maar 46 nm, dus de volgende stap is de offset van de liniaal en niet een nog betere ruimte.", // The Abbe error of 100 nm. Expansion is down to 46 nm, so the next step is the offset of the scale and not an even better room.
+  "1e2fd5t": "Hoe hard moet de stage worden geduwd?", // How hard must the stage be pushed?
+  "16ny5qb": "Een stage van 10 kg beweegt 300 mm. Het traject geeft de piekkracht en de RMS-kracht over de cyclus.", // A 10 kg stage moves 300 mm. The trajectory gives the peak force and the RMS force over the cycle.
+  "fqhmu8": "Kan een motor dat leveren zonder te oververhitten?", // Can a motor deliver that without cooking?
+  "1pwb419": "Dimensioneer een Lorentzmotor voor de RMS-kracht, en controleer de warmte en de spanning bij volle snelheid.", // Size a Lorentz motor for the RMS force, and check its heat and the voltage at full speed.
+  "17w1ei": "Welke resonantie zit in de weg?", // Which resonance is in the way?
+  "1ea5c4n": "De motor drijft 8 kg aan, en daarop staat een tafel van 2 kg. Hun verbinding bepaalt de eerste interne eigenfrequentie.", // The motor drives 8 kg, and a 2 kg table sits on top. Their connection sets the first internal mode.
+  "c0r5h6": "Wat kost de computer?", // What does the computer cost?
+  "1twyrjh": "De regelaar draait op 20 kHz. Bemonsteren en rekenen kosten al wat fase bij een kruisfrequentie van 150 Hz.", // The controller runs at 20 kHz. Sampling and computing already take some phase at a crossover of 150 Hz.
+  "57ahmg": "Is de lus stabiel, met genoeg marge?", // Is the loop stable, with margin to spare?
+  "1m4g6wb": "Stem de PID af op 150 Hz voor de stage van 10 kg met die vertraging.", // Tune the PID at 150 Hz for the 10 kg stage with that delay.
+  "epp8m8": "Verstoort de vloer het?", // Does the floor disturb it?
+  "1epq974": "De stage staat op een frame van 2500 kg met een slappe ophanging en skyhook-demping.", // The stage stands on a 2500 kg frame with soft mounts and skyhook damping.
+  "1rjsrpi": "Is het nauwkeurig genoeg?", // Is it precise enough?
+  "wogbg2": "Tel alle resterende fouten op in het dynamische foutenbudget, en zie welke je als volgende aanpakt.", // Add up all remaining errors in the dynamic error budget, and see which one to attack next.
+  "1fno5na": "insteltijd", // settling time
+  "19b05hi": "fasemarge", // phase margin
+  "zfuth": "Te langzaam: de stage staat nog niet stil vóór de volgende stap.", // Too slow: the stage is not still before the next step.
+  "jlgh8w": "Een stage op een geïsoleerde granieten tafel maakt een stap, en de grafiek eronder toont de positiefout", // A stage on an isolated granite table makes a step, and the plot below shows its position error
+  "1l0r8yk": "granieten tafel op slappe ophanging", // granite table on soft mounts
+  "v3mdt6": "meetkop", // measuring head
+  "vgec4o": "Positiefout", // Position error
+  "6qnlsk": "beweging", // move
+  "1wl47hj": "staat nooit stil", // never still
+  "dra7tz": "beweegt", // moving
+  "i3w0pp": "komt tot rust", // settling
+  "1amilw4": "Kalm maar langzaam: de machine wacht op de stage.", // Calm but slow: the machine waits for the stage.
+  "13hjuzy": "# wachten, dan meten", // waiting #, then measure
+  "9x5wdc": "stil genoeg om te meten", // still enough to measure
+  "19cf6qk": "Een goed compromis: snel tot rust, met marge over.", // A good compromise: quick to settle, with margin to spare.
+  "2ocwbd": "Snel op papier, maar nerveus: een iets zwaardere last of een langere vertraging maakt de lus instabiel.", // Quick on paper, but nervous: a slightly heavier load or a longer delay makes it unstable.
+  "1uy8j89": "Instabiel: de vertraging eet alle fase op, en de stage schudt zichzelf kapot.", // Unstable: the delay eats all the phase, and the stage shakes itself apart.
+  "nphrwh": "Verander een getal en zie hoe de machine reageert. Elke module zet een live rekenmodel naast de natuurkunde erachter, met animaties, kleine experimenten en de ontwerpregels.", // Change a number and watch the machine react. Each module puts a live calculator next to the physics it comes from, with animations, small experiments and the design rules.
+  "hmx367": "Ontwerp een stage in 7 stappen", // Design a stage in 7 steps
+  "lajncs": "Probeer het: hoe snel moet deze stage worden geregeld?", // Try it: how fast should this stage be controlled?
+  "amolpn": "Regelbandbreedte", // Control bandwidth
+  "2pb69u": "Een echte simulatie van de lus: PID-regeling, 0,2 ms vertraging en een feedforward die er 5 % naast zit. De groene band is de ±30 nm die de meting toestaat. <a href=\"#pid\">Stem je eigen lus af</a>", // A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a>
+  "1s6s7nv": "Uitgewerkt voorbeeld: ontwerp een stage in 7 stappen", // Worked example: design a stage in 7 steps
+  "1kf7th6": "Eén stage van 10 kg, van de eerste beweging tot het foutenbudget. Elke stap opent een module met de voorbeeldwaarden, en je eigen invoer blijft bewaard.", // One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.
+  "1tf4f6e": "Versie 1.9 · door E. Tozlu", // Version 1.9 · by E. Tozlu
+  "1nvvgy7": "Dit menu toont alle modules per onderwerp, en de tabbladen ernaast tonen de modules van het huidige onderwerp. De rondleiding gaat verder bij de module massa–veer–demper.", // This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.
+  "mp0vu5": "Kleine experimenten: raad eerst het antwoord en druk dan op de knop. De voorbeeldwaarden worden geladen, en je kunt je eigen invoer altijd terugzetten.", // Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.
 };

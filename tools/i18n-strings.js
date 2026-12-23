@@ -20,6 +20,8 @@ const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the i
   'This is not a Mechatronics Design Toolkit file.', 'This file has no inputs for this module.', 'Could not open this file.', 'Choose at least one module.',
   'Dotted curves and the “Reference” lines show the reference design.', 'Download the plotted data as CSV',
   'Play', 'Pause', 'Animation time', 'Animation speed', 'What the animation shows', 'input too fast to draw', 'Mass motion clipped: not to scale',
+  'All modules', 'In one sentence', 'Continue with', 'Predict, then check', 'Try it', 'Again', 'Example values are loaded.', 'Put my inputs back', 'Keep these',
+  'Worked example, step # of #', 'Back', 'Next step', 'Leave the example', 'Finish', 'Open the budget',
   'a filter section has a pole outside the unit circle after rounding'];
 
 /* Runs every module (defaults, every preset, every option of every select) in collection mode: each string the
@@ -44,6 +46,12 @@ function strings() {
     for (const d of m.inputs) if (d.options) for (const o of d.options) runs.push([null, { [d.id]: o[0] }]);
     for (const [p, over] of runs) h.run(m.id, p, over);
   }
+  // the learning layer: groups, main ideas, experiments, worked example, and the hero at several bandwidths
+  TK.groups.forEach((g) => { out.add(g.name); out.add(g.lead); });
+  for (const L of Object.values(TK.learn)) { out.add(L.idea); L.tries.forEach((x) => { out.add(x.q); out.add(x.a); }); }
+  TK.path.forEach((s) => { out.add(s.q); out.add(s.d); });
+  { const el = { innerHTML: '', textContent: '', value: '', className: '', addEventListener() {} };
+    for (const f of ['60', '150', '240', '500', '860']) TK.hero(el, { querySelector: (q) => (q === 'input' ? { ...el, value: f } : { ...el }) }); }
   // the tolerance analysis reads the PID designer's loop: run it on every PID preset, with and without a measured FRF
   TK.byId.pid.presets.forEach((_, i) => { h.run('pid', i); h.run('robust'); });
   TK.store.set('pid-frf', { text: TK.pidExampleFRF(), dB: '1' });

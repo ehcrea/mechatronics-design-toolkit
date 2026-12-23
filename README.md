@@ -6,6 +6,8 @@ Free, browser-based design calculators and visual explainers for **high-precisio
 
 The models follow *The Design of High Performance Mechatronics*, 3rd revised edition (R. Munnig Schmidt, G. Schitter, A. Rankers, J. van Eijk; IOS Press / Delft University Press, 2020). Section numbers in the tool refer to that book. Figures are redrawn and the text is paraphrased; the book itself is not part of this repository. This project is not affiliated with or endorsed by the authors or the publisher.
 
+The overview page starts with a **live stage simulation**: move the control bandwidth and see the stage settle sooner, ring, or go unstable. A **worked example** designs one 10 kg stage in seven steps, from the move to the error budget. Every module opens with its main idea in one sentence and **"predict, then check" experiments**: a question, then the example values with the result before and after. Your own inputs are kept and can be put back.
+
 First time here? A one-minute guided tour is offered on the first visit and can be started again from About or the overview page.
 
 ## Modules
@@ -21,13 +23,13 @@ First time here? A one-minute guided tour is offered on the first visit and can 
 | Lorentz actuator | 5.2, 5.4 | Bl, steepness F²/P, power, τ<sub>e</sub>, motion damping vs source impedance; animated coil with its voltage budget (R·I, L·dI/dt, Bℓ·v) |
 | Reluctance & hybrid actuator | 5.3 | force, flux density and saturation, negative stiffness, PM-biased force constant; animated pull-in at ⅔ of the gap and late release |
 | Piezoelectric actuator | 5.5 | stroke, blocked force, load line, capacitance, current-limited bandwidth; animated stack against its load spring on the load line |
-| Op-amp stages & active filters | 6.2 | GBW, slew rate, noise, Sallen-Key values and phase cost, photodiode TIA |
+| Op-amp stages & active filters | 6.2 | GBW, slew rate, noise, Sallen-Key values and phase cost, photodiode TIA; animated phase lag at the loop crossover and slew-rate limit |
 | Switched-mode power amplifier | 6.3 | LC output filter with R–L load, Zobel damping, ripple, losses, efficiency; slow-motion bridge switching with the ripple current |
 | Dynamic error budget | 8.1 | PSD and cumulative power spectrum, RSS budget, sources shaped live by the PID loop; animation of the cumulative variance stacking up per source; slow drift taken live from the thermal modules |
-| Thermal drift | 8.1.7, 8.5.2, 9.5.1.1 | drift from a heat load (1-D heat equation) and from air-temperature swings, conduction and convection time constants, material comparison (α/λ), thermal-centre compensation, heat loss along the sides (fin model), bending from a temperature difference across the thickness (κ = αΔT/t) |
+| Thermal drift | 8.1.7, 8.5.2, 9.5.1.1 | drift from a heat load (1-D heat equation) and from air-temperature swings, conduction and convection time constants, material comparison (α/λ), thermal-centre compensation, heat loss along the sides (fin model), bending from a temperature difference across the thickness (κ = αΔT/t); animation of the bar warming up, and of a bar following the swinging room temperature |
 | Heat on a plate | 8.1.7, 9.5.1.1 | 2-D temperature field around a local heat source (heat map), drift between two chosen points, heat lost to the air, plate time constant, transient bending when one face is heated (other face insulated or cooled); a copper or aluminium heat spreader, 3 or 4 mounting points and free edges (solved on a grid); animation of the plate warming up; a second source and a round hole |
 | Sampling, delay & ADC | 4.5, 8.4 | delay phase loss, max bandwidth, quantisation noise, aliasing; slow-motion animation of sampling, hold and aliasing |
-| Precision quick-calcs | 3.1, 7, 8 | Abbe and cosine error, capacitive sensor, interferometer, thermal expansion, Johnson noise, Rayleigh/DOF |
+| Precision quick-calcs | 3.1, 7, 8 | Abbe and cosine error, capacitive sensor, interferometer, thermal expansion, Johnson noise, Rayleigh/DOF; animated Abbe error and interferometer fringes |
 
 ## Validation
 
@@ -48,6 +50,7 @@ Examples of what is checked:
 - Thermal side losses: the fin-model series agrees with a finite-difference solution; bending matches κL²/2 (cantilever) and κL²/8 (bow at mid-span).
 - Animations: the shake table shows the same |T| as the readout and lags 90° − atan 2ζ at f₀; the sampling animation shows the alias frequency of the readout; the plate warm-up ends at the steady drift; the two-mass sweep finds m₁ still at √(k₁₂/m₂); the PID push is rejected with the integrator and leaves an offset without it; the trajectory cruises at the velocity limit; the bridge ripple at 50 % duty is the readout ripple; the coil reaches the input force and velocity; the Monte Carlo count ends at the readout yield. Skyhook beats the passive damper above 3·f₀ and matches the 10 Hz readout; the armature pulls in at 1.5 × the current after closing to ⅔ of the gap and releases far lower; the piezo reaches the readout stroke under load; the error budget stack ends at the total σ.
 - Heat on a plate: the 2-D double-sine series agrees with a finite-difference solution; transient bending agrees with a 1-D finite-difference solution through the thickness and settles at κ = αq/λ (cooled face) or αq/(2λ) (insulated face).
+- Learning layer: every experiment is run and its readout changes by the factor the answer states; the steps of the worked example fit together (motor force = RMS force of the move, crossover below the safe limit, same delay in the sampling and PID steps); the hero's delay costs phase in proportion to the bandwidth.
 - Share links reproduce a module's inputs; every interface string, explanation and plot label is translated in each language with the same HTML tags and placeholders.
 - Plate grid model (spreader, mounts, free edges): without them it matches the exact series to 0.5 % (temperature, drift, time constant, heat to the air, transient); with free edges all heat leaves through the air and the mounts; a copper spreader lowers the peak on a stainless plate. Two sources add up (series) and the grid model agrees within 4 %; a hole between source and frame raises the peak.
 - Tolerance analysis: with only a gain spread the crossover moves with √gain; a mass change equals the inverse gain change; zero tolerance gives the nominal loop. A detuned notch raises the |S| peak and a sample with the notch in place matches the nominal loop; 24-bit coefficients change the margin by a fraction of a degree, 12 bits at 100 kHz by more than 5°.

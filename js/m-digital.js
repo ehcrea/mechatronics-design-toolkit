@@ -48,7 +48,7 @@
         }
         if (spin) { const [x, y] = ray(TAU * rho * u, R); o += `<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--s1)" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--s1)"/>`; }
         else o += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="var(--s1)" fill-opacity=".08"/>`;
-        o += `<circle cx="${CX}" cy="${CY}" r="3" fill="var(--ink)"/><text x="${CX}" y="${CY + R + 20}" text-anchor="middle" class="mt" style="font-size:12px">${TK.t('thin: input · fading: last samples')}</text>`;
+        o += `<circle cx="${CX}" cy="${CY}" r="3" fill="var(--ink)"/><text x="${CX}" y="${CY + R + 20}" text-anchor="middle" class="mt" data-fit="170" style="font-size:12px">${TK.t('thin: input · fading: last samples')}</text>`;
         stage.innerHTML = `<svg viewBox="0 0 660 250" role="img" aria-label="${TK.esc(TK.t('Animation of a sine being sampled and held, with its phasor'))}">${o}</svg>`;
       },
     });

@@ -748,6 +748,7 @@
     host.querySelector('[data-design-save]').addEventListener('click', TK.designSave);
     host.querySelector('[data-design-open]').addEventListener('click', TK.designOpen);
     sync();
+    host._set = (o) => { Object.assign(vals, o); sync(); fire(); }; // set inputs from outside (experiments, worked example)
     return vals;
   };
 

@@ -125,7 +125,21 @@ Verified: grid model against the series (0.5 %) and the heat balance; crossover 
 | ✓ | Plate: a second heat source (series by superposition, grid model by summed patches) and a round insulated hole (grid model; the A–B line takes the rim temperature across the hole) |
 | ✓ | Guided tour: offered once on the first visit, eight steps on the mass–spring module, restartable from About and the overview page |
 
-### Phase 10 (ideas)
+### Phase 10: review for engagement and learning (v1.9)
+| Finding | Improvement | Status |
+|---|---|---|
+| Static plot on the overview page | live hero: a stage on a granite table, bandwidth slider, settling time and phase margin from a real loop simulation | done |
+| Text-only cards in one flat grid | cards by topic with a picture of each module that moves on hover | done |
+| 17 tabs in one row, most off screen | "All modules" menu by topic; tabs show the current topic only | done |
+| No path between modules | worked example in 7 steps, "Continue with" links | done |
+| Explanations at the bottom, nothing to try | main idea in one sentence, 31 "predict, then check" experiments; own inputs are kept | done |
+| Three modules without animation | op-amp (phase lag, slew rate), thermal (warming bar, swinging room), quick-calcs (Abbe error, fringes) | done |
+| Wide tables stretched four pages on phones | tables scroll inside their card | done |
+| No preview picture for shared links | og-image.png | done |
+
+Content lives in `js/learn.js`; the tests run every experiment and check the factor in its answer.
+
+### Phase 11 (ideas)
 - Plate: several holes and rectangular cut-outs; sources with their own time profile (duty cycles).
 - Error budget: import a measured PSD as a source.
 - Tolerances: correlated parameters (one payload changes m and the mode frequencies together).
@@ -138,6 +152,7 @@ toolkit/
   js/lib.js         complex maths, polynomials, root finder, LTI simulation, SVG plots, input UI
   js/m-*.js         one file per module (register → inputs, compute, render)
                     msd, twomass, vib, pid, traj, lorentz, reluct, piezo, opamp, pwm, deb, thermal, digital, quick
+  js/learn.js       topics, main ideas, experiments, worked example, card pictures, live hero
   tests/            calc.test.js (node tests/calc.test.js), harness.js (headless loader)
 ```
 Verification: each module is checked against the book's worked examples. Example: Section 4.4.2, a mass–spring system with 100 Hz crossover, gives k_p ≈ 3.3·10⁴ N/m, f_i = 10 Hz, f_d = 33 Hz, f_t = 330 Hz and about 55° phase lead.

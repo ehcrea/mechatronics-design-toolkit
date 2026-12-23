@@ -721,3 +721,56 @@ test('Plate: two sources add up, the grid model agrees with the series, and a ho
   const pr = h.run('plate', 'Two sources');
   assert.match(pr.sub['Peak temperature rise'], /two sources, 8\.00\sW in total/);
 });
+
+test('Experiments: every one changes its readout as the answer says', () => {
+  const g = load(), T = g.TK;
+  assert.deepEqual(T.groups.flatMap((x) => [...x.ids]).sort(), T.modules.map((m) => m.id).sort(), 'every module is in one group');
+  for (const m of T.modules) {
+    const L = T.learn[m.id], ids = m.inputs.map((d) => d.id);
+    assert.ok(L && L.idea && L.tries.length && L.next.every((i) => T.byId[i] && i !== m.id), m.id);
+    assert.ok(T.art(m.id).length > 200, `picture for ${m.id}`);
+    for (const x of L.tries) {
+      assert.ok(Object.keys(x.set).every((k) => ids.includes(k)), `${m.id}: ${x.q}`);
+      const [ka, kb] = Array.isArray(x.ro) ? x.ro : [x.ro, x.ro], a = T.roOf(m.id, {})[ka], b = T.roOf(m.id, x.set)[kb];
+      assert.ok(a && b, `${m.id}: readout ${ka}`);
+      if (x.x) near(parse(b.replace('≲', '')) / parse(a.replace('≲', '')), x.x, 0.02, `${m.id}: ${x.q}`);
+      else assert.notEqual(a, b, `${m.id}: ${x.q}`);
+    }
+  }
+  assert.ok(parse(T.roOf('thermal', { mat: 'al' })['Drift from the heat load']) < parse(T.roOf('thermal', {})['Drift from the heat load']), 'aluminium drifts less');
+});
+
+test('Worked example: the seven steps fit together', () => {
+  const T = load().TK, r = Object.fromEntries(T.path.map((s) => [s.id, T.roOf(s.id, s.set)])), set = Object.fromEntries(T.path.map((s) => [s.id, s.set]));
+  for (const s of T.path) for (const k of s.ro) assert.ok(r[s.id][k], `${s.id}: ${k}`);
+  near(set.lorentz.F, parse(r.traj['RMS force (cycle)']), 0.01, 'the motor is sized for the RMS force');
+  const peak = T.roOf('lorentz', { ...set.lorentz, F: parse(r.traj['Peak force m·a']) });
+  assert.ok(parse(peak['Voltage needed']) < set.lorentz.Vs, 'the supply also covers the peak force');
+  assert.ok(parse(r.lorentz['Heat at F']) < set.lorentz.Pmax);
+  assert.ok(set.pid.fc < parse(r.modes['Safe crossover (non-coll.)'].replace('≲', '')), 'crossover below the safe limit');
+  near(360 * set.pid.fc * set.pid.td, parse(r.digital['Phase lost at f_c']), 0.01, 'the PID step uses the delay of the sampling step');
+  assert.ok(parse(r.pid['Phase margin']) > 40);
+});
+
+test('Hero: settling time and phase margin against bandwidth', () => {
+  const T = load().TK, s = (f) => T.heroSim(f);
+  assert.equal(s(80).settled, false, 'too slow at 80 Hz');
+  assert.ok(s(240).settled && s(400).tSettle < s(240).tSettle, 'faster control settles sooner');
+  assert.ok(s(240).pm > 38, 'the recommended range keeps a sound margin');
+  near(s(120).pm - s(400).pm, 360 * 280 * T.heroCfg.td, 0.03, 'the delay costs phase in proportion to the bandwidth');
+  assert.equal(s(860).stable, false, 'unstable at 860 Hz');
+  assert.match(T.heroVerdict(s(240)), /good compromise/); assert.match(T.heroVerdict(s(500)), /nervous/);
+});
+
+test('New animations: slew limit, warming bar, Abbe error', () => {
+  const g = load(), T = g.TK;
+  near(Math.max(...T.slewed(0.8)), 1, 0.01, 'below the full-power bandwidth nothing is lost');
+  near(Math.max(...T.slewed(3)), Math.PI / 2 / 3, 0.02, 'far above it a triangle of amplitude SR/4f');
+  // the area under the temperature profile times alpha is the drift, at any time and with side losses
+  const { M, r } = T.thermalCalc(g.values('thermal'));
+  for (const mf of [0, 4]) for (const t of [600, 5000]) {
+    let a = 0; const n = 2000; for (let i = 0; i < n; i++) a += T.thermalProfile(M, 0.5, r.A, r.L, ((i + 0.5) / n) * r.L, t, mf) * (r.L / n);
+    near(M.alpha * a, T.thermalDrift(M, 0.5, r.A, r.L, t, mf), 0.01, 'profile and drift agree');
+  }
+  for (const id of ['opamp', 'thermal', 'quick']) { g.run(id); assert.equal(T._anims[id].modes.length, 2, id); }
+});

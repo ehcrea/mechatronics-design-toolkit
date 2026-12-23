@@ -8,6 +8,11 @@
 <meta name="claude:search" content="An interactive toolkit of design calculators and visual explainers for high-precision mechatronic systems: mass-spring dynamics, eigenmodes, vibration isolation, PID loop-shaping with digital code export, trajectories, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, sampling delay and precision sensor quick-calcs. Engineers enter parameters and see live Bode plots, Nyquist plots, step responses and readouts. It works like an engineering calculator set or an instrument panel.">
 <meta property="og:title" content="Mechatronics Design Toolkit">
 <meta property="og:description" content="Free design calculators and visual explainers for precision motion systems.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ehcrea.github.io/mechatronics-design-toolkit/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://ehcrea.github.io/mechatronics-design-toolkit/">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -24,8 +29,9 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Toolkit home">
       <img class="logo" src="icons/favicon.svg" width="30" height="30" alt="">
-      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.8</small></span>
+      <span><b>Mechatronics Design Toolkit</b><small>Precision motion design · v1.9</small></span>
     </a>
+    <button type="button" class="btn all-btn" id="all-open" data-i18n-title title="All modules" aria-expanded="false" aria-controls="all"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM1 8h5v5H1zM8 8h5v5H8z" fill="currentColor"/></svg><span data-i18n>All modules</span></button>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
       <select id="lang" class="lang" aria-label="Language" data-i18n-title title="Language"><option value="en">EN</option><option value="de">DE</option><option value="nl">NL</option><option value="tr">TR</option><option value="es">ES</option></select>
@@ -35,6 +41,7 @@
       </button>
     </div>
   </div>
+  <div class="all" id="all" hidden><div class="all-in"></div></div>
 </header>
 <main id="main">
   <section id="view-report" class="view" hidden>
@@ -52,16 +59,26 @@
       <div>
         <p class="ch" data-i18n>Built on <b>The Design of High Performance Mechatronics</b>, 3rd ed.</p>
         <h1 data-i18n>Design calculators and visual explainers for precision motion systems</h1>
-        <p class="lede" data-i18n>Each module puts a live calculator next to the physics it comes from: schematic, key equations and the book's design rules. Inputs are remembered in this browser. Hover over any plot to read values.</p>
+        <p class="lede" data-i18n>Change a number and watch the machine react. Each module puts a live calculator next to the physics it comes from, with animations, small experiments and the design rules.</p>
+        <div class="hero-go"><a class="btn on" href="#path" data-path-go data-i18n>Design a stage in 7 steps</a><button type="button" class="btn" data-tour-start data-i18n>Take the tour</button></div>
       </div>
-      <div class="fig tall" id="home-fig" aria-label="Example open-loop Bode magnitude of a PID-controlled mass"></div>
+      <div class="card hero-card"><h2 data-i18n>Try it: how fast should this stage be controlled?</h2>
+        <div id="hero-fig"></div>
+        <div class="hero-ctl" id="hero-ctl"><label for="hero-fc"><span data-i18n>Control bandwidth</span> <b class="hero-val"></b></label><input type="range" id="hero-fc" min="60" max="860" step="10" value="240">
+          <div class="hero-out" aria-live="polite"></div></div>
+        <p class="note" data-i18n>A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a></p></div>
     </div></div>
-    <div class="band" style="padding-top:0"><div class="wrap">
-      <div class="tiles" id="tiles"></div>
-      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button><a class="btn" href="#report" data-i18n>Combined report</a><button class="btn" id="tour-home" data-tour-start data-i18n>Take the tour</button></div>
+    <div class="band path-band" id="path"><div class="wrap">
+      <h2 class="h-sec" data-i18n>Worked example: design a stage in 7 steps</h2>
+      <p class="note" data-i18n>One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.</p>
+      <ol class="path" id="path-list"></ol>
     </div></div>
     <div class="band"><div class="wrap">
-      <h2 style="font-weight:500;font-size:26px;margin:0 0 6px" data-i18n>Main design rules for precision</h2>
+      <div id="tiles"></div>
+      <div class="design-home"><p class="note" data-i18n>Your inputs are kept in this browser. Save them as one design file to archive a design, share it with a colleague or move to another computer.</p><button class="btn" id="home-save" data-i18n>Save design</button><button class="btn" id="home-open" data-i18n>Open design</button><a class="btn" href="#report" data-i18n>Combined report</a></div>
+    </div></div>
+    <div class="band"><div class="wrap">
+      <h2 class="h-sec" data-i18n>Main design rules for precision</h2>
       <p class="note" style="margin:0 0 14px" data-i18n>Paraphrased from the closing rules of Chapter 9 and the PID design steps of Section 4.4.8.</p>
       <ol class="rules">
         <li data-i18n><b>Know your problem</b>Pin down requirements and specifications early, and keep the customer involved in design decisions.</li>
@@ -81,7 +98,7 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close" data-i18n-title>✕</button></form>
-  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.8 · by E. Tozlu</p></div></div>
+  <div class="about-head"><img src="icons/favicon.svg" alt=""><div><h2 id="about-title">Mechatronics Design Toolkit</h2><p data-i18n>Version 1.9 · by E. Tozlu</p></div></div>
   <p data-i18n>A free, browser-based set of calculators and visual explainers for engineers, designers and students working on high-precision motion systems: mass-spring dynamics and eigenmodes, vibration isolation, PID loop-shaping with digital C code export, trajectories and feedforward, Lorentz, reluctance and piezo actuators, op-amp filters, switched-mode amplifiers, dynamic error budgets, thermal drift, sampling and precision quick-calcs. All calculations run in your browser and every module shows its equations. Designs can be saved to and opened from a file. Every module has a share link and a printable report, and the interface is available in English, German, Dutch, Turkish and Spanish.</p>
   <p data-i18n>The models follow the public literature on mechatronic design, mainly <i>The Design of High Performance Mechatronics</i>, 3rd revised edition, by R. Munnig Schmidt, G. Schitter, A. Rankers and J. van Eijk (IOS Press / Delft University Press, 2020). Section numbers refer to that book. Figures are redrawn and the text is paraphrased. Not affiliated with or endorsed by the authors or the publisher.</p>
   <p data-i18n>Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_blank" rel="noopener">tools.ehcrea.com</a> and <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>.</p>
@@ -95,9 +112,10 @@
   <div class="tour-btns"><button type="button" class="btn" data-tour-skip data-i18n>Skip the tour</button><span class="tour-sp"></span><button type="button" class="btn" data-tour-back data-i18n>Back</button><button type="button" class="btn on" data-tour-next data-i18n>Next</button></div></div>
 <div id="tour-steps" hidden>
   <span data-done data-i18n>Done</span><span data-of data-i18n>Step # of #</span>
-  <div data-sel="#nav"><h3 data-i18n>Pick a calculator</h3><p data-i18n>Each tab is one module, built on a section of the book. The overview page lists them all with a short description. The tour continues on the mass–spring–damper module.</p></div>
+  <div data-sel="#all-open"><h3 data-i18n>Pick a calculator</h3><p data-i18n>This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.</p></div>
   <div data-sel=".inputs"><h3 data-i18n>Inputs and presets</h3><p data-i18n>Change any value with the field or the slider. Presets load worked examples from the book. Your inputs are remembered in this browser, also after a reload.</p></div>
   <div data-sel=".readouts"><h3 data-i18n>Results</h3><p data-i18n>The key results update as you type. A red value breaks a requirement or a design rule; the small text under each value says how it was found.</p></div>
+  <div data-sel=".tries"><h3 data-i18n>Predict, then check</h3><p data-i18n>Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.</p></div>
   <div data-sel=".out .fig"><h3 data-i18n>Plots</h3><p data-i18n>Hover over a plot, or touch it, to read values. The button in the corner downloads the plotted data as CSV.</p></div>
   <div data-sel=".out .an-bar"><h3 data-i18n>Animations</h3><p data-i18n>Many modules show the physics in motion, computed from your inputs. Play, pause, drag the time slider or change the speed. They only run while they are on screen.</p></div>
   <div data-sel=".head-tools"><h3 data-i18n>Compare, share and print</h3><p data-i18n>Keep a design as a reference to see it next to your changes. A share link carries all inputs of the module, and print gives a clean report with the inputs.</p></div>
@@ -127,6 +145,7 @@
 <script src="js/m-plate.js"></script>
 <script src="js/m-digital.js"></script>
 <script src="js/m-quick.js"></script>
+<script src="js/learn.js"></script>
 <script src="js/pwa.js"></script>
 <script src="js/analytics.js"></script>
 <script>
@@ -138,14 +157,64 @@
   // static interface text marked data-i18n: the English inner HTML is the key
   document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.innerHTML.trim().replace(/\s+/g, ' '); const v = t(k); if (v !== k) el.innerHTML = v; });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.title); el.setAttribute('aria-label', t(el.getAttribute('aria-label') || el.title)); });
-  nav.innerHTML = `<a href="#home">${t('Overview')}</a>` + mods.map(m => `<a href="#${m.id}">${TK.esc(t(m.short || m.title))}</a>`).join('') + `<a href="#report">${t('Report')}</a>`;
-  document.getElementById('tiles').innerHTML = mods.map(m => `<a class="tile" href="#${m.id}"><b>${TK.esc(t(m.title))}</b><span>${TK.esc(t(m.blurb))}</span><em>${TK.esc(t(m.area))} · ${t('Section')} ${TK.esc(m.chapter)}</em></a>`).join('');
+  const chap = m => `${t('Section')} ${TK.esc(m.chapter)}`;
+  // tabs: overview, the modules of the current topic, report
+  const navFill = id => {
+    const g = TK.groupOf(id), link = m => `<a href="#${m.id}">${TK.esc(t(m.short || m.title))}</a>`;
+    nav.innerHTML = `<a href="#home">${t('Overview')}</a>${g ? `<span class="nav-g">${TK.esc(t(g.name))}</span>` + g.ids.map(i => link(TK.byId[i])).join('') : ''}<a href="#report">${t('Report')}</a>`;
+  };
+  document.getElementById('tiles').innerHTML = TK.groups.map(g => `<section class="tile-g"><h2>${TK.esc(t(g.name))}</h2><p class="note">${TK.esc(t(g.lead))}</p><div class="tiles" style="--n:${g.ids.length}">${g.ids.map(i => TK.byId[i]).map(m => `<a class="tile" href="#${m.id}">${TK.art(m.id)}<b>${TK.esc(t(m.title))}</b><span>${TK.esc(t(m.blurb))}</span><em>${chap(m)}</em></a>`).join('')}</div></section>`).join('');
+  // menu with every module by topic
+  const all = document.getElementById('all'), allBtn = document.getElementById('all-open');
+  all.querySelector('.all-in').innerHTML = TK.groups.map(g => `<div><h3>${TK.esc(t(g.name))}</h3>${g.ids.map(i => TK.byId[i]).map(m => `<a href="#${m.id}">${TK.art(m.id)}<span>${TK.esc(t(m.short || m.title))}</span></a>`).join('')}</div>`).join('');
+  const allShow = on => { all.hidden = !on; allBtn.setAttribute('aria-expanded', on); };
+  allBtn.addEventListener('click', () => allShow(all.hidden));
+  all.addEventListener('click', e => { if (e.target.closest('a')) allShow(false); });
+  document.addEventListener('click', e => { if (!all.hidden && !all.contains(e.target) && !allBtn.contains(e.target)) allShow(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !all.hidden) { allShow(false); allBtn.focus(); } });
   // language menu (same key as the other ehcrea tools)
   const langSel = document.getElementById('lang');
   langSel.value = TK.lang;
   langSel.addEventListener('change', () => { try { localStorage.setItem('ehcrea.lang', langSel.value); } catch (e) { /* ignore */ } location.reload(); });
   const mounted = {};
+  // experiments: a question, then the example values with the readout before and after
+  const triesHTML = m => { const L = TK.learn[m.id]; return !L || !L.tries.length ? '' : `<div class="card tries"><h3>${t('Predict, then check')}</h3>${L.tries.map((x, i) => `<div class="try"><p>${t(x.q)}</p><button type="button" class="btn" data-try="${i}">${t('Try it')}</button><div class="try-a" aria-live="polite" hidden></div></div>`).join('')}</div>`; };
+  // bar above the results: worked example step, and the way back to the user's own inputs
+  const barUpdate = id => {
+    const sec = mounted[id], bar = sec && sec.querySelector('.learnbar'); if (!bar) return;
+    const k = TK.store.get('path'), st = Number.isInteger(k) && TK.path[k] && TK.path[k].id === id ? TK.path[k] : null, mine = TK.mine.has(id);
+    bar.hidden = !st && !mine;
+    bar.innerHTML = (st ? `<div class="lb-p"><p class="ch">${TK.td(`Worked example, step ${k + 1} of ${TK.path.length}`)}</p><p><b>${t(st.q)}</b> ${t(st.d)}</p></div>` : `<p>${t('Example values are loaded.')}</p>`)
+      + `<div class="lb-b">${mine && !st ? `<button type="button" class="btn" data-mine-back>${t('Put my inputs back')}</button><button type="button" class="btn" data-mine-keep>${t('Keep these')}</button>` : ''}${st ? `${k > 0 ? `<button type="button" class="btn" data-step="${k - 1}">${t('Back')}</button>` : ''}${k < TK.path.length - 1 ? `<button type="button" class="btn on" data-step="${k + 1}">${t('Next step')}</button>` : ''}<button type="button" class="btn" data-step="end">${t(k < TK.path.length - 1 ? 'Leave the example' : 'Finish')}</button>` : ''}</div>`;
+  };
+  const useExample = (id, set) => {
+    TK.mine.keep(id);
+    const v = { ...TK.moduleDefaults(id), ...set };
+    TK.store.set(id, v);
+    if (mounted[id]) mounted[id].querySelector('.inputs')._set(v);
+  };
+  const mineBack = id => {
+    const v = TK.mine.back(id); if (!v) return;
+    TK.store.set(id, v);
+    if (mounted[id]) { mounted[id].querySelector('.inputs')._set(v); mounted[id].querySelectorAll('.try-a').forEach(a => (a.hidden = true)); }
+    barUpdate(id);
+  };
+  // steps of the worked example; leaving it puts back the inputs of every module it used
+  const step = k => {
+    if (k === 'end') { try { localStorage.removeItem('mtk:path'); } catch (e) { /* private mode */ } TK.path.forEach(s => mineBack(s.id)); location.hash = '#home'; return; }
+    const s = TK.path[k]; TK.store.set('path', k); useExample(s.id, s.set); barUpdate(s.id);
+    if (location.hash === '#' + s.id) window.scrollTo(0, 0); else location.hash = '#' + s.id;
+  };
+  document.getElementById('path-list').innerHTML = TK.path.map((s, i) => `<li><button type="button" data-step="${i}">${TK.art(s.id)}<b>${t(s.q)}</b><span class="path-ro" data-ro="${i}"></span><em>${TK.esc(t(TK.byId[s.id].short || TK.byId[s.id].title))}</em></button></li>`).join('');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) step(b.dataset.step === 'end' ? 'end' : +b.dataset.step); });
+  document.querySelector('[data-path-go]').addEventListener('click', e => { e.preventDefault(); document.getElementById('path').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  // the example's results come from the modules themselves, worked out when the list comes into view
+  const pathFill = () => { let i = 0; const one = () => { const s = TK.path[i]; const el = document.querySelector(`[data-ro="${i}"]`);
+    if (s.id === 'deb') el.textContent = t('Open the budget'); else { const r = TK.roOf(s.id, s.set); el.innerHTML = s.ro.map(k => `${TK.td(k)}: <strong>${r[k] || '—'}</strong>`).join('<br>'); }
+    if (++i < TK.path.length) setTimeout(one, 0); }; one(); };
+  new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); pathFill(); } }, { rootMargin: '200px' }).observe(document.getElementById('path-list'));
   function mount(m) {
+    const L = TK.learn[m.id] || {};
     const sec = document.createElement('section');
     sec.className = 'view'; sec.id = 'view-' + m.id;
     sec.innerHTML = `
@@ -154,9 +223,22 @@
           <div class="menu"><button type="button" data-ref-add>${t('Add the current design as a reference')}</button><button type="button" data-ref-file>${t('Add a reference from a design file…')}</button><button type="button" data-ref-clear>${t('Clear the references')}</button><p>${t('Up to three references. Adding a fourth replaces the oldest.')}</p></div></details><button class="btn" data-share>${t('Share link')}</button><button class="btn" data-print>${t('Print report')}</button></div></div>
         <p class="lede">${t(m.lede)}</p><p class="note ref-note" hidden>${t('Dotted curves and the “Reference” lines show the reference design.')}</p>
         <div class="print-only print-meta"></div></div></div>
-      <div class="band work" style="padding-top:0"><div class="wrap"><aside class="inputs" aria-label="Inputs"></aside><div class="out"><div class="readouts"></div>${TK.tHTML(m.layout || '')}</div></div></div>
-      <div class="band explain"><div class="wrap">${TK.tHTML(m.explain || '')}</div></div>`;
+      <div class="band work" style="padding-top:0"><div class="wrap"><aside class="inputs" aria-label="Inputs"></aside><div class="out"><div class="learnbar" hidden></div><div class="readouts"></div>${triesHTML(m)}${TK.tHTML(m.layout || '')}</div></div></div>
+      <div class="band explain"><div class="wrap">${L.idea ? `<p class="idea"><b>${t('In one sentence')}</b>${t(L.idea)}</p>` : ''}${TK.tHTML(m.explain || '')}</div></div>
+      <div class="band next"><div class="wrap"><h2 class="h-sec">${t('Continue with')}</h2><div class="tiles">${(L.next || []).map(i => TK.byId[i]).map(x => `<a class="tile" href="#${x.id}">${TK.art(x.id)}<b>${TK.esc(t(x.title))}</b><span>${TK.esc(t(x.blurb))}</span></a>`).join('')}</div></div></div>`;
     main.appendChild(sec);
+    sec.addEventListener('click', e => {
+      if (e.target.closest('[data-mine-back]')) { mineBack(m.id); return; }
+      if (e.target.closest('[data-mine-keep]')) { TK.mine.drop(m.id); barUpdate(m.id); return; }
+      const b = e.target.closest('[data-try]'); if (!b) return;
+      const x = L.tries[+b.dataset.try], box = b.parentElement.querySelector('.try-a'), [ka, kb] = Array.isArray(x.ro) ? x.ro : [x.ro, x.ro];
+      const r0 = TK.roOf(m.id, {}), r1 = TK.roOf(m.id, x.set);
+      const y0 = b.getBoundingClientRect().top;
+      useExample(m.id, x.set); barUpdate(m.id);
+      window.scrollBy(0, b.getBoundingClientRect().top - y0); // the bar above must not push the question away
+      box.innerHTML = `<p class="try-r"><span>${TK.td(ka)}</span> <b>${r0[ka] || '—'}</b> <i aria-hidden="true">→</i> <b class="to">${r1[kb] || '—'}</b></p><p>${t(x.a)}</p>`;
+      box.hidden = false; b.textContent = t('Again');
+    });
     const shareBtn = sec.querySelector('[data-share]');
     shareBtn.addEventListener('click', async () => {
       const url = location.origin + location.pathname + TK.shareHash(m.id);
@@ -192,6 +274,7 @@
     run(vals);
     TK.tex(sec);
     mounted[m.id] = sec;
+    barUpdate(m.id);
   }
   // combined report: every chosen module rendered with its current inputs
   const repList = document.getElementById('rep-list'), repOut = document.getElementById('rep-out');
@@ -212,7 +295,7 @@
       try { if (m.init) m.init(box); m.update(TK.moduleValues(id), box); } catch (e) { console.error(e); }
       box.querySelectorAll('input,textarea,select,button:not(.csv)').forEach(x => { if (!x.closest('.inputs')) x.disabled = true; });
     }
-    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.8 · tools.ehcrea.com</p>`;
+    document.getElementById('rep-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.9 · tools.ehcrea.com</p>`;
     TK.tex(repOut);
   };
   document.getElementById('rep-all').addEventListener('click', () => repList.querySelectorAll('input').forEach(i => (i.checked = true)));
@@ -232,7 +315,8 @@
     const id = (location.hash || '#home').slice(1).split('?')[0];
     const m = TK.byId[id];
     document.querySelectorAll('.view').forEach(v => v.hidden = true);
-    if (m) { if (!mounted[id]) mount(m); mounted[id].hidden = false; }
+    allShow(false); navFill(m ? id : null);
+    if (m) { if (!mounted[id]) mount(m); else barUpdate(id); mounted[id].hidden = false; }
     else if (id === 'report') { document.getElementById('view-report').hidden = false; repFill(); if (!repOut.children.length) repBuild(); }
     else document.getElementById('view-home').hidden = false;
     nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (m || id === 'report' ? id : 'home')));
@@ -256,7 +340,7 @@
     const id = (location.hash || '').slice(1).split('?')[0];
     if (!mounted[id]) return;
     const link = location.origin + location.pathname + TK.shareHash(id);
-    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.8 · tools.ehcrea.com</p>
+    mounted[id].querySelector('.print-meta').innerHTML = `<p>${t('Report')} · ${new Date().toLocaleString(TK.lang)} · Mechatronics Design Toolkit v1.9 · tools.ehcrea.com</p>
       <h3>${t('Inputs')}</h3>${TK.inputsSummary(id)}<p class="note">${t('Open these inputs again:')} <a href="${TK.esc(link)}">${TK.esc(link.length > 90 ? link.slice(0, 90) + '…' : link)}</a></p>`;
   });
   route();
@@ -293,18 +377,7 @@
     let first = null; try { first = localStorage.getItem('mtk:tour'); } catch (e) { /* private mode */ }
     if (!first && !/\?s=/.test(location.hash) && !navigator.webdriver) setTimeout(() => { if (k < 0) offer.hidden = false; }, 1500);
   }
-  // home hero: PID-controlled mass open loop
-  {
-    const f = TK.logspace(1, 1e4, 400), fc = 100, wc = TK.TAU * fc, a = 3;
-    const G = TK.tf([1], [1, 0, 0]);
-    const Cs = TK.tf(TK.P.mul([1, wc / a / a], [a / wc, 1]), TK.P.mul([1, 0], [1 / (wc * a), 1]));
-    let L = TK.series(G, Cs);
-    const k = 1 / TK.C.abs(TK.evalTF(L, wc)); L = TK.series(L, TK.tf([k], [1]));
-    const r = TK.freqResp(L, f);
-    const S = TK.respFromH(f, r.H.map(h => TK.C.div([1, 0], TK.C.add([1, 0], h))));
-    TK.plot(document.getElementById('home-fig'), { xlog: true, ylog: true, xlabel: 'Frequency [Hz]', ylabel: 'Magnitude', xname: 'f', xfmt: v => TK.si(v, 'Hz'), yr: [1e-3, 1e4],
-      series: [{ x: f, y: r.mag, name: 'Open loop L' }, { x: f, y: S.mag, name: 'Sensitivity S', color: 'var(--s2)' }], hlines: [{ y: 1, label: '0 dB' }], vlines: [{ x: fc, label: 'fc = 100 Hz' }] });
-  }
+  TK.hero(document.getElementById('hero-fig'), document.getElementById('hero-ctl'));
   // KaTeX loads deferred: render equations when ready
   window.addEventListener('load', () => Object.values(mounted).forEach(TK.tex));
   const texRetry = setInterval(() => { if (window.katex) { Object.values(mounted).forEach(TK.tex); clearInterval(texRetry); } }, 300);

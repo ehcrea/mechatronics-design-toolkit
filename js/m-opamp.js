@@ -3,6 +3,51 @@
   const { TAU, C, kB } = TK;
   const QS = { butter: 0.7071, bessel: 0.5773, cheb: 0.9565 };
   const QN = { butter: 'Butterworth', bessel: 'Bessel', cheb: 'Chebyshev 1 dB' };
+  /* animation 1: a sine at the loop crossover passes the filter and the amplifier; the delay shows as an angle on the dial.
+     animation 2: the output asks for more slope than the slew rate allows, and the sine turns into a triangle. */
+  const slewed = (r, n = 240) => { // rate-limited sine of amplitude 1 at r × the full-power bandwidth: two settled periods
+    const out = []; let y = 0; const N = n * 4, dp = TAU / n, st = dp / r;
+    for (let i = 0; i <= N; i++) { const u = Math.sin(i * dp); y += Math.max(-st, Math.min(st, u - y)); if (i >= N - 2 * n) out.push(y); }
+    return out;
+  };
+  TK.slewed = slewed;
+  const oaAnim = (host, o) => {
+    const X0 = 196, X1 = 450, DUR = 8, path = (f) => { let d = ''; for (let i = 0; i <= 160; i++) d += `${i ? 'L' : 'M'}${(X0 + ((X1 - X0) * i) / 160).toFixed(1)} ${f(i / 160).toFixed(1)}`; return d; };
+    const ratio = (t) => 0.3 * 10 ** (t / DUR); // 0.3 … 3 × the full-power bandwidth
+    TK.anim(host, {
+      id: 'opamp', dur: DUR, hold: 0.6, modes: [['lag', 'Phase lag at the loop crossover'], ['slew', 'Slew rate: too fast, too large']],
+      setup(stage, mode) {
+        const L = (x, y, tx, c = '', a = 'middle', w = 90) => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}" data-fit="${w}">${TK.t(tx)}</text>`;
+        stage.innerHTML = `<svg viewBox="0 0 640 250" role="img" aria-label="${TK.esc(TK.t(mode === 'slew' ? 'A sine wave that is limited by the slew rate of the amplifier' : 'A sine wave and its delayed copy after the filter and the amplifier'))}">`
+          + (mode === 'slew'
+            ? `<path class="s-ink" d="M40 90H70M130 110H160M52 130H70"/><path class="f-body" d="M70 70V150L130 110Z"/><text x="78" y="96">+</text><text x="78" y="136">−</text>${L(100, 176, 'op-amp')}<text x="100" y="196" text-anchor="middle" class="mt">${TK.si(o.sr, 'V/s')}</text>`
+            : `<path class="s-ink" d="M14 110H34M92 110H106M152 110H170"/><rect class="f-body" x="34" y="88" width="58" height="44" rx="4"/><path d="M42 102H62L82 122" class="s-acc"/><path class="f-body" d="M106 84V136L152 110Z"/>${L(63, 152, 'filter', '', 'middle', 60)}${L(126, 152, 'amplifier', '', 'middle', 62)}`)
+          + `<path class="hatch" d="M${X0} 125H${X1}"/><path data-in fill="none" stroke="var(--s6)" stroke-width="1.6" stroke-dasharray="5 4"/><path data-out fill="none" stroke="var(--s2)" stroke-width="2.4"/>`
+          + `<g><path d="M${X0} 228h20" stroke="var(--s6)" stroke-width="2" stroke-dasharray="5 4"/>${L(X0 + 26, 232, mode === 'slew' ? 'wanted' : 'in', '', 'start', 80)}<path d="M${X0 + 120} 228h20" stroke="var(--s2)" stroke-width="2.4"/>${L(X0 + 146, 232, 'out', '', 'start', 100)}</g>`
+          + (mode === 'slew'
+            ? `<rect x="500" y="50" width="110" height="150" fill="none" stroke="var(--line)"/><path d="M500 70H610" class="hatch" stroke-dasharray="3 4"/><rect data-bar x="535" y="70" width="40" height="130" fill="var(--s2)" opacity=".7"/>${L(555, 40, 'amplitude reached', '', 'middle', 160)}<text data-pct x="555" y="222" text-anchor="middle"></text>`
+            : `<circle cx="552" cy="120" r="62" fill="none" stroke="var(--line2)"/><path data-wedge fill="var(--s4)" opacity=".3"/><path data-h1 stroke="var(--s6)" stroke-width="2.4"/><path data-h2 stroke="var(--s2)" stroke-width="2.8"/><circle cx="552" cy="120" r="4" class="f-ink"/>${L(552, 40, 'lost phase', '', 'middle', 150)}<text x="552" y="212" text-anchor="middle">${TK.num(o.lag, 3)}°</text>`) + '</svg>';
+      },
+      draw(t, stage, mode) {
+        const q = (a) => stage.querySelector(a);
+        if (mode === 'slew') {
+          const y = slewed(ratio(t)), n = 240, pk = Math.max(...y);
+          q('[data-in]').setAttribute('d', path((u) => 125 - 78 * Math.sin(u * 2 * TAU)));
+          q('[data-out]').setAttribute('d', path((u) => 125 - 78 * y[Math.min(2 * n, Math.round(u * 2 * n))]));
+          q('[data-bar]').setAttribute('y', (200 - 130 * pk).toFixed(1)); q('[data-bar]').setAttribute('height', (130 * pk).toFixed(1));
+          q('[data-pct]').textContent = TK.num(100 * pk, 3) + ' %';
+          return;
+        }
+        const ph = (t / DUR) * 4 * TAU, lag = (o.lag * Math.PI) / 180, W = 1.5 * TAU;
+        q('[data-in]').setAttribute('d', path((u) => 125 - 78 * Math.sin(ph - (1 - u) * W)));
+        q('[data-out]').setAttribute('d', path((u) => 125 - 78 * o.gain * Math.sin(ph - lag - (1 - u) * W)));
+        const pt = (a, r) => `${(552 + r * Math.cos(a)).toFixed(1)} ${(120 - r * Math.sin(a)).toFixed(1)}`;
+        q('[data-h1]').setAttribute('d', `M552 120L${pt(ph, 58)}`); q('[data-h2]').setAttribute('d', `M552 120L${pt(ph - lag, 58 * o.gain)}`);
+        q('[data-wedge]').setAttribute('d', `M552 120L${pt(ph, 58)}A58 58 0 ${lag > Math.PI ? 1 : 0} 1 ${pt(ph - lag, 58)}Z`);
+      },
+      label: (t, mode) => (mode === 'slew' ? TK.td(`f = ${TK.si(ratio(t) * o.ffp, 'Hz')} · full-power bandwidth ${TK.si(o.ffp, 'Hz')}`) : TK.td(`f = ${TK.si(o.f, 'Hz')} · the output lags ${TK.num(o.lag, 3)}°, like a delay of ${TK.si(o.lag / 360 / o.f, 's')}`)),
+    });
+  };
   TK.register({
     id: 'opamp', short: 'Op-amps & filters', title: 'Op-amp stages and active filters', area: 'Electronics', chapter: '6.2',
     blurb: 'Gain–bandwidth, slew rate, noise of an amplifier stage; Sallen-Key filter design and its phase cost; photodiode transimpedance amplifier.',
@@ -28,7 +73,8 @@
       { name: 'Fast stage for 10 kHz sampling anti-alias', values: { gbw: 50e6, sr: 100, flp: 3000, type: 'bessel', fcl: 300 } },
       { name: 'PSD / quadrant photodiode front-end', values: { Rt: 1e6, Cd: 30, gbw: 20e6, en: 7, in: 0.005 } },
     ],
-    layout: `<div class="grid2"><div class="card"><div class="fig" id="oa-g"></div></div><div class="card"><div class="bode" id="oa-f"></div></div></div>
+    layout: `<div class="card"><h3>What the electronics do to a signal</h3><div id="oa-anim"></div><p class="an-cap">A filter far above the crossover still delays the signal a little, and the motion loop pays for that delay in phase margin. The second view asks the output for a large signal at a rising frequency. Above the full-power bandwidth the output can no longer follow and turns into a triangle.</p></div>
+      <div class="grid2"><div class="card"><div class="fig" id="oa-g"></div></div><div class="card"><div class="bode" id="oa-f"></div></div></div>
       <div class="grid2"><div class="card"><h3>Sallen-Key component values</h3><div class="schem" style="border:0;padding:0"><svg viewBox="0 0 420 170" role="img" aria-label="Unity-gain Sallen-Key low-pass filter schematic" id="oa-sk"></svg></div><div id="oa-skt"></div></div>
       <div class="card"><h3>Transimpedance amplifier</h3><div id="oa-tia"></div></div></div>`,
     explain: `<div><h2>An op-amp is not ideal above GBW/G</h2><p>With feedback the closed-loop gain is set by resistors, but only up to the frequency where the open-loop gain runs out: f<sub>-3dB</sub> ≈ GBW/G<sub>noise</sub>. Below that, the stage still adds phase lag. A filter that is "far above" crossover still costs phase at crossover. That lag acts as extra delay in the loop.</p>
@@ -57,6 +103,7 @@
         { label: 'Filter group delay', value: TK.si(tau, 's'), sub: `≈ ${TK.num(360 * v.fcl * tau, 3)}° at f_c as delay` },
         { label: 'TIA feedback C_f', value: TK.si(Cf, 'F'), sub: `signal bandwidth ${TK.si(fsig, 'Hz')}` },
       ]);
+      oaAnim(el.querySelector('#oa-anim'), { f: v.fcl, lag: lagF + lagAmp, gain: Math.min(1.2, C.abs(hfc) / Math.hypot(1, (v.fcl * G) / v.gbw)), ffp, sr: v.sr * 1e6 });
       const f = TK.logspace(1, v.gbw * 3, 400);
       const Aol = f.map((x) => v.gbw / x), Acl = f.map((x) => C.abs(C.div([G, 0], [1, (x * G) / v.gbw])));
       TK.plot(el.querySelector('#oa-g'), {

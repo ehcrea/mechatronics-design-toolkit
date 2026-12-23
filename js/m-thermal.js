@@ -17,6 +17,17 @@
     return M.alpha * (ss - s);
   };
   TK.thermalDrift = drift;
+  /* temperature rise along the rod at time t (same series as drift) */
+  const profile = (M, P, A, L, x, t, mf = 0) => {
+    const q = P / A;
+    let T = mf * L < 1e-4 ? (q * x) / M.lam : ((q / (M.lam * mf)) * Math.sinh(mf * x)) / Math.cosh(mf * L);
+    for (let n = 1; n <= 80; n++) {
+      const b = ((2 * n - 1) * Math.PI) / (2 * L);
+      T -= (((n % 2 ? 1 : -1) * 2 * q) / (M.lam * L * (b * b + mf * mf))) * Math.sin(b * x) * Math.exp(-M.a * (b * b + mf * mf) * t);
+    }
+    return T;
+  };
+  TK.thermalProfile = profile;
   const calc = (M, v) => {
     const L = v.L * 1e-3, A = v.A * 1e-6, per = 4 * Math.sqrt(A);
     const mf = v.side === 'conv' ? Math.sqrt((v.h * per) / (M.lam * A)) : 0;
@@ -37,6 +48,60 @@
   TK.thermalCalc = (v) => { const M = mat(v.mat); return { M, r: calc(M, v) }; }; // used by the error budget
   const fmtT = (s) => (s < 120 ? TK.si(s, 's') : s < 7200 ? TK.num(s / 60, 3) + ' min' : s < 172800 ? TK.num(s / 3600, 3) + ' h' : TK.num(s / 86400, 3) + ' d');
 
+  /* animation 1: the bar warms up from its heated end after switch-on, with the temperature along it and the drift of the end.
+     animation 2: the room temperature swings, and the bar follows late and with a smaller swing. */
+  const thAnim = (host, M, v, r) => {
+    const DUR = 10, NX = 40, BX = 50, BW = 300, GX0 = 440, GX1 = 620, tEnd = 5 * r.tauK, Tm = Math.max(r.dTgrad, 1e-12), dm = Math.max(Math.abs(r.ss), 1e-18);
+    const w = TAU / (v.per * 60), amp = 1 / Math.hypot(1, w * r.tauC), lag = Math.atan(w * r.tauC), aAmp = r.amb(v.per * 60);
+    const cells = Array.from({ length: NX }, (_, i) => `<rect data-c x="0" y="112" width="8" height="34"/>`).join('');
+    const line = (f, n = 120) => { let d = ''; for (let i = 0; i <= n; i++) d += `${i ? 'L' : 'M'}${(GX0 + ((GX1 - GX0) * i) / n).toFixed(1)} ${f(i / n).toFixed(1)}`; return d; };
+    const dcurve = line((u) => 186 - 116 * (drift(M, v.P, r.A, r.L, u * tEnd, r.mf) / (M.alpha ? dm : 1)));
+    TK.anim(host, {
+      id: 'thermal', dur: DUR, hold: 1, modes: [['load', 'Heat source switched on'], ['air', 'Room temperature swings']],
+      setup(stage, mode) {
+        const L = (x, y, tx, c = '', a = 'start', wd = 160, col = '') => `<text ${col ? `style="fill:var(${col})"` : ''} x="${x}" y="${y}" text-anchor="${a}" class="${c}" data-fit="${wd}">${TK.t(tx)}</text>`;
+        stage.innerHTML = `<svg viewBox="0 0 640 240" role="img" aria-label="${TK.esc(TK.t(mode === 'air' ? 'A bar in a room whose temperature swings slowly' : 'A bar that is heated at its right end and grows'))}">
+          <rect data-room x="8" y="8" width="410" height="222" rx="10" fill="var(--s1)" opacity="0"/>
+          <path class="s-ink" d="M${BX} 92V166"/>${[0, 1, 2, 3, 4].map((i) => `<path class="hatch" d="M${BX} ${98 + i * 15}l-11 9"/>`).join('')}
+          ${cells}<rect data-o x="${BX}" y="112" height="34" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M${BX + BW} 100V172" stroke="var(--mute)" stroke-dasharray="3 4"/><path data-g stroke="var(--s2)" stroke-width="2.4" fill="none"/><text data-d x="${BX + BW}" y="190" text-anchor="middle"></text>
+          ${mode === 'air' ? '' : `<path data-p fill="none" stroke="var(--s2)" stroke-width="2"/>${L(BX + 8, 36, 'temperature along the bar', '', 'start', 300)}`}
+          ${mode === 'air' ? L(20, 30, 'room') : L(BX + BW + 58, 134, 'heat', '', 'middle', 50)}${L(BX, 212, 'expansion drawn enlarged', 'mt', 'start', 250)}
+          <rect x="${GX0}" y="60" width="${GX1 - GX0}" height="136" fill="none" stroke="var(--line)"/>
+          ${mode === 'air' ? `${L(GX0, 48, 'room', '', 'start', 80, '--s1')}${L(GX1, 48, 'bar', '', 'end', 80, '--s2')}<path d="M${GX0} 128H${GX1}" class="hatch"/><path d="${line((u) => 128 - 58 * Math.sin(u * 2 * TAU))}" fill="none" stroke="var(--s1)" stroke-width="1.8"/><path d="${line((u) => 128 - 58 * amp * Math.sin(u * 2 * TAU - lag))}" fill="none" stroke="var(--s2)" stroke-width="2.4"/><circle data-a r="4.5" fill="var(--s1)"/>`
+            : `${L(GX0, 48, 'drift of the end', '', 'start', 110)}<text x="${GX1}" y="48" text-anchor="end" class="mt">${TK.si(r.ss, 'm')}</text><path d="M${GX0} 70H${GX1}" class="hatch" stroke-dasharray="4 4"/><path d="${dcurve}" fill="none" stroke="var(--s2)" opacity=".35" stroke-width="1.6"/>`}
+          <path data-v stroke="var(--mute)" stroke-width="1"/><circle data-b r="4.5" fill="var(--s2)"/></svg>`;
+      },
+      draw(t, stage, mode) {
+        const q = (a) => stage.querySelector(a), u = t / DUR, x = GX0 + u * (GX1 - GX0), cs = [...stage.querySelectorAll('[data-c]')];
+        const heat = (k, c) => `color-mix(in srgb,var(${c}) ${Math.round(100 * Math.min(1, Math.abs(k)))}%,var(--panel2))`;
+        let grow, d;
+        if (mode === 'air') {
+          const air = Math.sin(u * 2 * TAU), bar = amp * Math.sin(u * 2 * TAU - lag);
+          grow = 9 * bar; d = aAmp * Math.sin(u * 2 * TAU - lag);
+          q('[data-room]').setAttribute('fill', air > 0 ? 'var(--s2)' : 'var(--s1)'); q('[data-room]').setAttribute('opacity', (0.22 * Math.abs(air)).toFixed(3));
+          cs.forEach((c) => (c.style.fill = heat(bar, bar > 0 ? '--s2' : '--s1')));
+          q('[data-a]').setAttribute('cx', x); q('[data-a]').setAttribute('cy', 128 - 58 * air); q('[data-b]').setAttribute('cy', 128 - 58 * bar);
+        } else {
+          const tt = u * tEnd; let p = '';
+          d = drift(M, v.P, r.A, r.L, tt, r.mf); grow = (24 * d) / dm;
+          for (let i = 0; i <= NX; i++) {
+            const T = Math.max(0, profile(M, v.P, r.A, r.L, ((i === NX ? NX : i + 0.5) / NX) * r.L, tt, r.mf)) / Tm;
+            if (cs[i]) cs[i].style.fill = heat(T, '--s2');
+            p += `${i ? 'L' : 'M'}${(BX + ((BW + grow) * i) / NX).toFixed(1)} ${(100 - 52 * T).toFixed(1)}`;
+          }
+          q('[data-p]').setAttribute('d', p); q('[data-b]').setAttribute('cy', 186 - (116 * d) / dm);
+        }
+        const wd = (BW + grow) / NX;
+        cs.forEach((c, i) => { c.setAttribute('x', (BX + i * wd).toFixed(2)); c.setAttribute('width', (wd + 0.4).toFixed(2)); });
+        q('[data-o]').setAttribute('width', (BW + grow).toFixed(2));
+        q('[data-g]').setAttribute('d', `M${BX + BW} 160h${grow.toFixed(1)}`); q('[data-d]').textContent = TK.si(d, 'm');
+        q('[data-v]').setAttribute('d', `M${x.toFixed(1)} 60V196`); q('[data-b]').setAttribute('cx', x);
+      },
+      label: (t, mode) => (mode === 'air' ? TK.td(`swing ${TK.num(v.per, 3)} min · the bar follows ${TK.num(lag / w / 60, 3)} min later with ${TK.num(100 * amp, 3)} % of the swing`)
+        : TK.td(`${fmtT((t / DUR) * tEnd)} after switch-on`)),
+    });
+  };
   TK.register({
     id: 'thermal', short: 'Thermal drift', title: 'Thermal drift in the metrology loop', area: 'Measurement', chapter: '8.1.7, 8.5.2, 9.5.1.1',
     blurb: 'Expansion from a heat load and from the room: steady drift, conduction and convection time constants, material choice and thermal-centre compensation.',
@@ -63,7 +128,8 @@
       { name: 'Aluminium frame, 5 W motor, forced air', values: { mat: 'al', L: 500, A: 2500, P: 5, dTu: 200, dTa: 100, per: 20, h: 30 } },
       { name: 'Zerodur reference in a ±50 mK lab', values: { mat: 'zerodur', L: 200, A: 1000, P: 0.05, dTu: 50, dTa: 50, per: 30, h: 5 } },
     ],
-    layout: `<div class="grid2"><div class="card"><div class="fig" id="th-step"></div></div><div class="card"><div class="fig" id="th-amb"></div></div></div>
+    layout: `<div class="card"><h3>Watch the bar grow</h3><div id="th-anim"></div><p class="an-cap">A heat source warms its own end first. The heat needs time to spread, so the drift goes on long after the part near the source feels warm. In the second view the whole room swings: a heavy bar follows late and by less, and that is why thermal mass protects against fast changes only.</p></div>
+      <div class="grid2"><div class="card"><div class="fig" id="th-step"></div></div><div class="card"><div class="fig" id="th-amb"></div></div></div>
       <div class="card"><h3>Material comparison for this geometry and load</h3><div class="scroll" id="th-tab"></div></div>`,
     explain: `<div><h2>Two ways heat moves a frame</h2>
       <p>A <b>heat load</b>, such as a motor coil, a sensor head or electronics, flows through the part to wherever it is cooled. In steady state the temperature rises linearly along the path, and the part grows by α times the area under that temperature profile. That growth depends on α/λ, so a good conductor with a modest α can beat a poor conductor with a small α. A <b>change of the surroundings</b> warms the whole part. It grows by α·L·ΔT, smoothed by its convective time constant: thick, heavy parts in still air follow the room only slowly.</p>
@@ -103,6 +169,7 @@
         { label: v.sup === 'ss' ? 'Bow at mid-span' : 'Bending deflection at the end', value: TK.si(r.bend, 'm'), sub: `curvature ${TK.num(r.kap, 3)} 1/m · tilt ${TK.si(r.tilt, 'rad')}` },
         { label: TK.t('Re-entrant length in {}').replace('{}', TK.t(M2.name)), noT: true, wide: true, value: isFinite(L2) && L2 < 1e3 ? TK.si(L2, 'm') : '—', sub: L2 > 10 * r.L ? 'impractically long: choose a material with a larger α' : 'puts the thermal centre at the sensor (α₁L₁ = α₂L₂)', warn: L2 > 10 * r.L },
       ]);
+      thAnim(el.querySelector('#th-anim'), M, v, r);
       // step response after switching on P
       const tEnd = 5 * r.tauK, t = Array.from({ length: 241 }, (_, i) => (tEnd * i) / 240);
       const sc = tEnd > 7200 ? [3600, 'h'] : tEnd > 120 ? [60, 'min'] : [1, 's'];

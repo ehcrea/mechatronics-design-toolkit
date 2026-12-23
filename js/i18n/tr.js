@@ -512,7 +512,6 @@ TK_I18N.tr = {
   "vbjc34": "Kavramsal tasarım ve makullük kontrolleri için basitleştirilmiş, doğrusal, toplu parametreli modeller. Nihai tasarımları ayrıntılı modeller ve ölçümlerle doğrulayın. Bölüm numaraları gözden geçirilmiş 3. baskıya (2020) aittir.", // Simplified, linear, lumped-parameter models intended for concept design and sanity checks.
   "2ap0kw": "Daha fazla mühendislik aracı", // More engineering tools
   "dpmjo6": "MIT Lisansı", // MIT License
-  "1a0ejl": "Sürüm 1.8 · E. Tozlu", // Version 1.8 · by E. Tozlu
   "1b6d3z8": "Yüksek hassasiyetli hareket sistemleri üzerinde çalışan mühendisler, tasarımcılar ve öğrenciler için ücretsiz, tarayıcı tabanlı hesaplayıcılar ve görsel açıklamalar: kütle-yay dinamiği ve özmodlar, titreşim yalıtımı, sayısal C kodu dışa aktarımlı PID döngü şekillendirme, yörüngeler ve ileri besleme, Lorentz, relüktans ve piezo eyleyiciler, op-amp filtreleri, anahtarlamalı yükselteçler, dinamik hata bütçeleri, ısıl kayma, örnekleme ve hassasiyet için hızlı hesaplar. Tüm hesaplamalar tarayıcınızda çalışır ve her modül denklemlerini gösterir. Tasarımlar bir dosyaya kaydedilip oradan açılabilir. Her modülün bir paylaşım bağlantısı ve yazdırılabilir bir raporu vardır; arayüz İngilizce, Almanca, Felemenkçe, Türkçe ve İspanyolca olarak kullanılabilir.", // A free, browser-based set of calculators and visual explainers for engineers, designers an
   "1fbknbf": "Modeller mekatronik tasarım üzerine açık literatürü, özellikle R. Munnig Schmidt, G. Schitter, A. Rankers ve J. van Eijk'in <i>The Design of High Performance Mechatronics</i> kitabının gözden geçirilmiş 3. baskısını (IOS Press / Delft University Press, 2020) izler. Bölüm numaraları bu kitaba aittir. Şekiller yeniden çizilmiş, metin kendi sözlerimizle aktarılmıştır. Yazarlar ya da yayıncı ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.", // The models follow the public literature on mechatronic design, mainly <i>The Design of Hig
   "vtlv41": "E. Tozlu tarafından yapılmıştır. Daha fazla mühendislik aracı: <a href=\"https://tools.ehcrea.com\" target=\"_blank\" rel=\"noopener\">tools.ehcrea.com</a> ve <a href=\"https://ehcrea.com\" target=\"_blank\" rel=\"noopener\">ehcrea.com</a>.", // Made by E. Tozlu. More engineering tools at <a href="https://tools.ehcrea.com" target="_bl
@@ -1350,4 +1349,191 @@ TK_I18N.tr = {
   "4td0ca": "Hesaplayıcının altında her modül modelini, denklemleri ve kitabın tasarım kurallarını, bakmanız için bölüm numaralarıyla birlikte açıklar.", // Below the calculator, each module explains its model, the equations and the book's design 
   "iec1b4": "Dil, yardım ve tema", // Language, help and theme
   "15gjhiy": "Dili veya açık ile koyu arasında burada geçiş yapın. Hakkında arka plan bilgisi verir ve bu turu yeniden başlatır. Genel bakış sayfasındaki tasarım dosyası tüm modülleri bir kerede kaydeder.", // Switch the language or between light and dark here. About has background and starts this t
+  "620e9h": "Tüm modüller", // All modules
+  "yxhccj": "Tek cümleyle", // In one sentence
+  "pcl1hg": "Şununla devam edin", // Continue with
+  "1yc7mn1": "Önce tahmin edin, sonra bakın", // Predict, then check
+  "1c7r8bb": "Deneyin", // Try it
+  "ootbe7": "Yeniden", // Again
+  "1fydf1y": "Örnek değerler yüklü.", // Example values are loaded.
+  "qb37dg": "Girdilerimi geri getir", // Put my inputs back
+  "18fqem7": "Bunları koru", // Keep these
+  "1e30p3g": "Çözümlü örnek, adım # / #", // Worked example, step # of #
+  "1bhqoze": "Sonraki adım", // Next step
+  "1bnyhn9": "Örnekten çık", // Leave the example
+  "185ucaa": "Bitir", // Finish
+  "10wpdt7": "Bütçeyi aç", // Open the budget
+  "f5796e": "Elektronik bir sinyale ne yapar", // What the electronics do to a signal
+  "md6o01": "Geçiş frekansının çok üstündeki bir filtre bile sinyali biraz geciktirir ve hareket döngüsü bu gecikmeyi faz payıyla öder. İkinci görünüm, çıkıştan artan frekansta büyük bir sinyal ister. Tam güç bant genişliğinin üstünde çıkış artık izleyemez ve sinüs üçgene dönüşür.", // A filter far above the crossover still delays the signal a little, and the motion loop pays for that delay in phase margin. The second view asks the output for a large signal at a rising frequency. Above the full-power bandwidth the output can no longer follow and turns into a triangle.
+  "nn2tpw": "Bir sinüs dalgası ile filtre ve yükselteçten sonraki gecikmiş kopyası", // A sine wave and its delayed copy after the filter and the amplifier
+  "1jgjtkn": "filtre", // filter
+  "1x7x75w": "yükselteç", // amplifier
+  "1q69bas": "kaybolan faz", // lost phase
+  "3g87pn": "f = # · çıkış #° geride, gecikme karşılığı #", // f = # · the output lags #°, like a delay of #
+  "15dhk52": "Döngü geçiş frekansında faz gecikmesi", // Phase lag at the loop crossover
+  "1y48d5r": "Dönüş hızı: çok hızlı, çok büyük", // Slew rate: too fast, too large
+  "q0vufd": "Yükseltecin dönüş hızıyla sınırlanan bir sinüs dalgası", // A sine wave that is limited by the slew rate of the amplifier
+  "1ipt42h": "op-amp", // op-amp
+  "1lojuni": "istenen", // wanted
+  "15neddg": "ulaşılan genlik", // amplitude reached
+  "g62d3f": "f = # · tam güç bant genişliği #", // f = # · full-power bandwidth #
+  "lla0dm": "Bir nanometreyi ölçmenin iki yolu", // Two ways to measure a nanometre
+  "qber5g": "Mikroradyan kadar yatan bir kılavuz, ölçek ekseninde olmayan her şeyi oynatır ve ölçek bunu fark etmez. İkinci görünüm, bir interferometrenin aydınlık ve karanlığı nasıl saydığını ve cetvelinin neden ışığın dalga boyu olduğunu gösterir.", // A guide that tilts by microradians moves everything that is not on the scale axis, and the scale does not notice. The second view shows how an interferometer counts light and dark, and why its ruler is the wavelength of the light.
+  "aax46x": "Yatan bir araba: ölçek okuması aynı kalırken ilgilenilen nokta yana kayar", // A carriage that tilts: the point of interest moves sideways while the scale reading stays the same
+  "ihkqe3": "ölçek okuma hatası", // scale reading error
+  "1f31z23": "noktadaki hata", // error at the point
+  "53rwr0": "yatma büyütülmüş çizildi", // tilt drawn enlarged
+  "jn8v8o": "yatma = # · hata = d · yatma", // tilt = # · error = d · tilt
+  "15q6lbf": "Abbe hatası: yatan bir kılavuz", // Abbe error: a tilting guide
+  "166gn9z": "İnterferometre: saçak sayma", // Interferometer: counting fringes
+  "7tyhyk": "Hareketli aynalı interferometre ve dedektördeki ışık sinyali", // Interferometer with a moving mirror and the light signal on the detector
+  "17qyh70": "lazer", // laser
+  "197pp6g": "sabit ayna", // fixed mirror
+  "v9hffz": "dedektör", // detector
+  "15wgh6q": "hareketli ayna", // moving mirror
+  "1w0xyyb": "dedektördeki ışık", // light on the detector
+  "1j790tk": "# saçak = #", // # fringes = #
+  "5ncu40": "bir saçak = λ/k = # · bir sayım = #", // one fringe = λ/k = # · one count = #
+  "1y0co2l": "Çubuğun uzamasını izleyin", // Watch the bar grow
+  "mibo9a": "Isı kaynağı önce kendi ucunu ısıtır. Isının yayılması zaman alır, bu yüzden kaynağın yanı ısındıktan sonra da kayma uzun süre devam eder. İkinci görünümde bütün oda salınır: ağır bir çubuk geç ve daha az izler. Isıl kütle bu yüzden yalnızca hızlı değişimlere karşı korur.", // A heat source warms its own end first. The heat needs time to spread, so the drift goes on long after the part near the source feels warm. In the second view the whole room swings: a heavy bar follows late and by less, and that is why thermal mass protects against fast changes only.
+  "iw0fi2": "Sağ ucundan ısıtılan ve uzayan bir çubuk", // A bar that is heated at its right end and grows
+  "1dtiv82": "çubuk boyunca sıcaklık", // temperature along the bar
+  "9jpymr": "ısı", // heat
+  "1jhinko": "uzama büyütülmüş çizildi", // expansion drawn enlarged
+  "xr7z8z": "ucun kayması", // drift of the end
+  "1mpwxma": "açıldıktan # sonra", // # after switch-on
+  "1pef40y": "açıldıktan # min sonra", // # min after switch-on
+  "yiawbu": "açıldıktan # h sonra", // # h after switch-on
+  "1hlb7ie": "Isı kaynağı açıldı", // Heat source switched on
+  "1immn0j": "Oda sıcaklığı salınıyor", // Room temperature swings
+  "45b2nz": "Sıcaklığı yavaşça salınan bir odadaki çubuk", // A bar in a room whose temperature swings slowly
+  "fj9bp6": "oda", // room
+  "wxttsq": "çubuk", // bar
+  "1g97xr0": "salınım # min · çubuk # min geriden, salınımın % # kadarıyla izler", // swing # min · the bar follows # min later with # % of the swing
+  "14bkvli": "açıldıktan # d sonra", // # d after switch-on
+  "16odeom": "Kütleler, yaylar ve zeminler nasıl hareket eder", // How masses, springs and floors move
+  "yilmwx": "Tabla istediğiniz yere nasıl gider", // How to make the stage go where you want
+  "8h08kh": "Eyleyiciler ve elektronik", // Actuators and electronics
+  "1yy2lem": "İten nedir, onu ne sürer", // What pushes, and what drives it
+  "q9csk9": "Ölçme ve hatalar", // Measurement and errors
+  "1j6aexc": "Son nanometreleri ne sınırlar", // What limits the last nanometres
+  "1qb5h8z": "Rezonansın altında kütleyi yay tutar. Üstünde yalnızca kendi ataleti tutar.", // Below resonance the spring holds the mass. Above resonance only its inertia does.
+  "620iu3": "Desteği dört kat rijit yapıyorsunuz. Doğal frekans ne kadar yükselir?", // You make the support four times stiffer. How much does the natural frequency rise?
+  "oc5kve": "Yalnızca iki katına çıkar. Doğal frekans k/m oranının kareköküyle büyür, yani her iki kat için dört kat rijitlik gerekir.", // It only doubles. The natural frequency grows with the square root of k/m, so every factor of two costs a factor of four in stiffness.
+  "7p54cl": "Rezonansı yatıştırmak için on kat fazla sönüm ekliyorsunuz. 50 Hz zemin titreşiminin daha azı mı geçer?", // You add ten times more damping to calm the resonance. Does less of the 50 Hz floor vibration get through?
+  "1a4l1un": "Hayır, yaklaşık üç kat fazlası geçer. Rezonansın üstünde sönümleyici, zeminden kütleye ikinci bir yoldur. Tepeyi yatıştırır ama yalıtımı bozar.", // No, about three times more. Above resonance the damper is a second path from the floor to the mass. It calms the peak and spoils the isolation.
+  "x8rc0i": "Bir tabla hiçbir zaman tek bir rijit kütle değildir. Kontrolün ne kadar hızlı olabileceğini ilk iç mod belirler.", // A stage is never one rigid mass. The first internal mode sets how fast the control can be.
+  "huaqvs": "Toplam 3 kg kalıyor, ama iki gövdeye eşit bölüyorsunuz. İç mod frekansına ne olur?", // The total stays 3 kg, but you split it equally over the two bodies. What happens to the internal mode?
+  "7kh1z3": "Bu bağlantı için en düşük değerine iner. Eşit bölme en büyük indirgenmiş kütleyi verir. Ağır bir parçanın üstündeki hafif parça daha yüksek frekansta rezonansa girer.", // It drops to its lowest value for this link. An equal split gives the largest reduced mass. A light part on a heavy one resonates at a higher frequency.
+  "1nq2zw9": "İkinci gövdenin kütlesini yarıya indiriyorsunuz. Güvenli geçiş frekansı ne kadar kazanır?", // You halve the mass of the second body. How much does the safe crossover gain?
+  "3b3njm": "Yaklaşık %30. İndirgenmiş kütle 0,67 kg'dan 0,4 kg'a düşer ve frekans bunun kareköküne göre değişir.", // About 30 %. The reduced mass falls from 0.67 to 0.4 kg, and the frequency follows its square root.
+  "bqkkv5": "Yumuşak bir bağlantı iyi yalıtır. Sönüm, sallanan zemine değil, sakin bir referansa karşı çalışmalıdır.", // A soft mount isolates well. Damping should act against a quiet reference, not against the shaking floor.
+  "xwwjvo": "Bağlantılar 1 Hz'den 0,5 Hz'e iniyor. 10 Hz'de ne kadar daha az zemin titreşimi geçer?", // The mounts go from 1 Hz to 0.5 Hz. How much less floor vibration comes through at 10 Hz?
+  "1xgr5un": "Üç kattan daha az. Bedeli, ağırlık altındaki çökmedir: dört kat fazla, düz bir yay için yaklaşık bir metre. Bu kadar yumuşak bağlantılar bu yüzden hava yayıdır.", // More than three times less. The price is the sag under gravity: four times more, about a metre for a plain spring. That is why such soft mounts are air springs.
+  "g6cte2": "Skyhook sönümü yerine zemine aynı miktarda sıradan sönüm koyuyorsunuz. 10 Hz'de ne olur?", // You replace the skyhook damping by the same amount of ordinary damping to the floor. What happens at 10 Hz?
+  "1digtb5": "Beş kattan fazla titreşim geçer. Rezonans aynı ölçüde sakindir, ama sönümleyici artık zemin hareketini çerçeveye taşır.", // More than five times as much vibration comes through. The resonance is just as calm, but the damper now carries floor motion to the frame.
+  "1a05o3o": "Düzgün bir referans daha az uyarır. İşi ileri besleme yapar, kalanı geri besleme temizler.", // A smooth setpoint excites less. Feedforward does the work, and feedback cleans up what is left.
+  "b7vqs7": "İki kat ivmeye izin veriyorsunuz. 300 mm'lik hareket ne kadar kısalır?", // You allow twice the acceleration. How much shorter does the 300 mm move get?
+  "zynvqb": "Yalnızca yaklaşık %2. Sarsıntı sınırı yüzünden tabla yeni ivmeye hiç ulaşamaz ve zamanın çoğu sabit hızda geçer.", // Only about 2 %. The jerk limit keeps the stage from ever reaching the new acceleration, and most of the time is spent at constant velocity.
+  "n0ong6": "Bunun yerine iki kat hıza izin veriyorsunuz. Bu, motor ısısını nasıl etkiler?", // You allow twice the velocity instead. What does that do to the motor heat?
+  "e44aqs": "Hareket 100 ms kısalır, ama motor neredeyse üç kat fazla ısı üretir, çünkü çevrimin çok daha büyük bir bölümünde ivmelenir.", // The move takes 100 ms less, but the motor gets almost three times as hot, because it accelerates for a much larger part of the cycle.
+  "di6gmi": "Bant genişliği fazla ödenir. Her gecikme ve her rezonans bu fazın bir kısmını alır.", // Bandwidth is bought with phase. Every delay and every resonance takes some of it away.
+  "125hu1z": "Döngüye bir milisaniye gecikme giriyor. Faz payından geriye ne kalır?", // One millisecond of delay enters the loop. What is left of the phase margin?
+  "1adh6sn": "Yalnızca yaklaşık 13°. Gecikmenin bedeli 360° × geçiş frekansı × gecikmedir: burada 100 Hz'de 36°.", // Only about 13°. A delay costs 360° × crossover frequency × delay: here 36° at 100 Hz.
+  "1ollpkv": "Geçiş frekansını iki katına çıkarmak istiyorsunuz. Denetleyicinin ne kadar daha fazla kazanca ihtiyacı var?", // You want twice the crossover frequency. How much more gain does the controller need?
+  "rp1vnx": "Dört kat. Kendi rezonansının üstünde sistem saf bir kütledir ve kütlenin yanıtı frekansın karesiyle düşer.", // Four times more. Above its own resonance the plant is a pure mass, and the response of a mass falls with the square of the frequency.
+  "waqdgc": "Kâğıt üzerinde çalışan bir döngü, sevk ettiğiniz en kötü makinede de çalışmalıdır.", // A loop that works on paper must also work on the worst machine you ship.
+  "my0805": "Hareketli kütle, örneğin yüklü ve yüksüz, ±%40 değişebiliyor. Geçiş frekansı ne kadar yayılır?", // The moving mass can vary by ±40 %, for example with and without a payload. How far does the crossover spread?
+  "2qzu81": "Çok daha fazla. Hafif tablanın geçiş frekansı daha yüksek, ağır tablanınki daha düşüktür. Denetleyici faz payını bütün aralıkta korumalıdır.", // Much further. A lighter stage crosses over at a higher frequency and a heavier one lower, so the controller has to keep its phase margin over the whole range.
+  "1vf8myd": "Gecikme 10 µs yerine 200 µs'ye kadar değişiyor. En kötü faz paylarına ne olur?", // The delay varies by up to 200 µs instead of 10 µs. What happens to the worst phase margins?
+  "4dndn7": "Birkaç derece kaybederler. Zamanlamadaki oynama da sabit bir gecikme gibi faz kaybettirir.", // They lose a few degrees. Jitter in the timing costs phase, just like a fixed delay does.
+  "19ew89s": "Kuvvet akımla, ısı akımın karesiyle orantılıdır. Motorun ne kadar iyi olduğunu mıknatıs ve bakır hacmi belirler.", // Force is proportional to current, and heat to current squared. The magnet and the copper volume decide how good the motor is.
+  "w1cj3g": "İki kat kuvvet istiyorsunuz. Bobin ne kadar daha fazla ısı üretir?", // You ask for twice the force. How much more heat does the coil make?
+  "1bgve7g": "Dört kat. Tepe kuvvetler bu yüzden bir an için sorun değildir ve motorun boyutunu çevrim boyunca RMS kuvvet belirler.", // Four times more. That is why peak forces are fine for a moment, and the RMS force over the cycle sizes the motor.
+  "5mejp8": "Aynı bobin hacmi, ama daha ince telden iki kat sarım (R ve L dört kat). Motor daha serin mi çalışır?", // Same coil space, but twice the turns of thinner wire (R and L four times higher). Does the motor run cooler?
+  "3gzi21": "Hayır, ısı tam olarak aynıdır. Sarım sayısı yalnızca akımı gerilimle takas eder. Daha serin çalışma için daha çok bakır ya da daha güçlü bir mıknatıs gerekir.", // No, the heat is exactly the same. The number of turns only trades current against voltage. Cooler needs more copper or a stronger magnet.
+  "1djajd6": "Demir küçük aralıklarda güçlü çeker, ama yalnızca çeker ve yaklaştıkça daha güçlü çeker.", // Iron pulls hard over small gaps, but only pulls, and it pulls harder the closer it gets.
+  "w9iux5": "Hava aralığı aynı akımda 0,5 mm'den 1 mm'ye çıkıyor. Kuvvetten geriye ne kalır?", // The gap doubles from 0.5 to 1 mm at the same current. What is left of the force?
+  "15za3rh": "Dörtte biri. Akı yarıya iner ve kuvvet akının karesini izler. Relüktans eyleyicilerin yeri küçük aralıklardır.", // A quarter. The flux halves, and the force follows the square of the flux. Reluctance actuators belong at small gaps.
+  "2hfa0p": "Akımı yarıya indiriyorsunuz. Düz bir mıknatıs kuvvetinin dörtte üçünü kaybeder. Ya hibrit olan?", // You halve the current. A plain magnet loses three quarters of its force. And the hybrid one?
+  "1wpt2qc": "Tam yarısını. Kalıcı mıknatıs öngerilimi kare yasasını düz bir çizgiye çevirir ve kontrol döngüsü sabit bir kazanç elde eder.", // Exactly half. The permanent-magnet bias turns the square law into a straight line, and the control loop gets a constant gain.
+  "1ccb5az": "Piezo, gerilimle uzatabildiğiniz çok rijit bir yaydır. Yük rijitliği strokun bir kısmını alır.", // A piezo is a very stiff spring that you can stretch with voltage. The load stiffness takes part of the stroke.
+  "15rfpjq": "Yük, yığının kendisi kadar rijit (278 N/µm). Ne kadar strok kalır?", // The load is as stiff as the stack itself (278 N/µm). How much stroke is left?
+  "1uipbke": "Serbest strokun yarısı. Yığın yük yayını uzatır ve kendisi de aynı miktarda sıkışır.", // Half of the free stroke. The stack stretches the load spring and compresses itself by the same amount.
+  "lfvgsl": "Aynı gerilimde 100 µm yerine 50 µm katmanlar. Strok iki katına çıkar. Hıza ne olur?", // Layers of 50 µm instead of 100 µm, at the same voltage. The stroke doubles. What happens to the speed?
+  "1f3wupw": "Dörtte birine düşer. Her biri iki kat sığalı iki kat katman, aynı yükselteçten dört kat yük ister.", // It falls to a quarter. Twice as many layers, each with twice the capacitance, need four times the charge from the same amplifier.
+  "91ttn3": "Anahtarlama verimli ama gürültülüdür. Çıkış filtresi dalgalanmayı temizler ve kendisi çınlamamalıdır.", // Switching is efficient but noisy. The output filter removes the ripple and must not ring itself.
+  "1wme1ng": "100 kHz yerine 200 kHz'de anahtarlıyorsunuz. Dalgalanma akımına ne olur?", // You switch at 200 kHz instead of 100 kHz. What happens to the ripple current?
+  "1o1ett5": "Yarıya iner, çünkü bobinin dolmak için yalnızca yarı zamanı vardır. Ama anahtarlama kayıpları iki katına çıkar: kayıp dağılımına bakın.", // It halves, because the inductor has only half the time to charge. The switching losses double, though: look at the loss breakdown.
+  "1ii0z6a": "İki parça tasarruf etmek için sönüm devresini çıkarıyorsunuz. Filtre köşe frekansında ne yapar?", // You leave out the damping network to save two parts. What does the filter do at its corner frequency?
+  "1d3gcqu": "Yüksek bir tepeyle çınlar. Yükselteç, bu frekansın yakınındaki her kontrol sinyalini ve gürültüyü güçlü biçimde büyütür.", // It rings with a tall peak. The amplifier would strongly amplify any control signal or noise near that frequency.
+  "cjyo92": "Sensör yolundaki her filtre, hareket döngüsünün geçiş frekansında faz kaybettirir.", // Every filter in the sensor path costs phase at the crossover of the motion loop.
+  "1lf20wq": "Filtrenin kesim frekansını 2 kHz'den 10 kHz'e çıkarıyorsunuz. Döngü ne kadar fazı geri alır?", // You move the filter cut-off from 2 kHz to 10 kHz. How much phase does the loop get back?
+  "19sdi0h": "6°'den fazla. Kesim frekansının çok altında bir filtre küçük bir gecikme gibi davranır ve bu gecikme kesim frekansıyla ters orantılı olarak küçülür.", // More than 6°. Well below its cut-off a filter behaves like a small delay, and that delay shrinks in proportion to the cut-off frequency.
+  "1di4u4u": "Aynı op-amp'tan 10 yerine 100 kazanç istiyorsunuz. Bant genişliğine ne olur?", // You ask for a gain of 100 instead of 10 from the same op-amp. What happens to the bandwidth?
+  "1ikk7p3": "Onda birine düşer. Kazanç çarpı bant genişliği sabit bir bütçedir. Onluk iki kat, yüzlük tek kattan çok daha hızlıdır.", // It falls to a tenth. Gain times bandwidth is a fixed budget. Two stages of ten are much faster than one stage of a hundred.
+  "1dxkwc4": "Hataları değil, varyansları toplayın. En büyük kaynak belirleyicidir, bu yüzden önce onunla uğraşın.", // Add variances, not errors. The largest source decides, so work on that one first.
+  "5entw": "Hatayı 0,1 Hz yerine ancak 10 Hz'den itibaren sayıyorsunuz. Toplam küçülür mü?", // You count the error only from 10 Hz instead of 0.1 Hz upwards. Does the total get smaller?
+  "wk1oep": "İki değeri karşılaştırın. Neredeyse aynıysalar hatalarınız yüksek frekanstadır ve sık kalibrasyon yardımcı olmaz. Toplam düşerse yavaş kayma önemlidir ve kalibrasyon işe yarar.", // Compare the two values. If they hardly differ, your errors live at high frequencies and re-calibrating often will not help. If the total drops, slow drift matters and calibration pays off.
+  "6hls8h": "Yerel bir ısı kaynağında ısıyı uzaklaştırmak, düşük genleşme kadar önemlidir.", // With a local heat source, conducting the heat away counts as much as low expansion.
+  "tsfe7": "Alüminyum çeliğin iki katı genleşir. Isıtılan çubuk alüminyumda da daha çok mu kayar?", // Aluminium expands twice as much as steel. Does the heated bar also drift more in aluminium?
+  "oatziv": "Hayır, daha az. Alüminyum ısıyı çok daha iyi iletir, bu yüzden çubuk daha serin kalır. Isı yükünde önemli olan α/λ oranıdır, tek başına α değil.", // No, less. Aluminium conducts the heat away much better, so the bar stays cooler. For a heat load α/λ counts, and α alone does not.
+  "6gkp7": "Çubuk iki kat uzuyor, ucundaki ısı aynı. Ne kadar daha fazla kayar?", // The bar gets twice as long, with the same heat at its end. How much more does it drift?
+  "1bl4krr": "Dört kat: uç iki kat ısınır ve genleşecek iki kat malzeme vardır. Kısa ölçme döngüleri iki kez kazanır.", // Four times more: the end gets twice as warm, and there is twice as much material to expand. Short metrology loops win twice.
+  "1m3bzgc": "Isı yerel bir sıcaklık tümseği oluşturur. Ölçme noktalarını ondan uzak tutun ya da ona göre eşit konuma koyun.", // Heat makes a local bump of temperature. Keep the measuring points away from it, or on equal terms with it.
+  "c146nm": "Alüminyum plakayı iki kat kalın yapıyorsunuz. A ile B arasındaki kaymaya ne olur?", // You make the aluminium plate twice as thick. What happens to the drift between A and B?
+  "1uh2g7s": "Yaklaşık yarıya iner. Aynı ısı iki kat kesite yayılır, bu yüzden her sıcaklık farkı yarı yarıya küçülür.", // It roughly halves. The same heat spreads through twice the cross-section, so every temperature difference is half as large.
+  "1rdxqsc": "Motoru A–B çizgisinden uzağa, en sol üst köşeye taşıyorsunuz. Buna değer mi?", // You move the motor to the far upper left corner, away from the line A–B. Is that worth it?
+  "vmkucb": "Evet. Soğuk çerçevenin yakınında ısının çoğu ölçme çizgisine varmadan çıkar. Bir kaynağı taşımak çoğu zaman onu soğutmaktan ucuzdur.", // Yes. Near the cold frame most of the heat leaves before it reaches the measuring line. Moving a source is often cheaper than cooling it.
+  "utx4b7": "Örneklenen bir döngü hep geçmişe bakar. Örnekleme ve hesaplama faz kaybettirir.", // A sampled loop always looks at the past. Sampling and computing cost phase.
+  "foyo61": "9,9 kHz'lik bir titreşim 10 kHz ile örnekleniyor. Denetleyici ne görür?", // A vibration at 9.9 kHz is sampled at 10 kHz. What does the controller see?
+  "2514r5": "Kontrol bandının tam içinde, 100 Hz'lik yavaş bir hareket. Örneklemeden sonra kimse onu gerçeğinden ayıramaz, bu yüzden ADC'den önce filtreleyin.", // A slow motion at 100 Hz, right inside the control bandwidth. After sampling nobody can tell it from a real one, so filter before the ADC.
+  "1k3cssr": "İki kat hızlı örnekliyorsunuz. Kaybolan fazın ne kadarı geri gelir?", // You sample twice as fast. How much of the lost phase comes back?
+  "10hujx7": "Neredeyse yarısı. ADC dönüşüm süresi aynı kalır, bu yüzden hepsini geri alamazsınız.", // Almost half. The ADC conversion time stays the same, so you do not get all of it.
+  "m4fxbp": "Mikrometrelerce kayma küçük açılarda, milikelvinlerde ve havada saklanır. Hızlı bir tahmin hangisiyle uğraşmanız gerektiğini gösterir.", // Micrometres of drift hide in small angles, millikelvins and air. A quick estimate shows which one to attack.
+  "1icjrij": "Hava basıncı, rüzgârlı bir gündeki gibi 20 Pa yerine 100 Pa değişiyor. Lazer interferometre bundan ne çıkarır?", // The air pressure changes by 100 Pa instead of 20 Pa, as on a windy day. What does the laser interferometer make of it?
+  "1tbpxjf": "Yarım metre havada 100 nm'den fazla. Dalga boyunun kendisi değişirken 154 pm çözünürlük işe yaramaz.", // More than 100 nm over half a metre of air. A resolution of 154 pm does not help when the wavelength itself changes.
+  "eloya7": "Oda on kat daha kararlı oluyor: 10 mK. Şimdi en büyük hata hangisi?", // The room gets ten times more stable: 10 mK. Which error is now the largest?
+  "1wtv14w": "100 nm'lik Abbe hatası. Genleşme 46 nm'ye indi, yani sonraki adım daha da iyi bir oda değil, ölçeğin kaçıklığıdır.", // The Abbe error of 100 nm. Expansion is down to 46 nm, so the next step is the offset of the scale and not an even better room.
+  "1e2fd5t": "Tabla ne kadar güçlü itilmeli?", // How hard must the stage be pushed?
+  "16ny5qb": "10 kg'lık bir tabla 300 mm hareket ediyor. Yörünge, tepe kuvveti ve çevrim boyunca RMS kuvveti verir.", // A 10 kg stage moves 300 mm. The trajectory gives the peak force and the RMS force over the cycle.
+  "fqhmu8": "Bir motor bunu aşırı ısınmadan verebilir mi?", // Can a motor deliver that without cooking?
+  "1pwb419": "RMS kuvvet için bir Lorentz motoru boyutlandırın, ısısını ve tam hızdaki gerilimi denetleyin.", // Size a Lorentz motor for the RMS force, and check its heat and the voltage at full speed.
+  "17w1ei": "Hangi rezonans engel oluyor?", // Which resonance is in the way?
+  "1ea5c4n": "Motor 8 kg'ı sürüyor ve üstünde 2 kg'lık bir masa var. Aralarındaki bağlantı ilk iç modu belirler.", // The motor drives 8 kg, and a 2 kg table sits on top. Their connection sets the first internal mode.
+  "c0r5h6": "Bilgisayarın bedeli ne?", // What does the computer cost?
+  "1twyrjh": "Denetleyici 20 kHz'de çalışıyor. Örnekleme ve hesaplama 150 Hz geçiş frekansında şimdiden biraz faz alıyor.", // The controller runs at 20 kHz. Sampling and computing already take some phase at a crossover of 150 Hz.
+  "57ahmg": "Döngü yeterli payla kararlı mı?", // Is the loop stable, with margin to spare?
+  "1m4g6wb": "PID'yi bu gecikmeyle 10 kg'lık tabla için 150 Hz'de ayarlayın.", // Tune the PID at 150 Hz for the 10 kg stage with that delay.
+  "epp8m8": "Zemin onu bozuyor mu?", // Does the floor disturb it?
+  "1epq974": "Tabla, yumuşak bağlantılı ve skyhook sönümlü 2500 kg'lık bir çerçevenin üstünde duruyor.", // The stage stands on a 2500 kg frame with soft mounts and skyhook damping.
+  "1rjsrpi": "Yeterince hassas mı?", // Is it precise enough?
+  "wogbg2": "Kalan bütün hataları dinamik hata bütçesinde toplayın ve sırada hangisiyle uğraşacağınızı görün.", // Add up all remaining errors in the dynamic error budget, and see which one to attack next.
+  "1fno5na": "oturma süresi", // settling time
+  "19b05hi": "faz payı", // phase margin
+  "zfuth": "Çok yavaş: tabla bir sonraki adımdan önce durulmuyor.", // Too slow: the stage is not still before the next step.
+  "jlgh8w": "Yalıtılmış granit masadaki bir tabla adım atıyor, alttaki grafik konum hatasını gösteriyor", // A stage on an isolated granite table makes a step, and the plot below shows its position error
+  "1l0r8yk": "yumuşak bağlantılı granit masa", // granite table on soft mounts
+  "v3mdt6": "ölçme kafası", // measuring head
+  "vgec4o": "Konum hatası", // Position error
+  "6qnlsk": "hareket", // move
+  "1wl47hj": "hiç durulmuyor", // never still
+  "dra7tz": "hareket ediyor", // moving
+  "i3w0pp": "duruluyor", // settling
+  "1amilw4": "Sakin ama yavaş: makine tablayı bekliyor.", // Calm but slow: the machine waits for the stage.
+  "13hjuzy": "# bekle, sonra ölç", // waiting #, then measure
+  "9x5wdc": "ölçmek için yeterince durgun", // still enough to measure
+  "19cf6qk": "İyi bir denge: çabuk duruluyor ve payı var.", // A good compromise: quick to settle, with margin to spare.
+  "2ocwbd": "Kâğıt üzerinde hızlı ama gergin: biraz daha ağır bir yük ya da daha uzun bir gecikme onu kararsız yapar.", // Quick on paper, but nervous: a slightly heavier load or a longer delay makes it unstable.
+  "1uy8j89": "Kararsız: gecikme bütün fazı yiyor ve tabla sallana sallana kontrolden çıkıyor.", // Unstable: the delay eats all the phase, and the stage shakes itself apart.
+  "nphrwh": "Bir sayıyı değiştirin ve makinenin tepkisini izleyin. Her modül canlı bir hesaplayıcıyı arkasındaki fizikle yan yana koyar: animasyonlar, küçük deneyler ve tasarım kuralları.", // Change a number and watch the machine react. Each module puts a live calculator next to the physics it comes from, with animations, small experiments and the design rules.
+  "hmx367": "7 adımda bir tabla tasarlayın", // Design a stage in 7 steps
+  "lajncs": "Deneyin: bu tabla ne kadar hızlı kontrol edilmeli?", // Try it: how fast should this stage be controlled?
+  "amolpn": "Kontrol bant genişliği", // Control bandwidth
+  "2pb69u": "Gerçek bir döngü benzetimi: PID kontrol, 0,2 ms gecikme ve %5 hatalı bir ileri besleme. Yeşil bant, ölçmenin izin verdiği ±30 nm'dir. <a href=\"#pid\">Kendi döngünüzü ayarlayın</a>", // A real loop simulation: PID control, 0.2 ms delay, and a feedforward that is 5 % off. The green band is the ±30 nm that the measurement allows. <a href="#pid">Tune your own loop</a>
+  "1s6s7nv": "Çözümlü örnek: 7 adımda bir tabla tasarlayın", // Worked example: design a stage in 7 steps
+  "1kf7th6": "10 kg'lık bir tabla, ilk hareketten hata bütçesine kadar. Her adım bir modülü örnek değerlerle açar ve kendi girdileriniz saklanır.", // One 10 kg stage, from the first move to the error budget. Each step opens a module with the example values, and your own inputs are kept.
+  "1tf4f6e": "Sürüm 1.9 · E. Tozlu", // Version 1.9 · by E. Tozlu
+  "1nvvgy7": "Bu menü bütün modülleri konularına göre listeler, yanındaki sekmeler geçerli konunun modüllerini gösterir. Tur, kütle–yay–sönümleyici modülünde devam eder.", // This menu lists every module by topic, and the tabs next to it show the modules of the current topic. The tour continues on the mass–spring–damper module.
+  "mp0vu5": "Küçük deneyler: önce yanıtı tahmin edin, sonra düğmeye basın. Örnek değerler yüklenir ve kendi girdilerinizi istediğiniz zaman geri alabilirsiniz.", // Small experiments: guess the answer first, then press the button. The example values are loaded, and you can take your own inputs back at any time.
 };

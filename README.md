@@ -1,6 +1,6 @@
 # Mechatronics Design Toolkit
 
-**Live page:** https://ehcrea.github.io/mechatronics-design-toolkit/
+**Live page:** https://tools.ehcrea.com/mechatronics-design-toolkit/
 
 Free, browser-based design calculators and visual explainers for **high-precision motion systems**. Each module pairs a live calculator (inputs, readouts, Bode, Nyquist and time plots) with the physics behind it: a schematic, the key equations and the design rules. Everything runs in the browser, with no server and no build step. Inputs and results stay on your device; **Save design / Open design** store the inputs of all modules in one JSON file. **Share link** copies a link that opens a module with your inputs, and **Print report** gives a one-module report (or PDF) with the inputs, results, plots and a link back. **Compare** keeps up to three reference designs, from the current inputs or from a design file, and shows them as dotted curves and "Reference" lines next to your changes. Every plot has a **CSV** button for its data, and the **combined report** prints any set of modules in one document. The whole site, explanations and plots included, is available in English, German, Dutch, Turkish and Spanish. It also works **offline** and can be installed as an app (Chrome/Edge: Install; Safari on a Mac: File › Add to Dock; iPhone/iPad: Share › Add to Home Screen).
 

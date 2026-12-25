@@ -1,9 +1,9 @@
 /* Google Analytics and the About-page privacy note, shared with the other ehcrea calculators (from bolted-joint-calculator).
  * One change for this toolkit: its modules are pages behind the #, so the module name is reported
  * as #<module> (only a known module id; share-link data after "?" is never sent). */
-// Google Analytics 4 (one property and stream for all ehcrea calculators on ehcrea.github.io)
+// Google Analytics 4 (one property and stream for all ehcrea calculators on tools.ehcrea.com)
 // plus a short "Privacy" section on the About page with an off switch. Texts in EN/DE/NL/TR/ES.
-// - Loads only on ehcrea.github.io, and never when the browser sends Do Not Track / Global
+// - Loads only on tools.ehcrea.com, and never when the browser sends Do Not Track / Global
 //   Privacy Control or the visitor turned analytics off (localStorage "ehcrea.analytics" = "off").
 // - Only origin + path is reported: ?query and #hash can hold saved inputs and share links.
 // - Offline the gtag request simply fails; the service worker does not handle it.
@@ -37,7 +37,7 @@
     window.gtag('event', 'page_view', { page_location: url(), page_title: title() });
   }
   function load() {
-    if (loaded || location.hostname !== 'ehcrea.github.io' || stored() === 'off' || browserOptOut()) return;
+    if (loaded || location.hostname !== 'tools.ehcrea.com' || stored() === 'off' || browserOptOut()) return;
     loaded = true;
     window['ga-disable-' + ID] = false;
     window.dataLayer = window.dataLayer || [];

@@ -11,7 +11,7 @@ TK_I18N.nl = {
   "2xofo9": "Ontwerp openen", // Open design
   "thnxru": "Overzicht", // Overview
   "cms19o": "Paragraaf", // Section
-  "kzs3eg": "Link delen", // Share link
+  "9zccf0": "Link kopiëren", // Copy link
   "uwo24i": "Rapport afdrukken", // Print report
   "p4774m": "Kopieer deze link:", // Copy this link:
   "foo2qb": "Link gekopieerd", // Link copied

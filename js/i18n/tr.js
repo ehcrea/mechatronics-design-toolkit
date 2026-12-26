@@ -11,7 +11,7 @@ TK_I18N.tr = {
   "2xofo9": "Tasarım aç", // Open design
   "thnxru": "Genel bakış", // Overview
   "cms19o": "Bölüm", // Section
-  "kzs3eg": "Bağlantıyı paylaş", // Share link
+  "9zccf0": "Bağlantıyı kopyala", // Copy link
   "uwo24i": "Raporu yazdır", // Print report
   "p4774m": "Bu bağlantıyı kopyalayın:", // Copy this link:
   "foo2qb": "Bağlantı kopyalandı", // Link copied

@@ -14,7 +14,7 @@ const path = require('path');
 const { load, ROOT } = require('../tests/harness.js');
 
 const UI = ['Preset', 'Choose a preset…', 'Reset to defaults', 'Download the inputs of every module as one JSON file', 'Save design', 'Load a design file saved earlier', 'Open design',
-  'Overview', 'Section', 'Share link', 'Print report', 'Copy this link:', 'Link copied', 'Report', 'Inputs', 'Open these inputs again:', 'Close', 'Language', 'Re-entrant length in {}',
+  'Overview', 'Section', 'Copy link', 'Print report', 'Copy this link:', 'Link copied', 'Report', 'Inputs', 'Open these inputs again:', 'Close', 'Language', 'Re-entrant length in {}',
   'Compare', 'Add the current design as a reference', 'Add a reference from a design file…', 'Clear the references', 'Up to three references. Adding a fourth replaces the oldest.',
   'Reference', 'Reference #', 'Keep these inputs as a reference: plots and results then show it next to your changes',
   'This is not a Mechatronics Design Toolkit file.', 'This file has no inputs for this module.', 'Could not open this file.', 'Choose at least one module.',

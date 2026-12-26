@@ -11,7 +11,7 @@ TK_I18N.de = {
   "2xofo9": "Entwurf öffnen", // Open design
   "thnxru": "Übersicht", // Overview
   "cms19o": "Abschnitt", // Section
-  "kzs3eg": "Link teilen", // Share link
+  "9zccf0": "Link kopieren", // Copy link
   "uwo24i": "Bericht drucken", // Print report
   "p4774m": "Diesen Link kopieren:", // Copy this link:
   "foo2qb": "Link kopiert", // Link copied

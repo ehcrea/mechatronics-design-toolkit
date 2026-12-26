@@ -23,6 +23,7 @@
 <script>try { const t = localStorage.getItem('ehcrea.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/suite.css">
 </head>
 <body>
 <header class="rail">
@@ -34,8 +35,9 @@
     <button type="button" class="btn all-btn" id="all-open" data-i18n-title title="All modules" aria-expanded="false" aria-controls="all"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM1 8h5v5H1zM8 8h5v5H8z" fill="currentColor"/></svg><span data-i18n>All modules</span></button>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
     <div class="tools">
-      <select id="lang" class="lang" aria-label="Language" data-i18n-title title="Language"><option value="en">EN</option><option value="de">DE</option><option value="nl">NL</option><option value="tr">TR</option><option value="es">ES</option></select>
+      <button type="button" class="btn" data-suite-help>Help</button>
       <button type="button" class="btn" id="about-open" data-i18n>About</button>
+      <select id="lang" class="lang" aria-label="Language" data-i18n-title title="Language"><option value="en">EN</option><option value="de">DE</option><option value="nl">NL</option><option value="tr">TR</option><option value="es">ES</option></select>
       <button type="button" class="btn btn-icon" id="theme" title="Toggle light/dark theme" aria-label="Toggle theme">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path></svg>
       </button>
@@ -94,7 +96,14 @@
   </section>
 </main>
 <footer class="band foot"><div class="wrap" data-i18n>Simplified, linear, lumped-parameter models intended for concept design and sanity checks. Verify final designs with detailed models and measurements. Section numbers refer to the 3rd revised edition (2020).</div></footer>
-<footer class="site-footer"><span>© 2026 E. Tozlu</span><a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a><a href="https://tools.ehcrea.com" target="_blank" rel="noopener" data-i18n>More engineering tools</a><a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n>MIT License</a><a href="#about" id="about-link" data-i18n>About</a></footer>
+<footer class="site-footer">
+    <span>© 2026 E. Tozlu</span>
+    <a href="https://tools.ehcrea.com/" data-suite="tools">More engineering tools</a>
+    <a href="https://ehcrea.com" target="_blank" rel="noopener">ehcrea.com</a>
+    <a href="https://github.com/ehcrea/mechatronics-design-toolkit/blob/main/LICENSE" target="_blank" rel="noopener" data-suite="license">MIT License</a>
+    <a href="#help" data-suite="help">Help</a>
+    <a href="#about" id="about-link" data-suite="about">About</a>
+  </footer>
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <form method="dialog"><button class="btn btn-icon about-close" title="Close" aria-label="Close" data-i18n-title>✕</button></form>
@@ -220,7 +229,7 @@
     sec.innerHTML = `
       <div class="band head"><div class="wrap"><div class="head-row"><div><p class="ch"><b>${TK.esc(t(m.area))}</b> · ${t('Section')} ${TK.esc(m.chapter)}</p><h1>${TK.esc(t(m.title))}</h1></div>
         <div class="head-tools"><details class="refmenu"><summary class="btn" title="${TK.esc(t('Keep these inputs as a reference: plots and results then show it next to your changes'))}">${t('Compare')} <span class="badge" hidden></span></summary>
-          <div class="menu"><button type="button" data-ref-add>${t('Add the current design as a reference')}</button><button type="button" data-ref-file>${t('Add a reference from a design file…')}</button><button type="button" data-ref-clear>${t('Clear the references')}</button><p>${t('Up to three references. Adding a fourth replaces the oldest.')}</p></div></details><button class="btn" data-share>${t('Share link')}</button><button class="btn" data-print>${t('Print report')}</button></div></div>
+          <div class="menu"><button type="button" data-ref-add>${t('Add the current design as a reference')}</button><button type="button" data-ref-file>${t('Add a reference from a design file…')}</button><button type="button" data-ref-clear>${t('Clear the references')}</button><p>${t('Up to three references. Adding a fourth replaces the oldest.')}</p></div></details><button class="btn" data-share>${t('Copy link')}</button><button class="btn" data-print>${t('Print report')}</button></div></div>
         <p class="lede">${t(m.lede)}</p><p class="note ref-note" hidden>${t('Dotted curves and the “Reference” lines show the reference design.')}</p>
         <div class="print-only print-meta"></div></div></div>
       <div class="band work" style="padding-top:0"><div class="wrap"><aside class="inputs" aria-label="Inputs"></aside><div class="out"><div class="learnbar" hidden></div><div class="readouts"></div>${triesHTML(m)}${TK.tHTML(m.layout || '')}</div></div></div>
@@ -245,8 +254,8 @@
       let ok = false;
       try { await navigator.clipboard.writeText(url); ok = true; } catch (e) { /* no clipboard access */ }
       if (!ok) prompt(t('Copy this link:'), url);
-      shareBtn.textContent = ok ? t('Link copied') : t('Share link');
-      setTimeout(() => (shareBtn.textContent = t('Share link')), 2000);
+      shareBtn.textContent = ok ? t('Link copied') : t('Copy link');
+      setTimeout(() => (shareBtn.textContent = t('Copy link')), 2000);
     });
     sec.querySelector('[data-print]').addEventListener('click', () => window.print());
     // reference design: a detached copy of the module's output, run with the pinned inputs
@@ -384,5 +393,7 @@
   window.addEventListener('hashchange', () => setTimeout(() => Object.values(mounted).forEach(TK.tex), 0));
 }
 </script>
+<script src="js/help.js"></script>
+<script src="js/suite.js" data-tool="mech"></script>
 </body>
 </html>

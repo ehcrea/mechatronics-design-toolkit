@@ -10,10 +10,11 @@
  *   the cache.
  */
 'use strict';
-const CACHE = "mechatronics-design-toolkit-bb4fa9830cf2";
+const CACHE = "mechatronics-design-toolkit-abbc769051c7";
 const PREFIX = "mechatronics-design-toolkit-";
 const FILES = [
   "css/style.css",
+  "css/suite.css",
   "icons/app-icon-180.png",
   "icons/app-icon-192.png",
   "icons/app-icon-512.png",
@@ -22,6 +23,7 @@ const FILES = [
   "icons/favicon.svg",
   "./",
   "js/analytics.js",
+  "js/help.js",
   "js/i18n/de.js",
   "js/i18n/es.js",
   "js/i18n/nl.js",
@@ -45,6 +47,7 @@ const FILES = [
   "js/m-twomass.js",
   "js/m-vib.js",
   "js/pwa.js",
+  "js/suite.js",
   "manifest.webmanifest"
 ];
 const EXTERNAL = ["https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"];

@@ -11,7 +11,7 @@ TK_I18N.es = {
   "2xofo9": "Abrir diseño", // Open design
   "thnxru": "Vista general", // Overview
   "cms19o": "Sección", // Section
-  "kzs3eg": "Compartir enlace", // Share link
+  "9zccf0": "Copiar enlace", // Copy link
   "uwo24i": "Imprimir informe", // Print report
   "p4774m": "Copie este enlace:", // Copy this link:
   "foo2qb": "Enlace copiado", // Link copied

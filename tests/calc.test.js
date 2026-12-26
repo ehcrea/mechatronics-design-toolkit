@@ -428,9 +428,9 @@ test('Translations: modules render with translated labels when a language is cho
   assert.equal(tr.TK.t('Transmissibility @ 1.25 kHz'), 'İletkenlik @ 1.25 kHz', 'label with a value, as a template');
   assert.ok(tr.run('thermal', 'Steel metrology bar').list.some((r) => r.label === 'Alüminyum 6061 içinde geri giren uzunluk'), 're-entrant label with a material');
   assert.equal(tr.TK.t('Natural frequency f₀'), 'Doğal frekans f₀');
-  assert.equal(tr.TK.t('Share link'), 'Bağlantıyı paylaş');
+  assert.equal(tr.TK.t('Copy link'), 'Bağlantıyı kopyala');
   assert.equal(tr.TK.t('not a known string'), 'not a known string', 'unknown text falls back to English');
-  assert.equal(load({ 'ehcrea.lang': 'en' }).TK.t('Share link'), 'Share link');
+  assert.equal(load({ 'ehcrea.lang': 'en' }).TK.t('Copy link'), 'Copy link');
 });
 
 /* ---------------- Phase 5: plate with a local heat source, bending, CSV, reference ---------------- */

@@ -40,7 +40,7 @@
         const q = state(t), gp = 6 + 74 * ((q.x - gs) / (g - gs)), yA = 150 - gp; // armature bottom
         let o = `<line x1="20" x2="300" y1="20" y2="20" class="s-ink"/>${Array.from({ length: 10 }, (_, j) => `<line x1="${26 + j * 28}" y1="20" x2="${34 + j * 28}" y2="12" class="hatch"/>`).join('')}
           ${[90, 230].map((x) => { const n = 9, h = (yA - 26 - 20) / (n + 2); let d = `M${x} 20L${x} ${20 + h}`; for (let j = 0; j < n; j++) d += `L${x + (j % 2 ? -9 : 9)} ${(20 + h * (j + 1.5)).toFixed(1)}`; return `<path d="${d}L${x} ${(yA - 26 - h).toFixed(1)}L${x} ${yA - 26}" class="s-ink" stroke-linejoin="round"/>`; }).join('')}
-          <rect x="60" y="${(yA - 26).toFixed(1)}" width="200" height="26" rx="3" class="f-body" style="fill:var(--line2)"/><text x="160" y="${(yA - 9).toFixed(1)}" text-anchor="middle">${TK.t('armature')}</text>
+          <rect x="60" y="${(yA - 26).toFixed(1)}" width="200" height="26" rx="3" class="f-body" style="fill:light-dark(#aab1bc,#4a5462)"/><text x="160" y="${(yA - 9).toFixed(1)}" text-anchor="middle">${TK.t('armature')}</text>
           <path d="M60 150h44v80h112v-80h44v96h-200z" class="f-body" style="fill:var(--line2)"/>
           <rect x="108" y="${150}" width="104" height="76" rx="3" fill="var(--acc)" fill-opacity="${(0.12 + 0.5 * q.i / Itop).toFixed(2)}" stroke="var(--acc)"/>
           <text x="160" y="194" text-anchor="middle">${TK.t('coil')} ${TK.esc(TK.si(q.i, 'A'))}</text>

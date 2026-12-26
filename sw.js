@@ -10,7 +10,7 @@
  *   the cache.
  */
 'use strict';
-const CACHE = "mechatronics-design-toolkit-abbc769051c7";
+const CACHE = "mechatronics-design-toolkit-f515631a506c";
 const PREFIX = "mechatronics-design-toolkit-";
 const FILES = [
   "css/style.css",

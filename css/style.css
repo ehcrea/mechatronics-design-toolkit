@@ -9,7 +9,7 @@ LAYOUT: sticky top bar (brand, module nav, About, theme), then per module: title
   --bg:light-dark(#f5f6f8,#0f1216);--panel:light-dark(#ffffff,#171b21);--panel2:light-dark(#eef1f5,#1f252d);
   --ink:light-dark(#14181f,#e7eaef);--mute:light-dark(#4a525e,#b4bcc7);--faint:light-dark(#5a626e,#9aa3af);
   --line:light-dark(#dde1e7,#2b323c);--line2:light-dark(#7d8592,#6b7482);--grid:light-dark(#e3e6eb,#262c35);--gridm:light-dark(#eef0f3,#1b2027);
-  --acc:light-dark(#1f5ea8,#6aa5ec);--acc-ink:light-dark(#1f5ea8,#6aa5ec);--acc-inv:light-dark(#6aa5ec,#1f5ea8);--acc-soft:light-dark(#e6eef8,#1b2a3d);
+  --acc:light-dark(#1f5ea8,#6aa5ec);--acc-ink:light-dark(#1f5ea8,#6aa5ec);--acc-soft:light-dark(#e6eef8,#1b2a3d);
   --ok:light-dark(#1d7a46,#5cc98c);--warn:light-dark(#b3261e,#ff8a80);
   --s1:light-dark(#1f5ea8,#6aa5ec);--s2:light-dark(#c8501c,#f08a4b);--s3:light-dark(#117a52,#3fbf8a);--s4:light-dark(#946200,#e0a030);--s5:light-dark(#c2457a,#e87ba4);--s6:light-dark(#5a626e,#9aa3af);
   --radius:10px;--accent:var(--acc);--accent-ink:var(--panel);--border:var(--line);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -66,9 +66,8 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0;height:22px}
 .ro b{font:500 20px/1.2 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ro small{font-size:13px;color:var(--mute)}
 .ro.wide{grid-column:span 2}
-.ro.big{grid-column:span 2;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ro.big span,.ro.big small{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.ro.big b{font-size:clamp(24px,3vw,34px);color:var(--acc-inv)}
+.ro.big{grid-column:span 2;background:var(--acc-soft);border-color:var(--acc)}
+.ro.big b{font-size:clamp(24px,3vw,34px);color:var(--acc)}
 .ro.warn{border-color:var(--warn)}.ro.warn b{color:var(--warn)}
 .ro.ok b{color:var(--ok)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -181,7 +180,7 @@ table.t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .head-tools .btn{min-height:38px;padding:6px 12px}
 .tools select.lang{width:auto;min-height:36px;height:36px;padding:0 6px;font:500 13px system-ui,sans-serif}
 .en-note{margin:6px 0 0}
-.plot .csv{position:absolute;top:2px;right:2px;font:11px var(--mono);padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mute);cursor:pointer;opacity:.5;z-index:2}
+.plot .csv{position:absolute;top:2px;right:2px;font:11px var(--mono);padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mute);cursor:pointer;opacity:.8;z-index:2}
 .plot:hover .csv,.plot .csv:focus-visible{opacity:1}
 .ro small.refv{display:block;color:var(--faint);font-style:italic}
 .head-tools .btn.on{background:var(--acc-soft);border-color:var(--acc)}
